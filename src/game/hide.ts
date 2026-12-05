@@ -114,6 +114,7 @@ export function hideRound(host: RoundHost): Round {
     while (seats.length < count) seats.push(SEATS[seats.length]);
     const kids = shuffled(KIDS);
     const order = shuffled(seats.map((_, i) => i));
+    const used = new Set<Who>();
     // The ship always lands somewhere, then a mix of bushes, crates and big trunks.
     const kinds = ["ship", ...shuffled(["bush", "bush", "crate", "trunk", "bush", "crate", "trunk"])].slice(0, count);
     seats.forEach(([sx, sz], i) => {
@@ -128,17 +129,14 @@ export function hideRound(host: RoundHost): Round {
       let who: Actor | null = null;
       let hint: THREE.Mesh | null = null;
       if (choice) {
-        hint = makeBadge(choice.label, 0.95);
+        hint = makeBadge(choice.label, 0.9);
         hint.position.set(sx, TOP[kind], sz);
         hint.scale.setScalar(0.01);
         stage.world.add(hint);
-        who = createActor(kids[slot % kids.length] as Who);
+        const name = kids.find((kid) => !used.has(kid)) || kids[slot % kids.length];
+        used.add(name);
+        who = createActor(name);
         who.setBadge(choice.label);
-        who.setPose("hide");
-        stage.world.add(who.root);
-      } else if (slot < KIDS.length) {
-        // Every kid plays: the ones without a letter hide too, and just giggle when found.
-        who = createActor(kids[slot % kids.length] as Who);
         who.setPose("hide");
         stage.world.add(who.root);
       }
@@ -175,6 +173,17 @@ export function hideRound(host: RoundHost): Round {
         obj.userData.pick = tag;
       });
       spots.push(item);
+    });
+    KIDS.forEach((name, i) => {
+      if (used.has(name)) return;
+      const who = createActor(name);
+      const side = i % 2 === 0 ? -1 : 1;
+      const wx = side * 3.4;
+      const wz = 1.15;
+      who.setPose("cheer");
+      who.root.position.set(wx, 0, wz);
+      stage.world.add(who.root);
+      watchers.push({ who, x: wx, z: wz });
     });
     alien.setBadge(null);
     peekTimer = 3.2;
@@ -284,7 +293,7 @@ export function hideRound(host: RoundHost): Round {
 
   function discFar(px: number, py: number, pz: number): number {
     const dist = stage.camera.position.distanceTo(worldPt.set(px, py, pz));
-    return THREE.MathUtils.clamp(0.7 + dist * 0.15, 1, 2.8);
+    return THREE.MathUtils.clamp(dist * 0.11, 0.9, 1.35);
   }
 
   function fadeBlockers(px: number, py: number, pz: number): void {
@@ -590,7 +599,7 @@ export function hideRound(host: RoundHost): Round {
         const showShirt = spot.state === "peek" || spot.state === "out";
         for (const badge of badgesOf(who)) badge.visible = showShirt;
         if (spot.hint) {
-          const want = spot.state === "peek" ? 1 : 0;
+          const want = spot.state === "out" ? 0 : 1;
           spot.hintS += (want - spot.hintS) * Math.min(1, dt * (want ? 14 : 9));
           const pop = want ? 1 + Math.sin(Math.min(1, spot.hintS) * Math.PI) * 0.25 : 1;
           spot.hint.visible = spot.hintS > 0.03;

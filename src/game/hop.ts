@@ -146,7 +146,7 @@ export function hopRound(host: RoundHost): Round {
       plane.raycast = THREE.Mesh.prototype.raycast;
       plane.position.y = 0.012;
       group.add(plane);
-      const badge = makeBadge(choice.label, 0.5);
+      const badge = makeBadge(choice.label, 0.78);
       badge.position.y = 0.55;
       group.add(badge);
       const sx = laneX(i, n);
@@ -397,13 +397,12 @@ export function hopRound(host: RoundHost): Round {
           const mat = sq.plane.material as THREE.MeshStandardMaterial;
           const targetOpacity = sq.state === "faded" ? 0.35 : 1;
           mat.opacity += (targetOpacity - mat.opacity) * Math.min(1, dt * 4);
-          const under = Math.hypot(ax - sq.x, az - sq.z) < sq.size * 0.6;
-          const live = r.index === rowIndex && sq.state !== "faded" && sq.state !== "done" && !finale && !under;
+          const live = r.index === rowIndex && sq.state !== "faded" && !finale;
           sq.badge.visible = live;
           if (live) {
             const sel = sq.lane === lane;
-            sq.badge.position.y = 0.55 + Math.sin(clock * 3 + sq.lane) * 0.06 + (sel ? 0.12 : 0);
-            sq.badge.scale.setScalar(sel ? 1.2 : 0.95);
+            sq.badge.position.y = 1.12 + Math.sin(clock * 3 + sq.lane) * 0.05 + (sel ? 0.1 : 0);
+            sq.badge.scale.setScalar(sel ? 1.25 : 1.05);
             sq.badge.quaternion.copy(stage.camera.quaternion);
             (sq.badge.material as THREE.MeshBasicMaterial).opacity = sq.state === "tried" ? 0.5 : 1;
             (sq.badge.material as THREE.MeshBasicMaterial).transparent = true;
