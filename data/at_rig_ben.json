@@ -1,0 +1,360 @@
+{
+ "schema": "alien-talk rig v1",
+ "character": "ben",
+ "units": "game pixels at 1920x1080 stage; origin (0,0) = centre of the feet on the ground line; +x right, +y down",
+ "png_px_per_unit": 3,
+ "source": "Drive 01_art/at_img_ref_sheet.png (approved by Jay 2026-12-05), cut by the game side",
+ "how_to_use": "For each part: image origin = part.origin (0-1 of the PNG), display size = part.size, placed at part.pivot relative to its parent pivot chain; rotate a part about its pivot (degrees, clockwise positive); children inherit. Draw in ascending z. eyes_blink swaps for eyes_open.",
+ "views": {
+  "front": {
+   "view": "front",
+   "source": "at_img_ref_sheet.png",
+   "scale_src_to_png": 0.6217105263157895,
+   "parts": [
+    {
+     "id": "at_img_spr_ben_front_leg_lower_l",
+     "part": "leg_lower_l",
+     "parent": "at_img_spr_ben_front_leg_upper_l",
+     "z": 1,
+     "size_px": [
+      90,
+      145
+     ],
+     "origin": [
+      0.822,
+      0.1372
+     ],
+     "pivot": [
+      -11.92,
+      -43.93
+     ],
+     "size": [
+      30.0,
+      48.33
+     ]
+    },
+    {
+     "id": "at_img_spr_ben_front_leg_lower_r",
+     "part": "leg_lower_r",
+     "parent": "at_img_spr_ben_front_leg_upper_r",
+     "z": 1,
+     "size_px": [
+      75,
+      155
+     ],
+     "origin": [
+      0.1492,
+      0.1324
+     ],
+     "pivot": [
+      11.92,
+      -43.93
+     ],
+     "size": [
+      25.0,
+      51.67
+     ]
+    },
+    {
+     "id": "at_img_spr_ben_front_leg_upper_l",
+     "part": "leg_upper_l",
+     "parent": "at_img_spr_ben_front_torso",
+     "z": 2,
+     "size_px": [
+      40,
+      93
+     ],
+     "origin": [
+      0.5595,
+      0.0535
+     ],
+     "pivot": [
+      -9.84,
+      -68.8
+     ],
+     "size": [
+      13.33,
+      31.0
+     ]
+    },
+    {
+     "id": "at_img_spr_ben_front_leg_upper_r",
+     "part": "leg_upper_r",
+     "parent": "at_img_spr_ben_front_torso",
+     "z": 2,
+     "size_px": [
+      50,
+      91
+     ],
+     "origin": [
+      0.4228,
+      0.041
+     ],
+     "pivot": [
+      9.84,
+      -68.8
+     ],
+     "size": [
+      16.67,
+      30.33
+     ]
+    },
+    {
+     "id": "at_img_spr_ben_front_torso",
+     "part": "torso",
+     "parent": null,
+     "z": 3,
+     "size_px": [
+      139,
+      258
+     ],
+     "origin": [
+      0.5032,
+      0.853
+     ],
+     "pivot": [
+      0.0,
+      -68.8
+     ],
+     "size": [
+      46.33,
+      86.0
+     ]
+    },
+    {
+     "id": "at_img_spr_ben_front_arm_lower_r",
+     "part": "arm_lower_r",
+     "parent": "at_img_spr_ben_front_arm_upper_r",
+     "z": 4,
+     "size_px": [
+      79,
+      103
+     ],
+     "origin": [
+      0.2125,
+      0.1811
+     ],
+     "pivot": [
+      25.39,
+      -98.85
+     ],
+     "size": [
+      26.33,
+      34.33
+     ]
+    },
+    {
+     "id": "at_img_spr_ben_front_arm_upper_r",
+     "part": "arm_upper_r",
+     "parent": "at_img_spr_ben_front_torso",
+     "z": 5,
+     "size_px": [
+      53,
+      112
+     ],
+     "origin": [
+      0.2111,
+      0.3886
+     ],
+     "pivot": [
+      16.06,
+      -118.12
+     ],
+     "size": [
+      17.67,
+      37.33
+     ]
+    },
+    {
+     "id": "at_img_spr_ben_front_arm_lower_l",
+     "part": "arm_lower_l",
+     "parent": "at_img_spr_ben_front_arm_upper_l",
+     "z": 4,
+     "size_px": [
+      80,
+      102
+     ],
+     "origin": [
+      0.7849,
+      0.1829
+     ],
+     "pivot": [
+      -25.8,
+      -98.85
+     ],
+     "size": [
+      26.67,
+      34.0
+     ]
+    },
+    {
+     "id": "at_img_spr_ben_front_arm_upper_l",
+     "part": "arm_upper_l",
+     "parent": "at_img_spr_ben_front_torso",
+     "z": 5,
+     "size_px": [
+      54,
+      109
+     ],
+     "origin": [
+      0.7484,
+      0.3764
+     ],
+     "pivot": [
+      -16.68,
+      -118.12
+     ],
+     "size": [
+      18.0,
+      36.33
+     ]
+    },
+    {
+     "id": "at_img_spr_ben_front_head",
+     "part": "head",
+     "parent": "at_img_spr_ben_front_torso",
+     "z": 6,
+     "size_px": [
+      166,
+      168
+     ],
+     "origin": [
+      0.5506,
+      0.9844
+     ],
+     "pivot": [
+      -0.52,
+      -134.7
+     ],
+     "size": [
+      55.33,
+      56.0
+     ]
+    },
+    {
+     "id": "at_img_spr_ben_front_eyes_open",
+     "part": "eyes_open",
+     "parent": "at_img_spr_ben_front_head",
+     "z": 7,
+     "size_px": [
+      77,
+      37
+     ],
+     "origin": [
+      0.5006,
+      0.5041
+     ],
+     "pivot": [
+      -2.18,
+      -155.63
+     ],
+     "size": [
+      25.67,
+      12.33
+     ],
+     "overlay": true
+    },
+    {
+     "id": "at_img_spr_ben_front_eyes_blink",
+     "part": "eyes_blink",
+     "parent": "at_img_spr_ben_front_head",
+     "z": 7,
+     "size_px": [
+      77,
+      37
+     ],
+     "origin": [
+      0.5006,
+      0.5041
+     ],
+     "pivot": [
+      -2.18,
+      -155.63
+     ],
+     "size": [
+      25.67,
+      12.33
+     ],
+     "swap_of": "at_img_spr_ben_front_eyes_open",
+     "overlay": true
+    },
+    {
+     "id": "at_img_spr_ben_front_mouth_smile",
+     "part": "mouth_smile",
+     "parent": "at_img_spr_ben_front_head",
+     "z": 8,
+     "size_px": [
+      67,
+      32
+     ],
+     "origin": [
+      0.5011,
+      0.5051
+     ],
+     "pivot": [
+      -2.18,
+      -144.65
+     ],
+     "size": [
+      22.33,
+      10.67
+     ],
+     "overlay": true
+    }
+   ],
+   "height": 189.0
+  },
+  "side": {
+   "alias_of": "front",
+   "note": "No side view of this kid on the approved sheet; engine mirrors the front rig for left/right moves."
+  },
+  "back": {
+   "alias_of": "front",
+   "note": "No back view of this kid on the approved sheet."
+  }
+ },
+ "poses": {
+  "front": {
+   "rest": {},
+   "walk": {
+    "leg_upper_l": 10,
+    "leg_lower_l": -14,
+    "leg_upper_r": -4,
+    "arm_upper_l": -14,
+    "arm_upper_r": -12,
+    "arm_lower_l": -8,
+    "arm_lower_r": 8,
+    "torso": 2,
+    "head": -3,
+    "_root": [
+     0,
+     -3
+    ]
+   },
+   "jump": {
+    "arm_upper_l": 75,
+    "arm_lower_l": 40,
+    "arm_upper_r": -75,
+    "arm_lower_r": -40,
+    "leg_upper_l": 18,
+    "leg_lower_l": -30,
+    "leg_upper_r": -18,
+    "leg_lower_r": 30,
+    "_root": [
+     0,
+     -35
+    ],
+    "_swap": [
+     "eyes_blink"
+    ]
+   },
+   "wave": {
+    "arm_upper_r": -100,
+    "arm_lower_r": -55,
+    "arm_upper_l": -8,
+    "head": 6,
+    "torso": -2
+   }
+  }
+ }
+}

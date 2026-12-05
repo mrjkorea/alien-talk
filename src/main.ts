@@ -1,3 +1,4 @@
+import { loadRigs } from "./characters/sprites";
 import "./style.css";
 import { AssetBook } from "./assets/book";
 import { AudioBus } from "./audio/bus";
@@ -30,6 +31,7 @@ async function main(): Promise<void> {
   world.syllables = syllables;
   world.songs = songs.styles || [];
   world.book = new AssetBook(manifest, index, base);
+  await loadRigs(base);
   await world.book.ensurePart("shared");
   world.audio = new AudioBus(world.book);
   world.focus = syllables.order[0] || "a";
