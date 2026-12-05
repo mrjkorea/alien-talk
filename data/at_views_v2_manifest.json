@@ -1,0 +1,2917 @@
+{
+ "schema": "at_views_v2/1",
+ "generated_by": "Grok Bot GenerateImage from 01_art/at_img_ref_sheet.png; keyed and normalized by sprites_work/views_v2",
+ "px_per_unit": 2.5,
+ "notes": [
+  "Side, run, walk and throw frames face screen-right; set flipX for facing left.",
+  "3/4 views turn toward screen-right; mirror for the other side.",
+  "origin is the Phaser setOrigin for the single-frame PNG (feet on ground; >1 when airborne).",
+  "In the sheet every cell shares one anchor: origin_in_cell (feet ground point at cell bottom-centre).",
+  "Shirts carry no letters; the game prints letters itself. Mia keeps her approved white star, Ben his white stripe.",
+  "Repo copies are 256-colour PNGs (palette + alpha) to keep the download small; full-colour masters are in Drive 01_art/sprites/views_v2."
+ ],
+ "characters": {
+  "amy": {
+   "character": "amy",
+   "sheet": "sheets/at_img_v2_amy_sheet.png",
+   "frameWidth": 344,
+   "frameHeight": 462,
+   "columns": 6,
+   "rows": 5,
+   "anchor_in_cell": [
+    172.0,
+    454
+   ],
+   "origin_in_cell": [
+    0.5,
+    0.9827
+   ],
+   "height_units": 175,
+   "px_per_unit": 2.5,
+   "frames": [
+    {
+     "index": 0,
+     "pose": "front",
+     "file": "frames/amy/at_img_v2_amy_front.png",
+     "size_px": [
+      180,
+      444
+     ],
+     "origin": [
+      0.5187,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 1,
+     "pose": "front34",
+     "file": "frames/amy/at_img_v2_amy_front34.png",
+     "size_px": [
+      179,
+      446
+     ],
+     "origin": [
+      0.4803,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "screen-right"
+    },
+    {
+     "index": 2,
+     "pose": "side",
+     "file": "frames/amy/at_img_v2_amy_side.png",
+     "size_px": [
+      174,
+      432
+     ],
+     "origin": [
+      0.4308,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 3,
+     "pose": "back34",
+     "file": "frames/amy/at_img_v2_amy_back34.png",
+     "size_px": [
+      175,
+      435
+     ],
+     "origin": [
+      0.5068,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "screen-right"
+    },
+    {
+     "index": 4,
+     "pose": "back",
+     "file": "frames/amy/at_img_v2_amy_back.png",
+     "size_px": [
+      165,
+      438
+     ],
+     "origin": [
+      0.4965,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 5,
+     "pose": "side_stand",
+     "file": "frames/amy/at_img_v2_amy_side_stand.png",
+     "size_px": [
+      188,
+      438
+     ],
+     "origin": [
+      0.5068,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 6,
+     "pose": "run_1",
+     "file": "frames/amy/at_img_v2_amy_run_1.png",
+     "size_px": [
+      303,
+      421
+     ],
+     "origin": [
+      0.5404,
+      1.0192
+     ],
+     "lift_px": 8.1,
+     "facing": "right"
+    },
+    {
+     "index": 7,
+     "pose": "run_2",
+     "file": "frames/amy/at_img_v2_amy_run_2.png",
+     "size_px": [
+      253,
+      389
+     ],
+     "origin": [
+      0.5498,
+      1.0829
+     ],
+     "lift_px": 32.3,
+     "facing": "right"
+    },
+    {
+     "index": 8,
+     "pose": "run_3",
+     "file": "frames/amy/at_img_v2_amy_run_3.png",
+     "size_px": [
+      218,
+      430
+     ],
+     "origin": [
+      0.4807,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 9,
+     "pose": "run_4",
+     "file": "frames/amy/at_img_v2_amy_run_4.png",
+     "size_px": [
+      288,
+      394
+     ],
+     "origin": [
+      0.5083,
+      1.0972
+     ],
+     "lift_px": 38.3,
+     "facing": "right"
+    },
+    {
+     "index": 10,
+     "pose": "walk_1",
+     "file": "frames/amy/at_img_v2_amy_walk_1.png",
+     "size_px": [
+      215,
+      439
+     ],
+     "origin": [
+      0.4508,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 11,
+     "pose": "walk_2",
+     "file": "frames/amy/at_img_v2_amy_walk_2.png",
+     "size_px": [
+      210,
+      440
+     ],
+     "origin": [
+      0.4549,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 12,
+     "pose": "walk_3",
+     "file": "frames/amy/at_img_v2_amy_walk_3.png",
+     "size_px": [
+      208,
+      441
+     ],
+     "origin": [
+      0.4577,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 13,
+     "pose": "walk_4",
+     "file": "frames/amy/at_img_v2_amy_walk_4.png",
+     "size_px": [
+      203,
+      442
+     ],
+     "origin": [
+      0.4644,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 14,
+     "pose": "throw_windup",
+     "file": "frames/amy/at_img_v2_amy_throw_windup.png",
+     "size_px": [
+      269,
+      424
+     ],
+     "origin": [
+      0.4449,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 15,
+     "pose": "throw_release",
+     "file": "frames/amy/at_img_v2_amy_throw_release.png",
+     "size_px": [
+      284,
+      403
+     ],
+     "origin": [
+      0.4315,
+      1.0177
+     ],
+     "lift_px": 7.1,
+     "facing": "right"
+    },
+    {
+     "index": 16,
+     "pose": "catch",
+     "file": "frames/amy/at_img_v2_amy_catch.png",
+     "size_px": [
+      237,
+      418
+     ],
+     "origin": [
+      0.401,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 17,
+     "pose": "dodge",
+     "file": "frames/amy/at_img_v2_amy_dodge.png",
+     "size_px": [
+      196,
+      374
+     ],
+     "origin": [
+      0.4954,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 18,
+     "pose": "hop_one",
+     "file": "frames/amy/at_img_v2_amy_hop_one.png",
+     "size_px": [
+      242,
+      431
+     ],
+     "origin": [
+      0.5052,
+      1.0097
+     ],
+     "lift_px": 4.2,
+     "facing": "front"
+    },
+    {
+     "index": 19,
+     "pose": "hop_two",
+     "file": "frames/amy/at_img_v2_amy_hop_two.png",
+     "size_px": [
+      223,
+      336
+     ],
+     "origin": [
+      0.4803,
+      1.2999
+     ],
+     "lift_px": 100.8,
+     "facing": "front"
+    },
+    {
+     "index": 20,
+     "pose": "crouch_hide",
+     "file": "frames/amy/at_img_v2_amy_crouch_hide.png",
+     "size_px": [
+      165,
+      297
+     ],
+     "origin": [
+      0.5192,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 21,
+     "pose": "idle",
+     "file": "frames/amy/at_img_v2_amy_idle.png",
+     "size_px": [
+      166,
+      438
+     ],
+     "origin": [
+      0.5243,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 22,
+     "pose": "idle_breath",
+     "file": "frames/amy/at_img_v2_amy_idle_breath.png",
+     "size_px": [
+      176,
+      436
+     ],
+     "origin": [
+      0.4924,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 23,
+     "pose": "cheer",
+     "file": "frames/amy/at_img_v2_amy_cheer.png",
+     "size_px": [
+      218,
+      435
+     ],
+     "origin": [
+      0.4873,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 24,
+     "pose": "wave",
+     "file": "frames/amy/at_img_v2_amy_wave.png",
+     "size_px": [
+      188,
+      431
+     ],
+     "origin": [
+      0.5178,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 25,
+     "pose": "sad",
+     "file": "frames/amy/at_img_v2_amy_sad.png",
+     "size_px": [
+      157,
+      435
+     ],
+     "origin": [
+      0.4537,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    }
+   ],
+   "anims": {
+    "idle": {
+     "frames": [
+      "idle",
+      "idle_breath"
+     ],
+     "fps": 1.5,
+     "loop": true,
+     "yoyo": true
+    },
+    "walk": {
+     "frames": [
+      "walk_1",
+      "walk_2",
+      "walk_3",
+      "walk_4"
+     ],
+     "fps": 8,
+     "loop": true,
+     "facing": "right"
+    },
+    "run": {
+     "frames": [
+      "run_1",
+      "run_2",
+      "run_3",
+      "run_4"
+     ],
+     "fps": 12,
+     "loop": true,
+     "facing": "right"
+    },
+    "throw": {
+     "frames": [
+      "throw_windup",
+      "throw_release"
+     ],
+     "fps": 5,
+     "loop": false,
+     "facing": "right"
+    },
+    "catch": {
+     "frames": [
+      "catch"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "dodge": {
+     "frames": [
+      "dodge"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "hop_one": {
+     "frames": [
+      "hop_one"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "hop_two": {
+     "frames": [
+      "hop_two"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "hide": {
+     "frames": [
+      "crouch_hide"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "cheer": {
+     "frames": [
+      "cheer",
+      "wave"
+     ],
+     "fps": 3,
+     "loop": true
+    },
+    "wave": {
+     "frames": [
+      "wave",
+      "idle"
+     ],
+     "fps": 3,
+     "loop": true
+    },
+    "sad": {
+     "frames": [
+      "sad"
+     ],
+     "fps": 1,
+     "loop": false
+    }
+   }
+  },
+  "ben": {
+   "character": "ben",
+   "sheet": "sheets/at_img_v2_ben_sheet.png",
+   "frameWidth": 372,
+   "frameHeight": 497,
+   "columns": 6,
+   "rows": 5,
+   "anchor_in_cell": [
+    186.0,
+    489
+   ],
+   "origin_in_cell": [
+    0.5,
+    0.9839
+   ],
+   "height_units": 189,
+   "px_per_unit": 2.5,
+   "frames": [
+    {
+     "index": 0,
+     "pose": "front",
+     "file": "frames/ben/at_img_v2_ben_front.png",
+     "size_px": [
+      154,
+      478
+     ],
+     "origin": [
+      0.4955,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 1,
+     "pose": "front34",
+     "file": "frames/ben/at_img_v2_ben_front34.png",
+     "size_px": [
+      154,
+      479
+     ],
+     "origin": [
+      0.4884,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "screen-right"
+    },
+    {
+     "index": 2,
+     "pose": "side",
+     "file": "frames/ben/at_img_v2_ben_side.png",
+     "size_px": [
+      141,
+      472
+     ],
+     "origin": [
+      0.5292,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 3,
+     "pose": "back34",
+     "file": "frames/ben/at_img_v2_ben_back34.png",
+     "size_px": [
+      145,
+      471
+     ],
+     "origin": [
+      0.5049,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "screen-right"
+    },
+    {
+     "index": 4,
+     "pose": "back",
+     "file": "frames/ben/at_img_v2_ben_back.png",
+     "size_px": [
+      148,
+      468
+     ],
+     "origin": [
+      0.4976,
+      1.0086
+     ],
+     "lift_px": 4.0,
+     "facing": "front"
+    },
+    {
+     "index": 5,
+     "pose": "side_stand",
+     "file": "frames/ben/at_img_v2_ben_side_stand.png",
+     "size_px": [
+      142,
+      472
+     ],
+     "origin": [
+      0.5187,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 6,
+     "pose": "run_1",
+     "file": "frames/ben/at_img_v2_ben_run_1.png",
+     "size_px": [
+      299,
+      462
+     ],
+     "origin": [
+      0.5947,
+      1.0227
+     ],
+     "lift_px": 10.5,
+     "facing": "right"
+    },
+    {
+     "index": 7,
+     "pose": "run_2",
+     "file": "frames/ben/at_img_v2_ben_run_2.png",
+     "size_px": [
+      263,
+      467
+     ],
+     "origin": [
+      0.5558,
+      1.0112
+     ],
+     "lift_px": 5.2,
+     "facing": "right"
+    },
+    {
+     "index": 8,
+     "pose": "run_3",
+     "file": "frames/ben/at_img_v2_ben_run_3.png",
+     "size_px": [
+      234,
+      476
+     ],
+     "origin": [
+      0.5105,
+      1.0088
+     ],
+     "lift_px": 4.2,
+     "facing": "right"
+    },
+    {
+     "index": 9,
+     "pose": "run_4",
+     "file": "frames/ben/at_img_v2_ben_run_4.png",
+     "size_px": [
+      276,
+      452
+     ],
+     "origin": [
+      0.5554,
+      1.0603
+     ],
+     "lift_px": 27.2,
+     "facing": "right"
+    },
+    {
+     "index": 10,
+     "pose": "walk_1",
+     "file": "frames/ben/at_img_v2_ben_walk_1.png",
+     "size_px": [
+      211,
+      468
+     ],
+     "origin": [
+      0.4639,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 11,
+     "pose": "walk_2",
+     "file": "frames/ben/at_img_v2_ben_walk_2.png",
+     "size_px": [
+      155,
+      473
+     ],
+     "origin": [
+      0.4642,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 12,
+     "pose": "walk_3",
+     "file": "frames/ben/at_img_v2_ben_walk_3.png",
+     "size_px": [
+      140,
+      472
+     ],
+     "origin": [
+      0.5115,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 13,
+     "pose": "walk_4",
+     "file": "frames/ben/at_img_v2_ben_walk_4.png",
+     "size_px": [
+      197,
+      471
+     ],
+     "origin": [
+      0.4279,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 14,
+     "pose": "throw_windup",
+     "file": "frames/ben/at_img_v2_ben_throw_windup.png",
+     "size_px": [
+      287,
+      457
+     ],
+     "origin": [
+      0.4362,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 15,
+     "pose": "throw_release",
+     "file": "frames/ben/at_img_v2_ben_throw_release.png",
+     "size_px": [
+      277,
+      452
+     ],
+     "origin": [
+      0.4429,
+      1.0194
+     ],
+     "lift_px": 8.8,
+     "facing": "right"
+    },
+    {
+     "index": 16,
+     "pose": "catch",
+     "file": "frames/ben/at_img_v2_ben_catch.png",
+     "size_px": [
+      224,
+      461
+     ],
+     "origin": [
+      0.4063,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 17,
+     "pose": "dodge",
+     "file": "frames/ben/at_img_v2_ben_dodge.png",
+     "size_px": [
+      227,
+      405
+     ],
+     "origin": [
+      0.4318,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 18,
+     "pose": "hop_one",
+     "file": "frames/ben/at_img_v2_ben_hop_one.png",
+     "size_px": [
+      285,
+      467
+     ],
+     "origin": [
+      0.4876,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 19,
+     "pose": "hop_two",
+     "file": "frames/ben/at_img_v2_ben_hop_two.png",
+     "size_px": [
+      258,
+      371
+     ],
+     "origin": [
+      0.4867,
+      1.2552
+     ],
+     "lift_px": 94.7,
+     "facing": "front"
+    },
+    {
+     "index": 20,
+     "pose": "crouch_hide",
+     "file": "frames/ben/at_img_v2_ben_crouch_hide.png",
+     "size_px": [
+      177,
+      332
+     ],
+     "origin": [
+      0.476,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 21,
+     "pose": "idle",
+     "file": "frames/ben/at_img_v2_ben_idle.png",
+     "size_px": [
+      150,
+      472
+     ],
+     "origin": [
+      0.4934,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 22,
+     "pose": "idle_breath",
+     "file": "frames/ben/at_img_v2_ben_idle_breath.png",
+     "size_px": [
+      150,
+      473
+     ],
+     "origin": [
+      0.4879,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 23,
+     "pose": "cheer",
+     "file": "frames/ben/at_img_v2_ben_cheer.png",
+     "size_px": [
+      228,
+      472
+     ],
+     "origin": [
+      0.501,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 24,
+     "pose": "wave",
+     "file": "frames/ben/at_img_v2_ben_wave.png",
+     "size_px": [
+      182,
+      471
+     ],
+     "origin": [
+      0.5446,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 25,
+     "pose": "sad",
+     "file": "frames/ben/at_img_v2_ben_sad.png",
+     "size_px": [
+      161,
+      462
+     ],
+     "origin": [
+      0.4456,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    }
+   ],
+   "anims": {
+    "idle": {
+     "frames": [
+      "idle",
+      "idle_breath"
+     ],
+     "fps": 1.5,
+     "loop": true,
+     "yoyo": true
+    },
+    "walk": {
+     "frames": [
+      "walk_1",
+      "walk_2",
+      "walk_3",
+      "walk_4"
+     ],
+     "fps": 8,
+     "loop": true,
+     "facing": "right"
+    },
+    "run": {
+     "frames": [
+      "run_1",
+      "run_2",
+      "run_3",
+      "run_4"
+     ],
+     "fps": 12,
+     "loop": true,
+     "facing": "right"
+    },
+    "throw": {
+     "frames": [
+      "throw_windup",
+      "throw_release"
+     ],
+     "fps": 5,
+     "loop": false,
+     "facing": "right"
+    },
+    "catch": {
+     "frames": [
+      "catch"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "dodge": {
+     "frames": [
+      "dodge"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "hop_one": {
+     "frames": [
+      "hop_one"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "hop_two": {
+     "frames": [
+      "hop_two"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "hide": {
+     "frames": [
+      "crouch_hide"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "cheer": {
+     "frames": [
+      "cheer",
+      "wave"
+     ],
+     "fps": 3,
+     "loop": true
+    },
+    "wave": {
+     "frames": [
+      "wave",
+      "idle"
+     ],
+     "fps": 3,
+     "loop": true
+    },
+    "sad": {
+     "frames": [
+      "sad"
+     ],
+     "fps": 1,
+     "loop": false
+    }
+   }
+  },
+  "mia": {
+   "character": "mia",
+   "sheet": "sheets/at_img_v2_mia_sheet.png",
+   "frameWidth": 296,
+   "frameHeight": 437,
+   "columns": 6,
+   "rows": 5,
+   "anchor_in_cell": [
+    148.0,
+    429
+   ],
+   "origin_in_cell": [
+    0.5,
+    0.9817
+   ],
+   "height_units": 154,
+   "px_per_unit": 2.5,
+   "frames": [
+    {
+     "index": 0,
+     "pose": "front",
+     "file": "frames/mia/at_img_v2_mia_front.png",
+     "size_px": [
+      169,
+      385
+     ],
+     "origin": [
+      0.5007,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 1,
+     "pose": "front34",
+     "file": "frames/mia/at_img_v2_mia_front34.png",
+     "size_px": [
+      158,
+      389
+     ],
+     "origin": [
+      0.462,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "screen-right"
+    },
+    {
+     "index": 2,
+     "pose": "side",
+     "file": "frames/mia/at_img_v2_mia_side.png",
+     "size_px": [
+      128,
+      386
+     ],
+     "origin": [
+      0.5579,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 3,
+     "pose": "back34",
+     "file": "frames/mia/at_img_v2_mia_back34.png",
+     "size_px": [
+      155,
+      381
+     ],
+     "origin": [
+      0.4999,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "screen-right"
+    },
+    {
+     "index": 4,
+     "pose": "back",
+     "file": "frames/mia/at_img_v2_mia_back.png",
+     "size_px": [
+      163,
+      382
+     ],
+     "origin": [
+      0.4916,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 5,
+     "pose": "side_stand",
+     "file": "frames/mia/at_img_v2_mia_side_stand.png",
+     "size_px": [
+      142,
+      385
+     ],
+     "origin": [
+      0.5708,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 6,
+     "pose": "run_1",
+     "file": "frames/mia/at_img_v2_mia_run_1.png",
+     "size_px": [
+      239,
+      371
+     ],
+     "origin": [
+      0.5651,
+      1.0389
+     ],
+     "lift_px": 14.4,
+     "facing": "right"
+    },
+    {
+     "index": 7,
+     "pose": "run_2",
+     "file": "frames/mia/at_img_v2_mia_run_2.png",
+     "size_px": [
+      196,
+      373
+     ],
+     "origin": [
+      0.5221,
+      1.0159
+     ],
+     "lift_px": 5.9,
+     "facing": "right"
+    },
+    {
+     "index": 8,
+     "pose": "run_3",
+     "file": "frames/mia/at_img_v2_mia_run_3.png",
+     "size_px": [
+      163,
+      377
+     ],
+     "origin": [
+      0.4469,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 9,
+     "pose": "run_4",
+     "file": "frames/mia/at_img_v2_mia_run_4.png",
+     "size_px": [
+      221,
+      351
+     ],
+     "origin": [
+      0.5149,
+      1.0846
+     ],
+     "lift_px": 29.7,
+     "facing": "right"
+    },
+    {
+     "index": 10,
+     "pose": "walk_1",
+     "file": "frames/mia/at_img_v2_mia_walk_1.png",
+     "size_px": [
+      171,
+      380
+     ],
+     "origin": [
+      0.4378,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 11,
+     "pose": "walk_2",
+     "file": "frames/mia/at_img_v2_mia_walk_2.png",
+     "size_px": [
+      148,
+      385
+     ],
+     "origin": [
+      0.4836,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 12,
+     "pose": "walk_3",
+     "file": "frames/mia/at_img_v2_mia_walk_3.png",
+     "size_px": [
+      143,
+      385
+     ],
+     "origin": [
+      0.5026,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 13,
+     "pose": "walk_4",
+     "file": "frames/mia/at_img_v2_mia_walk_4.png",
+     "size_px": [
+      164,
+      384
+     ],
+     "origin": [
+      0.4505,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 14,
+     "pose": "throw_windup",
+     "file": "frames/mia/at_img_v2_mia_throw_windup.png",
+     "size_px": [
+      245,
+      380
+     ],
+     "origin": [
+      0.431,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 15,
+     "pose": "throw_release",
+     "file": "frames/mia/at_img_v2_mia_throw_release.png",
+     "size_px": [
+      234,
+      376
+     ],
+     "origin": [
+      0.4482,
+      1.0172
+     ],
+     "lift_px": 6.5,
+     "facing": "right"
+    },
+    {
+     "index": 16,
+     "pose": "catch",
+     "file": "frames/mia/at_img_v2_mia_catch.png",
+     "size_px": [
+      212,
+      382
+     ],
+     "origin": [
+      0.4502,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 17,
+     "pose": "dodge",
+     "file": "frames/mia/at_img_v2_mia_dodge.png",
+     "size_px": [
+      198,
+      338
+     ],
+     "origin": [
+      0.4379,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 18,
+     "pose": "hop_one",
+     "file": "frames/mia/at_img_v2_mia_hop_one.png",
+     "size_px": [
+      206,
+      394
+     ],
+     "origin": [
+      0.497,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 19,
+     "pose": "hop_two",
+     "file": "frames/mia/at_img_v2_mia_hop_two.png",
+     "size_px": [
+      214,
+      326
+     ],
+     "origin": [
+      0.5087,
+      1.2904
+     ],
+     "lift_px": 94.7,
+     "facing": "front"
+    },
+    {
+     "index": 20,
+     "pose": "crouch_hide",
+     "file": "frames/mia/at_img_v2_mia_crouch_hide.png",
+     "size_px": [
+      159,
+      286
+     ],
+     "origin": [
+      0.4846,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 21,
+     "pose": "idle",
+     "file": "frames/mia/at_img_v2_mia_idle.png",
+     "size_px": [
+      166,
+      385
+     ],
+     "origin": [
+      0.5009,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 22,
+     "pose": "idle_breath",
+     "file": "frames/mia/at_img_v2_mia_idle_breath.png",
+     "size_px": [
+      165,
+      388
+     ],
+     "origin": [
+      0.5224,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 23,
+     "pose": "cheer",
+     "file": "frames/mia/at_img_v2_mia_cheer.png",
+     "size_px": [
+      206,
+      386
+     ],
+     "origin": [
+      0.5048,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 24,
+     "pose": "wave",
+     "file": "frames/mia/at_img_v2_mia_wave.png",
+     "size_px": [
+      181,
+      389
+     ],
+     "origin": [
+      0.4825,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 25,
+     "pose": "sad",
+     "file": "frames/mia/at_img_v2_mia_sad.png",
+     "size_px": [
+      150,
+      376
+     ],
+     "origin": [
+      0.4393,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    }
+   ],
+   "anims": {
+    "idle": {
+     "frames": [
+      "idle",
+      "idle_breath"
+     ],
+     "fps": 1.5,
+     "loop": true,
+     "yoyo": true
+    },
+    "walk": {
+     "frames": [
+      "walk_1",
+      "walk_2",
+      "walk_3",
+      "walk_4"
+     ],
+     "fps": 8,
+     "loop": true,
+     "facing": "right"
+    },
+    "run": {
+     "frames": [
+      "run_1",
+      "run_2",
+      "run_3",
+      "run_4"
+     ],
+     "fps": 12,
+     "loop": true,
+     "facing": "right"
+    },
+    "throw": {
+     "frames": [
+      "throw_windup",
+      "throw_release"
+     ],
+     "fps": 5,
+     "loop": false,
+     "facing": "right"
+    },
+    "catch": {
+     "frames": [
+      "catch"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "dodge": {
+     "frames": [
+      "dodge"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "hop_one": {
+     "frames": [
+      "hop_one"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "hop_two": {
+     "frames": [
+      "hop_two"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "hide": {
+     "frames": [
+      "crouch_hide"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "cheer": {
+     "frames": [
+      "cheer",
+      "wave"
+     ],
+     "fps": 3,
+     "loop": true
+    },
+    "wave": {
+     "frames": [
+      "wave",
+      "idle"
+     ],
+     "fps": 3,
+     "loop": true
+    },
+    "sad": {
+     "frames": [
+      "sad"
+     ],
+     "fps": 1,
+     "loop": false
+    }
+   }
+  },
+  "sam": {
+   "character": "sam",
+   "sheet": "sheets/at_img_v2_sam_sheet.png",
+   "frameWidth": 340,
+   "frameHeight": 461,
+   "columns": 6,
+   "rows": 5,
+   "anchor_in_cell": [
+    170.0,
+    453
+   ],
+   "origin_in_cell": [
+    0.5,
+    0.9826
+   ],
+   "height_units": 175,
+   "px_per_unit": 2.5,
+   "frames": [
+    {
+     "index": 0,
+     "pose": "front",
+     "file": "frames/sam/at_img_v2_sam_front.png",
+     "size_px": [
+      133,
+      440
+     ],
+     "origin": [
+      0.4933,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 1,
+     "pose": "front34",
+     "file": "frames/sam/at_img_v2_sam_front34.png",
+     "size_px": [
+      138,
+      442
+     ],
+     "origin": [
+      0.5363,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "screen-right"
+    },
+    {
+     "index": 2,
+     "pose": "side",
+     "file": "frames/sam/at_img_v2_sam_side.png",
+     "size_px": [
+      128,
+      438
+     ],
+     "origin": [
+      0.5302,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 3,
+     "pose": "back34",
+     "file": "frames/sam/at_img_v2_sam_back34.png",
+     "size_px": [
+      128,
+      435
+     ],
+     "origin": [
+      0.496,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "screen-right"
+    },
+    {
+     "index": 4,
+     "pose": "back",
+     "file": "frames/sam/at_img_v2_sam_back.png",
+     "size_px": [
+      128,
+      434
+     ],
+     "origin": [
+      0.5007,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 5,
+     "pose": "run_0",
+     "file": "frames/sam/at_img_v2_sam_run_0.png",
+     "size_px": [
+      199,
+      435
+     ],
+     "origin": [
+      0.5216,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 6,
+     "pose": "run_1",
+     "file": "frames/sam/at_img_v2_sam_run_1.png",
+     "size_px": [
+      290,
+      428
+     ],
+     "origin": [
+      0.5568,
+      1.0135
+     ],
+     "lift_px": 5.8,
+     "facing": "right"
+    },
+    {
+     "index": 7,
+     "pose": "run_2",
+     "file": "frames/sam/at_img_v2_sam_run_2.png",
+     "size_px": [
+      238,
+      431
+     ],
+     "origin": [
+      0.5555,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 8,
+     "pose": "run_3",
+     "file": "frames/sam/at_img_v2_sam_run_3.png",
+     "size_px": [
+      216,
+      436
+     ],
+     "origin": [
+      0.5067,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 9,
+     "pose": "run_4",
+     "file": "frames/sam/at_img_v2_sam_run_4.png",
+     "size_px": [
+      256,
+      414
+     ],
+     "origin": [
+      0.5529,
+      1.0582
+     ],
+     "lift_px": 24.1,
+     "facing": "right"
+    },
+    {
+     "index": 10,
+     "pose": "walk_1",
+     "file": "frames/sam/at_img_v2_sam_walk_1.png",
+     "size_px": [
+      208,
+      432
+     ],
+     "origin": [
+      0.4757,
+      1.0123
+     ],
+     "lift_px": 5.3,
+     "facing": "right"
+    },
+    {
+     "index": 11,
+     "pose": "walk_2",
+     "file": "frames/sam/at_img_v2_sam_walk_2.png",
+     "size_px": [
+      153,
+      435
+     ],
+     "origin": [
+      0.4775,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 12,
+     "pose": "walk_3",
+     "file": "frames/sam/at_img_v2_sam_walk_3.png",
+     "size_px": [
+      125,
+      437
+     ],
+     "origin": [
+      0.4873,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 13,
+     "pose": "walk_4",
+     "file": "frames/sam/at_img_v2_sam_walk_4.png",
+     "size_px": [
+      172,
+      436
+     ],
+     "origin": [
+      0.4282,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 14,
+     "pose": "throw_windup",
+     "file": "frames/sam/at_img_v2_sam_throw_windup.png",
+     "size_px": [
+      274,
+      427
+     ],
+     "origin": [
+      0.4529,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 15,
+     "pose": "throw_release",
+     "file": "frames/sam/at_img_v2_sam_throw_release.png",
+     "size_px": [
+      252,
+      417
+     ],
+     "origin": [
+      0.4659,
+      1.0297
+     ],
+     "lift_px": 12.4,
+     "facing": "right"
+    },
+    {
+     "index": 16,
+     "pose": "catch",
+     "file": "frames/sam/at_img_v2_sam_catch.png",
+     "size_px": [
+      211,
+      425
+     ],
+     "origin": [
+      0.3984,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 17,
+     "pose": "dodge",
+     "file": "frames/sam/at_img_v2_sam_dodge.png",
+     "size_px": [
+      218,
+      358
+     ],
+     "origin": [
+      0.4225,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 18,
+     "pose": "hop_one",
+     "file": "frames/sam/at_img_v2_sam_hop_one.png",
+     "size_px": [
+      262,
+      415
+     ],
+     "origin": [
+      0.4741,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 19,
+     "pose": "hop_two",
+     "file": "frames/sam/at_img_v2_sam_hop_two.png",
+     "size_px": [
+      227,
+      327
+     ],
+     "origin": [
+      0.4718,
+      1.3581
+     ],
+     "lift_px": 117.1,
+     "facing": "front"
+    },
+    {
+     "index": 20,
+     "pose": "crouch_hide",
+     "file": "frames/sam/at_img_v2_sam_crouch_hide.png",
+     "size_px": [
+      134,
+      284
+     ],
+     "origin": [
+      0.4994,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 21,
+     "pose": "idle",
+     "file": "frames/sam/at_img_v2_sam_idle.png",
+     "size_px": [
+      133,
+      438
+     ],
+     "origin": [
+      0.4932,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 22,
+     "pose": "idle_breath",
+     "file": "frames/sam/at_img_v2_sam_idle_breath.png",
+     "size_px": [
+      135,
+      438
+     ],
+     "origin": [
+      0.4984,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 23,
+     "pose": "cheer",
+     "file": "frames/sam/at_img_v2_sam_cheer.png",
+     "size_px": [
+      201,
+      434
+     ],
+     "origin": [
+      0.4977,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 24,
+     "pose": "wave",
+     "file": "frames/sam/at_img_v2_sam_wave.png",
+     "size_px": [
+      168,
+      434
+     ],
+     "origin": [
+      0.5653,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 25,
+     "pose": "sad",
+     "file": "frames/sam/at_img_v2_sam_sad.png",
+     "size_px": [
+      153,
+      419
+     ],
+     "origin": [
+      0.4369,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    }
+   ],
+   "anims": {
+    "idle": {
+     "frames": [
+      "idle",
+      "idle_breath"
+     ],
+     "fps": 1.5,
+     "loop": true,
+     "yoyo": true
+    },
+    "walk": {
+     "frames": [
+      "walk_1",
+      "walk_2",
+      "walk_3",
+      "walk_4"
+     ],
+     "fps": 8,
+     "loop": true,
+     "facing": "right"
+    },
+    "run": {
+     "frames": [
+      "run_1",
+      "run_2",
+      "run_3",
+      "run_4"
+     ],
+     "fps": 12,
+     "loop": true,
+     "facing": "right"
+    },
+    "throw": {
+     "frames": [
+      "throw_windup",
+      "throw_release"
+     ],
+     "fps": 5,
+     "loop": false,
+     "facing": "right"
+    },
+    "catch": {
+     "frames": [
+      "catch"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "dodge": {
+     "frames": [
+      "dodge"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "hop_one": {
+     "frames": [
+      "hop_one"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "hop_two": {
+     "frames": [
+      "hop_two"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "hide": {
+     "frames": [
+      "crouch_hide"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "cheer": {
+     "frames": [
+      "cheer",
+      "wave"
+     ],
+     "fps": 3,
+     "loop": true
+    },
+    "wave": {
+     "frames": [
+      "wave",
+      "idle"
+     ],
+     "fps": 3,
+     "loop": true
+    },
+    "sad": {
+     "frames": [
+      "sad"
+     ],
+     "fps": 1,
+     "loop": false
+    }
+   }
+  },
+  "alien": {
+   "character": "alien",
+   "sheet": "sheets/at_img_v2_alien_sheet.png",
+   "frameWidth": 328,
+   "frameHeight": 520,
+   "columns": 6,
+   "rows": 5,
+   "anchor_in_cell": [
+    164.0,
+    512
+   ],
+   "origin_in_cell": [
+    0.5,
+    0.9846
+   ],
+   "height_units": 184,
+   "px_per_unit": 2.5,
+   "frames": [
+    {
+     "index": 0,
+     "pose": "front",
+     "file": "frames/alien/at_img_v2_alien_front.png",
+     "size_px": [
+      144,
+      458
+     ],
+     "origin": [
+      0.5,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 1,
+     "pose": "front34",
+     "file": "frames/alien/at_img_v2_alien_front34.png",
+     "size_px": [
+      136,
+      462
+     ],
+     "origin": [
+      0.5248,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "screen-right"
+    },
+    {
+     "index": 2,
+     "pose": "side",
+     "file": "frames/alien/at_img_v2_alien_side.png",
+     "size_px": [
+      113,
+      462
+     ],
+     "origin": [
+      0.4901,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 3,
+     "pose": "back34",
+     "file": "frames/alien/at_img_v2_alien_back34.png",
+     "size_px": [
+      130,
+      460
+     ],
+     "origin": [
+      0.4722,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "screen-right"
+    },
+    {
+     "index": 4,
+     "pose": "back",
+     "file": "frames/alien/at_img_v2_alien_back.png",
+     "size_px": [
+      141,
+      456
+     ],
+     "origin": [
+      0.4983,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 5,
+     "pose": "side_stand",
+     "file": "frames/alien/at_img_v2_alien_side_stand.png",
+     "size_px": [
+      105,
+      460
+     ],
+     "origin": [
+      0.4914,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 6,
+     "pose": "run_1",
+     "file": "frames/alien/at_img_v2_alien_run_1.png",
+     "size_px": [
+      240,
+      447
+     ],
+     "origin": [
+      0.5282,
+      1.016
+     ],
+     "lift_px": 7.1,
+     "facing": "right"
+    },
+    {
+     "index": 7,
+     "pose": "run_2",
+     "file": "frames/alien/at_img_v2_alien_run_2.png",
+     "size_px": [
+      219,
+      382
+     ],
+     "origin": [
+      0.5896,
+      1.0163
+     ],
+     "lift_px": 6.2,
+     "facing": "right"
+    },
+    {
+     "index": 8,
+     "pose": "run_3",
+     "file": "frames/alien/at_img_v2_alien_run_3.png",
+     "size_px": [
+      164,
+      447
+     ],
+     "origin": [
+      0.4782,
+      1.016
+     ],
+     "lift_px": 7.1,
+     "facing": "right"
+    },
+    {
+     "index": 9,
+     "pose": "run_4",
+     "file": "frames/alien/at_img_v2_alien_run_4.png",
+     "size_px": [
+      193,
+      446
+     ],
+     "origin": [
+      0.5322,
+      1.1279
+     ],
+     "lift_px": 57.1,
+     "facing": "right"
+    },
+    {
+     "index": 10,
+     "pose": "walk_1",
+     "file": "frames/alien/at_img_v2_alien_walk_1.png",
+     "size_px": [
+      210,
+      458
+     ],
+     "origin": [
+      0.4789,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 11,
+     "pose": "walk_2",
+     "file": "frames/alien/at_img_v2_alien_walk_2.png",
+     "size_px": [
+      174,
+      459
+     ],
+     "origin": [
+      0.452,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 12,
+     "pose": "walk_3",
+     "file": "frames/alien/at_img_v2_alien_walk_3.png",
+     "size_px": [
+      151,
+      460
+     ],
+     "origin": [
+      0.4649,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 13,
+     "pose": "walk_4",
+     "file": "frames/alien/at_img_v2_alien_walk_4.png",
+     "size_px": [
+      154,
+      458
+     ],
+     "origin": [
+      0.4396,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 14,
+     "pose": "throw_windup",
+     "file": "frames/alien/at_img_v2_alien_throw_windup.png",
+     "size_px": [
+      274,
+      454
+     ],
+     "origin": [
+      0.449,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 15,
+     "pose": "throw_release",
+     "file": "frames/alien/at_img_v2_alien_throw_release.png",
+     "size_px": [
+      277,
+      448
+     ],
+     "origin": [
+      0.437,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 16,
+     "pose": "catch",
+     "file": "frames/alien/at_img_v2_alien_catch.png",
+     "size_px": [
+      239,
+      451
+     ],
+     "origin": [
+      0.4389,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 17,
+     "pose": "dodge",
+     "file": "frames/alien/at_img_v2_alien_dodge.png",
+     "size_px": [
+      224,
+      371
+     ],
+     "origin": [
+      0.4451,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 18,
+     "pose": "hop_one",
+     "file": "frames/alien/at_img_v2_alien_hop_one.png",
+     "size_px": [
+      253,
+      455
+     ],
+     "origin": [
+      0.4581,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 19,
+     "pose": "hop_two",
+     "file": "frames/alien/at_img_v2_alien_hop_two.png",
+     "size_px": [
+      222,
+      346
+     ],
+     "origin": [
+      0.5111,
+      1.3384
+     ],
+     "lift_px": 117.1,
+     "facing": "front"
+    },
+    {
+     "index": 20,
+     "pose": "crouch_hide",
+     "file": "frames/alien/at_img_v2_alien_crouch_hide.png",
+     "size_px": [
+      144,
+      312
+     ],
+     "origin": [
+      0.5053,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 21,
+     "pose": "idle",
+     "file": "frames/alien/at_img_v2_alien_idle.png",
+     "size_px": [
+      145,
+      460
+     ],
+     "origin": [
+      0.5,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 22,
+     "pose": "idle_breath",
+     "file": "frames/alien/at_img_v2_alien_idle_breath.png",
+     "size_px": [
+      142,
+      463
+     ],
+     "origin": [
+      0.5026,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 23,
+     "pose": "cheer",
+     "file": "frames/alien/at_img_v2_alien_cheer.png",
+     "size_px": [
+      211,
+      400
+     ],
+     "origin": [
+      0.5131,
+      1.155
+     ],
+     "lift_px": 62.0,
+     "facing": "front"
+    },
+    {
+     "index": 24,
+     "pose": "wave",
+     "file": "frames/alien/at_img_v2_alien_wave.png",
+     "size_px": [
+      161,
+      461
+     ],
+     "origin": [
+      0.5391,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 25,
+     "pose": "sad",
+     "file": "frames/alien/at_img_v2_alien_sad.png",
+     "size_px": [
+      126,
+      438
+     ],
+     "origin": [
+      0.5209,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    }
+   ],
+   "anims": {
+    "idle": {
+     "frames": [
+      "idle",
+      "idle_breath"
+     ],
+     "fps": 1.5,
+     "loop": true,
+     "yoyo": true
+    },
+    "walk": {
+     "frames": [
+      "walk_1",
+      "walk_2",
+      "walk_3",
+      "walk_4"
+     ],
+     "fps": 8,
+     "loop": true,
+     "facing": "right"
+    },
+    "run": {
+     "frames": [
+      "run_1",
+      "run_2",
+      "run_3",
+      "run_4"
+     ],
+     "fps": 12,
+     "loop": true,
+     "facing": "right"
+    },
+    "throw": {
+     "frames": [
+      "throw_windup",
+      "throw_release"
+     ],
+     "fps": 5,
+     "loop": false,
+     "facing": "right"
+    },
+    "catch": {
+     "frames": [
+      "catch"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "dodge": {
+     "frames": [
+      "dodge"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "hop_one": {
+     "frames": [
+      "hop_one"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "hop_two": {
+     "frames": [
+      "hop_two"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "hide": {
+     "frames": [
+      "crouch_hide"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "cheer": {
+     "frames": [
+      "cheer",
+      "wave"
+     ],
+     "fps": 3,
+     "loop": true
+    },
+    "wave": {
+     "frames": [
+      "wave",
+      "idle"
+     ],
+     "fps": 3,
+     "loop": true
+    },
+    "sad": {
+     "frames": [
+      "sad"
+     ],
+     "fps": 1,
+     "loop": false
+    }
+   }
+  },
+  "zoey": {
+   "character": "zoey",
+   "sheet": "sheets/at_img_v2_zoey_sheet.png",
+   "frameWidth": 310,
+   "frameHeight": 258,
+   "columns": 6,
+   "rows": 3,
+   "anchor_in_cell": [
+    155.0,
+    250
+   ],
+   "origin_in_cell": [
+    0.5,
+    0.969
+   ],
+   "height_units": 95,
+   "px_per_unit": 2.5,
+   "frames": [
+    {
+     "index": 0,
+     "pose": "front",
+     "file": "frames/zoey/at_img_v2_zoey_front.png",
+     "size_px": [
+      111,
+      240
+     ],
+     "origin": [
+      0.5003,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 1,
+     "pose": "front34",
+     "file": "frames/zoey/at_img_v2_zoey_front34.png",
+     "size_px": [
+      199,
+      242
+     ],
+     "origin": [
+      0.4777,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "screen-right"
+    },
+    {
+     "index": 2,
+     "pose": "side",
+     "file": "frames/zoey/at_img_v2_zoey_side.png",
+     "size_px": [
+      238,
+      212
+     ],
+     "origin": [
+      0.4887,
+      1.0223
+     ],
+     "lift_px": 4.7,
+     "facing": "right"
+    },
+    {
+     "index": 3,
+     "pose": "back",
+     "file": "frames/zoey/at_img_v2_zoey_back.png",
+     "size_px": [
+      101,
+      235
+     ],
+     "origin": [
+      0.4917,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 4,
+     "pose": "walk_1",
+     "file": "frames/zoey/at_img_v2_zoey_walk_1.png",
+     "size_px": [
+      241,
+      217
+     ],
+     "origin": [
+      0.4875,
+      1.0187
+     ],
+     "lift_px": 4.1,
+     "facing": "right"
+    },
+    {
+     "index": 5,
+     "pose": "walk_2",
+     "file": "frames/zoey/at_img_v2_zoey_walk_2.png",
+     "size_px": [
+      244,
+      213
+     ],
+     "origin": [
+      0.5058,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 6,
+     "pose": "walk_3",
+     "file": "frames/zoey/at_img_v2_zoey_walk_3.png",
+     "size_px": [
+      238,
+      212
+     ],
+     "origin": [
+      0.5028,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 7,
+     "pose": "walk_4",
+     "file": "frames/zoey/at_img_v2_zoey_walk_4.png",
+     "size_px": [
+      242,
+      211
+     ],
+     "origin": [
+      0.5045,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 8,
+     "pose": "walk_5",
+     "file": "frames/zoey/at_img_v2_zoey_walk_5.png",
+     "size_px": [
+      237,
+      209
+     ],
+     "origin": [
+      0.4979,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 9,
+     "pose": "run_1",
+     "file": "frames/zoey/at_img_v2_zoey_run_1.png",
+     "size_px": [
+      273,
+      163
+     ],
+     "origin": [
+      0.5384,
+      1.0537
+     ],
+     "lift_px": 8.8,
+     "facing": "right"
+    },
+    {
+     "index": 10,
+     "pose": "run_2",
+     "file": "frames/zoey/at_img_v2_zoey_run_2.png",
+     "size_px": [
+      263,
+      169
+     ],
+     "origin": [
+      0.5282,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 11,
+     "pose": "run_3",
+     "file": "frames/zoey/at_img_v2_zoey_run_3.png",
+     "size_px": [
+      248,
+      170
+     ],
+     "origin": [
+      0.507,
+      1.0309
+     ],
+     "lift_px": 5.3,
+     "facing": "right"
+    },
+    {
+     "index": 12,
+     "pose": "run_4",
+     "file": "frames/zoey/at_img_v2_zoey_run_4.png",
+     "size_px": [
+      250,
+      175
+     ],
+     "origin": [
+      0.5084,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "right"
+    },
+    {
+     "index": 13,
+     "pose": "stand34",
+     "file": "frames/zoey/at_img_v2_zoey_stand34.png",
+     "size_px": [
+      176,
+      238
+     ],
+     "origin": [
+      0.4714,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "screen-right"
+    },
+    {
+     "index": 14,
+     "pose": "sit",
+     "file": "frames/zoey/at_img_v2_zoey_sit.png",
+     "size_px": [
+      154,
+      217
+     ],
+     "origin": [
+      0.402,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 15,
+     "pose": "bark",
+     "file": "frames/zoey/at_img_v2_zoey_bark.png",
+     "size_px": [
+      146,
+      212
+     ],
+     "origin": [
+      0.4696,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    },
+    {
+     "index": 16,
+     "pose": "whine",
+     "file": "frames/zoey/at_img_v2_zoey_whine.png",
+     "size_px": [
+      144,
+      174
+     ],
+     "origin": [
+      0.4897,
+      1.0299
+     ],
+     "lift_px": 5.2,
+     "facing": "front"
+    },
+    {
+     "index": 17,
+     "pose": "sniff",
+     "file": "frames/zoey/at_img_v2_zoey_sniff.png",
+     "size_px": [
+      149,
+      171
+     ],
+     "origin": [
+      0.4623,
+      1.0
+     ],
+     "lift_px": 0.0,
+     "facing": "front"
+    }
+   ],
+   "anims": {
+    "idle": {
+     "frames": [
+      "stand34"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "walk": {
+     "frames": [
+      "walk_1",
+      "walk_2",
+      "walk_3",
+      "walk_4",
+      "walk_5"
+     ],
+     "fps": 8,
+     "loop": true,
+     "facing": "right"
+    },
+    "run": {
+     "frames": [
+      "run_1",
+      "run_2",
+      "run_3",
+      "run_4"
+     ],
+     "fps": 10,
+     "loop": true,
+     "facing": "right"
+    },
+    "sit": {
+     "frames": [
+      "sit"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "bark": {
+     "frames": [
+      "bark",
+      "stand34"
+     ],
+     "fps": 4,
+     "loop": true
+    },
+    "whine": {
+     "frames": [
+      "whine"
+     ],
+     "fps": 1,
+     "loop": false
+    },
+    "sniff": {
+     "frames": [
+      "sniff"
+     ],
+     "fps": 1,
+     "loop": false
+    }
+   }
+  }
+ },
+ "repo_base": "assets/img/views_v2/"
+}
