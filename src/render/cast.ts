@@ -20,9 +20,28 @@ export interface Actor {
 
 const badgeCache = new Map<string, THREE.CanvasTexture>();
 
+/** Phonics letters stay lowercase. Long ids keep a single letter. Beep stays a picture. */
+export function letterDisc(label: string): string {
+  if (!label || label === "beep") return label || "?";
+  const text = label.toLowerCase();
+  return text.length > 2 ? text.slice(0, 1) : text;
+}
+
+/** Load the rounded face used on every letter disc and chalk square. */
+export function loadKidFont(): Promise<void> {
+  if (typeof document === "undefined" || typeof FontFace === "undefined") return Promise.resolve();
+  const face = new FontFace("Fredoka", `url(${import.meta.env.BASE_URL}fonts/Fredoka.ttf)`, { weight: "700" });
+  return face
+    .load()
+    .then((loaded) => {
+      (document.fonts as unknown as { add(face: FontFace): void }).add(loaded);
+    })
+    .catch(() => undefined);
+}
+
 /** Letter discs are game UI, not characters. The cast itself is only the approved cut-out PNGs. */
 export function badgeTexture(label: string): THREE.CanvasTexture {
-  const key = label || "?";
+  const key = letterDisc(label);
   const hit = badgeCache.get(key);
   if (hit) return hit;
   const canvas = document.createElement("canvas");
@@ -50,8 +69,8 @@ export function badgeTexture(label: string): THREE.CanvasTexture {
     g.arc(128, 128, 62, -0.7, 0.7);
     g.stroke();
   } else {
-    g.font = "700 132px Verdana, sans-serif";
-    g.fillText(key.length > 2 ? key.slice(0, 1).toUpperCase() : key.toUpperCase(), 128, 136);
+    g.font = "700 156px Fredoka, 'Trebuchet MS', Verdana, sans-serif";
+    g.fillText(key, 128, 132);
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;

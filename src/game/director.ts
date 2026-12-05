@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { letterState } from "../curriculum/progress";
 import type { Question } from "../curriculum/questions";
-import { createActor, KIDS, type Actor } from "../render/cast";
+import { createActor, KIDS, loadKidFont, type Actor } from "../render/cast";
 import { cueZoey, setFootfalls } from "../render/companion";
 import { prepareCutouts } from "../render/puppet";
 import { confetti, dust } from "../render/fx";
@@ -764,7 +764,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   });
   window.addEventListener("keyup", (event) => keys.delete(event.code));
 
-  void prepareCutouts().then(() => {
+  void Promise.all([prepareCutouts(), loadKidFont()]).then(() => {
     go("tap");
     clock.getDelta();
     requestAnimationFrame(frame);
