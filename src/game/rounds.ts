@@ -3,9 +3,11 @@ import { isCorrectChoice, type Question } from "../curriculum/questions";
 import { createActor, KIDS, makeBadge, type Actor, type Who } from "../render/cast";
 import { confetti, dust } from "../render/fx";
 import type { Juice } from "../render/juice";
-import { buildChalk, buildForest, buildGym, buildPlayground, buildStreet, bush, chalkSquare } from "../render/places";
+import { buildGym, buildPlayground, buildStreet } from "../render/places";
 import type { Stage } from "../render/stage";
 import type { GameId } from "./world";
+import { hideRound } from "./hide";
+import { hopRound } from "./hop";
 
 export interface FeelInput {
   left: boolean;
@@ -25,7 +27,7 @@ export interface Probe {
   x: number;
   y: number;
   z: number;
-  targets: { id: string; x: number; y: number; z: number }[];
+  targets: { id: string; x: number; y: number; z: number; sx?: number; sy?: number }[];
   called?: string | null;
   row?: number;
   lane?: number;
@@ -63,8 +65,8 @@ export function createRound(game: GameId, host: RoundHost): Round {
   if (game === "dodgeball") return dodgeball(host);
   if (game === "tag") return tag(host);
   if (game === "simon") return simon(host);
-  if (game === "hide") return hide(host);
-  return hop(host);
+  if (game === "hide") return hideRound(host);
+  return hopRound(host);
 }
 
 function dodgeball(host: RoundHost): Round {
@@ -434,269 +436,6 @@ function simon(host: RoundHost): Round {
       alien.root.removeFromParent();
       zoey.root.removeFromParent();
       caller.root.removeFromParent();
-    },
-  };
-}
-
-function hide(host: RoundHost): Round {
-  const { stage, juice } = host;
-  const place = buildForest();
-  stage.world.add(place);
-  stage.setSky(0x8ecae6, 0xc7f0c2, 0xfff3d0);
-  stage.setFog(0xcbe8c4, 10, 26);
-  const alien = createActor("alien");
-  let x = 0;
-  let z = 3;
-  let goal: { x: number; z: number } | null = null;
-  stage.world.add(alien.root);
-  const zoey = createActor("zoey");
-  zoey.root.position.set(-1.6, 0, 3.6);
-  stage.world.add(zoey.root);
-  const spots: { id: string | null; x: number; z: number; group: THREE.Group; who: Actor | null }[] = [];
-
-  function layout(): void {
-    for (const spot of spots) {
-      spot.group.removeFromParent();
-      spot.who?.root.removeFromParent();
-    }
-    spots.length = 0;
-    const q = host.question();
-    const seats = [
-      [-3.2, -1.2],
-      [2.4, -2.2],
-      [-1.2, -4.2],
-      [3.6, -5.2],
-      [0.2, -7],
-    ];
-    q.choices.forEach((choice, i) => {
-      const [sx, sz] = seats[i % seats.length];
-      const group = bush();
-      group.position.set(sx, 0, sz);
-      group.traverse((obj) => {
-        obj.userData.pick = choice.id;
-      });
-      stage.world.add(group);
-      const who = createActor(KIDS[i % KIDS.length] as Who);
-      who.setPose("hide");
-      who.setBadge(choice.id);
-      who.root.position.set(sx, 0.15, sz - 0.15);
-      stage.world.add(who.root);
-      spots.push({ id: choice.id, x: sx, z: sz, group, who });
-    });
-    alien.setBadge(q.target);
-  }
-
-  function found(spot: (typeof spots)[number]): void {
-    if (!spot.id || host.busy()) return;
-    confetti(stage.fx, spot.x, 1.3, spot.z, 22);
-    stage.kick(0.4);
-    juice.whoosh();
-    spot.who?.setPose("cheer");
-    if (isCorrectChoice(host.question(), spot.id)) host.correct();
-    else host.wrong(spot.id);
-  }
-
-  return {
-    retarget() {
-      layout();
-    },
-    celebrate() {
-      alien.setPose("cheer");
-    },
-    update(dt, input) {
-      const speed = 5.6;
-      if (input.left) x -= speed * dt;
-      if (input.right) x += speed * dt;
-      if (input.up) z -= speed * dt;
-      if (input.down) z += speed * dt;
-      if (input.move) goal = { ...input.move };
-      if (input.pickId) {
-        const spot = spots.find((item) => item.id === input.pickId);
-        if (spot && !host.busy()) {
-          goal = { x: spot.x, z: spot.z + 1.1 };
-          if (Math.hypot(spot.x - x, spot.z - z) < 3.2) found(spot);
-        }
-      }
-      if (goal) {
-        const dx = goal.x - x;
-        const dz = goal.z - z;
-        const dist = Math.hypot(dx, dz) || 1;
-        x += (dx / dist) * Math.min(dist, speed * dt);
-        z += (dz / dist) * Math.min(dist, speed * dt);
-        if (dist < 0.2) goal = null;
-      }
-      alien.root.position.set(x, 0, z);
-      alien.setPose(goal || input.left || input.right || input.up || input.down ? "run" : "idle");
-      alien.update(dt, stage.camera);
-      zoey.update(dt, stage.camera);
-      for (const spot of spots) {
-        spot.group.scale.setScalar(1 + Math.sin(performance.now() / 280 + spot.x) * 0.03);
-        spot.who?.update(dt, stage.camera);
-        if (!host.busy() && spot.id && Math.hypot(spot.x - x, spot.z - z) < 1.25) found(spot);
-      }
-      cam(stage, x * 0.35, 1.85, z + 4.15, x, 0.95, z - 1.4, 42);
-    },
-    probe() {
-      return { kind: "hide", x, y: 0, z, targets: spots.filter((spot) => spot.id).map((spot) => ({ id: spot.id as string, x: spot.x, y: 1, z: spot.z })) };
-    },
-    destroy() {
-      place.removeFromParent();
-      alien.root.removeFromParent();
-      zoey.root.removeFromParent();
-      for (const spot of spots) {
-        spot.group.removeFromParent();
-        spot.who?.root.removeFromParent();
-      }
-    },
-  };
-}
-
-function hop(host: RoundHost): Round {
-  const { stage, juice } = host;
-  const place = buildChalk();
-  stage.world.add(place);
-  stage.setSky(0x9ad7ff, 0xfff6d8, 0xc7f0c2);
-  stage.setFog(0xe7f6df, 14, 28);
-  const alien = createActor("alien");
-  stage.world.add(alien.root);
-  const zoey = createActor("zoey");
-  zoey.root.position.set(-2.6, 0, 2.2);
-  stage.world.add(zoey.root);
-  let row = 0;
-  let lane = 0;
-  let x = 0;
-  let z = 1.6;
-  let hopping = false;
-  let dead = false;
-  const squares: { row: number; lane: number; id: string; mesh: THREE.Group }[] = [];
-
-  function layout(): void {
-    for (const square of squares) square.mesh.removeFromParent();
-    squares.length = 0;
-    row = 0;
-    lane = 0;
-    hopping = false;
-    const q = host.question();
-    const lanes = q.choices.length;
-    for (let r = 0; r < 3; r++) {
-      q.choices.forEach((choice, i) => {
-        const mesh = new THREE.Group();
-        const slab = chalkSquare(lanes > 3 ? 1.35 : 1.6);
-        mesh.add(slab);
-        const badge = makeBadge(choice.id, 0.5);
-        badge.position.y = 0.32;
-        mesh.add(badge);
-        const px = (i - (lanes - 1) / 2) * (lanes > 3 ? 1.6 : 1.9);
-        const pz = -1.55 - r * 2.35;
-        mesh.position.set(px, 0, pz);
-        mesh.traverse((obj) => {
-          obj.userData.pick = `${r}:${choice.id}`;
-        });
-        stage.world.add(mesh);
-        squares.push({ row: r, lane: i, id: choice.id, mesh });
-      });
-    }
-    const first = squares.find((square) => square.row === 0 && square.lane === 0);
-    x = first ? first.mesh.position.x : 0;
-    z = 1.5;
-    alien.root.position.set(x, 0, z);
-    alien.setBadge(q.target);
-  }
-
-  function jumpTo(nextLane: number, id: string): void {
-    if (hopping || host.busy()) return;
-    lane = nextLane;
-    const square = squares.find((item) => item.row === row && item.lane === lane);
-    if (!square) return;
-    hopping = true;
-    const fromX = x;
-    const fromZ = z;
-    const toX = square.mesh.position.x;
-    const toZ = square.mesh.position.z;
-    const started = performance.now();
-    const step = () => {
-      if (dead) return;
-      const k = Math.min(1, (performance.now() - started) / 320);
-      const arc = Math.sin(k * Math.PI) * 0.85;
-      x = fromX + (toX - fromX) * k;
-      z = fromZ + (toZ - fromZ) * k;
-      alien.root.position.set(x, arc, z);
-      alien.setPose("jump");
-      if (k < 1) requestAnimationFrame(step);
-      else {
-        hopping = false;
-        alien.root.position.y = 0;
-        alien.kick(-0.2);
-        juice.land();
-        dust(stage.fx, x, 0.1, z, 10);
-        if (host.busy()) return;
-        if (isCorrectChoice(host.question(), id)) {
-          confetti(stage.fx, x, 1.2, z, 16);
-          stage.punch();
-          row += 1;
-          if (row >= 3) host.correct();
-        } else host.wrong(id);
-      }
-    };
-    juice.whoosh();
-    requestAnimationFrame(step);
-  }
-
-  return {
-    retarget() {
-      layout();
-    },
-    celebrate() {
-      alien.setPose("cheer");
-      alien.kick(0.25);
-    },
-    update(dt, input) {
-      const q = host.question();
-      const lanes = q.choices.length;
-      if (!hopping && !host.busy()) {
-        if (input.leftPressed) lane = Math.max(0, lane - 1);
-        if (input.rightPressed) lane = Math.min(lanes - 1, lane + 1);
-        if (input.pickId) {
-          const [rowText, id] = input.pickId.split(":");
-          const pickedRow = Number(rowText);
-          const index = q.choices.findIndex((choice) => choice.id === id);
-          if (pickedRow === row && index >= 0) jumpTo(index, id);
-        } else if (input.actPressed || input.up) {
-          const id = q.choices[lane]?.id;
-          if (id) jumpTo(lane, id);
-        }
-      }
-      for (const square of squares) {
-        const badge = square.mesh.children.find((child) => child.name === "badge");
-        if (badge) badge.visible = square.row === row;
-      }
-      if (!hopping) {
-        const mark = squares.find((item) => item.row === Math.max(0, row - 1) && item.lane === lane) || squares.find((item) => item.row === 0 && item.lane === lane);
-        if (row === 0 && mark) x += (mark.mesh.position.x - x) * Math.min(1, dt * 8);
-        alien.root.position.set(x, alien.root.position.y, row === 0 ? 1.5 : z);
-        alien.setPose("idle");
-      }
-      alien.update(dt, stage.camera);
-      zoey.update(dt, stage.camera);
-      cam(stage, x * 0.2, 2.15, (row === 0 ? 1.5 : z) + 4.3, x, 0.7, (row === 0 ? 1.5 : z) - 2.4, 42);
-    },
-    probe() {
-      return {
-        kind: "hopscotch",
-        x,
-        y: alien.root.position.y,
-        z,
-        row,
-        lane,
-        targets: squares.filter((square) => square.row === row).map((square) => ({ id: square.id, x: square.mesh.position.x, y: 0.4, z: square.mesh.position.z })),
-      };
-    },
-    destroy() {
-      dead = true;
-      place.removeFromParent();
-      alien.root.removeFromParent();
-      zoey.root.removeFromParent();
-      for (const square of squares) square.mesh.removeFromParent();
     },
   };
 }

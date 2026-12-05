@@ -1,6 +1,6 @@
 # Building a game scene
 
-Hide and Seek and Hopscotch are left for a later pass. Dodgeball, Tag, and Simon Says are the reference scenes. This is how they are put together.
+Dodgeball, Tag, and Simon Says live in `src/game/rounds.ts`. Hide and Seek is `src/game/hide.ts` and Hopscotch is `src/game/hop.ts`; their places and props (deep forest, hiding spots, chalk court, chalk squares) are in `src/render/scenery.ts`. This is how they are put together.
 
 ## Where a scene lives
 
