@@ -273,6 +273,71 @@ export function hideRound(host: RoundHost): Round {
     return best;
   }
 
+  const raycaster = new THREE.Raycaster();
+  const eye = new THREE.Vector3();
+  const aimAt = new THREE.Vector3();
+  const worldPt = new THREE.Vector3();
+
+  function discFar(px: number, py: number, pz: number): number {
+    const dist = stage.camera.position.distanceTo(worldPt.set(px, py, pz));
+    return THREE.MathUtils.clamp(0.7 + dist * 0.15, 1, 2.8);
+  }
+
+  function fadeBlockers(px: number, py: number, pz: number): void {
+    eye.set(px, py, pz);
+    const goals: THREE.Vector3[] = [new THREE.Vector3(x, 1.35, z)];
+    zoey.root.getWorldPosition(worldPt);
+    goals.push(new THREE.Vector3(worldPt.x, Math.max(0.55, worldPt.y + 0.45), worldPt.z));
+    for (const spot of spots) {
+      if (spot.who && (spot.state === "peek" || spot.state === "out")) goals.push(new THREE.Vector3(spot.kx, Math.max(0.85, spot.ky + 1.05), spot.kz));
+      if (spot.hint?.visible) goals.push(spot.hint.getWorldPosition(new THREE.Vector3()));
+    }
+    const blocked = new Set<THREE.Object3D>();
+    const roots = [forest.group, ...spots.map((spot) => spot.spot.group)];
+    for (const goal of goals) {
+      aimAt.copy(goal).sub(eye);
+      const dist = aimAt.length();
+      if (dist < 0.25) continue;
+      raycaster.set(eye, aimAt.multiplyScalar(1 / dist));
+      raycaster.far = dist - 0.25;
+      for (const hit of raycaster.intersectObjects(roots, true)) {
+        let node: THREE.Object3D | null = hit.object;
+        while (node) {
+          if (node.userData.occlude) {
+            blocked.add(node);
+            break;
+          }
+          node = node.parent;
+        }
+      }
+    }
+    const groups: THREE.Object3D[] = [];
+    forest.group.traverse((obj) => {
+      if (obj.userData.occlude) groups.push(obj);
+    });
+    for (const spot of spots) if (spot.spot.group.userData.occlude) groups.push(spot.spot.group);
+    for (const group of groups) {
+      group.getWorldPosition(worldPt);
+      if (worldPt.distanceTo(eye) < 2.2) blocked.add(group);
+      const on = blocked.has(group);
+      group.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        for (const mat of list) {
+          if (!mat || !("opacity" in mat)) continue;
+          const std = mat as THREE.MeshStandardMaterial;
+          const data = std.userData as { baseOpacity?: number };
+          if (data.baseOpacity == null) data.baseOpacity = std.opacity;
+          const goalOp = on ? Math.min(0.07, data.baseOpacity) : data.baseOpacity;
+          std.transparent = true;
+          std.opacity += (goalOp - std.opacity) * 0.5;
+          std.depthWrite = std.opacity > 0.55;
+        }
+      });
+    }
+  }
+
   function screen(px: number, py: number, pz: number): { sx: number; sy: number } {
     const v = new THREE.Vector3(px, py, pz).project(stage.camera);
     return { sx: ((v.x + 1) / 2) * window.innerWidth, sy: ((1 - v.y) / 2) * window.innerHeight };
@@ -519,13 +584,17 @@ export function hideRound(host: RoundHost): Round {
           who.setPose("hide");
         }
         const badge = badgeOf(who);
-        if (badge) badge.visible = spot.state === "out";
+        if (badge) {
+          badge.visible = spot.state === "out";
+          if (badge.visible) badge.scale.setScalar(discFar(spot.kx, spot.ky + 1.2, spot.kz));
+        }
         if (spot.hint) {
           const want = spot.state === "peek" ? 1 : 0;
           spot.hintS += (want - spot.hintS) * Math.min(1, dt * (want ? 14 : 9));
           const pop = want ? 1 + Math.sin(Math.min(1, spot.hintS) * Math.PI) * 0.25 : 1;
           spot.hint.visible = spot.hintS > 0.03;
-          spot.hint.scale.setScalar(Math.max(0.01, spot.hintS * pop));
+          const far = discFar(spot.hint.position.x, spot.hint.position.y, spot.hint.position.z);
+          spot.hint.scale.setScalar(Math.max(0.01, spot.hintS * pop * far));
           spot.hint.position.y = TOP[spot.spot.kind] + Math.sin(clock * 4 + spot.x) * 0.08;
           spot.hint.quaternion.copy(stage.camera.quaternion);
         }
@@ -577,6 +646,7 @@ export function hideRound(host: RoundHost): Round {
         if (focus.t <= 0) focus = null;
       }
       stage.aim({ pos: new THREE.Vector3(px, py, pz), look: new THREE.Vector3(lx, ly, lz), fov: 42 });
+      fadeBlockers(px, py, pz);
       void t;
     },
     probe(): Probe {

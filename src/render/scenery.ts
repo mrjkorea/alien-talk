@@ -197,6 +197,7 @@ const LEAF = [0x2f8a4a, 0x3fa356, 0x57b85a, 0x1f6b38, 0x6cc46a];
 export function roundTree(x: number, z: number, s = 1, seed = 1): THREE.Group {
   const r = rand(seed);
   const group = new THREE.Group();
+  group.userData.occlude = "trunk";
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16 * s, 0.26 * s, 2.1 * s, 7), lit(0xffffff, { map: bark() }));
   trunk.position.y = 1.05 * s;
   group.add(trunk);
@@ -374,6 +375,7 @@ export function crateStack(): HideSpot {
 export function bigTrunk(seed: number): HideSpot {
   const r = rand(seed * 31 + 9);
   const group = new THREE.Group();
+  group.userData.occlude = "trunk";
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.72, 5.2, 12), lit(0xffffff, { map: bark() }));
   trunk.position.y = 2.6;
   group.add(trunk);
@@ -398,6 +400,7 @@ export function bigTrunk(seed: number): HideSpot {
 
 export function landedShip(): HideSpot {
   const group = new THREE.Group();
+  group.userData.occlude = "ship";
   const base = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.45, 0.75, 20), lit(0x8fa8ba, { metalness: 0.35, roughness: 0.4 }));
   base.position.y = 0.38;
   const hull = new THREE.Mesh(new THREE.SphereGeometry(1.2, 22, 12), lit(0xdde9f1, { metalness: 0.45, roughness: 0.3 }));
