@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { isCorrectChoice } from "../curriculum/questions";
 import { createActor, KIDS, makeBadge, type Actor, type Who } from "../render/cast";
+import { trotZoey } from "../render/companion";
 import { confetti } from "../render/fx";
 import { buildCourtSide, CHALK, chalkSquareTex, decal, homeTex, ringTex } from "../render/scenery";
 import type { Probe, Round, RoundHost } from "./rounds";
@@ -97,9 +98,7 @@ export function hopRound(host: RoundHost): Round {
   let finaleT = -1;
   let clock = 0;
   let upPrev = false;
-  let zx = -1.3;
-  let zz = START_Z + 0.4;
-  let zoeyHop = 0;
+  zoey.root.position.set(-1.3, 0, START_Z + 0.4);
   let homeZ = rowZ(FINAL) - 0.9;
 
   function laneX(i: number, n: number): number {
@@ -244,7 +243,6 @@ export function hopRound(host: RoundHost): Round {
     },
     celebrate() {
       celebrateT = 0.9;
-      zoeyHop = 1.1;
       for (const kid of kids) kid.cheer = 1.2;
       alien.kick(0.3);
       if (rowIndex >= FINAL) {
@@ -253,8 +251,10 @@ export function hopRound(host: RoundHost): Round {
         juice.cheer();
         confetti(stage.fx, ax, 2.2, az - 0.6, 40);
         for (const kid of kids) kid.cheer = 3;
-        zoeyHop = 3;
       }
+    },
+    celebrateHold() {
+      return finale ? 2.6 : 1.15;
     },
     update(rawDt, input) {
       clock += rawDt;
@@ -332,9 +332,8 @@ export function hopRound(host: RoundHost): Round {
             confetti(stage.fx, 0, 1.5, homeZ - 1.1, 60);
             sparkle(-1.2, 1.4, homeZ - 1.4, 20);
             sparkle(1.2, 1.4, homeZ - 1.4, 20);
-            celebrateT = 3;
-            zoeyHop = 3;
-            for (const kid of kids) kid.cheer = 3;
+            celebrateT = 2.4;
+            for (const kid of kids) kid.cheer = 2.4;
             base = { x: 0, z: homeZ - 1.1 };
           });
         }
@@ -344,7 +343,7 @@ export function hopRound(host: RoundHost): Round {
         if (celebrateT > 0) {
           celebrateT -= dt;
           alien.setPose("cheer");
-          ay = Math.abs(Math.sin(clock * 9)) * 0.28;
+          ay = 0;
         } else {
           ay = 0;
           alien.setPose(busy ? "talk" : "idle");
@@ -358,23 +357,8 @@ export function hopRound(host: RoundHost): Round {
       alien.root.position.set(ax, ay, az);
       alien.update(dt, stage.camera);
 
-      // Zoey hops along beside the alien.
-      const tzx = ax - 1.3;
-      const tzz = az + 0.45;
-      const zd = Math.hypot(tzx - zx, tzz - zz);
-      const zMoving = zd > 0.25;
-      if (zMoving) {
-        const k = Math.min(1, (5.5 * dt) / zd);
-        zx += (tzx - zx) * k;
-        zz += (tzz - zz) * k;
-      }
-      let zy = zMoving ? Math.abs(Math.sin(clock * 12)) * 0.22 : 0;
-      if (zoeyHop > 0) {
-        zoeyHop -= dt;
-        zy = Math.abs(Math.sin(clock * 10)) * 0.6;
-        zoey.setPose("cheer");
-      } else zoey.setPose(zMoving ? "run" : "idle");
-      zoey.root.position.set(zx, zy, zz);
+      trotZoey(zoey, ax, az, dt, clock);
+      if (celebrateT > 0) zoey.setPose("cheer");
       zoey.update(dt, stage.camera);
 
       // The other kids walk along the side of the path and cheer.
@@ -390,7 +374,7 @@ export function hopRound(host: RoundHost): Round {
         }
         kid.cheer -= dt;
         kid.actor.setPose(kid.cheer > 0 ? "cheer" : walking ? "run" : "idle");
-        kid.actor.root.position.set(kid.x, kid.cheer > 0 ? Math.abs(Math.sin(clock * 8 + kid.ox)) * 0.32 : 0, kid.z);
+        kid.actor.root.position.set(kid.x, 0, kid.z);
         kid.actor.update(dt, stage.camera);
       }
 

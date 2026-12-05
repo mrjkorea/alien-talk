@@ -2,8 +2,9 @@ import * as THREE from "three";
 import { letterState } from "../curriculum/progress";
 import type { Question } from "../curriculum/questions";
 import { createActor, KIDS, type Actor } from "../render/cast";
+import { cueZoey, setFootfalls } from "../render/companion";
 import { prepareCutouts } from "../render/puppet";
-import { confetti } from "../render/fx";
+import { confetti, dust } from "../render/fx";
 import { createJuice, type Juice } from "../render/juice";
 import { buildPark, stone, tickPlace } from "../render/places";
 import { createStage, type Stage } from "../render/stage";
@@ -71,6 +72,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   let timeScale = 1;
   let hitStop = 0;
   const pads = makePads();
+  setFootfalls((x, z) => dust(stage.fx, x, 0.08, z, 6));
   const replay = makeReplay(() => {
     juice.unlock();
     world.audio?.unlock();
@@ -376,6 +378,8 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     answers += 1;
     streak += 1;
     juice.correct(streak);
+    world.audio?.aside("yip");
+    cueZoey("happy");
     stage.kick(0.35 + Math.min(0.3, streak * 0.05));
     stage.punch();
     round?.celebrate();
@@ -384,7 +388,8 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     void say(praise);
     if (outcome.event === "widened") void say("at_line_more_choices");
     hitStop = 0.09;
-    await wait(620);
+    const hold = round?.celebrateHold?.() ?? 0.62;
+    await wait(Math.round(Math.max(0.3, hold) * 1000));
     if (mode !== "play") return;
     if (world.kind === "mini" && answers >= 4) {
       const passed = finishMini(world.focus, corrects);
@@ -410,6 +415,8 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     const outcome = world.pass === "sound" ? recordAnswer(question.target, false) : { event: "none" as const, mastered: false };
     answers += 1;
     juice.wrong();
+    world.audio?.aside("whine");
+    cueZoey("sad");
     const choice = question.choices.find((item) => item.id === choiceId);
     if (choice) await say(choice.assetId);
     if (mode !== "play") return;

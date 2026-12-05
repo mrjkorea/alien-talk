@@ -1,18 +1,56 @@
 import * as THREE from "three";
-import type { CastId } from "../characters/rig";
+import type { CastId, ViewId } from "../characters/rig";
 import { loadRigs, viewParts, type PoseTable, type RigJsonPart } from "../characters/sprites";
 import { makeBadge, type Actor, type Pose, type Who } from "./cast";
+import { footfall, zoeyMood } from "./companion";
 
 /** Rig units are pixels on a 1920×1080 stage. This many metres per unit keeps the alien about a third of the screen. */
 const SCALE = 0.011;
 
 const STATURE: Record<Who, number> = { amy: 1, ben: 1.08, mia: 0.88, sam: 1, alien: 1, zoey: 1 };
 
-interface Ready {
+interface ViewReady {
+  real: ViewId;
   parts: RigJsonPart[];
   poses: PoseTable;
   textures: Map<string, THREE.Texture>;
 }
+
+interface Ready {
+  views: ViewReady[];
+}
+
+const GAIT: Record<string, number> = {
+  leg_upper_l: 34,
+  leg_lower_l: 26,
+  leg_upper_r: 34,
+  leg_lower_r: 26,
+  arm_upper_l: 28,
+  arm_lower_l: 16,
+  arm_upper_r: 28,
+  arm_lower_r: 16,
+  leg_upper_near: 36,
+  leg_lower_near: 22,
+  leg_upper_far: 36,
+  leg_lower_far: 22,
+  arm_upper_near: 24,
+  arm_lower_near: 14,
+  arm_upper_far: 24,
+  arm_lower_far: 14,
+  torso: 8,
+  head: 5,
+  body: 6,
+  leg_front_upper: 32,
+  leg_front_lower: 24,
+  leg_back_upper: 32,
+  leg_back_lower: 24,
+  leg_front_far: 28,
+  leg_back_far: 28,
+  leg_front_l: 30,
+  leg_front_r: 30,
+  leg_back_l: 30,
+  leg_back_r: 30,
+};
 
 const ready = new Map<Who, Ready>();
 
@@ -31,29 +69,47 @@ function loadTexture(url: string): Promise<THREE.Texture> {
   });
 }
 
-/** Load every approved cut-out. A character with a missing part keeps the painted stand-in. */
+/** Load every approved cut-out view that has its own art. Alias views reuse the front rig. */
 export async function prepareCutouts(): Promise<void> {
   const base = import.meta.env.BASE_URL;
   await loadRigs(base);
   const cast: Who[] = ["amy", "ben", "mia", "sam", "alien", "zoey"];
+  const order: ViewId[] = ["front", "side", "back"];
   await Promise.all(
     cast.map(async (who) => {
-      const view = viewParts(who as CastId, "front");
-      if (!view) return;
-      const textures = new Map<string, THREE.Texture>();
-      const loaded = await Promise.all(
-        view.parts.map(async (part) => {
-          try {
-            textures.set(part.id, await loadTexture(`${base}assets/img/${part.id}.png`));
-            return true;
-          } catch {
-            return false;
-          }
-        }),
-      );
-      if (loaded.every(Boolean)) ready.set(who, { parts: view.parts, poses: view.poses, textures });
+      const seen = new Set<ViewId>();
+      const views: ViewReady[] = [];
+      for (const view of order) {
+        const resolved = viewParts(who as CastId, view);
+        if (!resolved || seen.has(resolved.real)) continue;
+        seen.add(resolved.real);
+        const textures = new Map<string, THREE.Texture>();
+        const loaded = await Promise.all(
+          resolved.parts.map(async (part) => {
+            try {
+              textures.set(part.id, await loadTexture(`${base}assets/img/${part.id}.png`));
+              return true;
+            } catch {
+              return false;
+            }
+          }),
+        );
+        if (loaded.every(Boolean)) views.push({ real: resolved.real, parts: resolved.parts, poses: resolved.poses, textures });
+      }
+      if (views.some((view) => view.real === "front")) ready.set(who, { views });
     }),
   );
+}
+
+function swingOf(name: string, phase: number): number {
+  if (/leg_(front|back)/.test(name)) {
+    const back = name.includes("back");
+    const right = /(_r|_right)$/.test(name) || name.endsWith("_far");
+    return Math.sin(phase + (back !== right ? Math.PI : 0));
+  }
+  const right = /(_r|_right|_far)$/.test(name);
+  const arm = name.startsWith("arm_");
+  return Math.sin(phase + (right !== arm ? Math.PI : 0));
 }
 
 function shadowTex(): THREE.Texture {
@@ -85,7 +141,6 @@ interface Placed {
 export function tryCutout(who: Who): Actor | null {
   const data = ready.get(who);
   if (!data) return null;
-  const rig = data;
   const root = new THREE.Group();
   const bob = new THREE.Group();
   bob.scale.setScalar(STATURE[who]);
@@ -99,25 +154,41 @@ export function tryCutout(who: Who): Actor | null {
   shadow.renderOrder = -1;
   root.add(shadow);
 
-  const byId = new Map<string, RigJsonPart>();
-  const pivots = new Map<string, THREE.Group>();
-  const sorted = [...data.parts].sort((a, b) => a.z - b.z);
-  for (const part of sorted) {
-    byId.set(part.id, part);
-    const pivot = new THREE.Group();
-    const tex = data.textures.get(part.id);
-    if (!tex) return null;
-    const mesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(part.size[0] * SCALE, part.size[1] * SCALE),
-      new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.15, side: THREE.DoubleSide }),
-    );
-    mesh.position.set((0.5 - part.origin[0]) * part.size[0] * SCALE, (part.origin[1] - 0.5) * part.size[1] * SCALE, part.z * 0.004);
-    mesh.renderOrder = part.z;
-    pivot.add(mesh);
-    if (part.swap_of) pivot.visible = false;
-    bob.add(pivot);
-    pivots.set(part.id, pivot);
+  interface Built {
+    real: ViewId;
+    group: THREE.Group;
+    parts: RigJsonPart[];
+    poses: PoseTable;
+    pivots: Map<string, THREE.Group>;
+    byId: Map<string, RigJsonPart>;
   }
+  const built: Built[] = [];
+  for (const view of data.views) {
+    const group = new THREE.Group();
+    const pivots = new Map<string, THREE.Group>();
+    const byId = new Map<string, RigJsonPart>();
+    const parts = [...view.parts].sort((a, b) => a.z - b.z);
+    for (const part of parts) {
+      byId.set(part.id, part);
+      const tex = view.textures.get(part.id);
+      if (!tex) return null;
+      const pivot = new THREE.Group();
+      const mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(part.size[0] * SCALE, part.size[1] * SCALE),
+        new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.15, side: THREE.DoubleSide }),
+      );
+      mesh.position.set((0.5 - part.origin[0]) * part.size[0] * SCALE, (part.origin[1] - 0.5) * part.size[1] * SCALE, part.z * 0.004);
+      mesh.renderOrder = part.z;
+      pivot.add(mesh);
+      if (part.swap_of) pivot.visible = false;
+      group.add(pivot);
+      pivots.set(part.id, pivot);
+    }
+    group.visible = view.real === "front";
+    bob.add(group);
+    built.push({ real: view.real, group, parts, poses: view.poses, pivots, byId });
+  }
+  if (!built.length) return null;
 
   let pose: Pose = "idle";
   let yawLock: number | null = null;
@@ -128,7 +199,7 @@ export function tryCutout(who: Who): Actor | null {
   let blinkUntil = 0;
   let nextBlink = 1.6 + Math.random() * 2.4;
 
-  function angles(now: number): { a: Record<string, number>; dx: number; dy: number; blink: boolean } {
+  function angles(now: number, poses: PoseTable, action: Pose): { a: Record<string, number>; dx: number; dy: number; blink: boolean } {
     const a: Record<string, number> = {};
     let dx = 0;
     let dy = 0;
@@ -141,22 +212,64 @@ export function tryCutout(who: Who): Actor | null {
         } else if (typeof value === "number") a[name] = (a[name] || 0) + value * k;
       }
     };
-    const moving = pose === "run";
-    if (moving) {
-      const s = Math.sin(now * 11);
-      add(rig.poses.walk, s);
-      dy += -Math.abs(s) * 3;
-    } else if (pose === "jump" || pose === "catch") {
-      add(rig.poses.jump, 1);
-    } else if (pose === "cheer") {
-      const s = 0.5 + 0.5 * Math.sin(now * 8);
-      add(rig.poses.wave, 0.65 + 0.35 * s);
-      dy += -Math.abs(Math.sin(now * 8)) * 4;
+    if (action === "run") {
+      const phase = now * 11;
+      const table = poses.walk || {};
+      const names = new Set([...Object.keys(table), ...Object.keys(GAIT)]);
+      for (const name of names) {
+        if (name.startsWith("_")) continue;
+        const spec = table[name];
+        const listed = typeof spec === "number" ? Math.abs(spec) : 0;
+        const mag = Math.max(listed, Math.abs(GAIT[name] || 0));
+        if (!mag) continue;
+        if (name === "torso" || name === "body" || name === "head" || name.startsWith("antenna")) {
+          a[name] = (a[name] || 0) + mag * Math.sin(phase * 0.5);
+          continue;
+        }
+        const sign = name.includes("lower") ? -1 : 1;
+        a[name] = sign * mag * swingOf(name, phase);
+      }
+      a.torso = (a.torso || 0) + 10;
+      dy += -Math.abs(Math.sin(phase)) * 8;
+    } else if (action === "jump" || action === "catch") {
+      add(poses.jump, 1);
+    } else if (action === "cheer") {
+      const hop = Math.abs(Math.sin(now * 8));
+      add(poses.wave, 0.4 + 0.6 * hop);
+      dy += -hop * 14;
+      a.leg_upper_l = (a.leg_upper_l || 0) + 24 * Math.sin(now * 8);
+      a.leg_upper_r = (a.leg_upper_r || 0) - 24 * Math.sin(now * 8);
+      a.torso = (a.torso || 0) + Math.sin(now * 6) * 12;
+    } else if (action === "dodge") {
+      a.torso = 30;
+      a.head = -8;
+      a.leg_upper_l = 26;
+      a.leg_lower_l = -18;
+      a.leg_upper_r = -34;
+      a.arm_upper_l = -48;
+      a.arm_upper_r = 36;
+      dy = -6;
     } else {
-      dy += Math.sin(now * 2.2) * 1.4;
-      a.head = (a.head || 0) + Math.sin(now * 1.4) * (pose === "worry" || pose === "hide" ? 4 : 1.4);
+      dy += Math.sin(now * 2.2) * 2.2;
+      a.head = (a.head || 0) + Math.sin(now * 1.3) * (action === "worry" || action === "hide" ? 6 : 3);
+      a.torso = (a.torso || 0) + Math.sin(now * 0.45) * 4;
+      if (Math.sin(now * 0.55) > 0.86) a.head = (a.head || 0) + 14;
     }
-    if (pose === "talk") a.head = (a.head || 0) + Math.sin(now * 10) * 3;
+    if (action === "talk") a.head = (a.head || 0) + Math.sin(now * 10) * 4;
+    if (who === "zoey") {
+      const wag = Math.sin(now * (action === "run" ? 16 : 7));
+      a.tail_base = (a.tail_base || 0) + wag * (action === "run" ? 26 : 16);
+      a.tail_tip = (a.tail_tip || 0) + Math.sin(now * (action === "run" ? 16 : 7) + 0.7) * (action === "run" ? 34 : 20);
+      const mood = zoeyMood();
+      if (mood === "sad") {
+        a.head = (a.head || 0) + 16;
+        dy += 5;
+      }
+      if (action !== "run" && Math.sin(now * 0.42) > 0.9) {
+        a.head = (a.head || 0) + 18;
+        dy += 8;
+      }
+    }
     if (now > nextBlink) {
       blinkUntil = now + 0.12;
       nextBlink = now + 2.4 + Math.random() * 2.8;
@@ -164,7 +277,7 @@ export function tryCutout(who: Who): Actor | null {
     return { a, dx, dy, blink: now < blinkUntil };
   }
 
-  function solve(part: RigJsonPart, a: Record<string, number>, world: Map<string, Placed>): Placed {
+  function solve(part: RigJsonPart, a: Record<string, number>, world: Map<string, Placed>, byId: Map<string, RigJsonPart>): Placed {
     const done = world.get(part.id);
     if (done) return done;
     const own = ((a[part.part] || 0) * Math.PI) / 180;
@@ -173,7 +286,7 @@ export function tryCutout(who: Who): Actor | null {
     const parent = part.parent ? byId.get(part.parent) : undefined;
     if (!parent) out = { x: px, y: py, r: own, ox: px, oy: py };
     else {
-      const p = solve(parent, a, world);
+      const p = solve(parent, a, world, byId);
       const rx = px - p.ox;
       const ry = py - p.oy;
       const c = Math.cos(p.r);
@@ -184,9 +297,19 @@ export function tryCutout(who: Who): Actor | null {
     return out;
   }
 
+  let lastX = 0;
+  let lastZ = 0;
+  let primed = false;
+  let lastStep = 0;
+  let planted = false;
+  let shown: ViewId = "front";
+
   return {
     who,
     root,
+    get planted() {
+      return planted;
+    },
     setPose(next) {
       pose = next;
     },
@@ -208,26 +331,67 @@ export function tryCutout(who: Who): Actor | null {
     },
     update(dt, camera) {
       t += dt;
+      if (!primed) {
+        lastX = root.position.x;
+        lastZ = root.position.z;
+        primed = true;
+      }
+      const safeDt = Math.max(dt, 0.001);
+      const vx = (root.position.x - lastX) / safeDt;
+      const vz = (root.position.z - lastZ) / safeDt;
+      lastX = root.position.x;
+      lastZ = root.position.z;
+      const speed = Math.hypot(vx, vz);
+      const acted = pose === "jump" || pose === "catch" || pose === "cheer" || pose === "worry" || pose === "hide" || pose === "dodge";
+      const action: Pose = acted ? pose : speed > 0.7 ? "run" : pose === "talk" ? "talk" : "idle";
+      let view: ViewId = "front";
+      let flip = false;
+      if (action === "run" && yawLock == null) {
+        if (Math.abs(vx) > Math.abs(vz) * 0.75 && built.some((item) => item.real === "side")) {
+          view = "side";
+          flip = vx < 0;
+        } else if (vz < -0.45 && built.some((item) => item.real === "back")) view = "back";
+      }
+      if (zoeyMood() === "happy" && who === "zoey") view = "front";
+      shown = view;
+      for (const item of built) {
+        item.group.visible = item.real === shown;
+        if (item.real === "side") item.group.scale.x = flip ? -1 : 1;
+      }
+      const active = built.find((item) => item.real === shown) || built[0];
       const cam = camera.position;
-      root.rotation.y = yawLock == null ? Math.atan2(cam.x - root.position.x, cam.z - root.position.z) : yawLock;
+      let yaw = yawLock == null ? Math.atan2(cam.x - root.position.x, cam.z - root.position.z) : yawLock;
+      if (who === "zoey" && zoeyMood() === "happy") yaw += ((t * 9) % (Math.PI * 2));
+      root.rotation.y = yaw;
+      root.rotation.z = THREE.MathUtils.clamp(-vx * 0.045, -0.32, 0.32);
+      bob.rotation.x = action === "run" ? 0.26 : 0;
+      const step = Math.sin(t * 11);
+      const sign = step >= 0 ? 1 : -1;
+      planted = false;
+      if (action === "run" && sign !== lastStep) {
+        lastStep = sign;
+        planted = true;
+        squashV -= 0.16;
+        footfall(root.position.x, root.position.z);
+      } else lastStep = sign;
       squashV += -squash * 46 * dt;
       squashV *= Math.exp(-dt * 7);
       squash += squashV * dt;
       const sy = 1 + squash;
       const sx = 1 - squash * 0.45;
       bob.scale.set(sx * STATURE[who], sy * STATURE[who], STATURE[who]);
-      const { a, dx, dy, blink } = angles(t);
+      const { a, dx, dy, blink } = angles(t, active.poses, action);
       if (pose === "hide") a.head = (a.head || 0) + 8;
       const world = new Map<string, Placed>();
-      for (const part of sorted) {
-        const w = solve(part, a, world);
-        const pivot = pivots.get(part.id);
+      for (const part of active.parts) {
+        const w = solve(part, a, world, active.byId);
+        const pivot = active.pivots.get(part.id);
         if (!pivot) continue;
         const y = -(w.y + dy) * SCALE + (pose === "hide" ? -0.12 : 0);
         pivot.position.set((w.x + dx) * SCALE, y, part.z * 0.004);
         pivot.rotation.z = -w.r;
         if (part.swap_of) pivot.visible = blink;
-        else if (part.part === "eyes_open") pivot.visible = !blink || !sorted.some((other) => other.swap_of === part.id);
+        else if (part.part === "eyes_open") pivot.visible = !blink || !active.parts.some((other) => other.swap_of === part.id);
       }
       if (badge) badge.scale.setScalar(1 + Math.sin(t * 4) * 0.04);
     },

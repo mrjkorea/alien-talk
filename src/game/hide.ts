@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { isCorrectChoice } from "../curriculum/questions";
 import { createActor, KIDS, makeBadge, type Actor, type Who } from "../render/cast";
+import { trotZoey } from "../render/companion";
 import { confetti, dust } from "../render/fx";
 import { bigTrunk, buildDeepForest, crateStack, flapBird, hideBush, landedShip, makeBird, type Bird, type HideSpot } from "../render/scenery";
 import type { Probe, Round, RoundHost } from "./rounds";
@@ -73,9 +74,7 @@ export function hideRound(host: RoundHost): Round {
   let goalSpot: Spot | null = null;
   stage.world.add(alien.root);
   const zoey = createActor("zoey");
-  let zx = -1.4;
-  let zz = 4.0;
-  let zoeyHop = 0;
+  zoey.root.position.set(-1.4, 0, 4.0);
   stage.world.add(zoey.root);
 
   const spots: Spot[] = [];
@@ -86,8 +85,6 @@ export function hideRound(host: RoundHost): Round {
   let leafAcc = 0;
   let clock = 0;
   let slow = 0;
-  let lean = 0;
-  let stepGap = 0;
   let celebrateT = 0;
   let focus: { x: number; z: number; t: number } | null = null;
   let found: Spot | null = null;
@@ -286,10 +283,9 @@ export function hideRound(host: RoundHost): Round {
       layout();
     },
     celebrate() {
-      celebrateT = 1.4;
+      celebrateT = 2;
       alien.setPose("cheer");
       alien.kick(0.32);
-      zoeyHop = 1.4;
       zoey.setPose("cheer");
       juice.cheer();
       stage.kick(0.45);
@@ -298,8 +294,11 @@ export function hideRound(host: RoundHost): Round {
       confetti(stage.fx, x, 2.0, z - 0.6, 16);
       for (const spot of spots) if (spot.state === "out" && spot !== found && spot.who) {
         spot.who.setPose("cheer");
-        spot.cheerT = 1.4;
+        spot.cheerT = 2;
       }
+    },
+    celebrateHold() {
+      return 2.2;
     },
     update(rawDt, input, t) {
       clock += rawDt;
@@ -378,7 +377,6 @@ export function hideRound(host: RoundHost): Round {
       if (moving) {
         x += (mx / len) * speed * dt;
         z += (mz / len) * speed * dt;
-        if (Math.random() < dt * 6 && y <= 0) dust(stage.fx, x, 0.05, z + 0.2, 2);
       }
       x = Math.max(-6.5, Math.min(6.5, x));
       z = Math.max(-9.5, Math.min(4.6, z));
@@ -415,44 +413,18 @@ export function hideRound(host: RoundHost): Round {
           juice.land();
         }
       }
-      // Local full-body feel until the shared run cycle lands: bounce, lean into the run, squash each step.
-      const stride = Math.sin(clock * 12);
-      alien.root.position.set(x, y + (moving ? Math.abs(stride) * 0.14 : 0), z);
-      lean += ((moving ? -(mx / (len || 1)) * 0.14 : 0) - lean) * Math.min(1, dt * 10);
-      alien.root.rotation.z = lean;
-      if (moving && Math.abs(stride) < 0.12 && stepGap <= 0) {
-        alien.kick(-0.09);
-        stepGap = 0.2;
-      }
-      stepGap -= dt;
+      alien.root.position.set(x, y, z);
       if (celebrateT > 0) {
         celebrateT -= rawDt;
         alien.setPose("cheer");
-        alien.root.position.y = Math.abs(Math.sin(clock * 9)) * 0.4;
       } else alien.setPose(y > 0.05 ? "jump" : moving ? "run" : "idle");
       alien.update(dt, stage.camera);
 
-      // Zoey trots after the alien, a little behind and to the side.
-      const tzx = x - 1.35;
-      const tzz = z + 0.7;
-      const zd = Math.hypot(tzx - zx, tzz - zz);
-      const zMoving = zd > 0.35;
-      if (zMoving) {
-        const k = Math.min(1, (6 * dt) / zd);
-        zx += (tzx - zx) * k;
-        zz += (tzz - zz) * k;
-      }
-      let zy = zMoving ? Math.abs(Math.sin(clock * 13)) * 0.08 : 0;
-      if (zoeyHop > 0) {
-        zoeyHop -= rawDt;
-        zy = Math.abs(Math.sin(clock * 11)) * 0.55;
-        if (zoeyHop <= 0) zoey.setPose("idle");
-      } else zoey.setPose(zMoving ? "run" : "idle");
-      zoey.root.position.set(zx, zy, zz);
+      trotZoey(zoey, x, z, dt, clock);
+      if (celebrateT > 0) zoey.setPose("cheer");
       zoey.update(dt, stage.camera);
       for (const w of watchers) {
-        if (celebrateT <= 0) w.who.setPose("idle");
-        w.who.root.position.y = celebrateT > 0 ? Math.abs(Math.sin(clock * 8 + w.x)) * 0.3 : 0;
+        if (celebrateT > 0) w.who.setPose("cheer");
         w.who.update(dt, stage.camera);
       }
 
@@ -529,8 +501,9 @@ export function hideRound(host: RoundHost): Round {
           }
         } else if (spot.state === "out") {
           spot.cheerT -= dt;
-          spot.ky = spot.cheerT > 0 ? Math.abs(Math.sin(clock * 9 + spot.x)) * 0.3 : 0;
-          if (spot.cheerT <= 0 && !busy) who.setPose("idle");
+          spot.ky = 0;
+          if (spot.cheerT > 0) who.setPose("cheer");
+          else if (!busy) who.setPose("idle");
         } else {
           const peeking = spot.state === "peek";
           const kind = spot.spot.kind;

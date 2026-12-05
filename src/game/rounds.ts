@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { isCorrectChoice, type Question } from "../curriculum/questions";
 import { createActor, KIDS, makeBadge, type Actor, type Who } from "../render/cast";
+import { trotZoey } from "../render/companion";
 import { confetti, dust } from "../render/fx";
 import type { Juice } from "../render/juice";
 import { buildGym, buildPlayground, buildStreet } from "../render/places";
@@ -48,6 +49,11 @@ export interface Round {
   update(dt: number, input: FeelInput, t: number): void;
   retarget(): void;
   celebrate(): void;
+  /**
+   * Seconds to leave this round on screen after celebrate(), so a hop home
+   * or a reveal can finish. Omit it and the director waits 0.62s, as before.
+   */
+  celebrateHold?(): number;
   probe(): Probe;
   destroy(): void;
 }
@@ -81,14 +87,20 @@ function dodgeball(host: RoundHost): Round {
   const zoey = createActor("zoey");
   zoey.root.position.set(-2.15, 0, 0.2);
   stage.world.add(zoey.root);
-  const amy = createActor("amy");
-  amy.root.position.set(-3.15, 0.34, 0.05);
-  amy.setPose("cheer");
-  stage.world.add(amy.root);
-  const ben = createActor("ben");
-  ben.root.position.set(3.15, 0.34, 0.05);
-  ben.setPose("cheer");
-  stage.world.add(ben.root);
+  const fans = [
+    createActor("amy"),
+    createActor("mia"),
+    createActor("ben"),
+    createActor("sam"),
+  ];
+  fans[0].root.position.set(-3.45, 0.34, 0.12);
+  fans[1].root.position.set(-3.2, 0.7, -1.15);
+  fans[2].root.position.set(3.45, 0.34, 0.12);
+  fans[3].root.position.set(3.2, 0.7, -1.15);
+  for (const fan of fans) {
+    fan.setPose("cheer");
+    stage.world.add(fan.root);
+  }
   let x = 0;
   let y = 0;
   let vy = 0;
@@ -132,8 +144,6 @@ function dodgeball(host: RoundHost): Round {
       for (const ball of balls) ball.mesh.removeFromParent();
       balls.length = 0;
       spawn = 0.15;
-      const q = host.question();
-      alien.setBadge(q.target);
     },
     celebrate() {
       alien.setPose("cheer");
@@ -175,9 +185,9 @@ function dodgeball(host: RoundHost): Round {
       else if (!host.busy()) alien.setPose(moving ? "run" : "idle");
       alien.root.position.set(x, y, 0.4);
       alien.update(dt, stage.camera);
+      trotZoey(zoey, x, 0.4, dt, performance.now() / 1000);
       zoey.update(dt, stage.camera);
-      amy.update(dt, stage.camera);
-      ben.update(dt, stage.camera);
+      for (const fan of fans) fan.update(dt, stage.camera);
       spawn -= dt;
       if (!host.busy() && balls.length < 4 && spawn <= 0) {
         const q = host.question();
@@ -214,8 +224,7 @@ function dodgeball(host: RoundHost): Round {
       place.removeFromParent();
       alien.root.removeFromParent();
       zoey.root.removeFromParent();
-      amy.root.removeFromParent();
-      ben.root.removeFromParent();
+      for (const fan of fans) fan.root.removeFromParent();
       for (const ball of balls) ball.mesh.removeFromParent();
     },
   };
@@ -235,25 +244,30 @@ function tag(host: RoundHost): Round {
   const zoey = createActor("zoey");
   zoey.root.position.set(-2.85, 0, 0.15);
   stage.world.add(zoey.root);
-  const kids: { id: string; who: Actor; x: number; z: number; phase: number }[] = [];
+  const kids: { id: string; who: Actor; x: number; z: number; phase: number; dodge: number }[] = [];
 
   function layout(): void {
     for (const kid of kids) kid.who.root.removeFromParent();
     kids.length = 0;
     const q = host.question();
-    q.choices.forEach((choice, i) => {
-      const who = createActor(KIDS[i % KIDS.length] as Who);
-      who.setBadge(choice.id);
-      const kx = -3.2 + i * 2.2;
-      const kz = -1.2 - (i % 2) * 1.4;
+    KIDS.forEach((name, i) => {
+      const who = createActor(name);
+      const choice = q.choices[i];
+      if (choice) {
+        who.setBadge(choice.id);
+        who.root.userData.pick = choice.id;
+      }
+      const angle = (i / KIDS.length) * Math.PI * 2 + 0.5;
+      const kx = Math.cos(angle) * 2.7;
+      const kz = -1.5 + Math.sin(angle) * 1.6;
       who.root.position.set(kx, 0, kz);
       stage.world.add(who.root);
-      kids.push({ id: choice.id, who, x: kx, z: kz, phase: i });
+      kids.push({ id: choice?.id || "", who, x: kx, z: kz, phase: i * 1.7, dodge: 0 });
     });
-    alien.setBadge(q.target);
   }
 
   function tagKid(kid: (typeof kids)[number]): void {
+    if (!kid.id) return;
     confetti(stage.fx, kid.x, 1.2, kid.z, 24);
     stage.kick(0.45);
     stage.punch();
@@ -271,14 +285,31 @@ function tag(host: RoundHost): Round {
       alien.setPose("cheer");
     },
     update(dt, input, t) {
-      const pace = 2.2 + host.heat() * 0.7;
+      const q = host.question();
       for (const kid of kids) {
-        kid.x += Math.sin(t * 1.3 + kid.phase) * pace * dt;
-        kid.z += Math.cos(t * 0.9 + kid.phase * 1.7) * pace * 0.45 * dt;
-        kid.x = Math.max(-5, Math.min(5, kid.x));
-        kid.z = Math.max(-4.2, Math.min(0.4, kid.z));
+        const dx = kid.x - x;
+        const dz = kid.z - z;
+        const dist = Math.hypot(dx, dz) || 0.001;
+        const awayX = dx / dist;
+        const awayZ = dz / dist;
+        const target = kid.id !== "" && isCorrectChoice(q, kid.id);
+        const flee = (target ? 3.45 : 2.35) + host.heat() * 0.22;
+        const ox = -awayZ;
+        const oz = awayX;
+        const orbit = Math.sin(t * 1.6 + kid.phase) * (target ? 1.05 : 2.3);
+        let vx = awayX * flee + ox * orbit;
+        let vz = awayZ * flee * 0.8 + oz * orbit;
+        if (dist < 1.75) {
+          kid.dodge = 0.34;
+          const juke = Math.sin(kid.phase * 3 + t * 2) >= 0 ? 1 : -1;
+          vx += ox * 5.4 * juke;
+          vz += oz * 5.4 * juke;
+        }
+        kid.dodge = Math.max(0, kid.dodge - dt);
+        kid.x = Math.max(-5.2, Math.min(5.2, kid.x + vx * dt));
+        kid.z = Math.max(-4.4, Math.min(1.05, kid.z + vz * dt));
         kid.who.root.position.set(kid.x, 0, kid.z);
-        kid.who.setPose("run");
+        kid.who.setPose(kid.dodge > 0 ? "dodge" : "run");
         kid.who.update(dt, stage.camera);
       }
       const speed = 6.4;
@@ -304,10 +335,11 @@ function tag(host: RoundHost): Round {
       alien.root.position.set(x, Math.abs(Math.sin(t * 12)) * 0.05, z);
       alien.setPose(input.left || input.right || input.up || input.down || goal ? "run" : "idle");
       alien.update(dt, stage.camera);
+      trotZoey(zoey, x, z, dt, t);
       zoey.update(dt, stage.camera);
       if (!host.busy()) {
         for (const kid of kids) {
-          if (Math.hypot(kid.x - x, kid.z - z) < 1.15) {
+          if (kid.id && Math.hypot(kid.x - x, kid.z - z) < 1.02) {
             tagKid(kid);
             break;
           }
@@ -343,6 +375,11 @@ function simon(host: RoundHost): Round {
   const caller = createActor("sam");
   caller.root.position.set(2.4, 0, -1.6);
   stage.world.add(caller.root);
+  const crowd = [createActor("amy"), createActor("ben"), createActor("mia")];
+  crowd[0].root.position.set(-2.4, 0, -0.2);
+  crowd[1].root.position.set(-2.7, 0, -2.3);
+  crowd[2].root.position.set(2.8, 0, -3.4);
+  for (const kid of crowd) stage.world.add(kid.root);
   let wait = 0.7;
   let windowLeft = 0;
   let called: string | null = null;
@@ -375,7 +412,6 @@ function simon(host: RoundHost): Round {
       wait = 0.55;
       windowLeft = 0;
       called = null;
-      alien.setBadge(host.question().target);
       caller.setBadge(null);
     },
     celebrate() {
@@ -399,8 +435,14 @@ function simon(host: RoundHost): Round {
       alien.root.position.set(x, 0, z);
       alien.setPose(stepping ? "run" : called ? "talk" : "idle");
       alien.update(dt, stage.camera);
+      trotZoey(zoey, x, z, dt, performance.now() / 1000);
       zoey.update(dt, stage.camera);
+      caller.root.position.x = 2.4 + Math.sin(performance.now() / 700) * 0.55;
       caller.update(dt, stage.camera);
+      crowd.forEach((kid, i) => {
+        kid.root.position.x += Math.sin(performance.now() / 900 + i) * 0.004;
+        kid.update(dt, stage.camera);
+      });
       if (stepping) juice.step();
       if (host.busy()) {
         cam(stage, x, 1.5, z + 4.3, x, 1.05, z - 1.2, 40);
@@ -417,7 +459,6 @@ function simon(host: RoundHost): Round {
           const roll = Math.random();
           const choice = roll < 0.62 ? q.choices.find((item) => isCorrectChoice(q, item.id)) || q.choices[0] : q.choices[Math.floor(Math.random() * q.choices.length)];
           called = choice.id;
-          caller.setBadge(choice.id);
           caller.setPose("talk");
           moved = false;
           ox = x;
@@ -436,6 +477,7 @@ function simon(host: RoundHost): Round {
       alien.root.removeFromParent();
       zoey.root.removeFromParent();
       caller.root.removeFromParent();
+      for (const kid of crowd) kid.root.removeFromParent();
     },
   };
 }
