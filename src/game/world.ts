@@ -1,7 +1,7 @@
 import type { AssetBook } from "../assets/book";
 import type { AudioBus } from "../audio/bus";
 import { applyNarrow, isMastered, recordAttempt } from "../curriculum/mastery";
-import { reviewUntilIndex } from "../curriculum/minitest";
+import { miniItemIsReview, miniTestPassed, reviewUntilIndex, wantsReview } from "../curriculum/minitest";
 import {
   allGamesCleared,
   freshProgress,
@@ -80,6 +80,8 @@ export const world = {
   game: "dodgeball" as GameId,
   kind: "practice" as Kind,
   round: 0,
+  /** Correct answers this game, split into the new letter and review. */
+  tally: { focus: 0, review: 0 },
   route: { scene: "tap" } as Route,
   debug: false,
   /** Teacher opened bonus for this page load without waiting for the sound pass. */
@@ -131,24 +133,40 @@ export function setLocaleOnProgress(code: string): void {
   save();
 }
 
+export function resetTally(): void {
+  world.round = 0;
+  world.tally = { focus: 0, review: 0 };
+}
+
 export function makeQuestion(forceLetter?: string): Question {
   if (world.pass === "name") return buildNameQuestion(forceLetter || world.focus);
   const session = entryOf(world.focus);
   let targetId = forceLetter || world.focus;
-  if (!forceLetter && world.kind === "practice") {
+  let review = false;
+  const earlier = session.index > 1;
+  const reviews = earlier ? reviewLetters(world.progress, world.syllables?.letters || [], session.index) : [];
+  if (!forceLetter) {
     world.round += 1;
-    const reviews = reviewLetters(world.progress, world.syllables?.letters || [], session.index);
-    if (reviews.length && world.round % 3 === 0) targetId = reviews[world.round % reviews.length];
+    const reviewNow = world.kind === "mini"
+      ? miniItemIsReview(world.round, earlier)
+      : wantsReview(world.round, session.group, earlier, world.tally.focus, world.tally.review);
+    if (reviewNow && reviews.length) {
+      targetId = reviews[(world.round - 1) % reviews.length];
+      review = true;
+    }
   }
   const target = entryOf(targetId);
   const row = letterState(world.progress, targetId);
-  return buildSoundQuestion({
+  const question = buildSoundQuestion({
     target,
     poolThroughIndex: session.index,
     narrowed: row.narrow.narrowed,
     miniPassed: miniPassedMap(world.progress),
     syllables: world.syllables!,
+    allowLookalikes: world.kind === "mini" && targetId === session.letter,
   });
+  question.review = review;
+  return question;
 }
 
 export interface AttemptOutcome {
@@ -156,11 +174,15 @@ export interface AttemptOutcome {
   mastered: boolean;
 }
 
-export function recordAnswer(letter: string, correct: boolean): AttemptOutcome {
+export function recordAnswer(letter: string, correct: boolean, review = false): AttemptOutcome {
   const row = letterState(world.progress, letter);
   row.recent = recordAttempt(row.recent, correct);
   const applied = applyNarrow(row.narrow, correct);
   row.narrow = applied.state;
+  if (correct) {
+    if (review) world.tally.review += 1;
+    else world.tally.focus += 1;
+  }
   save();
   return { event: applied.event, mastered: isMastered(row.recent) };
 }
@@ -171,21 +193,23 @@ export function readyForMini(letter: string): boolean {
   return row.slides && row.rap && allGamesCleared(world.progress, letter, GAME_IDS) && isMastered(row.recent);
 }
 
-export function finishMini(letter: string, correct: number): boolean {
+export function finishMini(letter: string, correct: number, total = 4): boolean {
   const entry = entryOf(letter);
-  const passed = correct >= 3;
+  const passed = miniTestPassed(correct, total);
   const row = letterState(world.progress, letter);
   if (row.mini !== "pass") row.mini = passed ? "pass" : "fail";
   row.reviewUntil = reviewUntilIndex(entry.index, passed || row.mini === "pass");
   if (row.mini === "pass") row.reviewUntil = 0;
-  world.progress.unlocked = Math.max(world.progress.unlocked, entry.index + 1);
-  if (entry.index >= order().length) world.progress.bonusUnlocked = true;
+  if (passed) {
+    world.progress.unlocked = Math.max(world.progress.unlocked, entry.index + 1);
+    if (entry.index >= order().length) world.progress.bonusUnlocked = true;
+  }
   world.progress.miniSkin += 1;
   save();
   postMilestone({
     itemId: `letter:${letter}`,
     scoreValue: correct,
-    scoreMax: 4,
+    scoreMax: total,
     correctness: passed ? "correct" : "incorrect",
     unitId: `group-${entry.group}`,
     lessonId: letter,

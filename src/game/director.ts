@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { miniLength, practiceComplete } from "../curriculum/minitest";
 import { letterState } from "../curriculum/progress";
 import type { Question } from "../curriculum/questions";
 import { caseBoard, createActor, KIDS, loadKidFont, type Actor } from "../render/cast";
@@ -25,6 +26,7 @@ import {
   order,
   readyForMini,
   recordAnswer,
+  resetTally,
   save,
   world,
   type GameId,
@@ -434,11 +436,15 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     continueLesson();
   }
 
+  function lessonEarlier(): boolean {
+    return entryOf(world.focus).index > 1;
+  }
+
   async function enterPlay(mineToken: number): Promise<void> {
     corrects = 0;
     answers = 0;
     streak = 0;
-    world.round = 0;
+    resetTally();
     question = makeQuestion();
     busy = true;
     caption(CAPTION[world.game]);
@@ -465,7 +471,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   async function onCorrect(): Promise<void> {
     if (busy || !question) return;
     busy = true;
-    const outcome = world.pass === "sound" ? recordAnswer(question.target, true) : { event: "none" as const, mastered: false };
+    const outcome = world.pass === "sound" ? recordAnswer(question.target, true, !!question.review) : { event: "none" as const, mastered: false };
     corrects += 1;
     answers += 1;
     streak += 1;
@@ -484,8 +490,10 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     const hold = round?.celebrateHold?.() ?? 0.62;
     await wait(Math.round(Math.max(0.3, hold) * 1000));
     if (mode !== "play") return;
-    if (world.kind === "mini" && answers >= 4) {
-      const passed = finishMini(world.focus, corrects);
+    const earlier = lessonEarlier();
+    const group = entryOf(world.focus).group;
+    if (world.kind === "mini" && answers >= miniLength(earlier)) {
+      const passed = finishMini(world.focus, corrects, answers);
       if (world.session.teacher) {
         showTeacher();
         return;
@@ -494,7 +502,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       go("celebrate");
       return;
     }
-    if (world.kind === "practice" && corrects >= 4) {
+    if (world.kind === "practice" && practiceComplete(group, earlier, world.tally.focus, world.tally.review)) {
       if (world.pass === "sound") {
         markGameCleared(world.focus, world.game);
         if (world.session.teacher) {
@@ -527,8 +535,8 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (choice) await say(choice.assetId);
     if (mode !== "play") return;
     if (outcome.event === "narrowed") await say("at_line_two_choices");
-    if (world.kind === "mini" && answers >= 4) {
-      const passed = finishMini(world.focus, corrects);
+    if (world.kind === "mini" && answers >= miniLength(lessonEarlier())) {
+      const passed = finishMini(world.focus, corrects, answers);
       if (world.session.teacher) {
         showTeacher();
         return;
@@ -568,7 +576,13 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
 
   function nextAfterCelebrate(passed: boolean): void {
     if (mode !== "celebrate") return;
-    void passed;
+    if (!passed) {
+      world.kind = "mini";
+      world.pass = "sound";
+      world.game = GAME_IDS[world.progress.miniSkin % GAME_IDS.length];
+      go("play");
+      return;
+    }
     const entry = entryOf(world.focus);
     const groups = world.syllables?.groups || [];
     const group = groups[entry.group - 1] || [];

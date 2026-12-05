@@ -9,7 +9,7 @@ interface Probe {
   game?: string;
   focus?: string;
   kind?: string;
-  question?: { target?: string } | null;
+  question?: { target?: string; choices?: { id: string; label: string }[] } | null;
 }
 
 function ignore(text: string): boolean {
@@ -108,6 +108,22 @@ function pngSpread(png: Buffer): number {
   return max - min;
 }
 
+/** Once a letter is on screen, the badge is that letter. The child has to listen for the syllable. */
+async function letterBadges(page: Page): Promise<void> {
+  const choices = await page.evaluate(() => {
+    const at = (window as unknown as { __AT?: Probe }).__AT;
+    return at?.question?.choices || [];
+  });
+  expect(choices.length).toBeGreaterThan(1);
+  for (const choice of choices) {
+    if (choice.id === "beep") {
+      expect(choice.label).toBe("beep");
+      continue;
+    }
+    expect(choice.label.toLowerCase()).toBe(choice.id);
+  }
+}
+
 async function painted(page: Page): Promise<void> {
   const box = await page.locator("canvas").boundingBox();
   expect(box && box.width > 200 && box.height > 200).toBeTruthy();
@@ -137,6 +153,7 @@ test("teacher panel opens every letter and step", async ({ page }) => {
       }
       await page.locator(`#teacher [data-letter="${letter}"][data-step="${step}"]`).click();
       await ready(page, letter, step);
+      if (step !== "slideshow" && step !== "rap") await letterBadges(page);
       await painted(page);
       await expect(page.locator("#teacher-back")).toBeVisible();
       open = false;
@@ -157,6 +174,15 @@ test("teacher deep links open the letter and step", async ({ page }) => {
   for (const item of cases) {
     await page.goto(`/alien-talk/?teacher=1&debug=1&tts=0&letter=${item.letter}&step=${item.step}`);
     await ready(page, item.letter, item.step);
+    if (item.step !== "slideshow") await letterBadges(page);
+    if (item.letter === "q" && item.step === "test") {
+      const ids = await page.evaluate(() => {
+        const at = (window as unknown as { __AT?: Probe }).__AT;
+        return (at?.question?.choices || []).map((choice) => choice.id);
+      });
+      expect(ids).toContain("q");
+      expect(ids).toContain("p");
+    }
     await painted(page);
     await expect(page.locator("#teacher-back")).toBeVisible();
     await page.locator("#teacher-back").click();

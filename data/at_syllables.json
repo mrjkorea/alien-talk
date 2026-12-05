@@ -119,9 +119,9 @@
     "older": "i"
    }
   ],
-  "lookalike_rule": "While the newer letter of a pair is still new (from its first level until its mini-test is passed at 3 of 4), the pair never appears together as target and wrong choice, in either direction. Teacher jumps obey the same rule.",
+  "lookalike_rule": "Practice keeps a lookalike pair apart until the newer letter's mini-test is passed. That mini-test may use the pair, and afterwards the partner is the preferred distractor. Teacher practice jumps obey the same block; a teacher mini-test may use the pair.",
   "beep": "The alien beep (id 'beep', asset at_line_alien_beep) is a legal wrong choice only for targets a and s.",
-  "suggested_choice_counts": "idx1-3: 2 choices; idx4-9: up to 3; idx10+: up to 4 (engine-tunable). Two misses in a row on one syllable: drop to 2, then widen again.",
+  "suggested_choice_counts": "idx1 (a): 2 choices; idx2-9: up to 3 so s and t can use a real letter; idx10+: up to 4 (engine-tunable). Two misses in a row on one syllable: drop to 2, then widen again.",
   "wrong_tap": "Speak the sound asset of the letter actually hit (at_sound_<hit>, or at_line_alien_beep for the beep), then replay the call. Never a buzzer, no red X, no silent retry."
  },
  "rule_tensions": [

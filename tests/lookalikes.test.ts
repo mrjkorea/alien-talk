@@ -55,7 +55,21 @@ describe("lookalike pairs", () => {
     expect(question("b", { b: false }).choices.map((c) => c.id)).not.toContain("d");
   });
 
-  it("after the newer letter is mastered they may appear together", () => {
+  it("the newer letter's mini-test may show the pair before the pass", () => {
+    const row = syllables.letters.find((item) => item.letter === "b")!;
+    const q = buildSoundQuestion({
+      target: row,
+      poolThroughIndex: row.index,
+      narrowed: false,
+      miniPassed: { b: false },
+      syllables,
+      allowLookalikes: true,
+      rng: () => 0.2,
+    });
+    expect(q.choices.map((c) => c.id)).toContain("d");
+  });
+
+  it("after the newer letter is mastered they are preferred", () => {
     for (const pair of [
       ["m", "n"],
       ["q", "p"],
@@ -70,6 +84,15 @@ describe("lookalike pairs", () => {
         syllables,
       });
       expect(legal).toContain(pair[1]);
+      const q = buildSoundQuestion({
+        target: row,
+        poolThroughIndex: row.index,
+        narrowed: false,
+        miniPassed: { [pair[0]]: true },
+        syllables,
+        rng: () => 0.3,
+      });
+      expect(q.choices.map((c) => c.id)).toContain(pair[1]);
     }
   });
 });

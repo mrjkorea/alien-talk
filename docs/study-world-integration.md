@@ -30,7 +30,7 @@ On GitHub Pages the adapter loads the three auth files above with `data-mrj-app=
 
 - Signed in: progress is saved to `mrj.alien-talk.progress.<normalized student id>` and posted with `savePack("alien-talk", json)`. Debounced 500ms. If the server says `pack_not_loaded`, it loads then saves again.
 - Not signed in: localhost, `127.0.0.1`, `file:`, or `?guest=1` never loads the door. Progress stays in `localStorage` key `alien-talk-progress-v1`. If the auth scripts fail to load, the page falls back to that device save instead of staying locked.
-- A mini-test posts one score row through `MRJ_SCORES.post` (same endpoint as Word Master). The child UI does not show the number, a clock, stars, or lives.
+- A mini-test posts one score row through `MRJ_SCORES.post` (same endpoint as Word Master). The total is 4 on the first letter and 6 once two review items are added. The child UI does not show the number, a clock, stars, or lives. The next letter's unlock is posted only when that mini-test is passed.
 - `locale` and `localeAt` live inside the progress JSON, same as Word Master. Merging two saves never downgrades a passed mini-test, keeps the higher unlock, and keeps the newer locale.
 
 All spoken audio stays English. Translated strings are navigation and helper captions only. They live in `public/i18n/at_ui_strings_to_translate.json`: every key has a slot for each of the 15 languages, English is filled, and an empty string means that language still needs a translation. The game loads this file at startup and shows English when a slot is empty.

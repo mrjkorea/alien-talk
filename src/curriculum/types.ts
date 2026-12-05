@@ -102,6 +102,8 @@ export interface Question {
   assetId: string;
   correct: string[];
   callText: string;
+  /** True when this item recycles an earlier letter instead of the one being taught. */
+  review?: boolean;
 }
 
 export interface NarrowState {

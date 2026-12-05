@@ -1,12 +1,13 @@
 import type { DistractorRules, LookalikeRule } from "./types";
 
 /**
- * Suggested counts from distractor_rules (engine-tunable, implemented as specified):
- * index 1–3 → 2, 4–9 → 3, 10+ → 4. A narrowed item is always 2.
+ * a stays at two (the letter and the beep). From s onward the count opens
+ * to three so a real letter can sit beside the target as soon as one exists.
+ * Index 10+ stays at four. A narrowed item is always two.
  */
 export function choiceCount(letterIndex: number, narrowed: boolean): number {
   if (narrowed) return 2;
-  if (letterIndex <= 3) return 2;
+  if (letterIndex <= 1) return 2;
   if (letterIndex <= 9) return 3;
   return 4;
 }
@@ -41,9 +42,15 @@ export function lookalikesOf(rules: DistractorRules | undefined): LookalikeRule[
   return Array.isArray(rules?.lookalikes) ? rules!.lookalikes! : [];
 }
 
+function pairHit(target: string, candidate: string, rule: LookalikeRule): boolean {
+  const pair = rule.pair;
+  if (!pair || pair.length < 2) return false;
+  return (pair[0] === target && pair[1] === candidate) || (pair[1] === target && pair[0] === candidate);
+}
+
 /**
- * While the newer letter of a pair has not passed its mini-test,
- * the two letters never appear together as target and wrong choice.
+ * Practice blocks a lookalike pair until the newer letter's mini-test is passed.
+ * That letter's own mini-test is the exception: the caller allows the pair there.
  */
 export function lookalikeBlocked(
   target: string,
@@ -53,11 +60,23 @@ export function lookalikeBlocked(
 ): boolean {
   if (target === candidate) return false;
   for (const rule of rules) {
-    const pair = rule.pair;
-    if (!pair || pair.length < 2) continue;
-    const inPair = (pair[0] === target && pair[1] === candidate) || (pair[1] === target && pair[0] === candidate);
-    if (!inPair) continue;
+    if (!pairHit(target, candidate, rule)) continue;
     if (!miniPassed[rule.newer]) return true;
+  }
+  return false;
+}
+
+/** After the newer letter's mini-test, its partner is the distractor to draw first. */
+export function lookalikePreferred(
+  target: string,
+  candidate: string,
+  rules: LookalikeRule[],
+  miniPassed: Record<string, boolean>,
+): boolean {
+  if (target === candidate) return false;
+  for (const rule of rules) {
+    if (!pairHit(target, candidate, rule)) continue;
+    if (miniPassed[rule.newer]) return true;
   }
   return false;
 }
