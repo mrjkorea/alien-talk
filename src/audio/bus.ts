@@ -1,20 +1,40 @@
 import type { AssetBook } from "../assets/book";
 
 /**
- * Plays a real file when one is present. Otherwise a stand-in tone.
- * Spoken lines may use speechSynthesis (dev fallback). Phonics stay tones,
- * so a missing clip never speaks a letter name.
+ * Plays a real file when one is present. Phonics fall back to the
+ * pre-rendered stand-in in public/audio/standin/, then a tone.
+ * Spoken lines may use speechSynthesis. Phonics never speak a letter name.
  */
+export interface AudioTrace {
+  id: string;
+  via: "file" | "standin" | "speech" | "tone";
+  state: string;
+}
+
+/** Stand-in clip for a phonics id. Real at_sound_ / at_syl_ files are tried first. */
+export function standinUrl(base: string, id: string): string | null {
+  if (!id.startsWith("at_sound_") && !id.startsWith("at_syl_")) return null;
+  const root = base.endsWith("/") ? base : `${base}/`;
+  return `${root}audio/standin/${id}.wav`;
+}
+
 export class AudioBus {
   private ctx: AudioContext | null = null;
   private token = 0;
   private tts = true;
   private noise: AudioBuffer | null = null;
   private live: AudioScheduledSourceNode[] = [];
+  private trace: AudioTrace[] = [];
 
   constructor(private book: AssetBook) {
-    const params = new URLSearchParams(window.location.search);
+    const search = typeof window === "undefined" ? "" : window.location.search;
+    const params = new URLSearchParams(search);
     if (params.get("tts") === "0") this.tts = false;
+  }
+
+  /** Context state plus the latest play events. Used by the audio smoke test. */
+  report(): { state: string; trace: AudioTrace[] } {
+    return { state: this.ctx?.state ?? "none", trace: this.trace.slice(-24) };
   }
 
   unlock(): void {
@@ -41,19 +61,34 @@ export class AudioBus {
 
   async play(id: string): Promise<void> {
     const my = ++this.token;
-    this.unlock();
+    await this.resume();
     const url = this.book.note(id);
     if (url && /\.(wav|m4a|mp3|webm|ogg)$/i.test(url)) {
-      const played = await this.playUrl(url, my);
-      if (played) return;
+      if (await this.playUrl(url, my, id, "file")) return;
+    }
+    const stand = standinUrl(import.meta.env.BASE_URL || "/", id);
+    if (stand) {
+      if (await this.playUrl(stand, my, id, "standin")) return;
     }
     const entry = this.book.entry(id);
     const script = entry && typeof entry.script === "string" ? entry.script : "";
     if (this.tts && script && spoken(entry?.type, id) && speakable(script)) {
+      this.mark(id, "speech");
       await this.speak(script, my);
       return;
     }
+    this.mark(id, "tone");
     await this.pattern(id, my);
+  }
+
+  private mark(id: string, via: AudioTrace["via"]): void {
+    this.trace.push({ id, via, state: this.ctx?.state ?? "none" });
+    if (this.trace.length > 40) this.trace.shift();
+  }
+
+  private async resume(): Promise<void> {
+    const ctx = this.ensure();
+    if (ctx.state !== "running") await ctx.resume();
   }
 
   private ensure(): AudioContext {
@@ -64,7 +99,7 @@ export class AudioBus {
     return this.ctx;
   }
 
-  private async playUrl(url: string, my: number): Promise<boolean> {
+  private async playUrl(url: string, my: number, id: string, via: AudioTrace["via"]): Promise<boolean> {
     try {
       const res = await fetch(url);
       if (!res.ok) return false;
@@ -74,10 +109,14 @@ export class AudioBus {
       const audio = await ctx.decodeAudioData(buf.slice(0));
       if (my !== this.token) return true;
       const src = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      gain.gain.value = 0.95;
       src.buffer = audio;
-      src.connect(ctx.destination);
+      src.connect(gain);
+      gain.connect(ctx.destination);
       this.live.push(src);
       src.start();
+      this.mark(id, via);
       await wait(audio.duration * 1000 + 30, my, this);
       return true;
     } catch {

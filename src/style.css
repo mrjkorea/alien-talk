@@ -46,6 +46,26 @@ body {
   gap: 8px;
 }
 
+.replay[hidden] { display: none; }
+.replay {
+  position: fixed;
+  left: 24px;
+  bottom: 22px;
+  z-index: 6;
+  min-width: 220px;
+  min-height: 76px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 5px solid #16303a;
+  background: #ffd166;
+  color: #16303a;
+  font: inherit;
+  font-size: 28px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 0 #16303a;
+}
+
 .pads button {
   width: 64px;
   height: 64px;
