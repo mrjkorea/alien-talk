@@ -2,7 +2,7 @@ import * as THREE from "three";
 
 const cache = new Map<string, THREE.CanvasTexture>();
 
-function tex(key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D) => void): THREE.CanvasTexture {
+export function tex(key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D) => void): THREE.CanvasTexture {
   const hit = cache.get(key);
   if (hit) return hit;
   const canvas = document.createElement("canvas");
@@ -17,11 +17,11 @@ function tex(key: string, w: number, h: number, draw: (g: CanvasRenderingContext
   return texture;
 }
 
-function lit(color: number, extra: Partial<THREE.MeshStandardMaterialParameters> = {}): THREE.MeshStandardMaterial {
+export function lit(color: number, extra: Partial<THREE.MeshStandardMaterialParameters> = {}): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({ color, roughness: 0.78, metalness: 0.04, ...extra });
 }
 
-function box(w: number, h: number, d: number, color: number): THREE.Mesh {
+export function box(w: number, h: number, d: number, color: number): THREE.Mesh {
   return new THREE.Mesh(new THREE.BoxGeometry(w, h, d), lit(color));
 }
 
