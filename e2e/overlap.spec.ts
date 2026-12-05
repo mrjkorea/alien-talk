@@ -17,12 +17,20 @@ interface Actor {
   x: number;
   z: number;
   r: number;
+  anim?: string;
+  speed?: number;
+  footY?: number;
+  jumping?: boolean;
+  hiding?: boolean;
+  occluded?: boolean;
+  step?: number;
 }
 
 interface Sample {
   solids: Solid[];
   actors: Actor[];
   camera: { x: number; y: number; z: number };
+  faults?: string[];
 }
 
 const GAMES = [
@@ -84,6 +92,32 @@ test.describe("scripted runs stay out of geometry", () => {
                   `${game.step} camera sits inside a prop by ${deep.toFixed(2)} at ${frame.camera.x.toFixed(2)},${frame.camera.z.toFixed(2)}`,
                 );
               }
+            }
+            frame.actors.forEach((actor, index) => {
+              if (!actor.anim) hits.push(`${game.step} actor ${index} published no pose`);
+              if ((actor.step || 0) > 1.35) {
+                hits.push(`${game.step} actor ${index} teleported ${actor.step?.toFixed(2)}`);
+              }
+              const cycling = actor.anim === "walk" || actor.anim === "run" || actor.jumping;
+              if ((actor.speed || 0) > 1.15 && !cycling) {
+                hits.push(`${game.step} actor ${index} slides at ${actor.speed?.toFixed(1)} while ${actor.anim}`);
+              }
+              if ((actor.footY || 0) > 0.08 && !actor.jumping) {
+                hits.push(`${game.step} actor ${index} feet at ${actor.footY?.toFixed(2)} while ${actor.anim}`);
+              }
+              if (actor.hiding && !actor.occluded) {
+                hits.push(`${game.step} hider ${index} is not behind cover at ${actor.x.toFixed(2)},${actor.z.toFixed(2)}`);
+              }
+              for (let other = index + 1; other < frame.actors.length; other++) {
+                const mate = frame.actors[other];
+                const gap = Math.hypot(actor.x - mate.x, actor.z - mate.z);
+                if (gap < actor.r + mate.r - 0.04) {
+                  hits.push(`${game.step} actors ${index} and ${other} overlap`);
+                }
+              }
+            });
+            for (const fault of frame.faults || []) {
+              if (!hits.some((hit) => hit.includes(fault))) hits.push(`${game.step} ${fault}`);
             }
           }
           await page.waitForTimeout(90);

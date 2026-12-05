@@ -115,11 +115,14 @@ function dodgeball(host: RoundHost): Round {
     y: number;
     z: number;
     x0: number;
+    y0: number;
     z0: number;
     x1: number;
     z1: number;
     t: number;
     dur: number;
+    held: boolean;
+    kid: (typeof throwers)[number] | null;
   }[] = [];
   let gap = 1.3;
   let cursor = 0;
@@ -131,7 +134,8 @@ function dodgeball(host: RoundHost): Round {
     const n = q.choices.length;
     q.choices.forEach((choice, i) => {
       const who = createActor(KIDS[i % KIDS.length]);
-      const kx = n <= 1 ? 0 : -2.35 + (i * 4.7) / (n - 1);
+      // Keep a gap at x=0 so the chase camera does not stack the middle thrower on the alien.
+      const kx = n <= 1 ? 1.35 : -3.3 + (i * 4.7) / (n - 1);
       const kz = -2.7;
       who.setBadge(choice.label);
       who.root.position.set(kx, 0, kz);
@@ -141,44 +145,58 @@ function dodgeball(host: RoundHost): Round {
     });
   }
 
-  function toss(kid: (typeof throwers)[number]): void {
+  const hand = new THREE.Vector3();
+
+  function holdBall(kid: (typeof throwers)[number]): void {
+    if (balls.some((ball) => ball.kid === kid)) return;
     const group = new THREE.Group();
     const sphere = new THREE.Mesh(
-      new THREE.SphereGeometry(0.13, 20, 16),
+      new THREE.SphereGeometry(0.11, 20, 16),
       new THREE.MeshStandardMaterial({ color: 0xd32626, roughness: 0.48 }),
     );
     const band = new THREE.Mesh(
-      new THREE.TorusGeometry(0.132, 0.02, 8, 20),
+      new THREE.TorusGeometry(0.112, 0.018, 8, 20),
       new THREE.MeshStandardMaterial({ color: 0xfff6ee, roughness: 0.4 }),
     );
     band.rotation.y = Math.PI / 2;
     group.add(sphere, band);
     group.userData.pick = kid.id;
     const shadow = new THREE.Mesh(
-      new THREE.CircleGeometry(0.18, 16),
+      new THREE.CircleGeometry(0.16, 16),
       new THREE.MeshBasicMaterial({ color: 0x1b2830, transparent: true, opacity: 0.28 }),
     );
     shadow.rotation.x = -Math.PI / 2;
     stage.world.add(group, shadow);
-    const side = kid.x >= 0 ? 1 : -1;
-    const x0 = kid.x + side * 0.42;
-    const z0 = kid.z + 0.62;
-    const x1 = THREE.MathUtils.clamp(x + side * 0.75, half.minX + 0.6, half.maxX - 0.6);
-    const z1 = THREE.MathUtils.clamp(z + 0.35, half.minZ + 0.45, half.maxZ - 0.35);
+    kid.who.hand(hand);
     balls.push({
       id: kid.id,
       mesh: group,
       shadow,
-      x: x0,
-      y: 1.2,
-      z: z0,
-      x0,
-      z0,
-      x1,
-      z1,
+      x: hand.x,
+      y: hand.y,
+      z: hand.z,
+      x0: hand.x,
+      y0: hand.y,
+      z0: hand.z,
+      x1: hand.x,
+      z1: hand.z,
       t: 0,
       dur: 1.12,
+      held: true,
+      kid,
     });
+  }
+
+  function releaseBall(ball: (typeof balls)[number]): void {
+    const kid = ball.kid;
+    const side = kid && kid.x >= 0 ? 1 : -1;
+    ball.held = false;
+    ball.t = 0;
+    ball.x0 = ball.x;
+    ball.y0 = ball.y;
+    ball.z0 = ball.z;
+    ball.x1 = THREE.MathUtils.clamp(x + side * 0.75, half.minX + 0.6, half.maxX - 0.6);
+    ball.z1 = THREE.MathUtils.clamp(z + 0.35, half.minZ + 0.45, half.maxZ - 0.35);
     host.effect("throw");
     host.effect("swoosh");
   }
@@ -224,7 +242,8 @@ function dodgeball(host: RoundHost): Round {
         const ball = balls.find((item) => item.id === input.pickId);
         if (ball) goal = { x: ball.x, z: Math.max(half.minZ + 0.15, Math.min(half.maxZ - 0.2, z)) };
       }
-      const stepped = steer(body, dt, input, goal, chase.yaw, 6.6, 0.42, solids, half);
+      const crowd = throwers.map((kid) => ({ x: kid.x, z: kid.z, hx: 0.42, hz: 0.36 }));
+      const stepped = steer(body, dt, input, goal, chase.yaw, 6.6, 0.46, [...solids, ...crowd], half);
       goal = stepped.goal;
       x = body.x;
       z = body.z;
@@ -246,25 +265,33 @@ function dodgeball(host: RoundHost): Round {
         y = 0;
         vy = 0;
       }
-      if (y > 0.15) alien.setPose("jump");
+      if (y > 0.04) alien.setPose("jump");
       else if (!host.busy()) alien.setPose(stepped.moving ? "run" : "idle");
       alien.root.position.set(x, y, z);
       alien.update(dt, stage.camera);
-      trotZoey(zoey, x, z, dt, performance.now() / 1000);
-      settle(zoey.root, 0.34, solids, { minX: -5.9, maxX: 5.9, minZ: -0.7, maxZ: 3.6 });
+      trotZoey(zoey, x, z, dt, performance.now() / 1000, -1, -0.15);
+      const dog = separate(zoey.root.position.x, zoey.root.position.z, 0.4, [
+        { x, z, r: 0.55 },
+        ...throwers.map((kid) => ({ x: kid.x, z: kid.z, r: 0.46 })),
+      ]);
+      zoey.root.position.x = dog.x;
+      zoey.root.position.z = dog.z;
+      settle(zoey.root, 0.4, solids, { minX: -5.9, maxX: 5.9, minZ: -0.7, maxZ: 3.6 });
+      zoey.root.position.y = 0;
       zoey.update(dt, stage.camera);
 
       for (const kid of throwers) {
+        kid.who.face(x, z);
         if (kid.wind > 0) {
           kid.wind -= dt;
-          kid.who.setThrow((1 - kid.wind / 0.72) * 0.45);
-          if (kid.wind <= 0) {
-            toss(kid);
-            kid.pose = 0.5;
-          }
+          holdBall(kid);
+          kid.who.setThrow((1 - Math.max(0, kid.wind) / 0.72) * 0.44);
+          if (kid.wind <= 0) kid.pose = 0.62;
         } else if (kid.pose > 0) {
           kid.pose -= dt;
-          kid.who.setThrow(0.45 + (1 - kid.pose / 0.5) * 0.55);
+          kid.who.setThrow(0.45 + (1 - kid.pose / 0.62) * 0.55);
+          const ball = balls.find((item) => item.kid === kid && item.held);
+          if (ball && kid.pose < 0.44) releaseBall(ball);
         } else kid.who.setPose("idle");
       }
       gap -= dt;
@@ -278,6 +305,16 @@ function dodgeball(host: RoundHost): Round {
 
       for (let i = balls.length - 1; i >= 0; i--) {
         const ball = balls[i];
+        if (ball.held && ball.kid) {
+          ball.kid.who.hand(hand);
+          ball.x = hand.x;
+          ball.y = hand.y;
+          ball.z = hand.z;
+          ball.mesh.position.set(ball.x, ball.y, ball.z);
+          ball.shadow.position.set(ball.x, 0.03, ball.z);
+          ball.shadow.scale.setScalar(0.7);
+          continue;
+        }
         ball.t += dt / ball.dur;
         if (ball.t >= 1) {
           ball.mesh.removeFromParent();
@@ -288,7 +325,8 @@ function dodgeball(host: RoundHost): Round {
         const u = ball.t;
         ball.x = ball.x0 + (ball.x1 - ball.x0) * u;
         ball.z = ball.z0 + (ball.z1 - ball.z0) * u;
-        ball.y = 1.2 + Math.sin(u * Math.PI) * 1.35;
+        const peak = Math.max(ball.y0 + 0.35, 1.55);
+        ball.y = ball.y0 + Math.sin(u * Math.PI) * (peak - ball.y0);
         ball.mesh.position.set(ball.x, ball.y, ball.z);
         ball.mesh.rotation.x += dt * 4;
         ball.shadow.position.set(ball.x, 0.03, ball.z);
@@ -342,12 +380,13 @@ function tag(host: RoundHost): Round {
   const solids = collectBlocks(place);
   const body = createMover(0, 2.2);
   const chase = createChase(0, 2.2, 8.2, 3.85);
-  const yard: Bounds = { minX: -5.6, maxX: 5.6, minZ: -7.4, maxZ: 1.8 };
+  const yard: Bounds = { minX: -6.2, maxX: 6.9, minZ: -8.0, maxZ: 1.8 };
+  // Pocket is on the camera ray through the bush, just past the leaves. flank is the way around.
   const covers = [
-    { x: -3.85, z: -4.2 },
-    { x: 2.6, z: -6.25 },
-    { x: 5.45, z: -5.15 },
-    { x: -2.75, z: -6.15 },
+    { x: -4.9, z: -3.7, bushX: -4.5, bushZ: -1.7 },
+    { x: 3.7, z: -6.6, bushX: 3.3, bushZ: -4.6 },
+    { x: -5.5, z: -7.4, bushX: -5.1, bushZ: -5.5 },
+    { x: 5.6, z: -2.5, bushX: 5.2, bushZ: -0.4 },
   ];
   stage.world.add(alien.root);
   const zoey = createActor("zoey");
@@ -368,6 +407,7 @@ function tag(host: RoundHost): Round {
     vx: number;
     vz: number;
     hop: number;
+    around: boolean;
   }[] = [];
 
   function layout(): void {
@@ -405,6 +445,7 @@ function tag(host: RoundHost): Round {
         vx: 0,
         vz: 0,
         hop: 0,
+        around: false,
       });
     });
     KIDS.slice(choices.length).forEach((name, i) => {
@@ -415,7 +456,7 @@ function tag(host: RoundHost): Round {
       who.setPose("idle");
       who.root.position.set(kx, 0, kz);
       stage.world.add(who.root);
-      kids.push({ id: "", who, x: kx, z: kz, phase: 0, dodge: 0, bench: true, mode: "roam", tx: kx, tz: kz, wait: 0, vx: 0, vz: 0, hop: 0 });
+      kids.push({ id: "", who, x: kx, z: kz, phase: 0, dodge: 0, bench: true, mode: "roam", tx: kx, tz: kz, wait: 0, vx: 0, vz: 0, hop: 0, around: false });
     });
   }
 
@@ -435,6 +476,7 @@ function tag(host: RoundHost): Round {
 
   function pickRoam(kid: (typeof kids)[number]): void {
     kid.mode = "roam";
+    kid.around = false;
     kid.tx = (Math.random() * 2 - 1) * 4.4;
     kid.tz = -0.6 - Math.random() * 6.4;
     kid.wait = 0.5 + Math.random() * 1.2;
@@ -490,16 +532,26 @@ function tag(host: RoundHost): Round {
         }
         let wx = 0;
         let wz = 0;
-        const pace = dist < 1.6 ? 7.4 : kid.mode === "flee" || kid.mode === "hide" ? 7.1 : 3.2;
-        if (kid.mode === "flee") {
-          const tx = kid.tx - kid.x;
-          const tz = kid.tz - kid.z;
+        const pace = dist < 1.6 ? 4.6 : kid.mode === "flee" || kid.mode === "hide" ? 4.4 : 3.2;
+        if (kid.mode === "flee" || kid.mode === "hide") {
+          const lane = ((kids.indexOf(kid) % 3) - 1) * 0.65;
+          const side = Math.sign(kid.x - home.bushX) || (home.bushX < 0 ? -1 : 1);
+          const flankX = home.bushX + side * 2.55 + lane * 0.35;
+          const beside = Math.hypot(kid.x - flankX, kid.z - home.bushZ) < 0.9;
+          if (beside || kid.z < home.bushZ - 1.5) kid.around = true;
+          const goalX = kid.around ? home.x + lane : flankX;
+          const goalZ = kid.around ? home.z : home.bushZ;
+          const tx = goalX - kid.x;
+          const tz = goalZ - kid.z;
           const td = Math.hypot(tx, tz) || 1;
-          wx = tx / td + (dx / dist) * 0.35;
-          wz = tz / td + (dz / dist) * 0.35;
-        } else if (kid.mode === "hide") {
-          wx = 0;
-          wz = 0;
+          const homeD = Math.hypot(kid.x - home.x, kid.z - home.z);
+          if (kid.mode === "hide" && homeD < 0.42) {
+            wx = 0;
+            wz = 0;
+          } else {
+            wx = tx / td + (dx / dist) * 0.25;
+            wz = tz / td + (dz / dist) * 0.25;
+          }
         } else {
           const tx = kid.tx - kid.x;
           const tz = kid.tz - kid.z;
@@ -510,7 +562,7 @@ function tag(host: RoundHost): Round {
           }
         }
         for (const other of kids) {
-          if (other === kid || other.bench) continue;
+          if (other === kid) continue;
           const ox = kid.x - other.x;
           const oz = kid.z - other.z;
           const od = Math.hypot(ox, oz) || 0.001;
@@ -523,29 +575,31 @@ function tag(host: RoundHost): Round {
         const rate = 1 - Math.exp(-dt * 6);
         kid.vx += ((wish > 0.05 ? (wx / wish) * pace : 0) - kid.vx) * rate;
         kid.vz += ((wish > 0.05 ? (wz / wish) * pace : 0) - kid.vz) * rate;
-        const pushed = separate(kid.x + kid.vx * dt, kid.z + kid.vz * dt, 0.42, [
-          { x, z, r: 0.55 },
-          { x: zoey.root.position.x, z: zoey.root.position.z, r: 0.42 },
-          ...kids.filter((other) => other !== kid && !other.bench).map((other) => ({ x: other.x, z: other.z, r: 0.42 })),
+        const pushed = separate(kid.x + kid.vx * dt, kid.z + kid.vz * dt, 0.46, [
+          { x, z, r: 0.62 },
+          { x: zoey.root.position.x, z: zoey.root.position.z, r: 0.5 },
+          ...kids.filter((other) => other !== kid).map((other) => ({ x: other.x, z: other.z, r: 0.52 })),
         ]);
         const slid = slide(pushed.x, pushed.z, 0.38, solids, yard);
         kid.x = slid.x;
         kid.z = slid.z;
         kid.dodge = Math.max(0, kid.dodge - dt);
         kid.hop = Math.max(0, kid.hop - dt);
-        const hopY = kid.hop > 0 ? Math.sin(((0.38 - kid.hop) / 0.38) * Math.PI) * 0.42 : 0;
-        kid.who.root.position.set(kid.x, hopY, kid.z);
-        kid.who.setPose(kid.hop > 0.05 ? "cheer" : kid.mode === "hide" ? "hide" : wish > 0.15 ? "run" : "idle");
+        kid.who.root.position.set(kid.x, 0, kid.z);
+        const tucked = kid.mode === "hide" && Math.hypot(kid.x - home.x, kid.z - home.z) < 0.55 && kid.z < home.bushZ - 0.9;
+        kid.who.hiding = tucked;
+        kid.who.root.userData.cover = { x: home.bushX, z: home.bushZ };
+        kid.who.setPose(kid.hop > 0.05 ? "cheer" : tucked ? "hide" : wish > 0.15 ? "run" : "idle");
         kid.who.update(dt, stage.camera);
       }
       if (input.pickId) {
         const kid = kids.find((item) => item.id === input.pickId);
         if (kid) goal = { x: kid.x, z: kid.z };
       }
-      const crowd = kids.map((kid) => ({ x: kid.x, z: kid.z, hx: 0.36, hz: 0.36 }));
-      const stepped = steer(body, dt, input, goal, chase.yaw, 6.6, 0.42, [...solids, ...crowd], yard);
+      const crowd = kids.map((kid) => ({ x: kid.x, z: kid.z, hx: 0.48, hz: 0.48 }));
+      const stepped = steer(body, dt, input, goal, chase.yaw, 6.6, 0.48, [...solids, ...crowd], yard);
       goal = stepped.goal;
-      const apart = separate(body.x, body.z, 0.42, kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.4 })));
+      const apart = separate(body.x, body.z, 0.5, kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.55 })));
       const held = slide(apart.x, apart.z, 0.42, [...solids, ...crowd], yard);
       body.x = held.x;
       body.z = held.z;
@@ -554,8 +608,19 @@ function tag(host: RoundHost): Round {
       alien.root.position.set(x, 0, z);
       alien.setPose(stepped.moving ? "run" : "idle");
       alien.update(dt, stage.camera);
-      trotZoey(zoey, x, z, dt, t);
-      settle(zoey.root, 0.36, solids, yard);
+      trotZoey(zoey, x, z, dt, t, x < -2.2 ? 1 : -1);
+      const dog = separate(zoey.root.position.x, zoey.root.position.z, 0.42, [
+        { x, z, r: 0.72 },
+        ...kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.5 })),
+      ]);
+      zoey.root.position.x = dog.x;
+      zoey.root.position.z = dog.z;
+      settle(zoey.root, 0.4, solids, yard);
+      const room = separate(zoey.root.position.x, zoey.root.position.z, 0.42, [{ x, z, r: 0.72 }]);
+      const parked = slide(room.x, room.z, 0.4, solids, yard);
+      zoey.root.position.x = parked.x;
+      zoey.root.position.z = parked.z;
+      zoey.root.position.y = 0;
       zoey.update(dt, stage.camera);
       if (!host.busy()) {
         for (const kid of kids) {
@@ -657,11 +722,11 @@ function simon(host: RoundHost): Round {
     update(dt, input) {
       const beforeX = x;
       const beforeZ = z;
-      const people = [caller, ...crowd].map((kid) => ({ x: kid.root.position.x, z: kid.root.position.z, hx: 0.55, hz: 0.48 }));
-      const stepped = steer(body, dt, input, goal, chase.yaw, 5.6, 0.42, [...solids, ...people], street);
+      const people = [caller, ...crowd].map((kid) => ({ x: kid.root.position.x, z: kid.root.position.z, hx: 0.62, hz: 0.52 }));
+      const stepped = steer(body, dt, input, goal, chase.yaw, 5.6, 0.5, [...solids, ...people], street);
       goal = stepped.goal;
-      const apart = separate(body.x, body.z, 0.5, [caller, ...crowd].map((kid) => ({ x: kid.root.position.x, z: kid.root.position.z, r: 0.58 })));
-      const held = slide(apart.x, apart.z, 0.42, [...solids, ...people], street);
+      const apart = separate(body.x, body.z, 0.55, [caller, ...crowd].map((kid) => ({ x: kid.root.position.x, z: kid.root.position.z, r: 0.62 })));
+      const held = slide(apart.x, apart.z, 0.5, [...solids, ...people], street);
       body.x = held.x;
       body.z = held.z;
       x = body.x;
@@ -670,8 +735,18 @@ function simon(host: RoundHost): Round {
       alien.root.position.set(x, 0, z);
       alien.setPose(stepping ? "run" : called ? "talk" : "idle");
       alien.update(dt, stage.camera);
-      trotZoey(zoey, x, z, dt, performance.now() / 1000);
-      settle(zoey.root, 0.34, solids, street);
+      trotZoey(zoey, x, z, dt, performance.now() / 1000, x < -1.4 ? 1 : -1);
+      const dog = separate(zoey.root.position.x, zoey.root.position.z, 0.42, [
+        { x, z, r: 0.62 },
+        ...[caller, ...crowd].map((kid) => ({ x: kid.root.position.x, z: kid.root.position.z, r: 0.58 })),
+      ]);
+      zoey.root.position.x = dog.x;
+      zoey.root.position.z = dog.z;
+      settle(zoey.root, 0.42, [...solids, ...people], street);
+      const clear = separate(zoey.root.position.x, zoey.root.position.z, 0.42, [{ x, z, r: 0.62 }]);
+      zoey.root.position.x = clear.x;
+      zoey.root.position.z = clear.z;
+      zoey.root.position.y = 0;
       zoey.update(dt, stage.camera);
       caller.setPose(called ? "talk" : "idle");
       caller.update(dt, stage.camera);

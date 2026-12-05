@@ -32,6 +32,9 @@ export function createMover(x: number, z: number): Mover {
 }
 
 const blockPos = new THREE.Vector3();
+const blockQuat = new THREE.Quaternion();
+const blockEuler = new THREE.Euler();
+const blockScale = new THREE.Vector3();
 
 /** Read `userData.block = { hx, hz }` from a place and turn it into world-space boxes. */
 export function collectBlocks(root: THREE.Object3D): Solid[] {
@@ -41,7 +44,20 @@ export function collectBlocks(root: THREE.Object3D): Solid[] {
     const block = obj.userData.block as { hx?: number; hz?: number } | undefined;
     if (!block || !block.hx || !block.hz) return;
     obj.getWorldPosition(blockPos);
-    solids.push({ x: blockPos.x, z: blockPos.z, hx: block.hx, hz: block.hz });
+    obj.getWorldQuaternion(blockQuat);
+    obj.getWorldScale(blockScale);
+    blockEuler.setFromQuaternion(blockQuat, "YXZ");
+    const yaw = blockEuler.y;
+    const cos = Math.abs(Math.cos(yaw));
+    const sin = Math.abs(Math.sin(yaw));
+    const hx0 = block.hx * Math.abs(blockScale.x);
+    const hz0 = block.hz * Math.abs(blockScale.z);
+    solids.push({
+      x: blockPos.x,
+      z: blockPos.z,
+      hx: hx0 * cos + hz0 * sin,
+      hz: hx0 * sin + hz0 * cos,
+    });
   });
   return solids;
 }
@@ -101,19 +117,102 @@ export interface BodyMark {
   x: number;
   z: number;
   r: number;
+  anim?: string;
+  speed?: number;
+  footY?: number;
+  jumping?: boolean;
+  hiding?: boolean;
+  occluded?: boolean;
+  /** Largest step this actor has taken, in world units. */
+  step?: number;
 }
 
 export interface MotionSample {
   solids: Solid[];
   actors: BodyMark[];
+  /** Latched failures: teleport, slide, overlap, exposed hider, feet off the ground. */
+  faults?: string[];
 }
 
 let sample: MotionSample = { solids: [], actors: [] };
+const reports: BodyMark[] = [];
+const faultSeen = new Set<string>();
+const faults: string[] = [];
+const streak = new Map<string, number>();
+
+/** A sprite reports itself every frame. publishMotion copies the fields onto the game's actors. */
+export function reportBody(mark: BodyMark): void {
+  reports.push(mark);
+}
+
+function latch(kind: string, index: number, hold = 1): void {
+  const key = `${kind}#${index}`;
+  if (faultSeen.has(key)) return;
+  const seen = (streak.get(key) || 0) + 1;
+  streak.set(key, seen);
+  if (seen < hold) return;
+  faultSeen.add(key);
+  faults.push(key);
+}
+
+function clearStreak(kind: string, index: number): void {
+  streak.delete(`${kind}#${index}`);
+}
+
+function noteFaults(actors: BodyMark[], solids: Solid[]): void {
+  for (let i = 0; i < actors.length; i++) {
+    const actor = actors[i];
+    if ((actor.step || 0) > 1.35) latch("teleport", i);
+    else clearStreak("teleport", i);
+    const movingPose = actor.anim === "walk" || actor.anim === "run" || actor.jumping;
+    if ((actor.speed || 0) > 1.15 && !movingPose) latch("slide", i);
+    else clearStreak("slide", i);
+    if ((actor.footY || 0) > 0.08 && !actor.jumping) latch("air", i);
+    else clearStreak("air", i);
+    if (actor.hiding && !actor.occluded) latch("exposed", i);
+    else clearStreak("exposed", i);
+    const inProp = solids.some((solid) => overlap(actor.x, actor.z, actor.r, solid) > 0.04);
+    if (inProp) latch("prop", i, 4);
+    else clearStreak("prop", i);
+    for (let j = i + 1; j < actors.length; j++) {
+      const other = actors[j];
+      const need = actor.r + other.r;
+      const id = i * 20 + j;
+      if (Math.hypot(actor.x - other.x, actor.z - other.z) < need - 0.04) latch("actor", id, 4);
+      else clearStreak("actor", id);
+    }
+  }
+}
 
 export function publishMotion(next: MotionSample): void {
+  const extras = reports.splice(0, reports.length);
+  const actors = next.actors.map((actor) => {
+    let best: BodyMark | null = null;
+    let bestD = 0.45;
+    for (const extra of extras) {
+      const dist = Math.hypot(extra.x - actor.x, extra.z - actor.z);
+      if (dist < bestD) {
+        best = extra;
+        bestD = dist;
+      }
+    }
+    if (!best) return { ...actor };
+    return {
+      ...actor,
+      anim: best.anim,
+      speed: best.speed,
+      footY: best.footY,
+      jumping: best.jumping,
+      hiding: best.hiding,
+      occluded: best.occluded,
+      step: best.step,
+    };
+  });
+  noteFaults(actors, next.solids);
   sample = {
     solids: next.solids.map((item) => ({ ...item })),
-    actors: next.actors.map((item) => ({ ...item })),
+    actors,
+    faults: faults.slice(),
   };
 }
 

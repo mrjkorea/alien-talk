@@ -2,9 +2,8 @@ import * as THREE from "three";
 import { isCorrectChoice } from "../curriculum/questions";
 import { createActor, KIDS, type Actor, type Who } from "../render/cast";
 import { trotZoey } from "../render/companion";
-import { confetti } from "../render/fx";
 import { buildCourtSide, CHALK, chalkSquareTex, decal, homeTex, ringTex } from "../render/scenery";
-import { collectBlocks, publishMotion } from "./feel";
+import { collectBlocks, publishMotion, separate, slide } from "./feel";
 import type { Probe, Round, RoundHost } from "./rounds";
 
 type SqState = "fresh" | "tried" | "done" | "faded";
@@ -51,10 +50,6 @@ function rowZ(index: number): number {
   return START_Z - (index + 1) * GAP;
 }
 
-function hex(color: string): number {
-  return new THREE.Color(color).getHex();
-}
-
 export function hopRound(host: RoundHost): Round {
   const { stage, juice } = host;
   const court = buildCourtSide();
@@ -98,6 +93,7 @@ export function hopRound(host: RoundHost): Round {
   let celebrateT = 0;
   let finale = false;
   let finaleT = -1;
+  let landT = 0;
   let clock = 0;
   let upPrev = false;
   zoey.root.position.set(-1.3, 0, START_Z + 0.4);
@@ -168,12 +164,12 @@ export function hopRound(host: RoundHost): Round {
     alien.kick(-0.28);
   }
 
-  function chalkBurst(px: number, pz: number, color: string, n: number): void {
-    stage.fx.burst(px, 0.15, pz, Math.min(n, 6), { colors: [hex(color), 0xffffff, hex(color)], speed: 1.4, up: 1.2, life: 0.45, size: 0.08, g: 5, spread: 0.4 });
+  function chalkBurst(_px: number, _pz: number, _color: string, _n: number): void {
+    /* Hopscotch stays free of the white and yellow bursts. */
   }
 
-  function puff(px: number, pz: number, n = 12): void {
-    stage.fx.burst(px, 0.08, pz, Math.min(n, 4), { color: 0xf3f4f6, speed: 1.1, up: 0.4, life: 0.3, size: 0.08, g: 2, spread: 0.25 });
+  function puff(_px: number, _pz: number, _n = 12): void {
+    /* No dust orbs under the feet. The hop is the jump frame. */
   }
 
   function tryHop(index: number): void {
@@ -184,11 +180,12 @@ export function hopRound(host: RoundHost): Round {
     lane = index;
     host.effect("hop");
     host.effect("swoosh");
-    startHop(sq.x, sq.z, 1.55, 0.78, () => land(sq));
+    startHop(sq.x, sq.z, 0.92, 0.72, () => land(sq));
   }
 
   function land(sq: Sq): void {
     alien.kick(-0.75);
+    landT = 0.22;
     puff(sq.x, sq.z, 14);
     juice.land();
     stage.kick(0.18);
@@ -245,7 +242,6 @@ export function hopRound(host: RoundHost): Round {
         finale = true;
         finaleT = 0.05;
         juice.cheer();
-        confetti(stage.fx, ax, 2.2, az - 0.6, 40);
         for (const kid of kids) kid.cheer = 3;
       }
     },
@@ -321,12 +317,12 @@ export function hopRound(host: RoundHost): Round {
         if (finaleT < 0) {
           host.effect("hop");
           host.effect("swoosh");
-          startHop(0, homeZ - 1.1, 1.25, 0.48, () => {
+          startHop(0, homeZ - 1.1, 0.7, 0.48, () => {
             alien.kick(-0.5);
+            landT = 0.2;
             juice.cheer();
             stage.kick(0.6);
             stage.punch();
-            confetti(stage.fx, 0, 1.5, homeZ - 1.1, 10);
             celebrateT = 2.4;
             for (const kid of kids) kid.cheer = 2.4;
             base = { x: 0, z: homeZ - 1.1 };
@@ -334,11 +330,15 @@ export function hopRound(host: RoundHost): Round {
         }
       }
 
+      if (landT > 0) landT -= dt;
       if (!hop && wobble <= 0) {
         if (celebrateT > 0) {
           celebrateT -= dt;
           alien.setPose("cheer");
           ay = 0;
+        } else if (landT > 0) {
+          ay = 0;
+          alien.setPose("jump");
         } else {
           ay = 0;
           alien.setPose(busy ? "talk" : "idle");
@@ -353,6 +353,17 @@ export function hopRound(host: RoundHost): Round {
       alien.update(dt, stage.camera);
 
       trotZoey(zoey, ax, az, dt, clock);
+      const dog = separate(zoey.root.position.x, zoey.root.position.z, 0.42, [
+        { x: ax, z: az, r: 0.55 },
+        ...kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.48 })),
+      ]);
+      const parked = slide(dog.x, dog.z, 0.42, solids, {
+        minX: -8,
+        maxX: 8,
+        minZ: -16,
+        maxZ: 6,
+      });
+      zoey.root.position.set(parked.x, 0, parked.z);
       if (celebrateT > 0) zoey.setPose("cheer");
       zoey.update(dt, stage.camera);
 

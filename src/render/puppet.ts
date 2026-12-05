@@ -320,11 +320,22 @@ export function tryCutout(who: Who): Actor | null {
   const worldPos = new THREE.Vector3();
   let print: THREE.Mesh | null = null;
 
+  const nowhere = new THREE.Vector3();
   return {
     who,
     root,
+    anim: "idle",
+    speed: 0,
+    footY: 0,
+    jumping: false,
+    hiding: false,
+    occluded: false,
+    step: 0,
     get planted() {
       return planted;
+    },
+    hand(out) {
+      return out.copy(nowhere);
     },
     setPose(next) {
       pose = next;

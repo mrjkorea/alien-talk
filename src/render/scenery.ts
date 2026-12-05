@@ -240,6 +240,7 @@ function mushroom(x: number, z: number, s: number): THREE.Group {
     group.add(dot);
   }
   group.position.set(x, 0, z);
+  group.userData.block = { hx: 0.32 * s, hz: 0.32 * s };
   return group;
 }
 

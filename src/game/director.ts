@@ -3,8 +3,8 @@ import { letterState } from "../curriculum/progress";
 import type { Question } from "../curriculum/questions";
 import { caseBoard, createActor, KIDS, loadKidFont, type Actor } from "../render/cast";
 import { cueZoey, setFootfalls } from "../render/companion";
-import { prepareCutouts } from "../render/puppet";
-import { confetti, dust } from "../render/fx";
+import { prepareViews } from "../render/views";
+import { confetti } from "../render/fx";
 import { createJuice, type Juice } from "../render/juice";
 import { buildGoCard, buildGameCard, PICK_CAST } from "../render/pick-cards";
 import { buildPark, stone, tickPlace } from "../render/places";
@@ -78,8 +78,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   let callHeld = true;
   const pads = makePads();
   let lastStep = 0;
-  setFootfalls((x, z) => {
-    dust(stage.fx, x, 0.04, z, 2);
+  setFootfalls(() => {
     const now = performance.now();
     if (now - lastStep < 180) return;
     lastStep = now;
@@ -930,7 +929,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   });
   window.addEventListener("keyup", (event) => keys.delete(event.code));
 
-  void Promise.all([prepareCutouts(), loadKidFont()]).then(() => {
+  void Promise.all([prepareViews(), loadKidFont()]).then(() => {
     document.documentElement.dataset.atReady = "1";
     window.dispatchEvent(new Event("at-ready"));
     go("tap");

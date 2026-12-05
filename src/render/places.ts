@@ -309,8 +309,9 @@ export function buildPlayground(): THREE.Group {
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 6), frame);
     post.position.set(x, 1.2, -5.5);
     group.add(post);
+    solid(group, x, -5.5, 0.55, 0.55);
   }
-  solid(group, 0, -5.5, 2.05, 0.55);
+  solid(group, 0, -5.5, 2.2, 0.85);
   const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.4, 6), frame);
   bar.rotation.z = Math.PI / 2;
   bar.position.set(0, 2.35, -5.5);
@@ -340,10 +341,19 @@ export function buildPlayground(): THREE.Group {
     group.add(tree(-7.2, 2.2 - i * 1.7, 0.85 + (i % 3) * 0.12, true));
     group.add(tree(7.4, 1.6 - i * 1.7, 0.9 + (i % 2) * 0.15, i % 3 !== 1));
   }
-  const cover = bush();
-  cover.position.set(-3.85, 0, -3.05);
-  group.add(cover);
-  solid(group, -3.85, -3.05, 0.85, 0.7);
+  // Deep enough that a kid standing on the far side is covered, and the box stops short of that pocket.
+  for (const [x, z] of [
+    [-4.5, -1.7],
+    [3.3, -4.6],
+    [-5.1, -5.5],
+    [5.2, -0.4],
+  ] as const) {
+    const cover = bush();
+    cover.scale.setScalar(2.15);
+    cover.position.set(x, 0, z);
+    cover.userData.block = { hx: 0.78, hz: 0.62 };
+    group.add(cover);
+  }
   group.add(tree(-4.5, -8.5, 1.3, true));
   group.add(tree(4.8, -9, 1.15, true));
   group.add(tree(0, -11, 1.5, true));

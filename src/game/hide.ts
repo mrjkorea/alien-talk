@@ -4,7 +4,7 @@ import { createActor, KIDS, type Actor, type Who } from "../render/cast";
 import { trotZoey } from "../render/companion";
 import { confetti, dust } from "../render/fx";
 import { bigTrunk, buildDeepForest, crateStack, flapBird, hideBush, landedShip, makeBird, type Bird, type HideSpot } from "../render/scenery";
-import { collectBlocks, createChase, createMover, publishMotion, slide, steer, type Bounds, type Solid } from "./feel";
+import { collectBlocks, createChase, createMover, overlap, publishMotion, separate, slide, steer, type Bounds, type Solid } from "./feel";
 import type { Probe, Round, RoundHost } from "./rounds";
 
 type SpotState = "hidden" | "peek" | "out" | "empty" | "flushed";
@@ -86,7 +86,7 @@ export function hideRound(host: RoundHost): Round {
   stage.world.add(zoey.root);
 
   const spots: Spot[] = [];
-  const watchers: { who: Actor; x: number; z: number }[] = [];
+  const watchers: { who: Actor; x: number; z: number; tx: number; tz: number }[] = [];
   const flyers: { bird: Bird; t: number; vx: number; vz: number; y: number; px: number; pz: number }[] = [];
   let peekTimer = 3;
   let lastPeek: Spot | null = null;
@@ -127,7 +127,7 @@ export function hideRound(host: RoundHost): Round {
       const spot = kind === "ship" ? landedShip() : kind === "crate" ? crateStack() : kind === "trunk" ? bigTrunk(i + 3) : hideBush(i + Math.floor(Math.random() * 50));
       spot.group.position.set(sx, 0, sz);
       spot.group.rotation.y = (Math.random() - 0.5) * 0.4;
-      spot.group.scale.setScalar(0.01);
+      spot.group.scale.setScalar(1);
       stage.world.add(spot.group);
       const slot = order.indexOf(i);
       const choice = slot < q.choices.length ? q.choices[slot] : null;
@@ -156,10 +156,10 @@ export function hideRound(host: RoundHost): Round {
         shake: 0.6,
         pop: 0,
         popV: 0,
-        grow: -i * 0.06,
+        grow: 1,
         kx: sx,
-        ky: -1.7,
-        kz: sz - 0.5,
+        ky: 0,
+        kz: sz - spot.radius - 0.5,
         arc: null,
         cheerT: 0,
       };
@@ -170,19 +170,19 @@ export function hideRound(host: RoundHost): Round {
       who?.root.traverse((obj) => {
         obj.userData.pick = tag;
       });
-      spotSolids.push({ x: sx, z: sz, hx: spot.radius * 1.2, hz: spot.radius });
+      spotSolids.push({ x: sx, z: sz, hx: Math.min(spot.radius, 1.05), hz: Math.min(spot.radius, 0.9) });
       spots.push(item);
     });
     KIDS.forEach((name, i) => {
       if (used.has(name)) return;
       const who = createActor(name);
       const side = i % 2 === 0 ? -1 : 1;
-      const wx = side * 2.2;
-      const wz = 2.6;
-      who.setPose("cheer");
+      const wx = side * 7.4;
+      const wz = 4.8;
+      who.setPose("run");
       who.root.position.set(wx, 0, wz);
       stage.world.add(who.root);
-      watchers.push({ who, x: wx, z: wz });
+      watchers.push({ who, x: wx, z: wz, tx: side * 3.3, tz: 4.5 });
     });
     alien.setBadge(null);
     peekTimer = 3.2;
@@ -448,8 +448,14 @@ export function hideRound(host: RoundHost): Round {
         }
       }
       const held = slide(x, z, 0.42, blocked, woods);
-      x = held.x;
-      z = held.z;
+      const people = [
+        ...watchers.map((w) => ({ x: w.x, z: w.z, r: 0.52 })),
+        ...spots.filter((spot) => spot.who).map((spot) => ({ x: spot.kx, z: spot.kz, r: 0.52 })),
+      ];
+      const apart = separate(held.x, held.z, 0.46, people);
+      const clear = slide(apart.x, apart.z, 0.42, blocked, woods);
+      x = clear.x;
+      z = clear.z;
       body.x = x;
       body.z = z;
       // Space: a hop, which also opens the nearest spot if one is close.
@@ -470,7 +476,6 @@ export function hideRound(host: RoundHost): Round {
           y = 0;
           vy = 0;
           alien.kick(-0.25);
-          dust(stage.fx, x, 0.05, z, 8);
           host.effect("hop");
         }
       }
@@ -482,13 +487,34 @@ export function hideRound(host: RoundHost): Round {
       alien.update(dt, stage.camera);
 
       trotZoey(zoey, x, z, dt, clock);
-      const beside = slide(zoey.root.position.x, zoey.root.position.z, 0.34, blocked, woods);
-      zoey.root.position.x = beside.x;
-      zoey.root.position.z = beside.z;
+      const dog = separate(zoey.root.position.x, zoey.root.position.z, 0.42, [
+        { x, z, r: 0.55 },
+        ...watchers.map((w) => ({ x: w.x, z: w.z, r: 0.46 })),
+        ...spots.filter((spot) => spot.who && spot.state === "out").map((spot) => ({ x: spot.kx, z: spot.kz, r: 0.46 })),
+      ]);
+      const beside = slide(dog.x, dog.z, 0.42, blocked, woods);
+      zoey.root.position.set(beside.x, 0, beside.z);
       if (celebrateT > 0) zoey.setPose("cheer");
       zoey.update(dt, stage.camera);
       for (const w of watchers) {
-        if (celebrateT > 0) w.who.setPose("cheer");
+        const dx = w.tx - w.x;
+        const dz = w.tz - w.z;
+        const dist = Math.hypot(dx, dz);
+        if (dist > 0.08) {
+          const step = Math.min(dist, 3.2 * dt);
+          w.x += (dx / dist) * step;
+          w.z += (dz / dist) * step;
+          const held = slide(w.x, w.z, 0.38, blocked, woods);
+          const room = separate(held.x, held.z, 0.42, [
+            { x, z, r: 0.55 },
+            ...watchers.filter((other) => other !== w).map((other) => ({ x: other.x, z: other.z, r: 0.5 })),
+          ]);
+          const placed = slide(room.x, room.z, 0.38, blocked, woods);
+          w.x = placed.x;
+          w.z = placed.z;
+        }
+        w.who.root.position.set(w.x, 0, w.z);
+        w.who.setPose(celebrateT > 0 ? "cheer" : dist > 0.2 ? "run" : "idle");
         w.who.update(dt, stage.camera);
       }
 
@@ -554,8 +580,11 @@ export function hideRound(host: RoundHost): Round {
           const a = spot.arc;
           a.t += dt;
           const k = Math.min(1, a.t / a.dur);
-          spot.kx = a.fx + (a.tx - a.fx) * k;
-          spot.kz = a.fz + (a.tz - a.fz) * k;
+          const rawX = a.fx + (a.tx - a.fx) * k;
+          const rawZ = a.fz + (a.tz - a.fz) * k;
+          const around = slide(rawX, rawZ, 0.36, [...solids, ...spotSolids], woods);
+          spot.kx = around.x;
+          spot.kz = around.z;
           const base = a.fy + (0 - a.fy) * Math.min(1, k * 1.6);
           spot.ky = base + Math.sin(k * Math.PI) * 1.1;
           if (k >= 1) {
@@ -569,19 +598,40 @@ export function hideRound(host: RoundHost): Round {
           if (spot.cheerT > 0) who.setPose("cheer");
           else if (!busy) who.setPose("idle");
         } else {
+          // Stand on the far side of this cover, clear of every other solid, still on its center line when possible.
+          const own = spotSolids[spots.indexOf(spot)];
           const peeking = spot.state === "peek";
-          const kind = spot.spot.kind;
-          const peekX = kind === "trunk" ? spot.side * 0.78 : kind === "bush" ? spot.side * 0.35 : spot.side * 0.15;
-          const peekY = kind === "trunk" ? -0.1 : kind === "bush" ? 0.35 : kind === "crate" ? 0.75 : 0.4;
-          const tx = spot.x + (peeking ? peekX : spot.side * 0.1);
-          const ty = peeking ? peekY : -1.7;
-          const tz = spot.z - (kind === "ship" ? 1.1 : kind === "trunk" ? 0.75 : 0.6);
-          const k = 1 - Math.exp(-dt * 11);
-          spot.kx += (tx - spot.kx) * k;
-          spot.ky += (ty - spot.ky) * k;
-          spot.kz += (tz - spot.kz) * k;
+          const body = 0.38;
+          const back = own.hz + body + 0.12;
+          let placed = { x: spot.x, z: spot.z - back };
+          const blockers = [...solids, ...spotSolids];
+          const clear = (x: number, z: number) =>
+            !blockers.some((solid) => solid !== own && overlap(x, z, body, solid) > 0.02) && overlap(x, z, body, own) <= 0.02;
+          let found = clear(placed.x, placed.z);
+          if (!found) {
+            for (const extra of [0.25, 0.5, 0.8, 1.15, 1.6, 2.1, 2.7, 3.4]) {
+              for (const ox of [0, 0.45, -0.45, 0.9, -0.9, 1.35, -1.35]) {
+                const cand = { x: spot.x + ox, z: spot.z - back - extra };
+                if (clear(cand.x, cand.z)) {
+                  placed = cand;
+                  found = true;
+                  break;
+                }
+              }
+              if (found) break;
+            }
+          }
+          if (peeking) {
+            const peeked = { x: placed.x + spot.side * 0.28, z: placed.z };
+            if (clear(peeked.x, peeked.z)) placed = peeked;
+          }
+          spot.kx = placed.x;
+          spot.ky = 0;
+          spot.kz = placed.z;
           who.setPose("hide");
         }
+        who.root.userData.cover = { x: spot.x, z: spot.z };
+        who.hiding = spot.state === "hidden" && !spot.arc && stage.camera.position.y > 1.2;
         const showShirt = spot.state === "peek" || spot.state === "out";
         for (const badge of badgesOf(who)) badge.visible = showShirt;
         who.root.position.set(spot.kx, spot.ky, spot.kz);
@@ -629,7 +679,7 @@ export function hideRound(host: RoundHost): Round {
           { x, z, r: 0.42 },
           { x: zoey.root.position.x, z: zoey.root.position.z, r: 0.34 },
           ...watchers.map((w) => ({ x: w.x, z: w.z, r: 0.36 })),
-          ...spots.filter((spot) => spot.who && spot.state === "out").map((spot) => ({ x: spot.kx, z: spot.kz, r: 0.36 })),
+          ...spots.filter((spot) => spot.who).map((spot) => ({ x: spot.kx, z: spot.kz, r: 0.36 })),
         ],
       });
       void t;
