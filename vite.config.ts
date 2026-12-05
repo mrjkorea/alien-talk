@@ -1,7 +1,7 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, type Plugin } from "vitest/config";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
@@ -71,6 +71,9 @@ function staticData(): Plugin {
 
 export default defineConfig({
   base: "/alien-talk/",
+  test: {
+    exclude: ["e2e/**", "node_modules/**", "dist/**"],
+  },
   plugins: [staticData()],
   server: { host: "127.0.0.1", port: 5173 },
   build: {

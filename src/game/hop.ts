@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { isCorrectChoice } from "../curriculum/questions";
-import { createActor, KIDS, makeBadge, type Actor, type Who } from "../render/cast";
+import { createActor, KIDS, type Actor, type Who } from "../render/cast";
 import { trotZoey } from "../render/companion";
 import { confetti } from "../render/fx";
 import { buildCourtSide, CHALK, chalkSquareTex, decal, homeTex, ringTex } from "../render/scenery";
@@ -17,7 +17,6 @@ interface Sq {
   size: number;
   group: THREE.Group;
   plane: THREE.Mesh;
-  badge: THREE.Mesh;
   state: SqState;
   grow: number;
   shake: number;
@@ -146,9 +145,6 @@ export function hopRound(host: RoundHost): Round {
       plane.raycast = THREE.Mesh.prototype.raycast;
       plane.position.y = 0.012;
       group.add(plane);
-      const badge = makeBadge(choice.label, 0.78);
-      badge.position.y = 0.55;
-      group.add(badge);
       const sx = laneX(i, n);
       group.position.set(sx, 0, row.z);
       group.scale.setScalar(0.01);
@@ -157,7 +153,7 @@ export function hopRound(host: RoundHost): Round {
         obj.userData.pick = tag;
       });
       stage.world.add(group);
-      row.squares.push({ id: choice.id, label: choice.label, lane: i, x: sx, z: row.z, size, group, plane, badge, state: "fresh", grow: -0.12 * i - 0.05, shake: 0, puffed: false });
+      row.squares.push({ id: choice.id, label: choice.label, lane: i, x: sx, z: row.z, size, group, plane, state: "fresh", grow: -0.12 * i - 0.05, shake: 0, puffed: false });
     });
     lane = Math.max(0, Math.min(n - 1, row.squares.reduce((best, sq, i) => (Math.abs(sq.x - base.x) < Math.abs(row.squares[best].x - base.x) ? i : best), 0)));
     buildGhosts(n);
@@ -379,7 +375,7 @@ export function hopRound(host: RoundHost): Round {
         kid.actor.update(dt, stage.camera);
       }
 
-      // Squares: chalk draws in, badges bob, tried squares shake, faded ones dim.
+      // Squares: chalk draws in, tried squares shake, faded ones dim.
       for (const r of rows) {
         if (!r) continue;
         for (const sq of r.squares) {
@@ -397,16 +393,6 @@ export function hopRound(host: RoundHost): Round {
           const mat = sq.plane.material as THREE.MeshStandardMaterial;
           const targetOpacity = sq.state === "faded" ? 0.35 : 1;
           mat.opacity += (targetOpacity - mat.opacity) * Math.min(1, dt * 4);
-          const live = r.index === rowIndex && sq.state !== "faded" && !finale;
-          sq.badge.visible = live;
-          if (live) {
-            const sel = sq.lane === lane;
-            sq.badge.position.y = 1.12 + Math.sin(clock * 3 + sq.lane) * 0.05 + (sel ? 0.1 : 0);
-            sq.badge.scale.setScalar(sel ? 1.25 : 1.05);
-            sq.badge.quaternion.copy(stage.camera.quaternion);
-            (sq.badge.material as THREE.MeshBasicMaterial).opacity = sq.state === "tried" ? 0.5 : 1;
-            (sq.badge.material as THREE.MeshBasicMaterial).transparent = true;
-          }
         }
       }
       const sel = row?.squares[lane];

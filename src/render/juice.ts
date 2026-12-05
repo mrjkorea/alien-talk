@@ -157,7 +157,7 @@ export function createJuice(): Juice {
       burst(0.16, 0.08, 0.6);
     },
     step() {
-      burst(0.05, 0.05, 1.8);
+      /* Silent on purpose. Simon used to call this every frame, which was the buzz while moving. */
     },
     cheer() {
       [0, 4, 7, 12].forEach((semi, i) => tone(392 * Math.pow(2, semi / 12), 0.34, { vol: 0.16, at: i * 0.09 }));

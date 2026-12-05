@@ -209,6 +209,7 @@ export function roundTree(x: number, z: number, s = 1, seed = 1): THREE.Group {
     group.add(ball);
   }
   group.position.set(x, 0, z);
+  group.userData.block = { hx: 0.55 * s, hz: 0.55 * s };
   return group;
 }
 
@@ -264,6 +265,7 @@ function rock(x: number, z: number, s: number): THREE.Mesh {
   mesh.scale.set(1.3, 0.7, 1);
   mesh.position.set(x, 0.18 * s, z);
   mesh.rotation.y = x * 3.1;
+  mesh.userData.block = { hx: 0.45 * s, hz: 0.4 * s };
   return mesh;
 }
 
@@ -278,6 +280,8 @@ function log(x: number, z: number, len: number, rot: number): THREE.Group {
   group.add(body, end);
   group.position.set(x, 0, z);
   group.rotation.y = rot;
+  const reach = Math.max(len / 2, 0.4);
+  group.userData.block = { hx: reach, hz: reach };
   return group;
 }
 

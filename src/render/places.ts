@@ -132,7 +132,16 @@ export function tree(x: number, z: number, scale = 1, pine = false): THREE.Group
     });
   }
   group.position.set(x, 0, z);
+  group.userData.block = { hx: 0.42 * scale, hz: 0.42 * scale };
   return group;
+}
+
+/** A marker the games read as a box the cast cannot walk through. */
+export function solid(parent: THREE.Object3D, x: number, z: number, hx: number, hz: number): void {
+  const mark = new THREE.Object3D();
+  mark.position.set(x, 0, z);
+  mark.userData.block = { hx, hz };
+  parent.add(mark);
 }
 
 export function tickPlace(root: THREE.Object3D, t: number): void {
@@ -263,17 +272,19 @@ function gymMural(): THREE.CanvasTexture {
 function bleachers(side: number): THREE.Group {
   const group = new THREE.Group();
   const metal = lit(0x8d97a3, { metalness: 0.45, roughness: 0.35 });
+  // Sideline seats against the wall, off the court, so nobody stands on them.
   for (let i = 0; i < 3; i++) {
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.12, 0.82), lit(i === 0 ? 0xd7a15a : 0xc4844a, { roughness: 0.62 }));
-    seat.position.set(side * 3.55, 0.26 + i * 0.36, -0.72 - i * 0.9);
-    const riser = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.36, 0.12), lit(i % 2 ? 0x2a4d78 : 0x3d6ea8));
-    riser.position.set(side * 3.55, 0.12 + i * 0.36, -0.36 - i * 0.9);
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.26 + i * 0.36, 0.08), metal);
-    leg.position.set(side * 2.5, (0.26 + i * 0.36) / 2, -0.72 - i * 0.9);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.1, 2.2), lit(i === 0 ? 0xd7a15a : 0xc4844a, { roughness: 0.62 }));
+    seat.position.set(side * (6.15 - i * 0.28), 0.28 + i * 0.28, -1.1);
+    const riser = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.28, 2.2), lit(i % 2 ? 0x2a4d78 : 0x3d6ea8));
+    riser.position.set(side * (6.4 - i * 0.28), 0.14 + i * 0.28, -1.1);
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.28 + i * 0.28, 0.08), metal);
+    leg.position.set(side * (6.15 - i * 0.28), (0.28 + i * 0.28) / 2, -2.05);
     const leg2 = leg.clone();
-    leg2.position.x = side * 4.6;
+    leg2.position.z = -0.15;
     group.add(seat, riser, leg, leg2);
   }
+  solid(group, side * 6.15, -1.1, 0.55, 1.2);
   return group;
 }
 
@@ -312,14 +323,7 @@ export function buildGym(): THREE.Group {
   rim.rotation.x = Math.PI / 2;
   rim.position.set(-3.4, 2.72, -6.35);
   group.add(pole, board, rim);
-  const rack = box(1.4, 0.42, 0.55, 0x355f92);
-  rack.position.set(-5.3, 0.22, 1.55);
-  group.add(rack);
-  for (const [bx, color] of [[-0.4, 0xffd166], [0, 0xf07167], [0.4, 0x8ecae6]] as const) {
-    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), lit(color, { roughness: 0.38 }));
-    ball.position.set(-5.3 + bx, 0.58, 1.55);
-    group.add(ball);
-  }
+  solid(group, -3.4, -6.7, 0.4, 0.4);
   const pennant = [0xe23b3b, 0xf5d20a, 0x3d6ea8, 0x3cbf6a, 0xff8eb8, 0x8ecae6, 0xc77dff];
   for (let i = -6; i <= 6; i++) {
     const flag = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.36, 3), lit(pennant[(i + 6) % pennant.length]));
@@ -353,15 +357,16 @@ export function buildPlayground(): THREE.Group {
   const padTex = rubber();
   padTex.wrapS = padTex.wrapT = THREE.RepeatWrapping;
   padTex.repeat.set(3, 2);
-  const pad = new THREE.Mesh(new THREE.PlaneGeometry(12, 8), lit(0xffffff, { map: padTex, roughness: 0.7 }));
+  const pad = new THREE.Mesh(new THREE.PlaneGeometry(14, 16), lit(0xffffff, { map: padTex, roughness: 0.7 }));
   pad.rotation.x = -Math.PI / 2;
-  pad.position.set(0, 0.02, -2);
+  pad.position.set(0, 0.02, -3);
   group.add(pad);
   const frame = lit(0xf47b20, { metalness: 0.25, roughness: 0.45 });
   for (const x of [-1.6, 1.6]) {
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 6), frame);
     post.position.set(x, 1.2, -5.5);
     group.add(post);
+    solid(group, x, -5.5, 0.32, 0.32);
   }
   const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.4, 6), frame);
   bar.rotation.z = Math.PI / 2;
@@ -386,6 +391,8 @@ export function buildPlayground(): THREE.Group {
   const ladder = box(0.7, 1.6, 0.08, 0x3d6ea8);
   ladder.position.set(4.2, 0.8, -5.6);
   group.add(slide, ladder);
+  solid(group, 4.2, -4.3, 0.55, 1.9);
+  solid(group, 4.2, -5.6, 0.45, 0.4);
   for (let i = 0; i < 9; i++) {
     group.add(tree(-7.2, 2.2 - i * 1.7, 0.85 + (i % 3) * 0.12, true));
     group.add(tree(7.4, 1.6 - i * 1.7, 0.9 + (i % 2) * 0.15, i % 3 !== 1));
@@ -416,6 +423,7 @@ export function buildStreet(): THREE.Group {
       const roof = box(3.4, 0.2, 3.6, colors[(i + side) % colors.length]);
       roof.position.set(side * 5.4, h + 0.1, -2.5 - i * 4.6);
       group.add(building, roof);
+      solid(group, side * 5.4, -2.5 - i * 4.6, 1.7, 1.8);
     }
     const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 6), lit(0x2b2f36, { metalness: 0.4 }));
     lamp.position.set(i % 2 ? 2.6 : -2.6, 1.2, -1 - i * 4.6);
@@ -426,6 +434,7 @@ export function buildStreet(): THREE.Group {
     glow.position.y = 1.3;
     lamp.add(glow);
     group.add(lamp);
+    solid(group, i % 2 ? 2.6 : -2.6, -1 - i * 4.6, 0.22, 0.22);
   }
   return group;
 }
@@ -464,6 +473,7 @@ export function buildForest(): THREE.Group {
   ship.add(hull, dome);
   ship.position.set(6.5, 0, -8);
   group.add(ship);
+  solid(group, 6.5, -8, 1.7, 1.7);
   return group;
 }
 
@@ -498,6 +508,7 @@ export function buildChalk(): THREE.Group {
   const rail = box(7.4, 0.08, 0.08, 0x9aa3ad);
   rail.position.set(0, 1.05, -8);
   group.add(rail);
+  solid(group, 0, -8, 3.8, 0.28);
   for (let i = 0; i < 6; i++) {
     group.add(tree(-6.4, 2 - i * 1.8, 0.9 + (i % 2) * 0.2, i % 2 === 0));
     group.add(tree(6.5, 1.2 - i * 1.8, 1 + (i % 3) * 0.12, true));
@@ -507,6 +518,7 @@ export function buildChalk(): THREE.Group {
   const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 6), lit(0xd7dde4, { metalness: 0.4 }));
   post.position.set(5.2, 1.2, -6.8);
   group.add(hoop, post);
+  solid(group, 5.2, -6.8, 0.32, 0.32);
   return group;
 }
 
@@ -549,6 +561,7 @@ export function buildPark(): THREE.Group {
   const dome = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), lit(0x7ec8e3, { roughness: 0.2, metalness: 0.2 }));
   dome.position.set(0, 1.8, -16);
   group.add(hull, dome);
+  solid(group, 0, -16, 2.1, 2.1);
   return group;
 }
 

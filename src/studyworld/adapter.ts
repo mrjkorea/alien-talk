@@ -111,6 +111,9 @@ function loadScript(src: string, attrs?: Record<string, string>): Promise<void> 
  * If the sign-in scripts fail to load, play continues on localStorage.
  */
 export async function bootStudyWorld(): Promise<StudySession> {
+  if (new URLSearchParams(window.location.search).get("teacher") === "1") {
+    return { mode: "device", studentId: "", teacher: true };
+  }
   if (isLocalGuest()) return { mode: "device", studentId: "", teacher: false };
   try {
     const ready = new Promise<void>((resolve) => {

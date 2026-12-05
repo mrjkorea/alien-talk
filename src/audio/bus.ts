@@ -32,18 +32,33 @@ export class AudioBus {
     if (params.get("tts") === "0") this.tts = false;
   }
 
-  /** A short dog reaction that does not cancel the phonics call. */
+  /** A recorded bark or whine. It plays beside the call and does not stop it. */
   aside(kind: "yip" | "whine"): void {
     const ctx = this.ensure();
     void ctx.resume();
-    const when = ctx.currentTime + 0.02;
-    if (kind === "yip") {
-      this.chirp(when, 780, 1460, 0.08, 0.2);
-      this.chirp(when + 0.11, 980, 1680, 0.09, 0.18);
-    } else {
-      this.chirp(when, 440, 260, 0.46, 0.06);
+    const base = import.meta.env.BASE_URL || "/";
+    const root = base.endsWith("/") ? base : `${base}/`;
+    const file = kind === "yip" ? "zoey-bark.wav" : "zoey-whine.wav";
+    void this.playAside(`${root}audio/sfx/${file}`, kind === "yip" ? "zoey-bark" : "zoey-whine");
+  }
+
+  private async playAside(url: string, id: string): Promise<void> {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) return;
+      const ctx = this.ensure();
+      const audio = await ctx.decodeAudioData((await res.arrayBuffer()).slice(0));
+      const src = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      gain.gain.value = 0.95;
+      src.buffer = audio;
+      src.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+      this.mark(id, "file");
+    } catch {
+      /* A missing stand-in stays silent. The phonics call still plays. */
     }
-    this.mark(kind === "yip" ? "zoey-yip" : "zoey-whine", "tone");
   }
 
   /** Context state plus the latest play events. Used by the audio smoke test. */
@@ -191,7 +206,7 @@ export class AudioBus {
       length = 0.6;
     } else if (id.startsWith("at_rap_")) {
       const h = hash(id);
-      for (let i = 0; i < 6; i++) this.beep(t0 + i * 0.14, 220 + ((h >> i) % 5) * 55, 0.1, "square");
+      for (let i = 0; i < 6; i++) this.beep(t0 + i * 0.14, 220 + ((h >> i) % 5) * 55, 0.1, "triangle");
       length = 0.95;
     } else {
       const h = hash(id);

@@ -9,8 +9,7 @@ import { createJuice, type Juice } from "../render/juice";
 import { buildGoCard, buildGameCard, PICK_CAST } from "../render/pick-cards";
 import { buildPark, stone, tickPlace } from "../render/places";
 import { createStage, type Stage } from "../render/stage";
-import { onLocale, t } from "../i18n";
-import { caption, debugLine } from "./chrome";
+import { caption, debugLine, showTeacher } from "./chrome";
 import { createRound, type FeelInput, type Probe, type Round } from "./rounds";
 import {
   bonusOpen,
@@ -74,13 +73,10 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   let timeScale = 1;
   let hitStop = 0;
   let followId: string | null = null;
+  let callLeft = 3;
+  let callHeld = true;
   const pads = makePads();
   setFootfalls((x, z) => dust(stage.fx, x, 0.08, z, 6));
-  const replay = makeReplay(() => {
-    juice.unlock();
-    world.audio?.unlock();
-    if (mode === "play" && question) void say(question.assetId);
-  });
   const armAudio = () => {
     juice.unlock();
     world.audio?.unlock();
@@ -134,7 +130,8 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     clearWorld();
     mode = next;
     pads.hidden = next !== "play";
-    replay.hidden = next !== "play";
+    callLeft = 3;
+    callHeld = true;
     busy = true;
     if (next === "tap") enterTap(mineToken);
     else if (next === "map") enterMap();
@@ -163,6 +160,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   }
 
   async function beginFromTap(): Promise<void> {
+    if (world.session.teacher) return;
     const mineToken = token;
     juice.unlock();
     world.audio?.unlock();
@@ -316,6 +314,10 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     }
     await say(entry.game_call_asset);
     if (!live(mineToken)) return;
+    if (world.session.teacher) {
+      busy = false;
+      return;
+    }
     advanceSlide();
   }
 
@@ -325,6 +327,10 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (slideIndex >= slides.length) {
       letterState(world.progress, world.focus).slides = true;
       save();
+      if (world.session.teacher) {
+        showTeacher();
+        return;
+      }
       go("rap");
       return;
     }
@@ -350,6 +356,10 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (!live(mineToken)) return;
     await say(`at_rap_${world.focus}`);
     if (!live(mineToken)) return;
+    if (world.session.teacher) {
+      busy = false;
+      return;
+    }
     finishRap();
   }
 
@@ -357,6 +367,10 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (mode !== "rap") return;
     letterState(world.progress, world.focus).rap = true;
     save();
+    if (world.session.teacher) {
+      showTeacher();
+      return;
+    }
     continueLesson();
   }
 
@@ -462,6 +476,10 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (mode !== "play") return;
     if (world.kind === "mini" && answers >= 4) {
       const passed = finishMini(world.focus, corrects);
+      if (world.session.teacher) {
+        showTeacher();
+        return;
+      }
       world.route = { scene: "celebrate", passed, correct: corrects };
       go("celebrate");
       return;
@@ -469,6 +487,13 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (world.kind === "practice" && corrects >= 4) {
       if (world.pass === "sound") {
         markGameCleared(world.focus, world.game);
+        if (world.session.teacher) {
+          question = makeQuestion();
+          round?.retarget();
+          await say(question.assetId);
+          if (mode === "play") busy = false;
+          return;
+        }
         go("shout");
       } else go("bonus");
       return;
@@ -494,6 +519,10 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (outcome.event === "narrowed") await say("at_line_two_choices");
     if (world.kind === "mini" && answers >= 4) {
       const passed = finishMini(world.focus, corrects);
+      if (world.session.teacher) {
+        showTeacher();
+        return;
+      }
       world.route = { scene: "celebrate", passed, correct: corrects };
       go("celebrate");
       return;
@@ -717,6 +746,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
 
   function skip(): void {
     if (mode === "tap") {
+      if (world.session.teacher) return;
       void beginFromTap();
       return;
     }
@@ -733,10 +763,14 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   }
 
   function readInput(): FeelInput {
-    const left = keys.has("ArrowLeft") || keys.has("KeyA") || padHeld.left;
-    const right = keys.has("ArrowRight") || keys.has("KeyD") || padHeld.right;
-    const up = keys.has("ArrowUp") || keys.has("KeyW") || padHeld.up;
-    const down = keys.has("ArrowDown") || keys.has("KeyS") || padHeld.down;
+    const tiltLeft = stick.x < -0.4;
+    const tiltRight = stick.x > 0.4;
+    const tiltUp = stick.z > 0.4;
+    const tiltDown = stick.z < -0.4;
+    const left = keys.has("ArrowLeft") || keys.has("KeyA") || padHeld.left || tiltLeft;
+    const right = keys.has("ArrowRight") || keys.has("KeyD") || padHeld.right || tiltRight;
+    const up = keys.has("ArrowUp") || keys.has("KeyW") || padHeld.up || tiltUp;
+    const down = keys.has("ArrowDown") || keys.has("KeyS") || padHeld.down || tiltDown;
     const act = keys.has("Space") || padHeld.act;
     const input: FeelInput = {
       left,
@@ -747,6 +781,8 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       actPressed: act && !prevAct,
       leftPressed: left && !prevLeft,
       rightPressed: right && !prevRight,
+      stickX: stick.x,
+      stickZ: stick.z,
       move: pending.move,
       pickId: pending.pickId,
     };
@@ -802,6 +838,20 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
         });
       }
     }
+    if (mode === "play" && question) {
+      if (busy) callHeld = true;
+      else {
+        if (callHeld) {
+          callHeld = false;
+          callLeft = 3;
+        }
+        callLeft -= real;
+        if (callLeft <= 0) {
+          callLeft = 3;
+          void say(question.assetId);
+        }
+      }
+    }
     stage.update(real);
     stage.render();
     if (world.debug) {
@@ -809,6 +859,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       debugLine(`${mode} ${world.game} ${world.focus}\ncorrect ${corrects}`);
       window.__AT = {
         active: mode === "play",
+        mode,
         game: world.game,
         focus: world.focus,
         kind: world.kind,
@@ -868,6 +919,8 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   window.addEventListener("keyup", (event) => keys.delete(event.code));
 
   void Promise.all([prepareCutouts(), loadKidFont()]).then(() => {
+    document.documentElement.dataset.atReady = "1";
+    window.dispatchEvent(new Event("at-ready"));
     go("tap");
     clock.getDelta();
     requestAnimationFrame(frame);
@@ -908,53 +961,69 @@ function releaseClip(): void {
 }
 
 const padHeld = { left: false, right: false, up: false, down: false, act: false };
-
-function makeReplay(onPress: () => void): HTMLButtonElement {
-  const button = document.createElement("button");
-  button.id = "replay";
-  button.type = "button";
-  button.className = "replay";
-  const paint = () => {
-    button.textContent = t("replay_sound");
-  };
-  paint();
-  onLocale(paint);
-  button.hidden = true;
-  button.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    onPress();
-  });
-  document.body.appendChild(button);
-  return button;
-}
+const stick = { x: 0, z: 0 };
 
 function makePads(): HTMLElement {
   const bar = document.createElement("div");
   bar.className = "pads";
-  const specs: [keyof typeof padHeld, string][] = [
-    ["left", "◀"],
-    ["right", "▶"],
-    ["up", "▲"],
-    ["down", "▼"],
-    ["act", "●"],
-  ];
-  for (const [key, label] of specs) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = label;
-    button.addEventListener("pointerdown", (event) => {
-      event.preventDefault();
-      padHeld[key] = true;
-    });
-    const up = () => {
-      padHeld[key] = false;
-    };
-    button.addEventListener("pointerup", up);
-    button.addEventListener("pointerleave", up);
-    button.addEventListener("pointercancel", up);
-    bar.appendChild(button);
-  }
+  const base = document.createElement("div");
+  base.className = "stick";
+  const knob = document.createElement("div");
+  knob.className = "knob";
+  base.appendChild(knob);
+  let pointer = -1;
+  const place = (clientX: number, clientY: number) => {
+    const rect = base.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = clientX - cx;
+    const dy = clientY - cy;
+    const max = rect.width * 0.34;
+    const mag = Math.hypot(dx, dy) || 1;
+    const reach = Math.min(max, mag);
+    knob.style.transform = `translate(${(dx / mag) * reach}px, ${(dy / mag) * reach}px)`;
+    stick.x = Math.max(-1, Math.min(1, dx / max));
+    stick.z = Math.max(-1, Math.min(1, -dy / max));
+  };
+  const release = (event: PointerEvent) => {
+    if (event.pointerId !== pointer) return;
+    pointer = -1;
+    stick.x = 0;
+    stick.z = 0;
+    knob.style.transform = "";
+  };
+  base.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    pointer = event.pointerId;
+    try {
+      base.setPointerCapture(event.pointerId);
+    } catch {
+      /* The pointer can end before capture. */
+    }
+    place(event.clientX, event.clientY);
+  });
+  base.addEventListener("pointermove", (event) => {
+    if (event.pointerId !== pointer) return;
+    place(event.clientX, event.clientY);
+  });
+  base.addEventListener("pointerup", release);
+  base.addEventListener("pointercancel", release);
+  const act = document.createElement("button");
+  act.type = "button";
+  act.textContent = "●";
+  act.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    padHeld.act = true;
+  });
+  const up = () => {
+    padHeld.act = false;
+  };
+  act.addEventListener("pointerup", up);
+  act.addEventListener("pointerleave", up);
+  act.addEventListener("pointercancel", up);
+  bar.append(base, act);
   bar.hidden = true;
   document.body.appendChild(bar);
   return bar;
@@ -964,6 +1033,7 @@ declare global {
   interface Window {
     __AT?: {
       active: boolean;
+      mode: string;
       game: string;
       focus: string;
       kind: string;
