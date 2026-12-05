@@ -1,9 +1,12 @@
 import { t, fillLanguageSelect, onLocale, setLocale, getLocale } from "../i18n";
 import { GAME_IDS, bonusOpen, canOpen, ensureFinale, ensureLetter, entryOf, order, readyForMini, replaceProgress, save, setLocaleOnProgress, world, type GameId } from "./world";
 import { freshProgress } from "../curriculum/progress";
-import type Phaser from "phaser";
 
-let sceneGetter: () => Phaser.Scene | null = () => null;
+let goImpl: (name: string) => void = () => undefined;
+
+export function bindGo(fn: (name: string) => void): void {
+  goImpl = fn;
+}
 
 export function caption(key: string): void {
   const el = document.getElementById("caption");
@@ -24,8 +27,7 @@ export function debugLine(extra: string): void {
   el.textContent = `missing ${missing.length}\n${missing.slice(0, 40).join(" ")}\n${extra}`;
 }
 
-export function bindChrome(getScene: () => Phaser.Scene | null): void {
-  sceneGetter = getScene;
+export function bindChrome(): void {
   const select = document.getElementById("lang") as HTMLSelectElement | null;
   const label = document.getElementById("lang-label");
   const paint = () => {
@@ -56,18 +58,8 @@ export function bindChrome(getScene: () => Phaser.Scene | null): void {
   zone?.addEventListener("pointercancel", cancel);
 }
 
-function currentScene(): Phaser.Scene | null {
-  return sceneGetter();
-}
-
 function go(sceneName: string): void {
-  const scene = currentScene();
-  if (!scene) return;
-  const manager = scene.scene.manager;
-  for (const other of manager.getScenes(true)) {
-    if (other.scene.key !== sceneName) other.scene.stop();
-  }
-  manager.start(sceneName);
+  goImpl(sceneName);
 }
 
 function buildTeacher(): void {

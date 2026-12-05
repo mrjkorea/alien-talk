@@ -3,7 +3,7 @@ import "./style.css";
 import { AssetBook } from "./assets/book";
 import { AudioBus } from "./audio/bus";
 import { loadTranslations, setLocale } from "./i18n";
-import { bindChrome } from "./game/chrome";
+import { bindChrome, bindGo } from "./game/chrome";
 import { replaceProgress, save, setLocaleApply, world } from "./game/world";
 import { bootStudyWorld, pullAccountProgress, readStoredProgress } from "./studyworld/adapter";
 import type { ManifestFile, SyllablesFile } from "./curriculum/types";
@@ -42,11 +42,9 @@ async function main(): Promise<void> {
   save();
 
   const { startGame } = await import("./game/boot");
-  const game = startGame();
-  bindChrome(() => {
-    const live = game.scene.getScenes(true);
-    return live[live.length - 1] || null;
-  });
+  const game = startGame(document.getElementById("game") as HTMLElement);
+  bindGo((name) => game.go(name));
+  bindChrome();
   window.addEventListener("keydown", (event) => {
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(event.key)) event.preventDefault();
   });

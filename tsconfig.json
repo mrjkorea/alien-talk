@@ -9,6 +9,7 @@
     "isolatedModules": true,
     "noEmit": true,
     "skipLibCheck": true,
+    "allowJs": true,
     "lib": ["ES2022", "DOM"],
     "types": ["vite/client", "node"]
   },
