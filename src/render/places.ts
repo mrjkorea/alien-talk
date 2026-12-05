@@ -132,7 +132,7 @@ export function tree(x: number, z: number, scale = 1, pine = false): THREE.Group
     });
   }
   group.position.set(x, 0, z);
-  group.userData.block = { hx: 0.42 * scale, hz: 0.42 * scale };
+  group.userData.block = { hx: 0.72 * scale, hz: 0.72 * scale };
   return group;
 }
 
@@ -165,7 +165,7 @@ function addLights(group: THREE.Group, spots: [number, number, number][]): void 
 }
 
 function court(): THREE.CanvasTexture {
-  return tex("court", 1024, 1024, (g) => {
+  return tex("court-dodge", 1024, 1024, (g) => {
     g.fillStyle = "#d08948";
     g.fillRect(0, 0, 1024, 1024);
     for (let y = 0; y < 1024; y += 28) {
@@ -174,34 +174,14 @@ function court(): THREE.CanvasTexture {
       g.strokeStyle = "rgba(90,42,16,0.18)";
       g.strokeRect(0, y, 1024, 26);
     }
-    g.strokeStyle = "rgba(255,255,255,0.92)";
-    g.lineWidth = 10;
-    g.strokeRect(70, 70, 884, 884);
-    g.beginPath();
-    g.moveTo(512, 70);
-    g.lineTo(512, 954);
-    g.stroke();
-    g.beginPath();
-    g.arc(512, 512, 118, 0, Math.PI * 2);
-    g.stroke();
-    g.fillStyle = "rgba(61,110,168,0.28)";
-    g.fillRect(70, 300, 210, 424);
-    g.fillStyle = "rgba(226,59,59,0.22)";
-    g.fillRect(744, 300, 210, 424);
-    g.strokeStyle = "rgba(255,255,255,0.9)";
-    g.strokeRect(150, 360, 150, 304);
-    g.strokeRect(724, 360, 150, 304);
-    g.beginPath();
-    g.arc(300, 512, 70, -Math.PI / 2, Math.PI / 2);
-    g.stroke();
-    g.beginPath();
-    g.arc(724, 512, 70, Math.PI / 2, -Math.PI / 2);
-    g.stroke();
+    g.strokeStyle = "rgba(255,255,255,0.55)";
+    g.lineWidth = 8;
+    g.strokeRect(48, 48, 928, 928);
   });
 }
 
 function gymMural(): THREE.CanvasTexture {
-  return tex("gymmural2", 1024, 512, (g) => {
+  return tex("gymmural3", 1024, 512, (g) => {
     const wall = g.createLinearGradient(0, 0, 0, 512);
     wall.addColorStop(0, "#fff8ec");
     wall.addColorStop(0.42, "#f6e2c4");
@@ -241,21 +221,6 @@ function gymMural(): THREE.CanvasTexture {
       g.lineWidth = 3;
       g.strokeRect(28 + i * 126, 168, 108, 52);
     });
-    g.fillStyle = "#3d6ea8";
-    g.beginPath();
-    g.ellipse(170, 292, 78, 48, 0, 0, Math.PI * 2);
-    g.fill();
-    g.strokeStyle = "#1b2830";
-    g.lineWidth = 6;
-    g.stroke();
-    g.beginPath();
-    g.ellipse(170, 292, 28, 16, 0, 0, Math.PI * 2);
-    g.stroke();
-    g.fillStyle = "#e23b3b";
-    g.beginPath();
-    g.ellipse(854, 292, 78, 48, 0, 0, Math.PI * 2);
-    g.fill();
-    g.stroke();
     g.fillStyle = "#f4e7d2";
     g.fillRect(0, 360, 1024, 152);
     for (let x = 0; x < 1024; x += 72) {
@@ -315,15 +280,6 @@ export function buildGym(): THREE.Group {
     }
   });
   group.add(bleachers(-1), bleachers(1));
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.1, 8), lit(0xd7dde4, { metalness: 0.5, roughness: 0.28 }));
-  pole.position.set(-3.4, 1.55, -6.7);
-  const board = box(1.15, 0.78, 0.06, 0xf7f7f7);
-  board.position.set(-3.4, 3.15, -6.55);
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.035, 8, 16), lit(0xe23b3b, { metalness: 0.35 }));
-  rim.rotation.x = Math.PI / 2;
-  rim.position.set(-3.4, 2.72, -6.35);
-  group.add(pole, board, rim);
-  solid(group, -3.4, -6.7, 0.4, 0.4);
   const pennant = [0xe23b3b, 0xf5d20a, 0x3d6ea8, 0x3cbf6a, 0xff8eb8, 0x8ecae6, 0xc77dff];
   for (let i = -6; i <= 6; i++) {
     const flag = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.36, 3), lit(pennant[(i + 6) % pennant.length]));
@@ -366,7 +322,7 @@ export function buildPlayground(): THREE.Group {
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 6), frame);
     post.position.set(x, 1.2, -5.5);
     group.add(post);
-    solid(group, x, -5.5, 0.32, 0.32);
+    solid(group, x, -5.5, 0.48, 0.48);
   }
   const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.4, 6), frame);
   bar.rotation.z = Math.PI / 2;

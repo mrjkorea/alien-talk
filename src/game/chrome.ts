@@ -77,10 +77,35 @@ function teacherLink(): boolean {
   return new URLSearchParams(window.location.search).get("teacher") === "1";
 }
 
-/** Opens the panel at once. Used by the gear and when a teacher step finishes. */
+/** Opens the panel at once. Used by the gear, the back button, and when a teacher step finishes. */
 export function showTeacher(): void {
   world.session.teacher = true;
   buildTeacher();
+  syncBack();
+}
+
+function ensureBack(): HTMLButtonElement {
+  const existing = document.getElementById("teacher-back") as HTMLButtonElement | null;
+  if (existing) return existing;
+  const back = document.createElement("button");
+  back.id = "teacher-back";
+  back.type = "button";
+  back.textContent = t("teacher_back");
+  back.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    showTeacher();
+  });
+  document.body.appendChild(back);
+  return back;
+}
+
+function syncBack(): void {
+  if (!world.session.teacher) return;
+  const back = ensureBack();
+  const panel = document.getElementById("teacher");
+  back.hidden = !panel || !panel.hidden;
+  back.textContent = t("teacher_back");
 }
 
 function ensureGear(instant: boolean): HTMLButtonElement {
@@ -155,49 +180,61 @@ function buildTeacher(): void {
   close.textContent = t("teacher_close");
   close.addEventListener("click", () => {
     panel.hidden = true;
+    syncBack();
   });
   panel.appendChild(close);
 
   const jump = document.createElement("p");
   jump.textContent = t("teacher_jump");
   panel.appendChild(jump);
-  const letterRow = document.createElement("div");
-  letterRow.className = "row";
-  for (const id of letters) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = id;
-    button.dataset.letter = id;
-    if (id === picked) button.className = "on";
-    button.addEventListener("click", () => {
-      picked = id;
-      buildTeacher();
-    });
-    letterRow.appendChild(button);
+  const grid = document.createElement("div");
+  grid.className = "grid";
+  const steps: { id: string; label: string }[] = [
+    { id: "slideshow", label: t("teacher_slideshow") },
+    { id: "rap", label: t("teacher_rap") },
+    { id: "dodgeball", label: t("teacher_col_dodge") },
+    { id: "tag", label: t("teacher_col_tag") },
+    { id: "simon", label: t("teacher_col_simon") },
+    { id: "hide", label: t("teacher_col_hide") },
+    { id: "hopscotch", label: t("teacher_col_hop") },
+    { id: "test", label: t("teacher_mini") },
+  ];
+  const corner = document.createElement("span");
+  grid.appendChild(corner);
+  for (const step of steps) {
+    const head = document.createElement("span");
+    head.className = "head";
+    head.textContent = step.label;
+    grid.appendChild(head);
   }
-  panel.appendChild(letterRow);
-
-  const steps = document.createElement("p");
-  steps.textContent = t("teacher_steps");
-  panel.appendChild(steps);
-  const stepRow = document.createElement("div");
-  stepRow.className = "row";
-  const addStep = (label: string, step: string) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = label;
-    button.dataset.step = step;
-    button.addEventListener("click", () => {
-      void jumpTo(picked, step);
-    });
-    stepRow.appendChild(button);
-  };
-  addStep(t("teacher_slideshow"), "slideshow");
-  addStep(t("teacher_rap"), "rap");
-  GAME_IDS.forEach((id, index) => addStep(`${index + 1}. ${t(captionKey(id))}`, id));
-  addStep(t("teacher_mini"), "test");
-  addStep(t("teacher_cards"), "cards");
-  panel.appendChild(stepRow);
+  for (const id of letters) {
+    const name = document.createElement("span");
+    name.className = "letter";
+    name.textContent = id;
+    grid.appendChild(name);
+    for (const step of steps) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = id;
+      button.dataset.letter = id;
+      button.dataset.step = step.id;
+      button.title = `${id} · ${step.label}`;
+      button.addEventListener("click", () => {
+        picked = id;
+        void jumpTo(id, step.id);
+      });
+      grid.appendChild(button);
+    }
+  }
+  panel.appendChild(grid);
+  const cards = document.createElement("button");
+  cards.type = "button";
+  cards.textContent = t("teacher_cards");
+  cards.dataset.step = "cards";
+  cards.addEventListener("click", () => {
+    void jumpTo(picked, "cards");
+  });
+  panel.appendChild(cards);
 
   const unlock = document.createElement("button");
   unlock.type = "button";
@@ -243,6 +280,7 @@ function buildTeacher(): void {
     go("tap");
   });
   panel.appendChild(reset);
+  syncBack();
 }
 
 function canonStep(step: string): "slides" | "rap" | "pick" | "mini" | GameId | "" {
@@ -287,6 +325,7 @@ async function jumpTo(letter: string, step: string): Promise<void> {
   save();
   const panel = document.getElementById("teacher");
   if (panel) panel.hidden = true;
+  syncBack();
   if (target === "slides") go("slides");
   else if (target === "rap") go("rap");
   else if (target === "pick") go("pick");
@@ -301,10 +340,3 @@ async function jumpTo(letter: string, step: string): Promise<void> {
   }
 }
 
-function captionKey(game: GameId): string {
-  if (game === "dodgeball") return "caption_dodgeball";
-  if (game === "tag") return "caption_tag";
-  if (game === "simon") return "caption_simon";
-  if (game === "hide") return "caption_hide";
-  return "caption_hop";
-}
