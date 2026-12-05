@@ -147,12 +147,23 @@ function dodgeball(host: RoundHost): Round {
 
   const hand = new THREE.Vector3();
 
+  const BALL_COLOR: Record<string, number> = {
+    amy: 0xd32626,
+    ben: 0x2f6fe0,
+    mia: 0xf0c424,
+    sam: 0xe07020,
+    alien: 0x2f6fe0,
+  };
+  /** Ready, windup and stride paint the ball in the hand. Release is the painted ball leaving. */
+  const THROW_SECS = 1.45;
+
   function holdBall(kid: (typeof throwers)[number]): void {
     if (balls.some((ball) => ball.kid === kid)) return;
     const group = new THREE.Group();
+    group.visible = false;
     const sphere = new THREE.Mesh(
       new THREE.SphereGeometry(0.11, 20, 16),
-      new THREE.MeshStandardMaterial({ color: 0xd32626, roughness: 0.48 }),
+      new THREE.MeshStandardMaterial({ color: BALL_COLOR[kid.who.who] || 0xd32626, roughness: 0.48 }),
     );
     const band = new THREE.Mesh(
       new THREE.TorusGeometry(0.112, 0.018, 8, 20),
@@ -166,6 +177,7 @@ function dodgeball(host: RoundHost): Round {
       new THREE.MeshBasicMaterial({ color: 0x1b2830, transparent: true, opacity: 0.28 }),
     );
     shadow.rotation.x = -Math.PI / 2;
+    shadow.visible = false;
     stage.world.add(group, shadow);
     kid.who.hand(hand);
     balls.push({
@@ -282,23 +294,19 @@ function dodgeball(host: RoundHost): Round {
 
       for (const kid of throwers) {
         kid.who.face(x, z);
-        if (kid.wind > 0) {
-          kid.wind -= dt;
+        const mine = balls.some((ball) => ball.kid === kid && ball.held);
+        if (kid.wind > 0 || mine) {
+          if (kid.wind > 0) kid.wind -= dt;
+          const phase = 1 - Math.max(0, kid.wind) / THROW_SECS;
           holdBall(kid);
-          kid.who.setThrow((1 - Math.max(0, kid.wind) / 0.72) * 0.44);
-          if (kid.wind <= 0) kid.pose = 0.62;
-        } else if (kid.pose > 0) {
-          kid.pose -= dt;
-          kid.who.setThrow(0.45 + (1 - kid.pose / 0.62) * 0.55);
-          const ball = balls.find((item) => item.kid === kid && item.held);
-          if (ball && kid.pose < 0.44) releaseBall(ball);
+          kid.who.setThrow(Math.max(0, Math.min(1, phase)));
         } else kid.who.setPose("idle");
       }
       gap -= dt;
       if (gap <= 0 && balls.length < 2 && throwers.length) {
         const kid = throwers[cursor % throwers.length];
         cursor += 1;
-        if (kid.wind <= 0 && kid.pose <= 0) kid.wind = 0.72;
+        if (kid.wind <= 0 && kid.pose <= 0) kid.wind = THROW_SECS;
         gap = 2.6;
       }
       for (const kid of throwers) kid.who.update(dt, stage.camera);
@@ -306,13 +314,25 @@ function dodgeball(host: RoundHost): Round {
       for (let i = balls.length - 1; i >= 0; i--) {
         const ball = balls[i];
         if (ball.held && ball.kid) {
-          ball.kid.who.hand(hand);
-          ball.x = hand.x;
-          ball.y = hand.y;
-          ball.z = hand.z;
-          ball.mesh.position.set(ball.x, ball.y, ball.z);
-          ball.shadow.position.set(ball.x, 0.03, ball.z);
-          ball.shadow.scale.setScalar(0.7);
+          const pose = ball.kid.who.anim;
+          // The sheet paints the ball through the release frame. The mesh takes over on the empty-hand follow.
+          if (pose === "throw_release") {
+            ball.kid.who.hand(hand);
+            ball.x = hand.x;
+            ball.y = hand.y;
+            ball.z = hand.z;
+            ball.mesh.visible = false;
+            ball.shadow.visible = false;
+            continue;
+          }
+          if (pose === "throw_follow") {
+            ball.mesh.visible = true;
+            ball.shadow.visible = true;
+            releaseBall(ball);
+            continue;
+          }
+          ball.mesh.visible = false;
+          ball.shadow.visible = false;
           continue;
         }
         ball.t += dt / ball.dur;

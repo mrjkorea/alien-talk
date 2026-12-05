@@ -40,6 +40,8 @@ interface FrameDef {
   origin: [number, number];
   lift_px: number;
   facing?: string;
+  /** Sheet cell [column, row]. Sheets in schema 2 are 8 columns wide. */
+  cell?: [number, number];
   hand?: { u: number; v: number };
 }
 
@@ -52,8 +54,12 @@ interface AnimDef {
 
 interface CharacterDef {
   px_per_unit?: number;
+  columns?: number;
   frames: FrameDef[];
   anims: Record<string, AnimDef>;
+  variants?: {
+    plain_shirt?: { frames: { pose: string; file: string }[] };
+  };
 }
 
 interface LoadedFrame extends FrameDef {
@@ -85,9 +91,12 @@ function loadImage(url: string): Promise<HTMLImageElement> {
   });
 }
 
-/** The throw hand is the forward arm: the fingertip on a windup and on a release. */
-function measureHand(img: HTMLImageElement, pose: string): { u: number; v: number } | undefined {
-  if (pose !== "throw_windup" && pose !== "throw_release") return undefined;
+/**
+ * The release frame paints the ball just off the forward hand.
+ * The centroid of that saturated blob is where the flying ball starts.
+ * Earlier throw frames paint the ball in the cocked hand, so they need no anchor.
+ */
+function measureReleaseBall(img: HTMLImageElement): { u: number; v: number } | undefined {
   const canvas = document.createElement("canvas");
   canvas.width = img.width;
   canvas.height = img.height;
@@ -95,32 +104,27 @@ function measureHand(img: HTMLImageElement, pose: string): { u: number; v: numbe
   if (!g) return undefined;
   g.drawImage(img, 0, 0);
   const data = g.getImageData(0, 0, img.width, img.height).data;
-  let bestU = 0.7;
-  let bestV = 0.4;
-  let best = -Infinity;
-  const step = Math.max(1, Math.floor(img.width / 80));
-  for (let y = 0; y < img.height; y += step) {
-    for (let x = 0; x < img.width; x += step) {
-      if (data[(y * img.width + x) * 4 + 3] < 48) continue;
-      const u = x / img.width;
-      const v = y / img.height;
-      let score = -Infinity;
-      if (pose === "throw_release") {
-        if (v < 0.2 || v > 0.72) continue;
-        score = u;
-      } else if (v > 0.18 && v < 0.55 && u > 0.55) {
-        // The forward hand, not the hair or the antennae at the top of the frame.
-        score = u - Math.abs(v - 0.34);
-      }
-      if (score > best) {
-        best = score;
-        bestU = u;
-        bestV = v;
-      }
+  let sx = 0;
+  let sy = 0;
+  let n = 0;
+  const step = Math.max(1, Math.floor(img.width / 90));
+  for (let y = 0; y < img.height * 0.42; y += step) {
+    for (let x = img.width * 0.6; x < img.width; x += step) {
+      const i = (Math.floor(y) * img.width + Math.floor(x)) * 4;
+      if (data[i + 3] < 48) continue;
+      const r = data[i];
+      const gv = data[i + 1];
+      const b = data[i + 2];
+      const mx = Math.max(r, gv, b);
+      const mn = Math.min(r, gv, b);
+      if (mx < 80 || (mx - mn) / mx < 0.45) continue;
+      sx += x;
+      sy += y;
+      n += 1;
     }
   }
-  if (best === -Infinity) return undefined;
-  return { u: bestU, v: bestV };
+  if (n < 8) return undefined;
+  return { u: sx / n / img.width, v: sy / n / img.height };
 }
 
 export function prepareViews(): Promise<void> {
@@ -133,20 +137,26 @@ async function loadAll(): Promise<void> {
   const res = await fetch(`${base}data/at_views_v2_manifest.json`);
   if (!res.ok) throw new Error("views v2 manifest missing");
   const manifest = (await res.json()) as {
+    schema?: string;
     px_per_unit?: number;
     repo_base?: string;
     characters: Record<string, CharacterDef>;
   };
+  if (manifest.schema !== "at_views_v2/2") throw new Error(`views manifest schema ${manifest.schema}`);
   const root = `${base}${manifest.repo_base || "assets/img/views_v2/"}`;
   const pxDefault = manifest.px_per_unit || 2.5;
   await Promise.all(
     (Object.keys(manifest.characters) as Who[]).map(async (who) => {
       const spec = manifest.characters[who];
+      if (spec.columns !== 8) throw new Error(`${who} sheet is ${spec.columns} columns`);
       const px = spec.px_per_unit || pxDefault;
+      // The game prints the shirt letter. Mia and Ben's plain sheets have no star or stripe.
+      const plain = new Map((spec.variants?.plain_shirt?.frames || []).map((frame) => [frame.pose, frame.file]));
       const frames = new Map<string, LoadedFrame>();
       await Promise.all(
         spec.frames.map(async (frame) => {
-          const img = await loadImage(`${root}${frame.file}`);
+          const file = plain.get(frame.pose) || frame.file;
+          const img = await loadImage(`${root}${file}`);
           const texture = new THREE.Texture(img);
           texture.colorSpace = THREE.SRGBColorSpace;
           texture.magFilter = THREE.LinearFilter;
@@ -156,10 +166,11 @@ async function loadAll(): Promise<void> {
           const [w, h] = frame.size_px;
           frames.set(frame.pose, {
             ...frame,
+            file,
             texture,
             worldW: (w / px) * SCALE,
             worldH: (h / px) * SCALE,
-            hand: measureHand(img, frame.pose),
+            hand: frame.pose === "throw_release" ? measureReleaseBall(img) : undefined,
           });
         }),
       );
@@ -241,6 +252,7 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
   let clock = 0;
   let shown = "";
   let lastFlip = false;
+  let lastView: ViewName = "front";
   let lastAcross = 1;
   let maxStep = 0;
   const actor: Actor = {
@@ -301,6 +313,7 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
       const across = dx * right.x + dz * right.z;
       if (Math.abs(across) > 0.002) lastAcross = across;
       const view = viewName(along, across);
+      if (speed > 0.45) lastView = view;
       const legs = gait(speed);
 
       let action: Pose | "walk" = pose;
@@ -314,22 +327,33 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
       let loop = true;
       let yoyo = false;
       let single: string | null = null;
+      let throwSeq: string[] | null = null;
       if (who === "zoey" && action === "cheer") single = "bark";
       else if (who === "zoey" && action === "worry") single = "whine";
       else if (who === "zoey" && action === "talk") single = "sniff";
       else if (who === "zoey" && action === "hide") single = "sit";
       else if (action === "jump") single = root.position.y > 0.08 ? "hop_two" : "hop_one";
-      else if (action === "throw") single = throwPhase < 0.45 ? "throw_windup" : "throw_release";
-      else if (action === "worry") single = "sad";
+      else if (action === "throw") {
+        throwSeq = (ch.anims.throw?.frames || []).filter((name) => ch.frames.has(name));
+        names = throwSeq;
+        fps = ch.anims.throw?.fps || 8;
+        loop = false;
+      } else if (action === "worry") single = "sad";
       else if (action === "talk") single = ch.anims.wave ? "wave" : "idle";
       else if (action === "hide") single = "crouch_hide";
       else if (action === "catch" || action === "dodge" || action === "cheer") single = action;
       else if (legs === "idle" || action === "idle") {
-        const idle = ch.anims.idle;
-        names = (idle?.frames || ["idle"]).filter((name) => ch.frames.has(name));
-        fps = idle?.fps || 1.5;
-        yoyo = !!idle?.yoyo;
-        loop = idle?.loop !== false;
+        if ((lastView === "back" || lastView === "back34") && ch.frames.has("back34")) {
+          names = ["back34"];
+          fps = 1;
+          loop = false;
+        } else {
+          const idle = ch.anims.idle;
+          names = (idle?.frames || ["idle"]).filter((name) => ch.frames.has(name));
+          fps = idle?.fps || 1.5;
+          yoyo = !!idle?.yoyo;
+          loop = idle?.loop !== false;
+        }
       } else {
         const kind = legs === "walk" ? "walk" : "run";
         names = cycle(ch, kind, view);
@@ -348,7 +372,9 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
 
       clock += dt;
       let index = 0;
-      if (names.length > 1 && loop) {
+      if (throwSeq && throwSeq.length) {
+        index = Math.min(throwSeq.length - 1, Math.floor(Math.max(0, Math.min(0.999, throwPhase)) * throwSeq.length));
+      } else if (names.length > 1 && loop) {
         const span = yoyo ? names.length * 2 - 2 : names.length;
         const tick = Math.floor(clock * fps) % Math.max(1, span);
         index = yoyo && tick >= names.length ? span - tick : tick % names.length;
@@ -375,7 +401,8 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
         flip = side < 0;
       } else if (speed > 0.35) flip = across < 0;
       else if (Math.abs(lastAcross) > 0) flip = lastAcross < 0;
-      if (frame.facing === "front" || action === "idle" || action === "jump" || action === "cheer") flip = false;
+      const turned = frame.facing === "right" || frame.facing === "screen-right";
+      if (!turned && (frame.facing === "front" || action === "idle" || action === "jump" || action === "cheer")) flip = false;
       lastFlip = flip;
 
       const originY = root.position.y > 0.05 ? Math.min(frame.origin[1], 1) : frame.origin[1];
@@ -394,10 +421,7 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
         badge.visible = badgeOn && frame.facing !== "right" && frame.facing !== "back";
       }
       if (frame.hand) {
-        // The scan hits the fingertip. A short step back along the arm lands in the palm.
-        const pull = Math.min(0.045, Math.abs(frame.hand.u - 0.5));
-        const u = frame.hand.u + Math.sign(0.5 - frame.hand.u) * pull;
-        handAnchor.position.set(u - 0.5, 0.5 - frame.hand.v, 0.08);
+        handAnchor.position.set(frame.hand.u - 0.5, 0.5 - frame.hand.v, 0.08);
       }
       handAnchor.getWorldPosition(handWorld);
 
@@ -437,7 +461,7 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
 
       let anim = legs === "idle" ? "idle" : legs;
       if (action === "jump") anim = "jump";
-      else if (action === "throw") anim = "throw";
+      else if (action === "throw") anim = frame.pose;
       else if (action === "hide" && speed < 0.8) anim = "hide";
       else if (action === "catch") anim = "catch";
       else if (single === "bark" || single === "whine" || single === "sniff" || single === "sit") anim = single;
