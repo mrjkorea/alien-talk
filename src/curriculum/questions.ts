@@ -35,9 +35,30 @@ function soundAsset(letter: string): string {
   return `at_sound_${letter}`;
 }
 
-function choiceFor(id: string): Choice {
-  if (id === BEEP_ID) return { id: BEEP_ID, label: BEEP_ID, assetId: BEEP_ASSET };
-  return { id, label: id, assetId: soundAsset(id) };
+/**
+ * One printed form of a call. A single letter is "A" or "a".
+ * A longer call is "Sat" or "sat". Beep stays the picture word.
+ * The same round never shows both cases: each choice is spelled once.
+ */
+export function spellChoice(text: string, rng: () => number): string {
+  const raw = (text || "").toLowerCase();
+  if (!raw || raw === "beep") return raw || "beep";
+  if (rng() >= 0.5) return raw;
+  return raw.charAt(0).toUpperCase() + raw.slice(1);
+}
+
+function printedSource(syllables: SyllablesFile, id: string): string {
+  if (id === BEEP_ID) return BEEP_ID;
+  return syllables.letters.find((row) => row.letter === id)?.game_call || id;
+}
+
+function labelFor(syllables: SyllablesFile, id: string, rng: () => number, used: Set<string>): string {
+  if (id === BEEP_ID) return BEEP_ID;
+  const source = printedSource(syllables, id);
+  let label = spellChoice(source, rng);
+  if (used.has(label.toLowerCase())) label = source;
+  used.add(label.toLowerCase());
+  return label;
 }
 
 /** Distractor ids that are legal before the random draw. Exported for tests. */
@@ -88,7 +109,15 @@ export function buildSoundQuestion(input: SoundQuestionInput): Question {
     picked.push(id);
   }
   const distractors = picked.slice(0, slots);
-  const choices = shuffle([choiceFor(targetId)].concat(distractors.map(choiceFor)), rng);
+  const used = new Set<string>();
+  const stamped = [targetId].concat(distractors).map((id) => {
+    const choice = id === BEEP_ID
+      ? { id: BEEP_ID, label: BEEP_ID, assetId: BEEP_ASSET }
+      : { id, label: labelFor(input.syllables, id, rng, used), assetId: soundAsset(id) };
+    if (id === BEEP_ID) used.add(BEEP_ID);
+    return choice;
+  });
+  const choices = shuffle(stamped, rng);
 
   return {
     mode: "sound",
@@ -109,9 +138,16 @@ export function buildNameQuestion(letter: string, rng?: () => number): Question 
   const index = ALPHABET.indexOf(id);
   const n = index < 0 ? 1 : index + 1;
   const ids = ALPHABET.slice(0, n);
+  const roll = rng || defaultRng;
+  const used = new Set<string>();
   const choices = shuffle(
-    ids.map((ch) => ({ id: ch, label: ch.toUpperCase(), assetId: `at_name_${ch}` })),
-    rng || defaultRng,
+    ids.map((ch) => {
+      let label = spellChoice(ch, roll);
+      if (used.has(label.toLowerCase())) label = ch;
+      used.add(label.toLowerCase());
+      return { id: ch, label, assetId: `at_name_${ch}` };
+    }),
+    roll,
   );
   return {
     mode: "name",
@@ -125,4 +161,9 @@ export function buildNameQuestion(letter: string, rng?: () => number): Question 
 
 export function isCorrectChoice(question: Question, choiceId: string): boolean {
   return question.correct.indexOf(choiceId) !== -1;
+}
+
+/** The mixed-case spelling drawn on the thing the player touches. */
+export function choiceLabel(question: Question, choiceId: string): string {
+  return question.choices.find((item) => item.id === choiceId)?.label || choiceId;
 }

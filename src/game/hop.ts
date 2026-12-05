@@ -10,6 +10,7 @@ type SqState = "fresh" | "tried" | "done" | "faded";
 
 interface Sq {
   id: string;
+  label: string;
   lane: number;
   x: number;
   z: number;
@@ -141,11 +142,11 @@ export function hopRound(host: RoundHost): Round {
     q.choices.forEach((choice, i) => {
       const group = new THREE.Group();
       const color = CHALK[(rowIndex + i) % CHALK.length];
-      const plane = decal(chalkSquareTex(choice.id, color, "fresh"), size, size);
+      const plane = decal(chalkSquareTex(choice.label, color, "fresh"), size, size);
       plane.raycast = THREE.Mesh.prototype.raycast;
       plane.position.y = 0.012;
       group.add(plane);
-      const badge = makeBadge(choice.id, 0.5);
+      const badge = makeBadge(choice.label, 0.5);
       badge.position.y = 0.55;
       group.add(badge);
       const sx = laneX(i, n);
@@ -156,7 +157,7 @@ export function hopRound(host: RoundHost): Round {
         obj.userData.pick = tag;
       });
       stage.world.add(group);
-      row.squares.push({ id: choice.id, lane: i, x: sx, z: row.z, size, group, plane, badge, state: "fresh", grow: -0.12 * i - 0.05, shake: 0, puffed: false });
+      row.squares.push({ id: choice.id, label: choice.label, lane: i, x: sx, z: row.z, size, group, plane, badge, state: "fresh", grow: -0.12 * i - 0.05, shake: 0, puffed: false });
     });
     lane = Math.max(0, Math.min(n - 1, row.squares.reduce((best, sq, i) => (Math.abs(sq.x - base.x) < Math.abs(row.squares[best].x - base.x) ? i : best), 0)));
     buildGhosts(n);
@@ -203,7 +204,7 @@ export function hopRound(host: RoundHost): Round {
     const row = rows[rowIndex];
     if (isCorrectChoice(host.question(), sq.id)) {
       sq.state = "done";
-      (sq.plane.material as THREE.MeshStandardMaterial).map = chalkSquareTex(sq.id, row.color, "done");
+      (sq.plane.material as THREE.MeshStandardMaterial).map = chalkSquareTex(sq.label, row.color, "done");
       (sq.plane.material as THREE.MeshStandardMaterial).needsUpdate = true;
       sq.shake = 1;
       for (const other of row.squares) if (other !== sq) other.state = "faded";
@@ -216,7 +217,7 @@ export function hopRound(host: RoundHost): Round {
       host.correct();
     } else {
       sq.state = "tried";
-      (sq.plane.material as THREE.MeshStandardMaterial).map = chalkSquareTex(sq.id, row.color, "tried");
+      (sq.plane.material as THREE.MeshStandardMaterial).map = chalkSquareTex(sq.label, row.color, "tried");
       (sq.plane.material as THREE.MeshStandardMaterial).needsUpdate = true;
       sq.shake = 1.4;
       wobble = 0.7;

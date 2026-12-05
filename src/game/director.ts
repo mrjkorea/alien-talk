@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { letterState } from "../curriculum/progress";
 import type { Question } from "../curriculum/questions";
-import { createActor, KIDS, loadKidFont, type Actor } from "../render/cast";
+import { caseBoard, createActor, KIDS, loadKidFont, type Actor } from "../render/cast";
 import { cueZoey, setFootfalls } from "../render/companion";
 import { prepareCutouts } from "../render/puppet";
 import { confetti, dust } from "../render/fx";
@@ -73,6 +73,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   const clock = new THREE.Clock();
   let timeScale = 1;
   let hitStop = 0;
+  let followId: string | null = null;
   const pads = makePads();
   setFootfalls((x, z) => dust(stage.fx, x, 0.08, z, 6));
   const replay = makeReplay(() => {
@@ -173,7 +174,73 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       go("story");
       return;
     }
-    go("map");
+    resumeFocus();
+    startLetter(world.focus);
+  }
+
+  function resumeFocus(): void {
+    const letters = order();
+    if (!letters.length) return;
+    for (const id of letters) {
+      const row = letterState(world.progress, id);
+      const gamesDone = GAME_IDS.every((game) => row.games.includes(game));
+      if (!row.slides || !row.rap || !gamesDone || row.mini !== "pass") {
+        world.focus = id;
+        return;
+      }
+    }
+    world.focus = letters[letters.length - 1];
+  }
+
+  /** Slideshow, then the rap, then games 1–5, then the mini-test. No game menu. */
+  function continueLesson(): void {
+    world.pass = "sound";
+    const row = letterState(world.progress, world.focus);
+    if (!row.slides) {
+      go("slides");
+      return;
+    }
+    if (!row.rap) {
+      go("rap");
+      return;
+    }
+    const next = GAME_IDS.find((id) => !row.games.includes(id));
+    if (next) {
+      world.game = next;
+      world.kind = "practice";
+      go("play");
+      return;
+    }
+    if (row.mini !== "pass") {
+      world.kind = "mini";
+      world.game = GAME_IDS[world.progress.miniSkin % GAME_IDS.length];
+      go("play");
+      return;
+    }
+    const letters = order();
+    const index = letters.indexOf(world.focus);
+    if (index >= 0 && index + 1 < letters.length) {
+      startLetter(letters[index + 1]);
+      return;
+    }
+    if (!world.progress.endingSeen) {
+      world.route = { scene: "story", which: "ending", next: "bonus" };
+      go("story");
+      return;
+    }
+    go("bonus");
+  }
+
+  function startLetter(letter: string): void {
+    const mineToken = token;
+    void (async () => {
+      await ensureLetter(letter);
+      if (!live(mineToken)) return;
+      world.focus = letter;
+      world.pass = "sound";
+      world.kind = "practice";
+      continueLesson();
+    })();
   }
 
   function mapNodes(): { letter: string; x: number; z: number; index: number }[] {
@@ -219,10 +286,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     world.focus = letter;
     world.pass = "sound";
     world.kind = "practice";
-    const row = letterState(world.progress, letter);
-    if (!row.slides) go("slides");
-    else if (!row.rap) go("rap");
-    else go("pick");
+    continueLesson();
   }
 
   async function enterSlides(mineToken: number): Promise<void> {
@@ -243,9 +307,8 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (!live(mineToken)) return;
     const slide = slides[slideIndex];
     const entry = entryOf(world.focus);
-    const board = stone(entry.letter.toUpperCase(), true, false);
-    board.position.set(0, 0, -1.2);
-    board.scale.setScalar(1.8);
+    const board = caseBoard(entry.game_call || entry.letter);
+    board.position.set(0, 1.55, -1.15);
     stage.world.add(board);
     if (slide?.lineId) {
       await say(slide.lineId);
@@ -294,7 +357,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (mode !== "rap") return;
     letterState(world.progress, world.focus).rap = true;
     save();
-    go("pick");
+    continueLesson();
   }
 
   function enterPick(): void {
@@ -340,14 +403,14 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       const played = await playClip(video);
       if (!live(mineToken)) return;
       if (played) {
-        go("play");
+        continueLesson();
         return;
       }
     }
     const intro = `at_line_intro_${world.game}`;
     await say(intro);
     if (!live(mineToken)) return;
-    go("play");
+    continueLesson();
   }
 
   async function enterPlay(mineToken: number): Promise<void> {
@@ -404,8 +467,10 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       return;
     }
     if (world.kind === "practice" && corrects >= 4) {
-      if (world.pass === "sound") markGameCleared(world.focus, world.game);
-      go("pick");
+      if (world.pass === "sound") {
+        markGameCleared(world.focus, world.game);
+        go("shout");
+      } else go("bonus");
       return;
     }
     question = makeQuestion();
@@ -464,6 +529,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
 
   function nextAfterCelebrate(passed: boolean): void {
     if (mode !== "celebrate") return;
+    void passed;
     const entry = entryOf(world.focus);
     const groups = world.syllables?.groups || [];
     const group = groups[entry.group - 1] || [];
@@ -471,18 +537,24 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (world.pass === "sound" && last && !world.progress.groupBeats.includes(entry.group)) {
       world.progress.groupBeats.push(entry.group);
       save();
-      const next = entry.index >= order().length ? "bonus" : "map";
-      world.route = { scene: "story", which: `g${entry.group}`, next };
+      const letters = order();
+      const done = entry.index >= letters.length;
+      world.route = { scene: "story", which: `g${entry.group}`, next: done ? "bonus" : "map" };
       go("story");
       return;
     }
-    if (entry.index >= order().length && !world.progress.endingSeen) {
-      world.route = { scene: "story", which: "ending", next: "map" };
+    const letters = order();
+    const index = letters.indexOf(world.focus);
+    if (index >= 0 && index + 1 < letters.length) {
+      startLetter(letters[index + 1]);
+      return;
+    }
+    if (!world.progress.endingSeen) {
+      world.route = { scene: "story", which: "ending", next: "bonus" };
       go("story");
       return;
     }
-    void passed;
-    go("map");
+    go("bonus");
   }
 
   async function enterStory(mineToken: number): Promise<void> {
@@ -559,14 +631,24 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (mode !== "story") return;
     world.audio?.stop();
     releaseClip();
-    if (which === "opening") world.progress.openingSeen = true;
+    if (which === "opening") {
+      world.progress.openingSeen = true;
+      save();
+      startLetter(order()[0] || "a");
+      return;
+    }
     if (which === "ending" || which === "g5") {
       world.progress.endingSeen = true;
       world.progress.bonusUnlocked = true;
+      save();
+      go("bonus");
+      return;
     }
     save();
-    const next = which === "g5" ? "bonus" : world.route.scene === "story" ? world.route.next : "map";
-    go(next === "bonus" ? "bonus" : "map");
+    const letters = order();
+    const index = letters.indexOf(world.focus);
+    if (index >= 0 && index + 1 < letters.length) startLetter(letters[index + 1]);
+    else go("bonus");
   }
 
   async function enterBonus(mineToken: number): Promise<void> {
@@ -609,14 +691,14 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (mode === "pick" && id.startsWith("game:")) {
       world.game = id.slice(5) as GameId;
       world.kind = "practice";
-      go("shout");
+      go("play");
       return;
     }
     if (mode === "pick" && id === "mini") {
       world.kind = "mini";
       world.pass = "sound";
       world.game = GAME_IDS[world.progress.miniSkin % GAME_IDS.length];
-      go("shout");
+      go("play");
       return;
     }
     if (mode === "bonus" && id.startsWith("song:")) {
@@ -629,7 +711,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       world.pass = "name";
       world.kind = "practice";
       world.game = "dodgeball";
-      go("pick");
+      go("play");
     }
   }
 
@@ -640,7 +722,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     }
     if (mode === "slides") advanceSlide();
     else if (mode === "rap") finishRap();
-    else if (mode === "shout") go("play");
+    else if (mode === "shout") continueLesson();
     else if (mode === "story") {
       const which = world.route.scene === "story" ? world.route.which : "opening";
       finishStory(which);
@@ -709,6 +791,17 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     } else if (mode === "shout" || mode === "slides" || mode === "rap" || mode === "celebrate" || mode === "story" || mode === "bonus") {
       stage.aim({ pos: new THREE.Vector3(Math.sin(t * 0.2) * 0.2, 1.5, 4.2), look: new THREE.Vector3(0, 1.0, 0), fov: mode === "shout" ? 34 : 40 });
     }
+    if (followId && mode === "play" && round) {
+      const watched = round.probe();
+      const target = watched?.targets.find((item) => item.id === followId) || watched?.targets.find((item) => item.id);
+      if (target) {
+        stage.aim({
+          pos: new THREE.Vector3(target.x, 1.28, target.z + 1.35),
+          look: new THREE.Vector3(target.x, 0.92, target.z),
+          fov: 20,
+        });
+      }
+    }
     stage.update(real);
     stage.render();
     if (world.debug) {
@@ -724,6 +817,9 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
         question,
         probe,
         audio: world.audio?.report() ?? { state: "none", trace: [] },
+        follow(id) {
+          followId = id;
+        },
       };
     }
     requestAnimationFrame(frame);
@@ -876,6 +972,7 @@ declare global {
       question: Question | null;
       probe: Probe | null;
       audio?: { state: string; trace: { id: string; via: string; state: string }[] };
+      follow?: (id: string | null) => void;
     };
   }
 }
