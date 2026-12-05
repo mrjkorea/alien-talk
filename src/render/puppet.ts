@@ -303,6 +303,7 @@ export function tryCutout(who: Who): Actor | null {
   let lastStep = 0;
   let planted = false;
   let shown: ViewId = "front";
+  const worldPos = new THREE.Vector3();
 
   return {
     who,
@@ -323,7 +324,7 @@ export function tryCutout(who: Who): Actor | null {
       }
       if (!label) return;
       badge = makeBadge(label, who === "zoey" ? 0.42 : 0.58);
-      badge.position.set(who === "zoey" ? 0.55 : 0.72, who === "zoey" ? 0.7 : 1.45, 0.08);
+      badge.position.set(who === "zoey" ? 0.42 : 0.02, who === "zoey" ? 0.55 : 1.02, 0.1);
       root.add(badge);
     },
     face(x, z) {
@@ -360,7 +361,8 @@ export function tryCutout(who: Who): Actor | null {
       }
       const active = built.find((item) => item.real === shown) || built[0];
       const cam = camera.position;
-      let yaw = yawLock == null ? Math.atan2(cam.x - root.position.x, cam.z - root.position.z) : yawLock;
+      root.getWorldPosition(worldPos);
+      let yaw = yawLock == null ? Math.atan2(cam.x - worldPos.x, cam.z - worldPos.z) : yawLock;
       if (who === "zoey" && zoeyMood() === "happy") yaw += ((t * 9) % (Math.PI * 2));
       root.rotation.y = yaw;
       root.rotation.z = THREE.MathUtils.clamp(-vx * 0.045, -0.32, 0.32);
@@ -372,7 +374,7 @@ export function tryCutout(who: Who): Actor | null {
         lastStep = sign;
         planted = true;
         squashV -= 0.16;
-        footfall(root.position.x, root.position.z);
+        footfall(worldPos.x, worldPos.z);
       } else lastStep = sign;
       squashV += -squash * 46 * dt;
       squashV *= Math.exp(-dt * 7);
