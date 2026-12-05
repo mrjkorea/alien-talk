@@ -7,6 +7,7 @@ import { confetti } from "../render/fx";
 import { createJuice, type Juice } from "../render/juice";
 import { buildPark, stone, tickPlace } from "../render/places";
 import { createStage, type Stage } from "../render/stage";
+import { onLocale, t } from "../i18n";
 import { caption, debugLine } from "./chrome";
 import { createRound, type FeelInput, type Probe, type Round } from "./rounds";
 import {
@@ -70,6 +71,17 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   let timeScale = 1;
   let hitStop = 0;
   const pads = makePads();
+  const replay = makeReplay(() => {
+    juice.unlock();
+    world.audio?.unlock();
+    if (mode === "play" && question) void say(question.assetId);
+  });
+  const armAudio = () => {
+    juice.unlock();
+    world.audio?.unlock();
+  };
+  window.addEventListener("pointerdown", armAudio, true);
+  window.addEventListener("keydown", armAudio, true);
 
   function clearWorld(): void {
     round?.destroy();
@@ -116,6 +128,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     clearWorld();
     mode = next;
     pads.hidden = next !== "play";
+    replay.hidden = next !== "play";
     busy = true;
     if (next === "tap") enterTap(mineToken);
     else if (next === "map") enterMap();
@@ -687,7 +700,17 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (world.debug) {
       const probe: Probe | null = round?.probe() || null;
       debugLine(`${mode} ${world.game} ${world.focus}\ncorrect ${corrects}`);
-      window.__AT = { active: mode === "play", game: world.game, focus: world.focus, kind: world.kind, corrects, busy, question, probe };
+      window.__AT = {
+        active: mode === "play",
+        game: world.game,
+        focus: world.focus,
+        kind: world.kind,
+        corrects,
+        busy,
+        question,
+        probe,
+        audio: world.audio?.report() ?? { state: "none", trace: [] },
+      };
     }
     requestAnimationFrame(frame);
   }
@@ -776,6 +799,26 @@ function releaseClip(): void {
 
 const padHeld = { left: false, right: false, up: false, down: false, act: false };
 
+function makeReplay(onPress: () => void): HTMLButtonElement {
+  const button = document.createElement("button");
+  button.id = "replay";
+  button.type = "button";
+  button.className = "replay";
+  const paint = () => {
+    button.textContent = t("replay_sound");
+  };
+  paint();
+  onLocale(paint);
+  button.hidden = true;
+  button.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    onPress();
+  });
+  document.body.appendChild(button);
+  return button;
+}
+
 function makePads(): HTMLElement {
   const bar = document.createElement("div");
   bar.className = "pads";
@@ -818,6 +861,7 @@ declare global {
       busy: boolean;
       question: Question | null;
       probe: Probe | null;
+      audio?: { state: string; trace: { id: string; via: string; state: string }[] };
     };
   }
 }

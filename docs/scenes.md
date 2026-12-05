@@ -18,6 +18,14 @@ A round is a plain object:
 
 `FeelInput` is edges, not raw events. `left` / `right` / `up` / `down` are held. `actPressed`, `leftPressed`, and `rightPressed` are true for one frame. `move` is a click on the ground (`{x, z}`). `pickId` is set when the ray hits an object whose `userData.pick` is a non-empty string. Walk up parent groups if the mesh itself has no pick id.
 
+## Sound
+
+The call is the lesson. `enterPlay` plays `question.assetId` after the listen line, and a correct or a wrong answer plays the call again. The first pointer or key press calls `juice.unlock()` and `audio.unlock()` so a desktop browser will actually start the `AudioContext`.
+
+A real file under `public/assets/audio/` wins. If that file is missing, `at_sound_` and `at_syl_` play `public/audio/standin/<id>.wav`. Those clips are eSpeak NG readings of the manifest IPA (the sound, not the letter name). Rebuild them with `python3 scripts/standin-audio.py`. Other ids still use speech or a tone. `?debug=1` puts `{ state, trace }` on `window.__AT.audio`, including each play's id and whether it came from `file`, `standin`, `speech`, or `tone`.
+
+`#replay` is the big "Hear it again" button. It is shown only during play and speaks the current call without scoring.
+
 ## Places and props
 
 Places are groups in `src/render/places.ts`. `buildGym`, `buildPlayground`, `buildStreet`, `buildForest`, `buildChalk`, and `buildPark` each return a `THREE.Group`. The round does `stage.world.add(place)` and removes it in `destroy`. The director does the same with `usePlace` for the map and the story beats.
