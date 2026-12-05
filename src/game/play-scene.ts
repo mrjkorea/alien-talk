@@ -1,6 +1,8 @@
 import Phaser from "phaser";
 import { caption, debugLine } from "./chrome";
-import { createMode, paintPlace, type Input, type RoundMode } from "./modes";
+import { createMode, paintPlace, type Input, type Probe, type RoundMode } from "./modes";
+import type { Question } from "../curriculum/questions";
+import { arrive } from "./transition";
 import { finishMini, makeQuestion, markGameCleared, recordAnswer, world, type GameId } from "./world";
 
 const CAPTION: Record<GameId, string> = {
@@ -34,6 +36,7 @@ export class PlayScene extends Phaser.Scene {
   }
 
   create(): void {
+    arrive(this);
     this.corrects = 0;
     this.answers = 0;
     this.busy = true;
@@ -76,7 +79,21 @@ export class PlayScene extends Phaser.Scene {
     this.drawBits(dt);
     if (world.debug) {
       debugLine(`play ${world.game} ${world.focus} ${world.kind}\ncorrect ${this.corrects} answers ${this.answers}`);
+      window.__AT = {
+        game: world.game,
+        focus: world.focus,
+        kind: world.kind,
+        corrects: this.corrects,
+        busy: this.busy,
+        question: heldQuestion(),
+        probe: this.mode?.probe() || null,
+        active: true,
+      };
     }
+  }
+
+  shutdown(): void {
+    if (window.__AT) window.__AT.active = false;
   }
 
   private async openRound(rebuild: boolean, first: boolean): Promise<void> {
@@ -95,16 +112,17 @@ export class PlayScene extends Phaser.Scene {
     const outcome = world.pass === "sound" ? recordAnswer(question.target, true) : { event: "none" as const, mastered: false };
     this.corrects += 1;
     this.answers += 1;
+    this.burst(960, 540, 0xffd166);
     const praise = this.corrects >= 4 ? "at_line_good_08" : this.corrects >= 3 ? "at_line_good_07" : PRAISE[(this.corrects - 1) % PRAISE.length];
-    await world.audio?.play(praise);
-    await world.audio?.play("at_line_zoey_bark_happy");
-    await world.audio?.play("at_line_alien_happy");
-    if (outcome.event === "widened") await world.audio?.play("at_line_more_choices");
+    void world.audio?.play(praise);
+    if (outcome.event === "widened") void world.audio?.play("at_line_more_choices");
+    await this.delay(560);
     if (world.kind === "mini" && this.answers >= 4) {
       this.finishMini();
       return;
     }
     if (world.kind === "practice" && this.corrects >= 4) {
+      if (!this.sys.isActive()) return;
       if (world.pass === "sound") markGameCleared(world.focus, world.game);
       this.mode.destroy();
       this.scene.start("pick");
@@ -120,11 +138,7 @@ export class PlayScene extends Phaser.Scene {
     const outcome = world.pass === "sound" ? recordAnswer(question.target, false) : { event: "none" as const, mastered: false };
     this.answers += 1;
     const choice = question.choices.find((item) => item.id === choiceId);
-    if (Math.random() < 0.5) {
-      await world.audio?.play(Math.random() < 0.5 ? "at_line_wrong_lead_01" : "at_line_wrong_lead_02");
-    }
     if (choice) await world.audio?.play(choice.assetId);
-    await world.audio?.play("at_line_listen_again");
     if (outcome.event === "narrowed") await world.audio?.play("at_line_two_choices");
     if (world.kind === "mini" && this.answers >= 4) {
       this.finishMini();
@@ -137,6 +151,12 @@ export class PlayScene extends Phaser.Scene {
     }
     await world.audio?.play(heldQuestion().assetId);
     this.busy = false;
+  }
+
+  private delay(ms: number): Promise<void> {
+    return new Promise((resolve) => {
+      window.setTimeout(() => resolve(), ms);
+    });
   }
 
   private finishMini(): void {
@@ -240,4 +260,21 @@ function holdQuestion(question: ReturnType<typeof makeQuestion>): void {
 
 function heldQuestion() {
   return currentQuestion;
+}
+
+interface AtDebug {
+  game: string;
+  focus: string;
+  kind: string;
+  corrects: number;
+  busy: boolean;
+  question: Question;
+  probe: Probe | null;
+  active: boolean;
+}
+
+declare global {
+  interface Window {
+    __AT?: AtDebug;
+  }
 }

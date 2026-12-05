@@ -49,7 +49,7 @@ export class AudioBus {
     }
     const entry = this.book.entry(id);
     const script = entry && typeof entry.script === "string" ? entry.script : "";
-    if (this.tts && script && spoken(entry?.type, id)) {
+    if (this.tts && script && spoken(entry?.type, id) && speakable(script)) {
       await this.speak(script, my);
       return;
     }
@@ -133,9 +133,13 @@ export class AudioBus {
     } else if (id.startsWith("at_line_zoey")) {
       this.bark(t0, id.endsWith("celebrate") ? 3 : id.endsWith("bark_big") ? 2 : 1);
       length = id.endsWith("pant") ? 0.8 : 0.45;
-    } else if (id.startsWith("at_rap_") || id.startsWith("at_song_")) {
-      for (let i = 0; i < 8; i++) this.beep(t0 + i * 0.28, 180 + (i % 4) * 40, 0.08, "triangle");
-      length = 2.3;
+    } else if (id.startsWith("at_song_")) {
+      songMotif(id).forEach((freq, i) => this.beep(t0 + i * 0.12, freq, 0.1, "triangle"));
+      length = 0.6;
+    } else if (id.startsWith("at_rap_")) {
+      const h = hash(id);
+      for (let i = 0; i < 6; i++) this.beep(t0 + i * 0.14, 220 + ((h >> i) % 5) * 55, 0.1, "square");
+      length = 0.95;
     } else {
       const h = hash(id);
       const a = 280 + (h % 340);
@@ -207,10 +211,28 @@ export class AudioBus {
   }
 }
 
+/** The meaning line's script is a pointer to a private handoff file, not words for the child. */
+function speakable(script: string): boolean {
+  return !/at_audio_only_script|never copy/i.test(script);
+}
+
 function spoken(type: string | undefined, id: string): boolean {
   if (id.startsWith("at_line_alien") || id.startsWith("at_line_zoey")) return false;
   if (id.startsWith("at_sound_") || id.startsWith("at_syl_") || id.startsWith("at_name_")) return false;
   return type === "game_line" || type === "slide_line" || type === "rap_intro" || type === "video_shoutout" || type === "video_story";
+}
+
+function songMotif(id: string): number[] {
+  if (id.includes("lullaby")) return [262, 294, 330, 294];
+  if (id.includes("opera")) return [392, 494, 587, 494];
+  if (id.includes("kpop")) return [523, 392, 440, 523];
+  if (id.includes("country")) return [330, 294, 330, 392];
+  if (id.includes("rock")) return [196, 196, 247, 196];
+  if (id.includes("reggae")) return [220, 262, 220, 330];
+  if (id.includes("jazz")) return [349, 415, 466, 349];
+  if (id.includes("disco")) return [440, 440, 554, 440];
+  if (id.includes("march")) return [392, 392, 330, 262];
+  return [330, 392, 494, 392];
 }
 
 function hash(value: string): number {

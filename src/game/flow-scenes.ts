@@ -1,8 +1,9 @@
 import Phaser from "phaser";
 import { Actor, KIDS, paintShip } from "../characters/rig";
+import { arrive, loadLetterPictures } from "./transition";
 import { letterState } from "../curriculum/progress";
 import { caption } from "./chrome";
-import { GAME_IDS, bonusOpen, canOpen, entryOf, order, readyForMini, save, world, type GameId } from "./world";
+import { GAME_IDS, bonusOpen, canOpen, ensureFinale, ensureLetter, entryOf, order, readyForMini, save, world, type GameId } from "./world";
 
 export class TapScene extends Phaser.Scene {
   constructor() {
@@ -10,6 +11,7 @@ export class TapScene extends Phaser.Scene {
   }
 
   create(): void {
+    arrive(this);
     this.cameras.main.setBackgroundColor("#8ecae6");
     const g = this.add.graphics();
     g.fillStyle(0x90be6d, 1);
@@ -53,6 +55,7 @@ export class MapScene extends Phaser.Scene {
   }
 
   create(): void {
+    arrive(this);
     this.cameras.main.setBackgroundColor("#caf0f8");
     const g = this.add.graphics();
     g.fillStyle(0xfff6e4, 1);
@@ -136,6 +139,11 @@ export class MapScene extends Phaser.Scene {
   }
 
   private enter(letter: string): void {
+    void this.openLetter(letter);
+  }
+
+  private async openLetter(letter: string): Promise<void> {
+    await ensureLetter(letter);
     world.focus = letter;
     world.pass = "sound";
     world.kind = "practice";
@@ -156,10 +164,18 @@ export class SlidesScene extends Phaser.Scene {
   }
 
   create(): void {
+    arrive(this);
     this.cameras.main.setBackgroundColor("#fff6e4");
     this.slides = world.book?.slidesFor(world.focus) || [];
     if (!this.slides.length) this.slides = [{ imageId: "", lineId: "" }];
     caption("slides");
+    void this.begin();
+  }
+
+  private async begin(): Promise<void> {
+    await ensureLetter(world.focus);
+    const jobs = world.book?.letterImages(world.syllables, world.focus) || [];
+    await loadLetterPictures(this, jobs);
     this.show();
     this.time.delayedCall(400, () => {
       this.input.on("pointerdown", () => this.skip());
@@ -223,6 +239,10 @@ export class RapScene extends Phaser.Scene {
   }
 
   create(): void {
+    arrive(this);
+    this.gen += 1;
+    this.moved = false;
+    this.actors = [];
     this.cameras.main.setBackgroundColor("#ffd6e0");
     caption("rap");
     const cast = ["ben", "mia", "sam", "amy", "alien"] as const;
@@ -246,11 +266,12 @@ export class RapScene extends Phaser.Scene {
       this.input.once("pointerdown", () => this.finish());
       this.input.keyboard?.once("keydown-SPACE", () => this.finish());
     });
-    void this.play();
+    void this.play(this.gen);
   }
 
-  private async play(): Promise<void> {
-    const my = ++this.gen;
+  private async play(my: number): Promise<void> {
+    await ensureLetter(world.focus);
+    if (my !== this.gen) return;
     await world.audio?.play(`at_line_rapintro_${world.focus}`);
     if (my !== this.gen) return;
     await world.audio?.play(`at_rap_${world.focus}`);
@@ -275,6 +296,7 @@ export class PickScene extends Phaser.Scene {
   }
 
   create(): void {
+    arrive(this);
     this.cameras.main.setBackgroundColor("#fff6e4");
     caption("pick_game");
     void world.audio?.play("at_line_pick_game");
@@ -317,11 +339,16 @@ export class PickScene extends Phaser.Scene {
 
 export class ShoutScene extends Phaser.Scene {
   private started = false;
+  private visit = 0;
   constructor() {
     super("shout");
   }
 
   create(): void {
+    arrive(this);
+    this.visit += 1;
+    this.started = false;
+    const visit = this.visit;
     this.cameras.main.setBackgroundColor("#ffe566");
     const who = KIDS[GAME_IDS.indexOf(world.game) % KIDS.length];
     const actor = new Actor(this, who, "front", 960, 860, world.book);
@@ -332,14 +359,15 @@ export class ShoutScene extends Phaser.Scene {
       this.input.once("pointerdown", () => this.go());
       this.input.keyboard?.once("keydown-SPACE", () => this.go());
     });
-    void this.play();
+    void this.play(visit);
   }
 
-  private async play(): Promise<void> {
+  private async play(visit: number): Promise<void> {
     const videoId = `at_vid_shout_${world.game}`;
     const url = world.book?.note(videoId);
     if (url) {
       const done = await playClip(url);
+      if (visit !== this.visit) return;
       if (done) {
         this.go();
         return;
@@ -347,6 +375,7 @@ export class ShoutScene extends Phaser.Scene {
     }
     const intro = `at_line_intro_${world.game === "hide" ? "hide" : world.game === "hopscotch" ? "hopscotch" : world.game === "simon" ? "simon" : world.game === "tag" ? "tag" : "dodgeball"}`;
     await world.audio?.play(intro);
+    if (visit !== this.visit) return;
     this.go();
   }
 
@@ -359,11 +388,16 @@ export class ShoutScene extends Phaser.Scene {
 
 export class CelebrateScene extends Phaser.Scene {
   private moved = false;
+  private visit = 0;
   constructor() {
     super("celebrate");
   }
 
   create(): void {
+    arrive(this);
+    this.visit += 1;
+    this.moved = false;
+    const visit = this.visit;
     const route = world.route.scene === "celebrate" ? world.route : { scene: "celebrate" as const, passed: true, correct: 4 };
     this.cameras.main.setBackgroundColor(route.passed ? "#ffd166" : "#fff6e4");
     KIDS.forEach((who, i) => {
@@ -382,13 +416,16 @@ export class CelebrateScene extends Phaser.Scene {
       this.input.once("pointerdown", () => this.next(route.passed));
       this.input.keyboard?.once("keydown-SPACE", () => this.next(route.passed));
     });
-    void this.play(route.passed);
+    void this.play(route.passed, visit);
   }
 
-  private async play(passed: boolean): Promise<void> {
+  private async play(passed: boolean, visit: number): Promise<void> {
     await world.audio?.play(passed ? "at_line_mini_pass" : "at_line_mini_retry");
+    if (visit !== this.visit) return;
     await world.audio?.play(passed ? "at_line_zoey_celebrate" : "at_line_zoey_whine_soft");
+    if (visit !== this.visit) return;
     await world.audio?.play(passed ? "at_line_cheer_group" : "at_line_cheer_04");
+    if (visit !== this.visit) return;
     this.next(passed);
   }
 
@@ -419,35 +456,73 @@ export class CelebrateScene extends Phaser.Scene {
 
 export class StoryScene extends Phaser.Scene {
   private moved = false;
+  private visit = 0;
   constructor() {
     super("story");
   }
 
   create(): void {
+    arrive(this);
+    this.visit += 1;
+    this.moved = false;
+    const visit = this.visit;
     const which = world.route.scene === "story" ? world.route.which : "opening";
     this.cameras.main.setBackgroundColor("#8ecae6");
     const g = this.add.graphics();
     g.fillStyle(0x90be6d, 1);
     g.fillRect(0, 760, 1920, 320);
-    paintShip(g, 960, 300, 1.6);
-    const alien = new Actor(this, "alien", "front", 1180, 820, world.book);
-    alien.mood = "talk";
-    alien.paint(0);
-    KIDS.forEach((who, i) => new Actor(this, who, "front", 180 + i * 230, 860, world.book).paint(0));
-    new Actor(this, "zoey", "side", 1560, 900, world.book).paint(0);
+    if (which === "g5") this.stageFinale();
+    else {
+      paintShip(g, 960, 300, 1.6);
+      const alien = new Actor(this, "alien", "front", 1180, 820, world.book);
+      alien.mood = "talk";
+      alien.paint(0);
+      KIDS.forEach((who, i) => new Actor(this, who, "front", 180 + i * 230, 860, world.book).paint(0));
+      new Actor(this, "zoey", "side", 1560, 900, world.book).paint(0);
+    }
     caption("story");
     this.time.delayedCall(400, () => {
       this.input.once("pointerdown", () => this.done(which));
       this.input.keyboard?.once("keydown-SPACE", () => this.done(which));
     });
-    void this.play(which);
+    void this.play(which, visit);
   }
 
-  private async play(which: string): Promise<void> {
+  /** Group 5's last frame: the cast turned toward Zoey. */
+  private stageFinale(): void {
+    const zoey = new Actor(this, "zoey", "side", 960, 900, world.book);
+    zoey.paint(0);
+    const cast: { who: "amy" | "ben" | "mia" | "sam" | "alien"; x: number }[] = [
+      { who: "amy", x: 260 },
+      { who: "ben", x: 480 },
+      { who: "alien", x: 700 },
+      { who: "mia", x: 1220 },
+      { who: "sam", x: 1480 },
+    ];
+    for (const member of cast) {
+      const actor = new Actor(this, member.who, "side", member.x, 860, world.book);
+      actor.set(member.x, 860, member.x < 960 ? 1 : -1);
+      actor.mood = member.who === "alien" ? "talk" : "worry";
+      actor.paint(0);
+    }
+  }
+
+  private async play(which: string, visit: number): Promise<void> {
+    if (which.startsWith("g")) await world.book?.ensurePart(which);
+    if (visit !== this.visit || this.moved) return;
+    if (which === "g5" || which === "ending") await ensureFinale();
+    if (visit !== this.visit || this.moved) return;
+    if (which === "g5") {
+      await this.playGroupFive(visit);
+      if (visit !== this.visit) return;
+      this.done(which);
+      return;
+    }
     const videoId = which === "opening" ? "at_vid_opening" : which === "ending" ? "at_vid_ending" : `at_vid_${which}`;
     const url = world.book?.note(videoId);
     if (url) {
       const played = await playClip(url);
+      if (visit !== this.visit) return;
       if (played) {
         this.done(which);
         return;
@@ -455,25 +530,58 @@ export class StoryScene extends Phaser.Scene {
     }
     if (which === "opening") {
       await world.audio?.play("at_line_alien_curious");
+      if (visit !== this.visit) return;
       await world.audio?.play("at_line_tap_start");
     } else if (which.startsWith("g")) {
       const line = `at_line_alien_${which}`;
       await world.audio?.play(line);
+      if (visit !== this.visit) return;
       await world.audio?.play("at_line_alien_happy");
     } else {
       await world.audio?.play("at_line_cheer_group");
+      if (visit !== this.visit) return;
       await world.audio?.play("at_line_zoey_celebrate");
     }
+    if (visit !== this.visit) return;
     this.done(which);
+  }
+
+  /**
+   * at_vid_g5 ends on the cast looking at Zoey. Hold that frame, play the
+   * meaning line and Mia's reaction over it, then the ending, then the names pass.
+   */
+  private async playGroupFive(visit: number): Promise<void> {
+    const url = world.book?.note("at_vid_g5");
+    const held = url ? await playClip(url, true) : false;
+    if (visit !== this.visit || this.moved) return;
+    if (!held) await world.audio?.play("at_line_alien_g5");
+    if (visit !== this.visit || this.moved) return;
+    await world.audio?.play("at_line_g5_meaning");
+    if (visit !== this.visit || this.moved) return;
+    await world.audio?.play("at_line_g5_reaction");
+    if (visit !== this.visit || this.moved) return;
+    releaseClip();
+    const ending = world.book?.note("at_vid_ending");
+    if (ending) {
+      await playClip(ending);
+      return;
+    }
+    await world.audio?.play("at_line_cheer_group");
+    await world.audio?.play("at_line_zoey_celebrate");
   }
 
   private done(which: string): void {
     if (this.moved) return;
     this.moved = true;
+    world.audio?.stop();
+    releaseClip();
     if (which === "opening") world.progress.openingSeen = true;
-    if (which === "ending") world.progress.endingSeen = true;
+    if (which === "ending" || which === "g5") {
+      world.progress.endingSeen = true;
+      world.progress.bonusUnlocked = true;
+    }
     save();
-    const next = world.route.scene === "story" ? world.route.next : "map";
+    const next = which === "g5" ? "bonus" : world.route.scene === "story" ? world.route.next : "map";
     this.scene.start(next === "bonus" ? "bonus" : "map");
   }
 }
@@ -484,13 +592,15 @@ export class BonusScene extends Phaser.Scene {
   }
 
   create(): void {
+    arrive(this);
     this.cameras.main.setBackgroundColor("#fff6e4");
     if (!bonusOpen()) {
       caption("bonus_locked");
       this.input.once("pointerdown", () => this.scene.start("map"));
       return;
     }
-    caption("bonus");
+    caption("names");
+    void ensureFinale();
     this.add.text(160, 80, "♪", { fontSize: "64px", color: "#16303a" });
     world.songs.forEach((style, i) => {
       const x = 180 + (i % 5) * 200;
@@ -561,12 +671,13 @@ function orderAlphabet(): string[] {
   return "abcdefghijklmnopqrstuvwxyz".split("");
 }
 
-function playClip(url: string): Promise<boolean> {
+function playClip(url: string, holdLast = false): Promise<boolean> {
   const video = document.getElementById("clip") as HTMLVideoElement | null;
   if (!video) return Promise.resolve(false);
   return new Promise((resolve) => {
     const finish = (ok: boolean) => {
-      video.hidden = true;
+      if (!holdLast || !ok) releaseClip();
+      else video.pause();
       video.onended = null;
       video.onerror = null;
       resolve(ok);
@@ -577,4 +688,13 @@ function playClip(url: string): Promise<boolean> {
     video.onerror = () => finish(false);
     void video.play().catch(() => finish(false));
   });
+}
+
+function releaseClip(): void {
+  const video = document.getElementById("clip") as HTMLVideoElement | null;
+  if (!video) return;
+  video.pause();
+  video.hidden = true;
+  video.removeAttribute("src");
+  video.load();
 }

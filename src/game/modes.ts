@@ -39,10 +39,27 @@ interface Body {
   goalY: number | null;
 }
 
+export interface ProbeTarget {
+  id: string;
+  x: number;
+  y: number;
+}
+
+export interface Probe {
+  kind: string;
+  x: number;
+  y: number;
+  targets: ProbeTarget[];
+  called?: string | null;
+  row?: number;
+  lane?: number;
+}
+
 export interface RoundMode {
   update(dt: number, input: Input): void;
   retarget(): void;
   destroy(): void;
+  probe(): Probe;
 }
 
 export function createMode(scene: Phaser.Scene, game: GameId, hooks: ModeHooks): RoundMode {
@@ -140,6 +157,8 @@ function steer(body: Body, input: Input, dt: number, opts: {
   maxX: number;
   minY: number;
   maxY: number;
+  jumpV?: number;
+  gravity?: number;
 }): void {
   const dtS = Math.min(0.05, dt / 1000);
   const horizontal = (input.right ? 1 : 0) - (input.left ? 1 : 0);
@@ -153,7 +172,7 @@ function steer(body: Body, input: Input, dt: number, opts: {
   if (horizontal === 0) {
     if (body.goalX != null) {
       const dx = body.goalX - body.x;
-      if (Math.abs(dx) < 12) {
+      if (Math.abs(dx) < 28) {
         body.vx = 0;
         body.goalX = null;
       } else body.vx = Math.sign(dx) * opts.speed;
@@ -166,7 +185,7 @@ function steer(body: Body, input: Input, dt: number, opts: {
       body.vy = vertical * opts.speed;
     } else if (body.goalY != null) {
       const dy = body.goalY - body.y;
-      if (Math.abs(dy) < 12) {
+      if (Math.abs(dy) < 28) {
         body.vy = 0;
         body.goalY = null;
       } else body.vy = Math.sign(dy) * opts.speed;
@@ -174,10 +193,10 @@ function steer(body: Body, input: Input, dt: number, opts: {
     body.y += body.vy * dtS;
   } else if (opts.jump) {
     if ((input.actPressed || input.up) && body.onGround) {
-      body.vy = -1040;
+      body.vy = -(opts.jumpV ?? 980);
       body.onGround = false;
     }
-    body.vy += 2600 * dtS;
+    body.vy += (opts.gravity ?? 2000) * dtS;
     body.y += body.vy * dtS;
     if (body.y >= opts.floor) {
       body.y = opts.floor;
@@ -216,7 +235,7 @@ class Dodgeball implements RoundMode {
 
   update(dt: number, input: Input): void {
     const time = this.scene.time.now;
-    steer(this.body, input, dt, { speed: 720, axis: "x", jump: true, floor: 860, minX: 120, maxX: 1800, minY: 0, maxY: 900 });
+    steer(this.body, input, dt, { speed: 680, axis: "x", jump: true, jumpV: 900, gravity: 1600, floor: 860, minX: 120, maxX: 1800, minY: 0, maxY: 900 });
     this.alien.moving = Math.abs(this.body.vx) > 20 || !this.body.onGround;
     this.alien.facing = this.body.facing;
     this.alien.set(this.body.x, this.body.y);
@@ -230,26 +249,35 @@ class Dodgeball implements RoundMode {
       this.spawn += dt;
       const q = this.hooks.question();
       const haveCorrect = this.balls.some((ball) => isCorrectChoice(q, ball.id));
-      if (this.spawn > 900 || (!haveCorrect && this.balls.length < 3)) {
+      if (this.spawn > 1300 || (!haveCorrect && this.balls.length < 3)) {
         this.spawn = 0;
         this.launch(q, !haveCorrect);
       }
       const dtS = Math.min(0.05, dt / 1000);
       let caught = false;
       for (const ball of this.balls) {
-        ball.vy += 1400 * dtS;
+        ball.vy += 900 * dtS;
         ball.x += ball.vx * dtS;
         ball.y += ball.vy * dtS;
-        if (ball.y > 820) {
-          ball.y = 820;
-          ball.vy *= -0.72;
+        if (ball.y > 790) {
+          ball.y = 790;
+          ball.vy *= -0.55;
+        }
+        if (ball.x < 140) {
+          ball.x = 140;
+          ball.vx = Math.abs(ball.vx);
+        }
+        if (ball.x > 1780) {
+          ball.x = 1780;
+          ball.vx = -Math.abs(ball.vx);
         }
         ball.node.setPosition(ball.x, ball.y);
-        ball.node.rotation += ball.vx * dtS * 0.01;
+        const squash = ball.y > 740 ? 0.82 : 1;
+        ball.node.setScale(1 + (1 - squash) * 0.4, squash);
         if (caught) continue;
         const dx = ball.x - this.body.x;
-        const dy = ball.y - (this.body.y - 90);
-        if (dx * dx + dy * dy < (ball.r + 58) * (ball.r + 58)) {
+        const dy = ball.y - (this.body.y - 100);
+        if (dx * dx + dy * dy < (ball.r + 100) * (ball.r + 100)) {
           caught = true;
           const id = ball.id;
           ball.node.destroy();
@@ -272,15 +300,24 @@ class Dodgeball implements RoundMode {
     const node = badge(this.scene, choice.id === "beep" ? "beep" : choice.label, this.colors[this.balls.length % this.colors.length]);
     const ball = {
       x: fromLeft ? -40 : 1960,
-      y: 280 + Math.random() * 220,
-      vx: (fromLeft ? 1 : -1) * (340 + Math.random() * 180),
-      vy: -200 - Math.random() * 180,
+      y: 360 + Math.random() * 180,
+      vx: (fromLeft ? 1 : -1) * (200 + Math.random() * 90),
+      vy: -40 - Math.random() * 80,
       id: choice.id,
       node,
-      r: 46,
+      r: 58,
     };
     node.setPosition(ball.x, ball.y);
     this.balls.push(ball);
+  }
+
+  probe(): Probe {
+    return {
+      kind: "dodgeball",
+      x: this.body.x,
+      y: this.body.y,
+      targets: this.balls.filter((ball) => ball.x > -100).map((ball) => ({ id: ball.id, x: ball.x, y: ball.y })),
+    };
   }
 
   destroy(): void {
@@ -316,7 +353,7 @@ class Tag implements RoundMode {
       this.kids.push({
         id: choice.id,
         actor,
-        vx: (index % 2 === 0 ? 1 : -1) * (160 + index * 30),
+        vx: (index % 2 === 0 ? 1 : -1) * (80 + index * 18),
         min: 280 + index * 40,
         max: 1500 - index * 20,
       });
@@ -326,7 +363,7 @@ class Tag implements RoundMode {
 
   update(dt: number, input: Input): void {
     const time = this.scene.time.now;
-    steer(this.body, input, dt, { speed: 980, axis: "x", jump: true, floor: 860, minX: 100, maxX: 1820, minY: 0, maxY: 900 });
+    steer(this.body, input, dt, { speed: 840, axis: "x", jump: true, jumpV: 860, gravity: 1900, floor: 860, minX: 100, maxX: 1820, minY: 0, maxY: 900 });
     this.alien.moving = Math.abs(this.body.vx) > 20;
     this.alien.facing = this.body.facing;
     this.alien.set(this.body.x, this.body.y);
@@ -336,7 +373,7 @@ class Tag implements RoundMode {
     this.zoey.paint(time);
     if (this.hooks.busy()) return;
     this.call += dt;
-    if (this.call > 4200) {
+    if (this.call > 3200) {
       this.call = 0;
       this.hooks.audio(this.hooks.question().assetId);
     }
@@ -350,13 +387,22 @@ class Tag implements RoundMode {
       kid.actor.paint(time);
       const dx = kid.actor.root.x - this.body.x;
       const dy = kid.actor.root.y - this.body.y;
-      if (dx * dx + dy * dy < 90 * 90) {
+      if (dx * dx + dy * dy < 130 * 130) {
         this.hooks.burst(kid.actor.root.x, kid.actor.root.y - 80, 0xfff3b0);
         if (isCorrectChoice(q, kid.id)) this.hooks.correct();
         else this.hooks.wrong(kid.id);
         return;
       }
     }
+  }
+
+  probe(): Probe {
+    return {
+      kind: "tag",
+      x: this.body.x,
+      y: this.body.y,
+      targets: this.kids.map((kid) => ({ id: kid.id, x: kid.actor.root.x, y: kid.actor.root.y })),
+    };
   }
 
   destroy(): void {
@@ -418,8 +464,7 @@ class Simon implements RoundMode {
     this.caller.paint(time);
     if (this.hooks.busy()) return;
     if (this.window > 0) {
-      if (input.left || input.right || input.up || input.down || input.actPressed || input.moveX != null) this.moved = true;
-      if (Math.abs(this.body.x - beforeX) + Math.abs(this.body.y - beforeY) > 6) this.moved = true;
+      if (Math.abs(this.body.x - beforeX) + Math.abs(this.body.y - beforeY) > 28) this.moved = true;
       this.window -= dt;
       if (this.window <= 0) this.resolve();
       return;
@@ -431,12 +476,12 @@ class Simon implements RoundMode {
   private callOne(): void {
     const q = this.hooks.question();
     const roll = Math.random();
-    const choice = roll < 0.55 ? q.choices.find((item) => isCorrectChoice(q, item.id)) || q.choices[0] : q.choices[Math.floor(Math.random() * q.choices.length)];
+    const choice = roll < 0.62 ? q.choices.find((item) => isCorrectChoice(q, item.id)) || q.choices[0] : q.choices[Math.floor(Math.random() * q.choices.length)];
     this.called = choice.id;
     this.moved = false;
     this.originX = this.body.x;
     this.originY = this.body.y;
-    this.window = 2100;
+    this.window = 2800;
     this.caller.mood = "talk";
     this.hooks.audio(choice.assetId);
   }
@@ -448,10 +493,20 @@ class Simon implements RoundMode {
     const stepped = this.moved || Math.abs(this.body.x - this.originX) + Math.abs(this.body.y - this.originY) > 24;
     this.window = 0;
     this.called = null;
-    this.wait = 900;
+    this.wait = 1100;
     if (match && stepped) this.hooks.correct();
     else if (!match && !stepped) this.hooks.correct();
     else this.hooks.wrong(id);
+  }
+
+  probe(): Probe {
+    return {
+      kind: "simon",
+      x: this.body.x,
+      y: this.body.y,
+      called: this.called,
+      targets: this.called ? [{ id: this.called, x: this.body.x, y: this.body.y }] : [],
+    };
   }
 
   destroy(): void {
@@ -510,7 +565,7 @@ class Hide implements RoundMode {
 
   update(dt: number, input: Input): void {
     const time = this.scene.time.now;
-    steer(this.body, input, dt, { speed: 520, axis: "xy", jump: false, floor: 980, minX: 80, maxX: 1840, minY: 120, maxY: 1000 });
+    steer(this.body, input, dt, { speed: 640, axis: "xy", jump: false, floor: 980, minX: 80, maxX: 1840, minY: 120, maxY: 1000 });
     this.alien.moving = Math.abs(this.body.vx) + Math.abs(this.body.vy) > 20;
     this.alien.set(this.body.x, this.body.y, this.body.facing);
     this.alien.root.setDepth(this.body.y);
@@ -521,7 +576,7 @@ class Hide implements RoundMode {
     this.zoey.paint(time);
     if (this.hooks.busy()) return;
     this.call += dt;
-    if (this.call > 5000) {
+    if (this.call > 3600) {
       this.call = 0;
       this.hooks.audio(this.hooks.question().assetId);
     }
@@ -531,18 +586,27 @@ class Hide implements RoundMode {
     for (const spot of this.spots) {
       const dx = spot.x - this.body.x;
       const dy = spot.y - this.body.y;
-      const near = dx * dx + dy * dy < 120 * 120;
-      const clicked = input.moveX != null && (input.moveX - spot.x) ** 2 + ((input.moveY || 0) - spot.y) ** 2 < 140 * 140;
+      const near = dx * dx + dy * dy < 170 * 170;
+      const clicked = input.moveX != null && (input.moveX - spot.x) ** 2 + ((input.moveY || 0) - spot.y) ** 2 < 190 * 190;
       if (!near && !clicked) continue;
       if (!spot.id) {
-        spot.node.setScale(1.08);
-        return;
+        spot.node.setScale(1.06);
+        continue;
       }
       this.hooks.burst(spot.x, spot.y, 0xffe066);
       if (isCorrectChoice(q, spot.id)) this.hooks.correct();
       else this.hooks.wrong(spot.id);
       return;
     }
+  }
+
+  probe(): Probe {
+    return {
+      kind: "hide",
+      x: this.body.x,
+      y: this.body.y,
+      targets: this.spots.filter((spot) => spot.id).map((spot) => ({ id: spot.id || "", x: spot.x, y: spot.y })),
+    };
   }
 
   destroy(): void {
@@ -572,8 +636,8 @@ class Hopscotch implements RoundMode {
     this.row = 0;
     this.lane = 0;
     const q = this.hooks.question();
-    const colors = [0xfff1, 0xffd6e0, 0xfff3bf, 0xcde7ff];
-    for (let row = 0; row < 5; row++) {
+    const colors = [0xfff6e4, 0xffd6e0, 0xfff3bf, 0xcde7ff];
+    for (let row = 0; row < 3; row++) {
       q.choices.forEach((choice, lane) => {
         const node = badge(this.scene, choice.id === "beep" ? "beep" : choice.label, colors[lane % colors.length]);
         const pos = this.pos(row, lane, q.choices.length);
@@ -626,15 +690,15 @@ class Hopscotch implements RoundMode {
       y: pos.y + 40,
       scaleX: pos.scale,
       scaleY: pos.scale * 1.12,
-      duration: 260,
-      ease: "Quad.easeOut",
+      duration: 320,
+      ease: "Back.easeOut",
       onComplete: () => {
         this.hopping = false;
         this.alien.root.setScale(pos.scale);
         if (isCorrectChoice(q, square.id)) {
           this.hooks.burst(pos.x, pos.y, 0xffd166);
           this.row += 1;
-          if (this.row >= 5) this.hooks.correct();
+          if (this.row >= 3) this.hooks.correct();
           else this.placeAlien();
         } else {
           this.hooks.wrong(square.id);
@@ -653,10 +717,27 @@ class Hopscotch implements RoundMode {
     this.alien.root.setScale(this.row === 0 ? 1 : pos.scale);
   }
 
+  probe(): Probe {
+    const q = this.hooks.question();
+    return {
+      kind: "hopscotch",
+      x: this.alien.root.x,
+      y: this.alien.root.y,
+      row: this.row,
+      lane: this.lane,
+      targets: this.squares
+        .filter((square) => square.row === Math.min(2, this.row))
+        .map((square) => {
+          const pos = this.pos(square.row, square.lane, q.choices.length);
+          return { id: square.id, x: pos.x, y: pos.y };
+        }),
+    };
+  }
+
   private pos(row: number, lane: number, lanes: number): { x: number; y: number; scale: number } {
-    const scale = 1 - row * 0.1;
-    const y = 860 - row * 130;
-    const spread = 180 * scale;
+    const scale = 1 - row * 0.08;
+    const y = 860 - row * 150;
+    const spread = 240 * scale;
     const x = 760 + (lane - (lanes - 1) / 2) * spread;
     return { x, y, scale };
   }
@@ -671,9 +752,9 @@ class Hopscotch implements RoundMode {
 function badge(scene: Phaser.Scene, label: string, color: number): Phaser.GameObjects.Container {
   const g = scene.add.graphics();
   g.fillStyle(color, 1);
-  g.fillCircle(0, 0, 46);
+  g.fillCircle(0, 0, 54);
   g.lineStyle(7, 0x16303a, 1);
-  g.strokeCircle(0, 0, 46);
+  g.strokeCircle(0, 0, 54);
   const node = scene.add.container(0, 0, [g]);
   if (label === "beep") {
     g.lineStyle(5, 0x7b2cbf, 1);

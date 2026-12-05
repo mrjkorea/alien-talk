@@ -1,5 +1,5 @@
 import { t, fillLanguageSelect, onLocale, setLocale, getLocale } from "../i18n";
-import { GAME_IDS, bonusOpen, canOpen, entryOf, order, readyForMini, replaceProgress, save, setLocaleOnProgress, world, type GameId } from "./world";
+import { GAME_IDS, bonusOpen, canOpen, ensureFinale, ensureLetter, entryOf, order, readyForMini, replaceProgress, save, setLocaleOnProgress, world, type GameId } from "./world";
 import { freshProgress } from "../curriculum/progress";
 import type Phaser from "phaser";
 
@@ -63,7 +63,11 @@ function currentScene(): Phaser.Scene | null {
 function go(sceneName: string): void {
   const scene = currentScene();
   if (!scene) return;
-  scene.scene.start(sceneName);
+  const manager = scene.scene.manager;
+  for (const other of manager.getScenes(true)) {
+    if (other.scene.key !== sceneName) other.scene.stop();
+  }
+  manager.start(sceneName);
 }
 
 function buildTeacher(): void {
@@ -92,17 +96,20 @@ function buildTeacher(): void {
     button.type = "button";
     button.textContent = id;
     button.addEventListener("click", () => {
-      const entry = entryOf(id);
-      world.progress.unlocked = Math.max(world.progress.unlocked, entry.index);
-      world.focus = id;
-      world.pass = "sound";
-      world.kind = "practice";
-      save();
-      panel.hidden = true;
-      const row = world.progress.letters[id];
-      if (!row?.slides) go("slides");
-      else if (!row?.rap) go("rap");
-      else go("pick");
+      void (async () => {
+        await ensureLetter(id);
+        const entry = entryOf(id);
+        world.progress.unlocked = Math.max(world.progress.unlocked, entry.index);
+        world.focus = id;
+        world.pass = "sound";
+        world.kind = "practice";
+        save();
+        panel.hidden = true;
+        const row = world.progress.letters[id];
+        if (!row?.slides) go("slides");
+        else if (!row?.rap) go("rap");
+        else go("pick");
+      })();
     });
     letters.appendChild(button);
   }
@@ -144,9 +151,12 @@ function buildTeacher(): void {
   bonus.type = "button";
   bonus.textContent = t("teacher_bonus");
   bonus.addEventListener("click", () => {
-    world.bonusPermit = true;
-    panel.hidden = true;
-    go("bonus");
+    void (async () => {
+      await ensureFinale();
+      world.bonusPermit = true;
+      panel.hidden = true;
+      go("bonus");
+    })();
   });
   panel.appendChild(bonus);
 

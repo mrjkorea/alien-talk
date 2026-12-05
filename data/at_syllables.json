@@ -75,15 +75,15 @@
   "Every syllable is closed: vowel+consonant (vc) first, then consonant+vowel+consonant (cvc). 'qu' counts as one consonant unit.",
   "A syllable may use only letters taught up to and including its own letter. Each letter's vc/cvc lists below are the NEW syllables that letter introduces (they all contain that letter).",
   "Bare consonants are never spoken. The sound clip of a consonant is its game_call (a closed syllable).",
-  "Every s in a syllable is /s/, never /z/ (so 'as' = /æs/, 'is' and 'us' likewise). IPA below is the only pronunciation authority.",
+  "Every s in a syllable is /s/, never /z/ (so 'us' is /ʌs/, never /ʌz/; 'sas' is /sæs/). The syllable spelled a-s is banned (it sounds rude). IPA below is the only pronunciation authority.",
   "No soft c or soft g: c is never before e or i at the start of a syllable; g is never before e or i at the start of a syllable.",
   "r, h, j, w, y, q begin syllables only (no r-controlled vowels, no 'aw' diphthongs). x ends syllables only.",
   "No lookalike pair (b/d, p/q, m/n, i/e) appears together inside one syllable while the newer letter is introduced.",
-  "Rude or awkward words are excluded (e.g. tit, sex, nig, dik, quim, jiz). 'sit' is excluded from every list on purpose (the alien never says it)."
+  "Rude or awkward words, plus short-vowel near-homophones of them, are excluded. The living list is at_banlist.py (spellings and IPA), and validate_content.py checks every syllable and lyric against it. The syllable spelled a-s is banned; 'sas' (/sæs/) is the s call instead. 'sit' is also excluded (the alien never says it)."
  ],
  "distractor_rules": {
   "pool": "Wrong choices come only from taught letters (index <= current index in the fixed group order).",
-  "exclude_heard_letters": "Any letter heard inside the called syllable (other than the target) is never offered as a wrong choice. Example: call 'as' for target s never offers a.",
+  "exclude_heard_letters": "Any letter heard inside the called syllable (other than the target) is never offered as a wrong choice. Example: call 'sas' for target s never offers a.",
   "c_k_equivalent": "In sound mode c and k are both correct for the /k/ call and never appear as wrong choices against each other.",
   "lookalikes": [
    {
@@ -125,10 +125,10 @@
   "wrong_tap": "Speak the sound asset of the letter actually hit (at_sound_<hit>, or at_line_alien_beep for the beep), then replay the call. Never a buzzer, no red X, no silent retry."
  },
  "rule_tensions": [
-  "1. Consonant calls hear a vowel: for s the call 'as' contains a, so a cannot be a fair wrong choice. Decision: exclude every heard letter from wrong choices, and use the alien beep as the wrong choice at s (as at a). Needs Jay's yes.",
+  "1. Consonant calls hear a vowel: for s the call is 'sas', which contains a, so a cannot be a fair wrong choice. Decision: exclude every heard letter from wrong choices, and use the alien beep as the wrong choice at s (same as at a).",
   "2. r, h, j, w, y, q cannot end a closed syllable and x cannot start one, so 'vowel+consonant first' is impossible for them. Decision: their calls are closed CVC syllables (e.g. 'rat', 'quit'); x uses 'ax'.",
-  "3. The English word 'as' is /æz/ and 'is' is /ɪz/. Here s is always /s/, so the clips must follow the IPA. /æs/ sounds like a mildly rude word; 'as' is kept because the brief names it. Swap option: call s with 'sas'.",
-  "4. 'o' is American /ɑ/ (as in hot). Voices must keep a, o and u clearly different."
+  "3. Letter s has no vc syllable: the only early VC is banned. The call is the cvc 'sas'.",
+  "4. 'o' is American /ɑ/ (like the vowel in hot). Voices must keep a, o and u clearly different."
  ],
  "lookalike_pairs": [
   [
@@ -149,7 +149,6 @@
   ]
  ],
  "syllable_ipa": {
-  "as": "æs",
   "sas": "sæs",
   "at": "æt",
   "sat": "sæt",
@@ -393,15 +392,15 @@
    "position": "both",
    "sound": {
     "ipa": "/s/",
-    "plain": "/s/, the hissing end of 'us' (always /s/, never /z/, even in 'as')"
+    "plain": "/s/, the hissing end of 'us' (always /s/, never /z/)"
    },
    "sound_asset": "at_sound_s",
-   "game_call": "as",
-   "game_call_ipa": "/æs/",
+   "game_call": "sas",
+   "game_call_ipa": "/sæs/",
    "game_call_asset": "at_sound_s",
    "calls": [
     {
-     "syl": "as",
+     "syl": "sas",
      "available_from_index": 2
     },
     {
@@ -409,13 +408,12 @@
      "available_from_index": 14
     }
    ],
-   "vc": [
-    "as"
-   ],
+   "vc": [],
    "cvc": [
     "sas"
    ],
-   "choice_note": "Letter s: nothing else is legal as a wrong choice (a is heard in 'as'), so the wrong choice is the alien beep. See rule_tensions[0]."
+   "choice_note": "Letter s: the call is 'sas', which contains a, so a cannot be a fair wrong choice. The wrong choice is the alien beep (same as at a). No vc list: the only early VC would be the banned syllable spelled a-s.",
+   "call_note": "No vc list. The call is the cvc 'sas' (/sæs/). Later, 'us' (/ʌs/) also becomes a legal s-call."
   },
   {
    "letter": "t",
@@ -536,7 +534,7 @@
    "position": "both",
    "sound": {
     "ipa": "/ɪ/",
-    "plain": "short i, the vowel in 'it' and 'sit' (never the letter name 'eye')"
+    "plain": "short i, the vowel in 'it' and 'tip' (never the letter name 'eye')"
    },
    "sound_asset": "at_sound_i",
    "game_call": "i",

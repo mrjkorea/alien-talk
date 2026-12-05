@@ -1,6 +1,6 @@
 # Dropping in real Alien Talk assets
 
-The game never hardcodes letter content. It reads `data/at_manifest.json` and `data/at_syllables.json` at runtime and asks for files by **asset id**. A missing file stays a placeholder (drawn shape, tone, or English `speechSynthesis` for spoken lines) and is logged once. Add `?debug=1` to list every id the running session has asked for and which ones are still missing.
+The game never hardcodes letter content. It reads `data/at_manifest.json` (an index of rules and part files) and `data/at_syllables.json` at runtime. The 1,056 asset rows live in `at_manifest_shared.json`, `at_manifest_g1.json` through `at_manifest_g5.json`, and `at_manifest_final.json`. Shared lines load at startup. Each letter group loads when that group is opened, and the names, songs, and ending load with the bonus. The game asks for files by **asset id**. A missing file stays a placeholder (drawn shape, tone, or English `speechSynthesis` for spoken lines) and is logged once. Add `?debug=1` to list every id the running session has asked for and which ones are still missing.
 
 Put files under `public/assets/`. The Vite build writes `public/asset-index.json` by scanning that folder, so a new file is found on the next `npm run dev` or `npm run build`. No code change is required when the id matches.
 
@@ -18,7 +18,11 @@ Put files under `public/assets/`. The Vite build writes `public/asset-index.json
 | Video | `at_vid_<stage>.mp4` | `public/assets/video/` |
 | Picture | `at_img_<id>.png` | `public/assets/img/` |
 
-`<letter>` is one of `a`–`z`. Song styles are in `data/songs.json`: bounce, march, lullaby, disco, folk, choir, funk, pop, rock, clap.
+`<letter>` is one of `a`–`z`. Song styles are in `data/songs.json`: rap, opera, kpop, country, rock, reggae, jazzswing, disco, marchingband, lullaby. The syllable spelled `as` is banned, so `at_syl_as` is never generated. The `s` call is `sas` (`at_syl_sas`).
+
+After Group 5 the game plays `at_vid_g5`, holds its last frame (the cast looking at Zoey), plays `at_line_g5_meaning` then `at_line_g5_reaction` over that frame, then `at_vid_ending`, and opens the names pass (`at_name_a` through `at_name_z`) with the ten `at_song_` ids.
+
+UI copy for all 15 languages lives in `public/i18n/at_ui_strings_to_translate.json`. An empty string means that language still needs a translation. The game loads this file at startup.
 
 Web copies may use the same base id with `.m4a`, `.mp3`, `.webm`, or `.ogg` for audio, `.webm` for video, and `.webp` or `.jpg` for pictures. The loader tries those extensions in that order after the preferred one.
 

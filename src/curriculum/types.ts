@@ -70,11 +70,20 @@ export interface ManifestEntry {
   [key: string]: unknown;
 }
 
+export interface ManifestPartInfo {
+  file: string;
+  entries?: number;
+  description?: string;
+}
+
 export interface ManifestFile {
   schema?: string;
   project?: string;
   naming?: Record<string, string>;
-  entries: ManifestEntry[];
+  /** Present on a part file. The index leaves this out and points at `parts`. */
+  entries?: ManifestEntry[];
+  parts?: Record<string, ManifestPartInfo>;
+  total_entries?: number;
 }
 
 export type Mode = "sound" | "name";

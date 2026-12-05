@@ -33,7 +33,7 @@ On GitHub Pages the adapter loads the three auth files above with `data-mrj-app=
 - A mini-test posts one score row through `MRJ_SCORES.post` (same endpoint as Word Master). The child UI does not show the number, a clock, stars, or lives.
 - `locale` and `localeAt` live inside the progress JSON, same as Word Master. Merging two saves never downgrades a passed mini-test, keeps the higher unlock, and keeps the newer locale.
 
-All spoken audio stays English. Translated strings are navigation and helper captions only (`src/locales/<code>.json`). English is filled. Other languages are filled only where Word Master already had an equivalent string. Every other key is listed in `needs_translation` and displays the English text until another pass translates it.
+All spoken audio stays English. Translated strings are navigation and helper captions only. They live in `public/i18n/at_ui_strings_to_translate.json`: every key has a slot for each of the 15 languages, English is filled, and an empty string means that language still needs a translation. The game loads this file at startup and shows English when a slot is empty.
 
 ## Changes that would belong in other repos
 

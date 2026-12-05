@@ -1,4 +1,13 @@
-import type { ManifestEntry, ManifestFile, SyllablesFile } from "../curriculum/types";
+import type { LetterEntry, ManifestEntry, ManifestFile, SyllablesFile } from "../curriculum/types";
+
+/** The syllable spelled a-s is banned. Nothing may mint at_syl_as. */
+export const BANNED_SYLLABLE = "as";
+
+export function syllableAssetId(syl: string): string | null {
+  const spelling = String(syl || "").toLowerCase();
+  if (!spelling || spelling === BANNED_SYLLABLE) return null;
+  return `at_syl_${spelling}`;
+}
 
 const AUDIO_EXT = [".wav", ".m4a", ".mp3", ".webm", ".ogg"];
 const IMAGE_EXT = [".png", ".webp", ".jpg"];
@@ -12,13 +21,47 @@ export class AssetBook {
   private miss = new Set<string>();
   private seen = new Set<string>();
 
+  private partFile = new Map<string, string>();
+  private loaded = new Set<string>();
+  private inflight = new Map<string, Promise<void>>();
+
   constructor(
     manifest: ManifestFile,
     index: { files?: string[] } | null,
     private base: string,
   ) {
-    for (const entry of manifest.entries || []) this.byId.set(entry.id, entry);
+    this.ingest(manifest.entries || []);
+    for (const [name, info] of Object.entries(manifest.parts || {})) {
+      if (info?.file) this.partFile.set(name, info.file);
+    }
     for (const file of index?.files || []) this.files.add(file);
+  }
+
+  /**
+   * Fetch one manifest part (shared, g1–g5, or final) the first time that
+   * group is opened. Later calls reuse the same request.
+   */
+  ensurePart(name: string): Promise<void> {
+    if (this.loaded.has(name)) return Promise.resolve();
+    const pending = this.inflight.get(name);
+    if (pending) return pending;
+    const job = this.fetchPart(name);
+    this.inflight.set(name, job);
+    return job;
+  }
+
+  private async fetchPart(name: string): Promise<void> {
+    const file = this.partFile.get(name) || `at_manifest_${name}.json`;
+    const res = await fetch(this.base + "data/" + file);
+    if (!res.ok) throw new Error(file);
+    const data = (await res.json()) as ManifestFile;
+    this.ingest(data.entries || []);
+    this.loaded.add(name);
+    this.inflight.delete(name);
+  }
+
+  private ingest(entries: ManifestEntry[]): void {
+    for (const entry of entries) this.byId.set(entry.id, entry);
   }
 
   entry(id: string): ManifestEntry | undefined {
@@ -56,6 +99,21 @@ export class AssetBook {
     return null;
   }
 
+  /** Picture files for one letter. Other letters are not included. */
+  letterImages(syllables: SyllablesFile | null, letter: string): { id: string; url: string }[] {
+    const jobs: { id: string; url: string }[] = [];
+    for (const id of idsForLetter(this.manifest(), syllables, letter)) {
+      const url = this.urlFor(id);
+      if (!url || !url.includes("/img/")) continue;
+      jobs.push({ id, url });
+    }
+    return jobs;
+  }
+
+  private manifest(): ManifestFile {
+    return { entries: [...this.byId.values()] };
+  }
+
   slidesFor(letter: string): { imageId: string; lineId: string }[] {
     const images = [...this.byId.values()]
       .filter((entry) => entry.type === "slide_image" && entry.letter === letter)
@@ -91,7 +149,14 @@ export function plannedAssetIds(manifest: ManifestFile, syllables: SyllablesFile
     ids.add(`at_name_${entry.letter}`);
     ids.add(`at_rap_${entry.letter}`);
     ids.add(`at_line_rapintro_${entry.letter}`);
-    for (const syl of (entry.vc || []).concat(entry.cvc || [])) ids.add(`at_syl_${syl}`);
+    for (const syl of (entry.vc || []).concat(entry.cvc || [])) {
+      const id = syllableAssetId(syl);
+      if (id) ids.add(id);
+    }
+    for (const call of entry.calls || []) {
+      const id = syllableAssetId(call.syl);
+      if (id) ids.add(id);
+    }
     ids.add(`at_vid_g${entry.group}`);
     ids.add(`at_line_alien_g${entry.group}`);
   }
@@ -102,4 +167,31 @@ export function plannedAssetIds(manifest: ManifestFile, syllables: SyllablesFile
   const games = ["dodgeball", "tag", "simon", "hide", "hopscotch"];
   for (const game of games) ids.add(`at_vid_shout_${game}`);
   return [...ids].sort();
+}
+
+/** Ids that belong to one letter: its manifest rows plus its sounds and syllables. */
+export function idsForLetter(manifest: ManifestFile, syllables: SyllablesFile | null, letter: string): string[] {
+  const ids = new Set<string>();
+  for (const entry of manifest.entries || []) {
+    if (entry.letter === letter) ids.add(entry.id);
+  }
+  const row: LetterEntry | undefined = syllables?.letters.find((item) => item.letter === letter);
+  if (row) {
+    ids.add(row.sound_asset);
+    ids.add(row.game_call_asset);
+    ids.add(`at_sound_${letter}`);
+    ids.add(`at_name_${letter}`);
+    ids.add(`at_rap_${letter}`);
+    ids.add(`at_line_rapintro_${letter}`);
+    for (const syl of (row.vc || []).concat(row.cvc || [])) {
+      const id = syllableAssetId(syl);
+      if (id) ids.add(id);
+    }
+    for (const call of row.calls || []) {
+      const id = syllableAssetId(call.syl);
+      if (id) ids.add(id);
+    }
+  }
+  ids.delete("at_syl_as");
+  return [...ids];
 }

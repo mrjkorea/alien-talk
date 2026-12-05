@@ -1,19 +1,3 @@
-import ar from "../locales/ar.json";
-import de from "../locales/de.json";
-import en from "../locales/en.json";
-import es from "../locales/es.json";
-import fr from "../locales/fr.json";
-import hi from "../locales/hi.json";
-import id from "../locales/id.json";
-import it from "../locales/it.json";
-import ja from "../locales/ja.json";
-import ko from "../locales/ko.json";
-import pl from "../locales/pl.json";
-import ptBR from "../locales/pt-BR.json";
-import tr from "../locales/tr.json";
-import vi from "../locales/vi.json";
-import zhHans from "../locales/zh-Hans.json";
-
 /** Same 15 codes and picker order as Word Master (`js/i18n.js` LANGS). */
 export const LANGS: { code: string; name: string }[] = [
   { code: "en", name: "English" },
@@ -33,37 +17,29 @@ export const LANGS: { code: string; name: string }[] = [
   { code: "pl", name: "Polski" },
 ];
 
-interface LocaleFile {
-  strings: Record<string, string>;
-  needs_translation: string[];
+/** Translator file. Empty string means that language still needs a translation. */
+export interface UiStringsFile {
+  languages: string[];
+  strings: Record<string, Record<string, string>>;
 }
 
-const FILES: Record<string, LocaleFile> = {
-  en: en as LocaleFile,
-  ko: ko as LocaleFile,
-  "zh-Hans": zhHans as LocaleFile,
-  ja: ja as LocaleFile,
-  es: es as LocaleFile,
-  hi: hi as LocaleFile,
-  de: de as LocaleFile,
-  vi: vi as LocaleFile,
-  "pt-BR": ptBR as LocaleFile,
-  id: id as LocaleFile,
-  fr: fr as LocaleFile,
-  ar: ar as LocaleFile,
-  tr: tr as LocaleFile,
-  it: it as LocaleFile,
-  pl: pl as LocaleFile,
-};
-
+let table: UiStringsFile = { languages: LANGS.map((lang) => lang.code), strings: {} };
 let current = "en";
 const listeners = new Set<() => void>();
+
+export async function loadTranslations(url: string): Promise<void> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(url);
+  const data = (await res.json()) as UiStringsFile;
+  if (!data || typeof data.strings !== "object") throw new Error("translations");
+  table = data;
+}
 
 export function normLocale(code: string | undefined | null): string {
   const c = String(code || "");
   if (c === "zh" || c === "zh-CN" || c === "zh-cn" || c === "zh-Hans-CN") return "zh-Hans";
   if (c === "pt" || c === "pt-br" || c === "pt_BR") return "pt-BR";
-  return FILES[c] ? c : "en";
+  return LANGS.some((lang) => lang.code === c) ? c : "en";
 }
 
 export function getLocale(): string {
@@ -84,12 +60,12 @@ export function onLocale(fn: () => void): () => void {
   return () => listeners.delete(fn);
 }
 
-/** English fallback when a string is missing or flagged as needing translation. */
+/** Filled translation for the current language, otherwise English. */
 export function t(key: string, vars?: Record<string, string | number>): string {
-  const file = FILES[current] || FILES.en;
-  const flagged = file.needs_translation || [];
-  const own = !flagged.includes(key) ? file.strings[key] : "";
-  let s = own || FILES.en.strings[key] || key;
+  const row = table.strings[key] || {};
+  const own = String(row[current] || "").trim();
+  const en = String(row.en || "").trim();
+  let s = own || en || key;
   if (vars) {
     for (const name of Object.keys(vars)) s = s.split("{" + name + "}").join(String(vars[name]));
   }
@@ -105,8 +81,4 @@ export function fillLanguageSelect(sel: HTMLSelectElement): void {
     sel.appendChild(opt);
   }
   sel.value = current;
-}
-
-export function localeFile(code: string): LocaleFile {
-  return FILES[normLocale(code)] || FILES.en;
 }

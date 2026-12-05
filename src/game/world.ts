@@ -86,6 +86,17 @@ export const world = {
   bonusPermit: false,
 };
 
+/** Load the manifest part for this letter's group. Shared lines are already loaded. */
+export function ensureLetter(letter: string): Promise<void> {
+  const group = world.syllables?.letters.find((row) => row.letter === letter)?.group || 1;
+  return world.book?.ensurePart(`g${group}`) ?? Promise.resolve();
+}
+
+/** Names, songs, and the ending live in the final part. */
+export function ensureFinale(): Promise<void> {
+  return world.book?.ensurePart("final") ?? Promise.resolve();
+}
+
 export function entryOf(letter: string): LetterEntry {
   const found = world.syllables?.letters.find((row) => row.letter === letter);
   if (!found) throw new Error("Unknown letter " + letter);
