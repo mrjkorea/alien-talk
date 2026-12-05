@@ -112,6 +112,7 @@ function windows(): THREE.CanvasTexture {
 
 export function tree(x: number, z: number, scale = 1, pine = false): THREE.Group {
   const group = new THREE.Group();
+  group.userData.occlude = "trunk";
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.11 * scale, 0.18 * scale, 1.05 * scale, 6), lit(0x6b3e22));
   trunk.position.y = 0.52 * scale;
   group.add(trunk);

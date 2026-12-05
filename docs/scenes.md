@@ -51,6 +51,8 @@ Poses are `idle`, `run`, `jump`, `catch`, `cheer`, `worry`, `talk`, `hide`, and 
 
 `trotZoey(zoey, x, z, dt, t)` walks Zoey after an anchor, with a tail wag, a sniff, and a hop. Games that want her parked simply skip the call. She still wags, and on `cueZoey("happy")` she spins. Hide and Hopscotch call `trotZoey` and do not bounce the root to fake a run.
 
+Hide marks forest trees, the big trunks, and the ship with `userData.occlude`. Each frame it fades any of those that sit between the camera and the alien, Zoey, a peeking or revealed kid, or a visible letter disc. The same discs grow with distance so a far letter stays readable. Other games ignore the flag.
+
 The director's `spawn(who, x, y, z, pose)` is the same actor, tracked so the next mode can clear it. Feet sit on the ground at `y`. A character about 1.7 m tall reads as roughly a third of the screen when the camera is about 5 m away at fov 40, looking at chest height (`y` about 1).
 
 ## Camera, juice, and transitions
