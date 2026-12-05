@@ -20,37 +20,37 @@ interface Ready {
   views: ViewReady[];
 }
 
-/** Small swings. The cut-outs are one front drawing, so a wide angle reads as a flail. */
+/** Quiet swings. A front cut-out with a wide angle reads as a flailing puppet. */
 const GAIT: Record<string, number> = {
-  leg_upper_l: 16,
-  leg_lower_l: 12,
-  leg_upper_r: 16,
-  leg_lower_r: 12,
-  arm_upper_l: 12,
-  arm_lower_l: 8,
-  arm_upper_r: 12,
-  arm_lower_r: 8,
-  leg_upper_near: 16,
-  leg_lower_near: 12,
-  leg_upper_far: 16,
-  leg_lower_far: 12,
-  arm_upper_near: 11,
-  arm_lower_near: 7,
-  arm_upper_far: 11,
-  arm_lower_far: 7,
-  torso: 4,
-  head: 3,
-  body: 3,
-  leg_front_upper: 15,
-  leg_front_lower: 11,
-  leg_back_upper: 15,
-  leg_back_lower: 11,
-  leg_front_far: 13,
-  leg_back_far: 13,
-  leg_front_l: 14,
-  leg_front_r: 14,
-  leg_back_l: 14,
-  leg_back_r: 14,
+  leg_upper_l: 8,
+  leg_lower_l: 5,
+  leg_upper_r: 8,
+  leg_lower_r: 5,
+  arm_upper_l: 6,
+  arm_lower_l: 3,
+  arm_upper_r: 6,
+  arm_lower_r: 3,
+  leg_upper_near: 8,
+  leg_lower_near: 5,
+  leg_upper_far: 8,
+  leg_lower_far: 5,
+  arm_upper_near: 6,
+  arm_lower_near: 3,
+  arm_upper_far: 6,
+  arm_lower_far: 3,
+  torso: 2,
+  head: 1.5,
+  body: 2,
+  leg_front_upper: 7,
+  leg_front_lower: 4,
+  leg_back_upper: 7,
+  leg_back_lower: 4,
+  leg_front_far: 6,
+  leg_back_far: 6,
+  leg_front_l: 7,
+  leg_front_r: 7,
+  leg_back_l: 7,
+  leg_back_r: 7,
 };
 
 const ready = new Map<Who, Ready>();
@@ -202,9 +202,9 @@ export function tryCutout(who: Who): Actor | null {
       }
     };
     if (action === "run") {
-      const phase = now * (6.2 + Math.min(3.4, speed * 0.45));
+      const phase = now * (4.6 + Math.min(1.6, speed * 0.22));
       const wave = Math.sin(phase);
-      const eased = Math.sign(wave) * Math.pow(Math.abs(wave), 0.72);
+      const eased = Math.sign(wave) * Math.pow(Math.abs(wave), 0.85);
       const names = new Set([...Object.keys(poses.walk || {}), ...Object.keys(GAIT)]);
       for (const name of names) {
         if (name.startsWith("_")) continue;
@@ -213,35 +213,30 @@ export function tryCutout(who: Who): Actor | null {
         const opposite = name.endsWith("_r") || name.includes("far") || name.includes("back");
         const side = opposite ? -1 : 1;
         if (name === "torso" || name === "body" || name === "head" || name.startsWith("antenna")) a[name] = mag * Math.sin(phase * 0.5);
-        else if (name.includes("arm") && name.includes("lower")) a[name] = -eased * side * mag - 30;
-        else if (name.includes("leg") && name.includes("lower")) a[name] = -eased * side * mag * 0.7 - Math.abs(eased) * 12;
+        else if (name.includes("arm") && name.includes("lower")) a[name] = -eased * side * mag - 6;
+        else if (name.includes("leg") && name.includes("lower")) a[name] = -eased * side * mag * 0.55 - Math.abs(eased) * 4;
         else if (name.includes("arm")) a[name] = -eased * side * mag;
         else a[name] = eased * side * mag;
       }
-      dy += -Math.abs(eased) * 4;
+      dy += -Math.abs(eased) * 2;
     } else if (action === "jump" || action === "catch") {
       add(poses.jump, 1);
     } else if (action === "cheer") {
-      const hop = Math.abs(Math.sin(now * 8));
-      add(poses.wave, 0.4 + 0.6 * hop);
-      dy += -hop * 14;
-      a.leg_upper_l = (a.leg_upper_l || 0) + 24 * Math.sin(now * 8);
-      a.leg_upper_r = (a.leg_upper_r || 0) - 24 * Math.sin(now * 8);
-      a.torso = (a.torso || 0) + Math.sin(now * 6) * 12;
+      const hop = Math.abs(Math.sin(now * 4));
+      a.arm_upper_l = -16;
+      a.arm_upper_r = -16;
+      dy += -hop * 4;
     } else if (action === "dodge") {
-      a.torso = 30;
-      a.head = -8;
-      a.leg_upper_l = 26;
-      a.leg_lower_l = -18;
-      a.leg_upper_r = -34;
-      a.arm_upper_l = -36;
-      a.arm_upper_r = 28;
-      dy = -6;
+      a.torso = 10;
+      a.head = -4;
+      a.arm_upper_r = -22;
+      a.arm_upper_l = 8;
+      a.leg_upper_l = 6;
+      a.leg_upper_r = -4;
     } else {
-      dy += Math.sin(now * 2.2) * 2.2;
-      a.head = (a.head || 0) + Math.sin(now * 1.3) * (action === "worry" || action === "hide" ? 6 : 3);
-      a.torso = (a.torso || 0) + Math.sin(now * 0.45) * 4;
-      if (Math.sin(now * 0.55) > 0.86) a.head = (a.head || 0) + 14;
+      dy += Math.sin(now * 1.6) * 1.4;
+      a.head = (a.head || 0) + Math.sin(now * 0.8) * (action === "worry" || action === "hide" ? 4 : 1.5);
+      a.torso = (a.torso || 0) + Math.sin(now * 0.4) * 1.5;
     }
     if (action === "talk") a.head = (a.head || 0) + Math.sin(now * 10) * 4;
     if (who === "zoey") {
@@ -263,7 +258,7 @@ export function tryCutout(who: Who): Actor | null {
       nextBlink = now + 2.4 + Math.random() * 2.8;
     }
     for (const key of Object.keys(a)) {
-      const cap = key.includes("tail") ? 42 : key.startsWith("leg") || key.startsWith("arm") ? 42 : key === "head" || key.startsWith("antenna") ? 22 : 16;
+      const cap = key.includes("tail") ? 28 : key.startsWith("leg") || key.startsWith("arm") ? 18 : key === "head" || key.startsWith("antenna") ? 12 : 8;
       a[key] = Math.max(-cap, Math.min(cap, a[key]));
     }
     return { a, dx, dy, blink: now < blinkUntil };
@@ -383,8 +378,8 @@ export function tryCutout(who: Who): Actor | null {
       if (who === "zoey" && zoeyMood() === "happy" && action !== "run") yaw += Math.sin(t * 5) * 0.35;
       root.rotation.y = yaw;
       root.rotation.z = THREE.MathUtils.clamp(-sideAmt * 0.16, -0.14, 0.14);
-      bob.rotation.x = action === "run" ? 0.12 : Math.sin(t * 1.6) * 0.025;
-      const step = Math.sin(t * (6.2 + Math.min(3.4, speed * 0.45)));
+      bob.rotation.x = action === "run" ? 0.06 : Math.sin(t * 1.4) * 0.015;
+      const step = Math.sin(t * (4.6 + Math.min(1.6, speed * 0.22)));
       const sign = step >= 0 ? 1 : -1;
       planted = false;
       if (action === "run" && sign !== lastStep) {
@@ -400,13 +395,18 @@ export function tryCutout(who: Who): Actor | null {
       const sx = 1 - squash * 0.45;
       bob.scale.set(sx * STATURE[who], sy * STATURE[who], STATURE[who]);
       const { a, dx, dy, blink } = angles(t, active.poses, action, speed);
-      if (pose === "hide") a.head = (a.head || 0) + 8;
+      if (pose === "hide") {
+        a.head = (a.head || 0) + 12;
+        a.torso = (a.torso || 0) + 16;
+        a.arm_upper_l = Math.min(a.arm_upper_l || 0, -12);
+        a.arm_upper_r = Math.min(a.arm_upper_r || 0, -12);
+      }
       const world = new Map<string, Placed>();
       for (const part of active.parts) {
         const w = solve(part, a, world, active.byId);
         const pivot = active.pivots.get(part.id);
         if (!pivot) continue;
-        const y = -(w.y + dy) * SCALE + (pose === "hide" ? -0.12 : 0);
+        const y = -(w.y + dy) * SCALE + (pose === "hide" ? -0.24 : 0);
         pivot.position.set((w.x + dx) * SCALE, y, part.z * 0.004);
         pivot.rotation.z = -w.r;
         if (part.swap_of) pivot.visible = blink;
