@@ -20,36 +20,37 @@ interface Ready {
   views: ViewReady[];
 }
 
+/** Small swings. The cut-outs are one front drawing, so a wide angle reads as a flail. */
 const GAIT: Record<string, number> = {
-  leg_upper_l: 34,
-  leg_lower_l: 26,
-  leg_upper_r: 34,
-  leg_lower_r: 26,
-  arm_upper_l: 28,
-  arm_lower_l: 16,
-  arm_upper_r: 28,
-  arm_lower_r: 16,
-  leg_upper_near: 36,
-  leg_lower_near: 22,
-  leg_upper_far: 36,
-  leg_lower_far: 22,
-  arm_upper_near: 24,
-  arm_lower_near: 14,
-  arm_upper_far: 24,
-  arm_lower_far: 14,
-  torso: 8,
-  head: 5,
-  body: 6,
-  leg_front_upper: 32,
-  leg_front_lower: 24,
-  leg_back_upper: 32,
-  leg_back_lower: 24,
-  leg_front_far: 28,
-  leg_back_far: 28,
-  leg_front_l: 30,
-  leg_front_r: 30,
-  leg_back_l: 30,
-  leg_back_r: 30,
+  leg_upper_l: 16,
+  leg_lower_l: 12,
+  leg_upper_r: 16,
+  leg_lower_r: 12,
+  arm_upper_l: 12,
+  arm_lower_l: 8,
+  arm_upper_r: 12,
+  arm_lower_r: 8,
+  leg_upper_near: 16,
+  leg_lower_near: 12,
+  leg_upper_far: 16,
+  leg_lower_far: 12,
+  arm_upper_near: 11,
+  arm_lower_near: 7,
+  arm_upper_far: 11,
+  arm_lower_far: 7,
+  torso: 4,
+  head: 3,
+  body: 3,
+  leg_front_upper: 15,
+  leg_front_lower: 11,
+  leg_back_upper: 15,
+  leg_back_lower: 11,
+  leg_front_far: 13,
+  leg_back_far: 13,
+  leg_front_l: 14,
+  leg_front_r: 14,
+  leg_back_l: 14,
+  leg_back_r: 14,
 };
 
 const ready = new Map<Who, Ready>();
@@ -99,17 +100,6 @@ export async function prepareCutouts(): Promise<void> {
       if (views.some((view) => view.real === "front")) ready.set(who, { views });
     }),
   );
-}
-
-function swingOf(name: string, phase: number): number {
-  if (/leg_(front|back)/.test(name)) {
-    const back = name.includes("back");
-    const right = /(_r|_right)$/.test(name) || name.endsWith("_far");
-    return Math.sin(phase + (back !== right ? Math.PI : 0));
-  }
-  const right = /(_r|_right|_far)$/.test(name);
-  const arm = name.startsWith("arm_");
-  return Math.sin(phase + (right !== arm ? Math.PI : 0));
 }
 
 function shadowTex(): THREE.Texture {
@@ -198,7 +188,7 @@ export function tryCutout(who: Who): Actor | null {
   let blinkUntil = 0;
   let nextBlink = 1.6 + Math.random() * 2.4;
 
-  function angles(now: number, poses: PoseTable, action: Pose): { a: Record<string, number>; dx: number; dy: number; blink: boolean } {
+  function angles(now: number, poses: PoseTable, action: Pose, speed = 0): { a: Record<string, number>; dx: number; dy: number; blink: boolean } {
     const a: Record<string, number> = {};
     let dx = 0;
     let dy = 0;
@@ -212,24 +202,23 @@ export function tryCutout(who: Who): Actor | null {
       }
     };
     if (action === "run") {
-      const phase = now * 11;
-      const table = poses.walk || {};
-      const names = new Set([...Object.keys(table), ...Object.keys(GAIT)]);
+      const phase = now * (6.2 + Math.min(3.4, speed * 0.45));
+      const wave = Math.sin(phase);
+      const eased = Math.sign(wave) * Math.pow(Math.abs(wave), 0.72);
+      const names = new Set([...Object.keys(poses.walk || {}), ...Object.keys(GAIT)]);
       for (const name of names) {
         if (name.startsWith("_")) continue;
-        const spec = table[name];
-        const listed = typeof spec === "number" ? Math.abs(spec) : 0;
-        const mag = Math.max(listed, Math.abs(GAIT[name] || 0));
+        const mag = GAIT[name] ?? 0;
         if (!mag) continue;
-        if (name === "torso" || name === "body" || name === "head" || name.startsWith("antenna")) {
-          a[name] = (a[name] || 0) + mag * Math.sin(phase * 0.5);
-          continue;
-        }
-        const sign = name.includes("lower") ? -1 : 1;
-        a[name] = sign * mag * swingOf(name, phase);
+        const opposite = name.endsWith("_r") || name.includes("far") || name.includes("back");
+        const side = opposite ? -1 : 1;
+        if (name === "torso" || name === "body" || name === "head" || name.startsWith("antenna")) a[name] = mag * Math.sin(phase * 0.5);
+        else if (name.includes("arm") && name.includes("lower")) a[name] = -eased * side * mag - 30;
+        else if (name.includes("leg") && name.includes("lower")) a[name] = -eased * side * mag * 0.7 - Math.abs(eased) * 12;
+        else if (name.includes("arm")) a[name] = -eased * side * mag;
+        else a[name] = eased * side * mag;
       }
-      a.torso = (a.torso || 0) + 10;
-      dy += -Math.abs(Math.sin(phase)) * 8;
+      dy += -Math.abs(eased) * 4;
     } else if (action === "jump" || action === "catch") {
       add(poses.jump, 1);
     } else if (action === "cheer") {
@@ -245,8 +234,8 @@ export function tryCutout(who: Who): Actor | null {
       a.leg_upper_l = 26;
       a.leg_lower_l = -18;
       a.leg_upper_r = -34;
-      a.arm_upper_l = -48;
-      a.arm_upper_r = 36;
+      a.arm_upper_l = -36;
+      a.arm_upper_r = 28;
       dy = -6;
     } else {
       dy += Math.sin(now * 2.2) * 2.2;
@@ -272,6 +261,10 @@ export function tryCutout(who: Who): Actor | null {
     if (now > nextBlink) {
       blinkUntil = now + 0.12;
       nextBlink = now + 2.4 + Math.random() * 2.8;
+    }
+    for (const key of Object.keys(a)) {
+      const cap = key.includes("tail") ? 42 : key.startsWith("leg") || key.startsWith("arm") ? 42 : key === "head" || key.startsWith("antenna") ? 22 : 16;
+      a[key] = Math.max(-cap, Math.min(cap, a[key]));
     }
     return { a, dx, dy, blink: now < blinkUntil };
   }
@@ -302,11 +295,9 @@ export function tryCutout(who: Who): Actor | null {
   let lastStep = 0;
   let planted = false;
   let shown: ViewId = "front";
+  let faceYaw = 0;
   const worldPos = new THREE.Vector3();
-  const chest = new THREE.Vector3();
-  const toCam = new THREE.Vector3();
-  const parentQuat = new THREE.Quaternion();
-  const patches: THREE.Mesh[] = [];
+  let print: THREE.Mesh | null = null;
 
   return {
     who,
@@ -321,12 +312,12 @@ export function tryCutout(who: Who): Actor | null {
       squashV += amount;
     },
     setBadge(label) {
-      for (const patch of patches) patch.removeFromParent();
-      patches.length = 0;
+      if (print) {
+        print.removeFromParent();
+        print = null;
+      }
       if (!label || who === "alien" || who === "zoey") return;
-      const patch = makeShirtPatch(label);
-      root.add(patch);
-      patches.push(patch);
+      print = makeShirtPatch(label);
     },
     face(x, z) {
       yawLock = Math.atan2(x - root.position.x, z - root.position.z);
@@ -346,29 +337,54 @@ export function tryCutout(who: Who): Actor | null {
       const speed = Math.hypot(vx, vz);
       const acted = pose === "jump" || pose === "catch" || pose === "cheer" || pose === "worry" || pose === "hide" || pose === "dodge";
       const action: Pose = acted ? pose : speed > 0.7 ? "run" : pose === "talk" ? "talk" : "idle";
+      root.getWorldPosition(worldPos);
+      const cam = camera.position;
+      const toCamX = cam.x - worldPos.x;
+      const toCamZ = cam.z - worldPos.z;
+      const toLen = Math.hypot(toCamX, toCamZ) || 1;
+      const nx = toCamX / toLen;
+      const nz = toCamZ / toLen;
+      const pace = Math.max(speed, 0.8);
+      const toward = (vx * nx + vz * nz) / pace;
+      const sideAmt = (vx * nz - vz * nx) / pace;
       let view: ViewId = "front";
       let flip = false;
-      if (action === "run" && yawLock == null) {
-        if (Math.abs(vx) > Math.abs(vz) * 0.75 && built.some((item) => item.real === "side")) {
+      const hasView = (id: ViewId) => built.some((item) => item.real === id);
+      // Kids only have a front drawing. A full turn would show the edge of the plane.
+      if (action === "run" && yawLock == null && (who === "alien" || who === "zoey")) {
+        if (Math.abs(sideAmt) > Math.abs(toward) * 0.85 && hasView("side")) {
           view = "side";
-          flip = vx < 0;
-        } else if (vz < -0.45 && built.some((item) => item.real === "back")) view = "back";
+          flip = sideAmt < 0;
+        } else if (toward < -0.28 && hasView("back")) view = "back";
       }
-      if (zoeyMood() === "happy" && who === "zoey") view = "front";
+      if (zoeyMood() === "happy" && who === "zoey" && action !== "run") view = "front";
       shown = view;
       for (const item of built) {
         item.group.visible = item.real === shown;
         if (item.real === "side") item.group.scale.x = flip ? -1 : 1;
       }
       const active = built.find((item) => item.real === shown) || built[0];
-      const cam = camera.position;
-      root.getWorldPosition(worldPos);
-      let yaw = yawLock == null ? Math.atan2(cam.x - worldPos.x, cam.z - worldPos.z) : yawLock;
-      if (who === "zoey" && zoeyMood() === "happy") yaw += ((t * 9) % (Math.PI * 2));
+      let yaw = yawLock == null ? Math.atan2(toCamX, toCamZ) : yawLock;
+      if (yawLock == null && who !== "alien" && who !== "zoey" && speed > 0.8) {
+        const moveYaw = Math.atan2(vx, vz);
+        let delta = moveYaw - yaw;
+        while (delta > Math.PI) delta -= Math.PI * 2;
+        while (delta < -Math.PI) delta += Math.PI * 2;
+        const glance = Math.sin(t * 1.15 + who.charCodeAt(0)) > 0.78;
+        const limit = glance ? 0.06 : 0.62;
+        delta = Math.max(-limit, Math.min(limit, delta));
+        const want = yaw + delta;
+        let turn = want - faceYaw;
+        while (turn > Math.PI) turn -= Math.PI * 2;
+        while (turn < -Math.PI) turn += Math.PI * 2;
+        faceYaw += turn * (1 - Math.exp(-dt * 8));
+        yaw = faceYaw;
+      } else faceYaw = yaw;
+      if (who === "zoey" && zoeyMood() === "happy" && action !== "run") yaw += Math.sin(t * 5) * 0.35;
       root.rotation.y = yaw;
-      root.rotation.z = THREE.MathUtils.clamp(-vx * 0.045, -0.32, 0.32);
-      bob.rotation.x = action === "run" ? 0.26 : 0;
-      const step = Math.sin(t * 11);
+      root.rotation.z = THREE.MathUtils.clamp(-sideAmt * 0.16, -0.14, 0.14);
+      bob.rotation.x = action === "run" ? 0.12 : Math.sin(t * 1.6) * 0.025;
+      const step = Math.sin(t * (6.2 + Math.min(3.4, speed * 0.45)));
       const sign = step >= 0 ? 1 : -1;
       planted = false;
       if (action === "run" && sign !== lastStep) {
@@ -383,7 +399,7 @@ export function tryCutout(who: Who): Actor | null {
       const sy = 1 + squash;
       const sx = 1 - squash * 0.45;
       bob.scale.set(sx * STATURE[who], sy * STATURE[who], STATURE[who]);
-      const { a, dx, dy, blink } = angles(t, active.poses, action);
+      const { a, dx, dy, blink } = angles(t, active.poses, action, speed);
       if (pose === "hide") a.head = (a.head || 0) + 8;
       const world = new Map<string, Placed>();
       for (const part of active.parts) {
@@ -396,22 +412,16 @@ export function tryCutout(who: Who): Actor | null {
         if (part.swap_of) pivot.visible = blink;
         else if (part.part === "eyes_open") pivot.visible = !blink || !active.parts.some((other) => other.swap_of === part.id);
       }
-      const patch = patches[0];
-      if (patch && patch.visible) {
+      if (print) {
         const torso = active.parts.find((part) => part.part === "torso");
         const pivot = torso ? active.pivots.get(torso.id) : undefined;
-        if (pivot) {
-          pivot.getWorldPosition(chest);
-          chest.y += 0.04;
-          toCam.copy(camera.position).sub(chest);
-          toCam.y = 0;
-          if (toCam.lengthSq() > 0.0001) chest.add(toCam.normalize().multiplyScalar(0.1));
-          const dist = camera.position.distanceTo(chest) || 1;
-          root.worldToLocal(chest);
-          patch.position.copy(chest);
-          root.getWorldQuaternion(parentQuat);
-          patch.quaternion.copy(parentQuat).invert().multiply(camera.quaternion);
-          patch.scale.setScalar(THREE.MathUtils.clamp(dist * 0.145, 0.85, 1.2));
+        if (torso && pivot) {
+          if (print.parent !== pivot) pivot.add(print);
+          const chestX = (0.5 - torso.origin[0]) * torso.size[0] * SCALE;
+          const chestY = (torso.origin[1] - 0.42) * torso.size[1] * SCALE;
+          print.position.set(chestX, chestY, torso.z * 0.004 + 0.02);
+          print.rotation.set(0, 0, 0);
+          print.scale.set(1, 1, 1);
         }
       }
     },

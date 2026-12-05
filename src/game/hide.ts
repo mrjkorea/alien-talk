@@ -1,9 +1,10 @@
 import * as THREE from "three";
 import { isCorrectChoice } from "../curriculum/questions";
-import { createActor, KIDS, makeBadge, type Actor, type Who } from "../render/cast";
+import { createActor, KIDS, type Actor, type Who } from "../render/cast";
 import { trotZoey } from "../render/companion";
 import { confetti, dust } from "../render/fx";
 import { bigTrunk, buildDeepForest, crateStack, flapBird, hideBush, landedShip, makeBird, type Bird, type HideSpot } from "../render/scenery";
+import { collectBlocks, createChase, createMover, slide, steer, type Bounds } from "./feel";
 import type { Probe, Round, RoundHost } from "./rounds";
 
 type SpotState = "hidden" | "peek" | "out" | "empty" | "flushed";
@@ -43,8 +44,6 @@ const SEATS: [number, number][] = [
   [0.3, -6.8],
   [-2.8, -7.2],
 ];
-const TOP: Record<string, number> = { bush: 1.9, crate: 2.5, trunk: 2.3, ship: 2.6 };
-
 function shuffled<T>(items: T[]): T[] {
   const copy = items.slice();
   for (let i = copy.length - 1; i > 0; i--) {
@@ -76,6 +75,10 @@ export function hideRound(host: RoundHost): Round {
   let vy = 0;
   let goal: { x: number; z: number } | null = null;
   let goalSpot: Spot | null = null;
+  const solids = collectBlocks(forest.group);
+  const body = createMover(0, 3);
+  const chase = createChase(0, 3, 7.4, 3.65);
+  const woods: Bounds = { minX: -8.2, maxX: 8.2, minZ: -14, maxZ: 5.2 };
   stage.world.add(alien.root);
   const zoey = createActor("zoey");
   zoey.root.position.set(-1.4, 0, 4.0);
@@ -127,12 +130,8 @@ export function hideRound(host: RoundHost): Round {
       const slot = order.indexOf(i);
       const choice = slot < q.choices.length ? q.choices[slot] : null;
       let who: Actor | null = null;
-      let hint: THREE.Mesh | null = null;
+      const hint: THREE.Mesh | null = null;
       if (choice) {
-        hint = makeBadge(choice.label, 0.9);
-        hint.position.set(sx, TOP[kind], sz);
-        hint.scale.setScalar(0.01);
-        stage.world.add(hint);
         const name = kids.find((kid) => !used.has(kid)) || kids[slot % kids.length];
         used.add(name);
         who = createActor(name);
@@ -167,9 +166,6 @@ export function hideRound(host: RoundHost): Round {
         obj.userData.pick = tag;
       });
       who?.root.traverse((obj) => {
-        obj.userData.pick = tag;
-      });
-      hint?.traverse((obj) => {
         obj.userData.pick = tag;
       });
       spots.push(item);
@@ -291,11 +287,6 @@ export function hideRound(host: RoundHost): Round {
   const aimAt = new THREE.Vector3();
   const worldPt = new THREE.Vector3();
 
-  function discFar(px: number, py: number, pz: number): number {
-    const dist = stage.camera.position.distanceTo(worldPt.set(px, py, pz));
-    return THREE.MathUtils.clamp(dist * 0.11, 0.9, 1.35);
-  }
-
   function fadeBlockers(px: number, py: number, pz: number): void {
     eye.set(px, py, pz);
     const goals: THREE.Vector3[] = [new THREE.Vector3(x, 1.35, z)];
@@ -303,7 +294,6 @@ export function hideRound(host: RoundHost): Round {
     goals.push(new THREE.Vector3(worldPt.x, Math.max(0.55, worldPt.y + 0.45), worldPt.z));
     for (const spot of spots) {
       if (spot.who && (spot.state === "peek" || spot.state === "out")) goals.push(new THREE.Vector3(spot.kx, Math.max(0.85, spot.ky + 1.05), spot.kz));
-      if (spot.hint?.visible) goals.push(spot.hint.getWorldPosition(new THREE.Vector3()));
     }
     const blocked = new Set<THREE.Object3D>();
     const roots = [forest.group, ...spots.map((spot) => spot.spot.group)];
@@ -406,19 +396,13 @@ export function hideRound(host: RoundHost): Round {
           stage.fx.emit({ x: x + (Math.random() - 0.5) * 8, y: 0.6 + Math.random() * 2, z: z - 1 - Math.random() * 6, vy: 0.05, g: -0.04, drag: 0.6, life: 3, size: 0.12, color: 0xfff3b0 });
       }
 
-      // Movement: arrows, click on ground, or click a hiding spot to run to it.
-      const speed = 6.8;
-      let mx = 0;
-      let mz = 0;
-      if (input.left) mx -= 1;
-      if (input.right) mx += 1;
-      if (input.up) mz -= 1;
-      if (input.down) mz += 1;
-      if (mx || mz) {
+      // Movement: arrows, the stick, click on ground, or click a hiding spot to run to it.
+      const keyed = input.left || input.right || input.up || input.down || Math.hypot(input.stickX, input.stickZ) > 0.12;
+      if (keyed) {
         goal = null;
         goalSpot = null;
       }
-      if (input.move) {
+      if (input.move && !(input.pickId && input.pickId.startsWith("hide:"))) {
         goal = { ...input.move };
         goalSpot = null;
       }
@@ -437,27 +421,16 @@ export function hideRound(host: RoundHost): Round {
           }
         }
       }
-      if (goal) {
-        const dx = goal.x - x;
-        const dz = goal.z - z;
-        const dist = Math.hypot(dx, dz);
-        if (dist < 0.12) {
-          goal = null;
-          if (goalSpot) reveal(goalSpot);
-          goalSpot = null;
-        } else {
-          mx = dx / dist;
-          mz = dz / dist;
-        }
+      const stepped = celebrateT > 0 ? { goal, moving: false } : steer(body, dt, { ...input, move: null }, goal, chase.yaw, 6.8, 0.42, solids, woods);
+      goal = stepped.goal;
+      x = body.x;
+      z = body.z;
+      const moving = stepped.moving;
+      if (goalSpot && Math.hypot(x - goalSpot.x, z - goalSpot.z) < goalSpot.spot.radius + 0.55) {
+        if (!busy && !revealing) reveal(goalSpot);
+        goalSpot = null;
+        goal = null;
       }
-      const len = Math.hypot(mx, mz);
-      const moving = len > 0.01 && celebrateT <= 0;
-      if (moving) {
-        x += (mx / len) * speed * dt;
-        z += (mz / len) * speed * dt;
-      }
-      x = Math.max(-6.5, Math.min(6.5, x));
-      z = Math.max(-9.5, Math.min(4.6, z));
       // Bumping into a hiding spot opens it; otherwise you slide round it.
       for (const spot of spots) {
         const dx = x - spot.x;
@@ -470,6 +443,11 @@ export function hideRound(host: RoundHost): Round {
           z = spot.z + (dz / d) * r;
         }
       }
+      const held = slide(x, z, 0.42, solids, woods);
+      x = held.x;
+      z = held.z;
+      body.x = x;
+      body.z = z;
       // Space: a hop, which also opens the nearest spot if one is close.
       if (input.actPressed) {
         const near = nearestSpot(1.3);
@@ -499,6 +477,9 @@ export function hideRound(host: RoundHost): Round {
       alien.update(dt, stage.camera);
 
       trotZoey(zoey, x, z, dt, clock);
+      const beside = slide(zoey.root.position.x, zoey.root.position.z, 0.34, solids, woods);
+      zoey.root.position.x = beside.x;
+      zoey.root.position.z = beside.z;
       if (celebrateT > 0) zoey.setPose("cheer");
       zoey.update(dt, stage.camera);
       for (const w of watchers) {
@@ -598,16 +579,6 @@ export function hideRound(host: RoundHost): Round {
         }
         const showShirt = spot.state === "peek" || spot.state === "out";
         for (const badge of badgesOf(who)) badge.visible = showShirt;
-        if (spot.hint) {
-          const want = spot.state === "out" ? 0 : 1;
-          spot.hintS += (want - spot.hintS) * Math.min(1, dt * (want ? 14 : 9));
-          const pop = want ? 1 + Math.sin(Math.min(1, spot.hintS) * Math.PI) * 0.25 : 1;
-          spot.hint.visible = spot.hintS > 0.03;
-          const far = discFar(spot.hint.position.x, spot.hint.position.y, spot.hint.position.z);
-          spot.hint.scale.setScalar(Math.max(0.01, spot.hintS * pop * far));
-          spot.hint.position.y = TOP[spot.spot.kind] + Math.sin(clock * 4 + spot.x) * 0.08;
-          spot.hint.quaternion.copy(stage.camera.quaternion);
-        }
         who.root.position.set(spot.kx, spot.ky, spot.kz);
         who.update(dt, stage.camera);
       }
@@ -628,35 +599,24 @@ export function hideRound(host: RoundHost): Round {
         }
       }
 
-      // Camera: close behind the alien, leaning toward whatever was just found.
-      let px = x * 0.6;
-      let py = 3.6;
-      let pz = z + 6.1;
-      let lx = x * 0.85;
-      let ly = 0.9;
-      let lz = z - 3.0;
+      // Camera sits behind the alien. A find pulls it toward the kid for a moment.
       if (found && celebrateT > 0) {
         const mx2 = (found.kx + x) / 2;
         const mz2 = (found.kz + z) / 2;
         const spread = Math.hypot(found.kx - x, found.kz - z);
-        px = mx2 * 0.9;
-        py = 2.6;
-        pz = Math.max(found.kz, z) + 5.2 + spread * 0.45;
-        lx = mx2;
-        ly = 1.1;
-        lz = mz2 - 0.4;
-      } else if (focus) {
-        focus.t -= rawDt;
-        const w = Math.min(1, focus.t * 2) * 0.55;
-        lx += (focus.x - lx) * w;
-        lz += (focus.z - lz) * w * 0.6;
-        px += (focus.x * 0.5 - px) * w * 0.5;
-        pz -= 1.1 * w;
-        py -= 0.35 * w;
-        if (focus.t <= 0) focus = null;
+        const px = mx2 * 0.9;
+        const py = 2.6;
+        const pz = Math.max(found.kz, z) + 5.2 + spread * 0.45;
+        stage.aim({ pos: new THREE.Vector3(px, py, pz), look: new THREE.Vector3(mx2, 1.1, mz2 - 0.4), fov: 42 });
+        fadeBlockers(px, py, pz);
+      } else {
+        if (focus) {
+          focus.t -= rawDt;
+          if (focus.t <= 0) focus = null;
+        }
+        chase.follow(stage, body, dt, 42);
+        fadeBlockers(stage.camera.position.x, stage.camera.position.y, stage.camera.position.z);
       }
-      stage.aim({ pos: new THREE.Vector3(px, py, pz), look: new THREE.Vector3(lx, ly, lz), fov: 42 });
-      fadeBlockers(px, py, pz);
       void t;
     },
     probe(): Probe {

@@ -1,0 +1,233 @@
+import * as THREE from "three";
+import type { Stage } from "../render/stage";
+
+/** A flat box the alien and the kids cannot walk through. Positions are world space. */
+export interface Solid {
+  x: number;
+  z: number;
+  hx: number;
+  hz: number;
+}
+
+export interface Bounds {
+  minX: number;
+  maxX: number;
+  minZ: number;
+  maxZ: number;
+}
+
+export interface Mover {
+  x: number;
+  z: number;
+  vx: number;
+  vz: number;
+  /** 0 faces into the scene (−z). */
+  yaw: number;
+  stuck: number;
+  nudge: number;
+}
+
+export function createMover(x: number, z: number): Mover {
+  return { x, z, vx: 0, vz: 0, yaw: 0, stuck: 0, nudge: 1 };
+}
+
+const blockPos = new THREE.Vector3();
+
+/** Read `userData.block = { hx, hz }` from a place and turn it into world-space boxes. */
+export function collectBlocks(root: THREE.Object3D): Solid[] {
+  const solids: Solid[] = [];
+  root.updateMatrixWorld(true);
+  root.traverse((obj) => {
+    const block = obj.userData.block as { hx?: number; hz?: number } | undefined;
+    if (!block || !block.hx || !block.hz) return;
+    obj.getWorldPosition(blockPos);
+    solids.push({ x: blockPos.x, z: blockPos.z, hx: block.hx, hz: block.hz });
+  });
+  return solids;
+}
+
+function clamp(n: number, lo: number, hi: number): number {
+  return Math.max(lo, Math.min(hi, n));
+}
+
+/**
+ * Push a circle out of every solid and back inside the bounds.
+ * Several passes so a corner between two boxes still resolves.
+ */
+export function slide(x: number, z: number, radius: number, solids: Solid[], bounds: Bounds): { x: number; z: number } {
+  let px = clamp(x, bounds.minX + radius, bounds.maxX - radius);
+  let pz = clamp(z, bounds.minZ + radius, bounds.maxZ - radius);
+  for (let pass = 0; pass < 3; pass++) {
+    for (const s of solids) {
+      const cx = clamp(px, s.x - s.hx, s.x + s.hx);
+      const cz = clamp(pz, s.z - s.hz, s.z + s.hz);
+      let dx = px - cx;
+      let dz = pz - cz;
+      const d2 = dx * dx + dz * dz;
+      if (d2 >= radius * radius) continue;
+      if (d2 < 1e-8) {
+        const ox = s.hx + radius - Math.abs(px - s.x);
+        const oz = s.hz + radius - Math.abs(pz - s.z);
+        if (ox < oz) px += (px >= s.x ? 1 : -1) * (ox + 0.01);
+        else pz += (pz >= s.z ? 1 : -1) * (oz + 0.01);
+        continue;
+      }
+      const d = Math.sqrt(d2);
+      const push = (radius - d) / d;
+      px += dx * push;
+      pz += dz * push;
+    }
+    px = clamp(px, bounds.minX + radius, bounds.maxX - radius);
+    pz = clamp(pz, bounds.minZ + radius, bounds.maxZ - radius);
+  }
+  return { x: px, z: pz };
+}
+
+export function dampAngle(from: number, to: number, dt: number, rate: number): number {
+  let delta = to - from;
+  while (delta > Math.PI) delta -= Math.PI * 2;
+  while (delta < -Math.PI) delta += Math.PI * 2;
+  const k = 1 - Math.exp(-rate * dt);
+  return from + delta * k;
+}
+
+/**
+ * Camera-relative stick and keys, or a walk target.
+ * `stickZ` and Up are forward, into the scene. `camYaw` is the direction the camera looks.
+ */
+export function wishWorld(
+  camYaw: number,
+  keys: { left: boolean; right: boolean; up: boolean; down: boolean; stickX: number; stickZ: number },
+  goal: { x: number; z: number } | null,
+  x: number,
+  z: number,
+): { x: number; z: number; steered: boolean } {
+  let ix = (keys.left ? -1 : 0) + (keys.right ? 1 : 0) + keys.stickX;
+  let iz = (keys.up ? 1 : 0) + (keys.down ? -1 : 0) + keys.stickZ;
+  const mag = Math.hypot(ix, iz);
+  if (mag > 0.08) {
+    const scale = Math.min(1, mag) / mag;
+    ix *= scale;
+    iz *= scale;
+    return {
+      x: ix * Math.cos(camYaw) + iz * Math.sin(camYaw),
+      z: ix * Math.sin(camYaw) - iz * Math.cos(camYaw),
+      steered: true,
+    };
+  }
+  if (goal) {
+    const dx = goal.x - x;
+    const dz = goal.z - z;
+    const dist = Math.hypot(dx, dz);
+    if (dist > 0.22) return { x: dx / dist, z: dz / dist, steered: false };
+  }
+  return { x: 0, z: 0, steered: false };
+}
+
+/** Keys, the joystick, or a click target, then acceleration and sliding. */
+export function steer(
+  body: Mover,
+  dt: number,
+  input: { left: boolean; right: boolean; up: boolean; down: boolean; stickX: number; stickZ: number; move: { x: number; z: number } | null },
+  goal: { x: number; z: number } | null,
+  camYaw: number,
+  speed: number,
+  radius: number,
+  solids: Solid[],
+  bounds: Bounds,
+): { goal: { x: number; z: number } | null; moving: boolean } {
+  let next = goal;
+  if (input.move) next = { x: input.move.x, z: input.move.z };
+  const wish = wishWorld(camYaw, input, next, body.x, body.z);
+  if (wish.steered) next = null;
+  else if (next && Math.hypot(next.x - body.x, next.z - body.z) < 0.22) next = null;
+  const moving = tickMover(body, dt, { wishX: wish.x, wishZ: wish.z, speed, radius, solids, bounds });
+  return { goal: next, moving };
+}
+
+/** Accelerate toward a wish, slide along solids, and turn to face the travel direction. */
+export function tickMover(
+  body: Mover,
+  dt: number,
+  opts: { wishX: number; wishZ: number; speed: number; radius: number; solids: Solid[]; bounds: Bounds },
+): boolean {
+  const wishLen = Math.hypot(opts.wishX, opts.wishZ);
+  const nx = wishLen > 0.001 ? opts.wishX / wishLen : 0;
+  const nz = wishLen > 0.001 ? opts.wishZ / wishLen : 0;
+  const power = Math.min(1, wishLen);
+  let tx = nx * opts.speed * power;
+  let tz = nz * opts.speed * power;
+  if (body.stuck > 0.22 && power > 0.2) {
+    tx += -nz * body.nudge * opts.speed * 0.85;
+    tz += nx * body.nudge * opts.speed * 0.85;
+  }
+  const rate = power > 0.08 ? 9.5 : 7.5;
+  const k = 1 - Math.exp(-rate * dt);
+  body.vx += (tx - body.vx) * k;
+  body.vz += (tz - body.vz) * k;
+  const next = slide(body.x + body.vx * dt, body.z + body.vz * dt, opts.radius, opts.solids, opts.bounds);
+  const movedX = next.x - body.x;
+  const movedZ = next.z - body.z;
+  if (Math.abs(body.vx * dt) > 0.01 && Math.abs(movedX) < Math.abs(body.vx * dt) * 0.45) body.vx *= 0.2;
+  if (Math.abs(body.vz * dt) > 0.01 && Math.abs(movedZ) < Math.abs(body.vz * dt) * 0.45) body.vz *= 0.2;
+  const moved = Math.hypot(movedX, movedZ);
+  if (power > 0.2 && moved < opts.speed * dt * 0.25) {
+    body.stuck += dt;
+    if (body.stuck > 0.35) body.nudge = -body.nudge;
+  } else body.stuck = Math.max(0, body.stuck - dt * 2);
+  body.x = next.x;
+  body.z = next.z;
+  const travel = Math.hypot(body.vx, body.vz);
+  if (travel > 0.45) body.yaw = dampAngle(body.yaw, Math.atan2(body.vx, -body.vz), dt, 8);
+  return travel > 0.4;
+}
+
+/** Push a circle out of other circles, then the caller slides against the solids. */
+export function separate(x: number, z: number, radius: number, others: { x: number; z: number; r: number }[]): { x: number; z: number } {
+  let px = x;
+  let pz = z;
+  for (const other of others) {
+    let dx = px - other.x;
+    let dz = pz - other.z;
+    const dist = Math.hypot(dx, dz);
+    const need = radius + other.r;
+    if (dist >= need) continue;
+    if (dist < 1e-5) {
+      dx = 1;
+      dz = 0;
+    }
+    const gap = need - dist;
+    const len = Math.hypot(dx, dz) || 1;
+    px += (dx / len) * gap;
+    pz += (dz / len) * gap;
+  }
+  return { x: px, z: pz };
+}
+
+const aim = new THREE.Vector3();
+const look = new THREE.Vector3();
+
+/** A camera that eases in behind and above the mover, looking further into the scene. */
+export function createChase(x: number, z: number, dist = 7.6, height = 3.55) {
+  let cx = x;
+  let cz = z + dist;
+  let cy = height;
+  let yaw = 0;
+  return {
+    get yaw() {
+      return yaw;
+    },
+    follow(stage: Stage, body: Mover, dt: number, fov = 40): void {
+      const tx = body.x - Math.sin(body.yaw) * dist;
+      const tz = body.z + Math.cos(body.yaw) * dist;
+      const k = 1 - Math.exp(-dt * 2.6);
+      cx += (tx - cx) * k;
+      cz += (tz - cz) * k;
+      cy += (height - cy) * k;
+      yaw = dampAngle(yaw, body.yaw, dt, 3.1);
+      aim.set(cx, cy, cz);
+      look.set(body.x + Math.sin(yaw) * 2.8, 1.0, body.z - Math.cos(yaw) * 2.8);
+      stage.aim({ pos: aim, look, fov });
+    },
+  };
+}

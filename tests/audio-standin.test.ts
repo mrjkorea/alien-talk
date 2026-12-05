@@ -131,21 +131,28 @@ describe("phonics stand-ins", () => {
     expect(fetches).toEqual(["/alien-talk/assets/audio/at_sound_a.wav"]);
   });
 
-  it("plays a yip on a running context without dropping the call", async () => {
+  it("plays a recorded bark and whine without dropping the call", async () => {
+    const fetches: string[] = [];
     const audio = installAudio(async (url) => {
-      if (url.endsWith("audio/standin/at_sound_a.wav")) return new Response(new Uint8Array([1, 2, 3]), { status: 200 });
+      fetches.push(url);
+      if (url.endsWith("audio/standin/at_sound_a.wav") || url.includes("audio/sfx/zoey-")) {
+        return new Response(new Uint8Array([1, 2, 3]), { status: 200 });
+      }
       return new Response(null, { status: 404 });
     });
     const bus = new AudioBus({ note: () => null, entry: () => undefined } as never);
     const playing = bus.play("at_sound_a");
     bus.aside("yip");
     bus.aside("whine");
-    expect(audio.state()).toBe("running");
-    expect(audio.chirps()).toBe(3);
-    expect(bus.report().trace).toContainEqual({ id: "zoey-yip", via: "tone", state: "running" });
-    expect(bus.report().trace).toContainEqual({ id: "zoey-whine", via: "tone", state: "running" });
     await playing;
-    expect(audio.started()).toBe(1);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(audio.state()).toBe("running");
+    expect(audio.chirps()).toBe(0);
+    expect(audio.started()).toBe(3);
+    expect(fetches.some((url) => url.endsWith("audio/sfx/zoey-bark.wav"))).toBe(true);
+    expect(fetches.some((url) => url.endsWith("audio/sfx/zoey-whine.wav"))).toBe(true);
+    expect(bus.report().trace).toContainEqual({ id: "zoey-bark", via: "file", state: "running" });
+    expect(bus.report().trace).toContainEqual({ id: "zoey-whine", via: "file", state: "running" });
     expect(bus.report().trace).toContainEqual({ id: "at_sound_a", via: "standin", state: "running" });
   });
 });

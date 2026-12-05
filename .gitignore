@@ -5,3 +5,5 @@ dist
 .vite
 public/asset-index.json
 .playwright-mcp
+test-results
+playwright-report

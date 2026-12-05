@@ -46,16 +46,44 @@ export function bindChrome(): void {
     setLocaleOnProgress(select.value);
     setLocale(select.value);
   });
-  const zone = document.getElementById("teacher-zone");
-  if (zone) holdToOpen(zone);
-  holdToOpen(ensureGear());
-  if (new URLSearchParams(window.location.search).get("teacher") === "1") {
+  const teacher = teacherLink() || world.session.teacher;
+  if (teacher) {
     world.session.teacher = true;
+    const gear = ensureGear(true);
+    gear.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      showTeacher();
+    });
     buildTeacher();
+    const params = new URLSearchParams(window.location.search);
+    const letter = (params.get("letter") || "").toLowerCase();
+    const step = params.get("step") || "";
+    if (letter && canonStep(step)) {
+      const start = () => {
+        void jumpTo(letter, step);
+      };
+      if (document.documentElement.dataset.atReady === "1") start();
+      else window.addEventListener("at-ready", start, { once: true });
+    }
+  } else {
+    const zone = document.getElementById("teacher-zone");
+    if (zone) holdToOpen(zone);
+    holdToOpen(ensureGear(false));
   }
 }
 
-function ensureGear(): HTMLButtonElement {
+function teacherLink(): boolean {
+  return new URLSearchParams(window.location.search).get("teacher") === "1";
+}
+
+/** Opens the panel at once. Used by the gear and when a teacher step finishes. */
+export function showTeacher(): void {
+  world.session.teacher = true;
+  buildTeacher();
+}
+
+function ensureGear(instant: boolean): HTMLButtonElement {
   const existing = document.getElementById("teacher-gear") as HTMLButtonElement | null;
   if (existing) return existing;
   const gear = document.createElement("button");
@@ -64,14 +92,17 @@ function ensureGear(): HTMLButtonElement {
   gear.setAttribute("aria-label", t("teacher"));
   const mark = document.createElement("span");
   mark.textContent = "⚙";
-  const hold = document.createElement("small");
-  const paint = () => {
-    hold.textContent = t("teacher_hold");
-    gear.setAttribute("aria-label", t("teacher"));
-  };
-  paint();
-  onLocale(paint);
-  gear.append(mark, hold);
+  gear.append(mark);
+  if (!instant) {
+    const hold = document.createElement("small");
+    const paint = () => {
+      hold.textContent = t("teacher_hold");
+      gear.setAttribute("aria-label", t("teacher"));
+    };
+    paint();
+    onLocale(paint);
+    gear.append(hold);
+  }
   document.body.appendChild(gear);
   return gear;
 }
@@ -136,6 +167,7 @@ function buildTeacher(): void {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = id;
+    button.dataset.letter = id;
     if (id === picked) button.className = "on";
     button.addEventListener("click", () => {
       picked = id;
@@ -154,16 +186,17 @@ function buildTeacher(): void {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = label;
+    button.dataset.step = step;
     button.addEventListener("click", () => {
       void jumpTo(picked, step);
     });
     stepRow.appendChild(button);
   };
-  addStep(t("teacher_slideshow"), "slides");
+  addStep(t("teacher_slideshow"), "slideshow");
   addStep(t("teacher_rap"), "rap");
   GAME_IDS.forEach((id, index) => addStep(`${index + 1}. ${t(captionKey(id))}`, id));
-  addStep(t("teacher_mini"), "mini");
-  addStep(t("teacher_cards"), "pick");
+  addStep(t("teacher_mini"), "test");
+  addStep(t("teacher_cards"), "cards");
   panel.appendChild(stepRow);
 
   const unlock = document.createElement("button");
@@ -212,7 +245,23 @@ function buildTeacher(): void {
   panel.appendChild(reset);
 }
 
+function canonStep(step: string): "slides" | "rap" | "pick" | "mini" | GameId | "" {
+  const name = step.toLowerCase();
+  if (name === "slideshow" || name === "slides") return "slides";
+  if (name === "rap") return "rap";
+  if (name === "test" || name === "mini") return "mini";
+  if (name === "cards" || name === "pick") return "pick";
+  if (name === "hop") return "hopscotch";
+  if ((GAME_IDS as readonly string[]).includes(name)) return name as GameId;
+  return "";
+}
+
 async function jumpTo(letter: string, step: string): Promise<void> {
+  const target = canonStep(step);
+  if (!target) return;
+  if (document.documentElement.dataset.atReady !== "1") {
+    await new Promise<void>((resolve) => window.addEventListener("at-ready", () => resolve(), { once: true }));
+  }
   world.session.teacher = true;
   world.focus = letter;
   world.pass = "sound";
@@ -220,16 +269,16 @@ async function jumpTo(letter: string, step: string): Promise<void> {
     await ensureLetter(letter);
     world.progress.unlocked = Math.max(world.progress.unlocked, entryOf(letter).index);
     const row = letterState(world.progress, letter);
-    if (step !== "slides") row.slides = true;
-    if (step !== "slides" && step !== "rap") row.rap = true;
-    const gameIndex = GAME_IDS.indexOf(step as GameId);
+    if (target !== "slides") row.slides = true;
+    if (target !== "slides" && target !== "rap") row.rap = true;
+    const gameIndex = GAME_IDS.indexOf(target as GameId);
     if (gameIndex > 0) {
       for (let i = 0; i < gameIndex; i++) {
         const earlier = GAME_IDS[i];
         if (!row.games.includes(earlier)) row.games.push(earlier);
       }
     }
-    if (step === "mini" || step === "pick") {
+    if (target === "mini" || target === "pick") {
       for (const id of GAME_IDS) if (!row.games.includes(id)) row.games.push(id);
     }
   } catch {
@@ -238,16 +287,16 @@ async function jumpTo(letter: string, step: string): Promise<void> {
   save();
   const panel = document.getElementById("teacher");
   if (panel) panel.hidden = true;
-  if (step === "slides") go("slides");
-  else if (step === "rap") go("rap");
-  else if (step === "pick") go("pick");
-  else if (step === "mini") {
+  if (target === "slides") go("slides");
+  else if (target === "rap") go("rap");
+  else if (target === "pick") go("pick");
+  else if (target === "mini") {
     world.kind = "mini";
     world.game = GAME_IDS[world.progress.miniSkin % GAME_IDS.length];
     go("play");
   } else {
     world.kind = "practice";
-    world.game = step as GameId;
+    world.game = target;
     go("play");
   }
 }

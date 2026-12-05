@@ -94,40 +94,57 @@ export function makeBadge(label: string, size = 0.72): THREE.Mesh {
   return mesh;
 }
 
-/** A printed patch for a child's shirt. The puppet parks it on the chest each frame. */
+/** Ink on the shirt itself: the letters only, no card behind them. */
 export function makeShirtPatch(label: string): THREE.Mesh {
   const text = letterDisc(label);
-  const key = `shirt:${text}`;
+  const key = `ink:${text}`;
   let map = badgeCache.get(key);
   if (!map) {
     const canvas = document.createElement("canvas");
     canvas.width = 512;
-    canvas.height = 280;
+    canvas.height = 256;
     const g = canvas.getContext("2d");
     if (!g) throw new Error("canvas");
-    g.clearRect(0, 0, 512, 280);
-    g.beginPath();
-    g.roundRect(16, 18, 480, 244, 48);
-    g.fillStyle = "#fffdf8";
-    g.fill();
-    g.lineWidth = 18;
-    g.strokeStyle = INK;
-    g.stroke();
-    g.fillStyle = INK;
+    g.clearRect(0, 0, 512, 256);
     g.textAlign = "center";
     g.textBaseline = "middle";
-    g.font = `700 ${facePx(text, 196, 150, 112)}px Fredoka, 'Trebuchet MS', Verdana, sans-serif`;
-    g.fillText(text, 256, 152);
+    if (text === "beep") {
+      g.strokeStyle = INK;
+      g.lineWidth = 30;
+      g.lineCap = "round";
+      g.beginPath();
+      g.arc(256, 128, 48, -0.9, 0.9);
+      g.stroke();
+      g.lineWidth = 24;
+      g.beginPath();
+      g.arc(256, 128, 96, -0.75, 0.75);
+      g.stroke();
+    } else {
+      let size = facePx(text, 176, 168, 128);
+      const family = "700 " + size + "px Fredoka, 'Trebuchet MS', Verdana, sans-serif";
+      g.font = family;
+      const measured = g.measureText(text).width;
+      if (measured > 470) {
+        size = Math.floor(size * (470 / measured));
+        g.font = "700 " + size + "px Fredoka, 'Trebuchet MS', Verdana, sans-serif";
+      }
+      g.fillStyle = INK;
+      g.fillText(text, 256, 132);
+    }
     map = new THREE.CanvasTexture(canvas);
     map.colorSpace = THREE.SRGBColorSpace;
+    map.generateMipmaps = false;
+    map.minFilter = THREE.LinearFilter;
+    map.magFilter = THREE.LinearFilter;
+    map.anisotropy = 8;
     badgeCache.set(key, map);
   }
   const mesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.64, 0.36),
-    new THREE.MeshBasicMaterial({ map, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide }),
+    new THREE.PlaneGeometry(0.5, 0.26),
+    new THREE.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.2, depthWrite: false, side: THREE.DoubleSide }),
   );
   mesh.name = "badge";
-  mesh.renderOrder = 100;
+  mesh.renderOrder = 4;
   return mesh;
 }
 
