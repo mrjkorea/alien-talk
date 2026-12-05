@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import type { CastId, ViewId } from "../characters/rig";
 import { loadRigs, viewParts, type PoseTable, type RigJsonPart } from "../characters/sprites";
-import { makeBadge, type Actor, type Pose, type Who } from "./cast";
+import { makeShirtPatch, type Actor, type Pose, type Who } from "./cast";
 import { footfall, zoeyMood } from "./companion";
 
 /** Rig units are pixels on a 1920×1080 stage. This many metres per unit keeps the alien about a third of the screen. */
@@ -194,7 +194,6 @@ export function tryCutout(who: Who): Actor | null {
   let yawLock: number | null = null;
   let squash = 0;
   let squashV = 0;
-  let badge: THREE.Mesh | null = null;
   let t = Math.random() * 4;
   let blinkUntil = 0;
   let nextBlink = 1.6 + Math.random() * 2.4;
@@ -318,14 +317,25 @@ export function tryCutout(who: Who): Actor | null {
       squashV += amount;
     },
     setBadge(label) {
-      if (badge) {
-        badge.removeFromParent();
-        badge = null;
+      for (const view of built) {
+        for (const part of view.parts) {
+          if (part.part !== "torso") continue;
+          const pivot = view.pivots.get(part.id);
+          if (!pivot) continue;
+          for (const child of [...pivot.children]) {
+            if (child.name === "badge") child.removeFromParent();
+          }
+          if (!label || who === "alien" || who === "zoey") continue;
+          const mesh = pivot.children.find((child) => (child as THREE.Mesh).isMesh) as THREE.Mesh | undefined;
+          const patch = makeShirtPatch(label);
+          if (mesh) {
+            patch.position.copy(mesh.position);
+            patch.position.z += 0.03;
+          } else patch.position.set(0, 0.32, 0.04);
+          patch.renderOrder = part.z + 6;
+          pivot.add(patch);
+        }
       }
-      if (!label) return;
-      badge = makeBadge(label, who === "zoey" ? 0.42 : 0.58);
-      badge.position.set(who === "zoey" ? 0.42 : 0.02, who === "zoey" ? 0.55 : 1.02, 0.1);
-      root.add(badge);
     },
     face(x, z) {
       yawLock = Math.atan2(x - root.position.x, z - root.position.z);
@@ -395,7 +405,6 @@ export function tryCutout(who: Who): Actor | null {
         if (part.swap_of) pivot.visible = blink;
         else if (part.part === "eyes_open") pivot.visible = !blink || !active.parts.some((other) => other.swap_of === part.id);
       }
-      if (badge) badge.scale.setScalar(1 + Math.sin(t * 4) * 0.04);
     },
   };
 }

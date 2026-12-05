@@ -1,6 +1,6 @@
 import { t, fillLanguageSelect, onLocale, setLocale, getLocale } from "../i18n";
-import { GAME_IDS, bonusOpen, canOpen, ensureFinale, ensureLetter, entryOf, order, readyForMini, replaceProgress, save, setLocaleOnProgress, world, type GameId } from "./world";
-import { freshProgress } from "../curriculum/progress";
+import { freshProgress, letterState } from "../curriculum/progress";
+import { GAME_IDS, ensureFinale, ensureLetter, entryOf, order, replaceProgress, save, setLocaleOnProgress, world, type GameId } from "./world";
 
 let goImpl: (name: string) => void = () => undefined;
 
@@ -47,16 +47,62 @@ export function bindChrome(): void {
     setLocale(select.value);
   });
   const zone = document.getElementById("teacher-zone");
-  let timer = 0;
-  const cancel = () => window.clearTimeout(timer);
-  zone?.addEventListener("pointerdown", () => {
-    cancel();
-    timer = window.setTimeout(() => buildTeacher(), 3000);
-  });
-  zone?.addEventListener("pointerup", cancel);
-  zone?.addEventListener("pointerleave", cancel);
-  zone?.addEventListener("pointercancel", cancel);
+  if (zone) holdToOpen(zone);
+  holdToOpen(ensureGear());
+  if (new URLSearchParams(window.location.search).get("teacher") === "1") {
+    world.session.teacher = true;
+    buildTeacher();
+  }
 }
+
+function ensureGear(): HTMLButtonElement {
+  const existing = document.getElementById("teacher-gear") as HTMLButtonElement | null;
+  if (existing) return existing;
+  const gear = document.createElement("button");
+  gear.id = "teacher-gear";
+  gear.type = "button";
+  gear.setAttribute("aria-label", t("teacher"));
+  const mark = document.createElement("span");
+  mark.textContent = "⚙";
+  const hold = document.createElement("small");
+  const paint = () => {
+    hold.textContent = t("teacher_hold");
+    gear.setAttribute("aria-label", t("teacher"));
+  };
+  paint();
+  onLocale(paint);
+  gear.append(mark, hold);
+  document.body.appendChild(gear);
+  return gear;
+}
+
+function holdToOpen(el: HTMLElement): void {
+  let timer = 0;
+  el.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    try {
+      el.setPointerCapture(event.pointerId);
+    } catch {
+      /* The pointer can end before capture. */
+    }
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      world.session.teacher = true;
+      buildTeacher();
+    }, 3000);
+  });
+  const cancel = () => window.clearTimeout(timer);
+  el.addEventListener("pointerup", cancel);
+  el.addEventListener("pointercancel", cancel);
+}
+
+function alphabet(): string[] {
+  const listed = order();
+  if (listed.length >= 26) return listed;
+  return "abcdefghijklmnopqrstuvwxyz".split("");
+}
+
+let picked = "a";
 
 function go(sceneName: string): void {
   goImpl(sceneName);
@@ -65,6 +111,9 @@ function go(sceneName: string): void {
 function buildTeacher(): void {
   const panel = document.getElementById("teacher");
   if (!panel) return;
+  world.session.teacher = true;
+  const letters = alphabet();
+  if (!letters.includes(picked)) picked = letters[0] || "a";
   panel.hidden = false;
   panel.replaceChildren();
   const title = document.createElement("h2");
@@ -81,63 +130,57 @@ function buildTeacher(): void {
   const jump = document.createElement("p");
   jump.textContent = t("teacher_jump");
   panel.appendChild(jump);
-  const letters = document.createElement("div");
-  letters.className = "row";
-  for (const id of order()) {
+  const letterRow = document.createElement("div");
+  letterRow.className = "row";
+  for (const id of letters) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = id;
+    if (id === picked) button.className = "on";
     button.addEventListener("click", () => {
-      void (async () => {
-        await ensureLetter(id);
-        const entry = entryOf(id);
-        world.progress.unlocked = Math.max(world.progress.unlocked, entry.index);
-        world.focus = id;
-        world.pass = "sound";
-        world.kind = "practice";
-        save();
-        panel.hidden = true;
-        const row = world.progress.letters[id];
-        if (!row?.slides) go("slides");
-        else if (!row?.rap) go("rap");
-        else go("pick");
-      })();
+      picked = id;
+      buildTeacher();
     });
-    letters.appendChild(button);
+    letterRow.appendChild(button);
   }
-  panel.appendChild(letters);
+  panel.appendChild(letterRow);
 
-  const replay = document.createElement("p");
-  replay.textContent = t("teacher_replay");
-  panel.appendChild(replay);
-  const games = document.createElement("div");
-  games.className = "row";
-  for (const id of GAME_IDS) {
+  const steps = document.createElement("p");
+  steps.textContent = t("teacher_steps");
+  panel.appendChild(steps);
+  const stepRow = document.createElement("div");
+  stepRow.className = "row";
+  const addStep = (label: string, step: string) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = t(captionKey(id));
+    button.textContent = label;
     button.addEventListener("click", () => {
-      world.game = id;
-      world.pass = "sound";
-      world.kind = "practice";
-      if (!canOpen(entryOf(world.focus).index)) world.focus = order()[0] || "a";
-      panel.hidden = true;
-      go("shout");
+      void jumpTo(picked, step);
     });
-    games.appendChild(button);
-  }
-  const mini = document.createElement("button");
-  mini.type = "button";
-  mini.textContent = t("teacher_mini");
-  mini.addEventListener("click", () => {
-    world.kind = "mini";
-    world.pass = "sound";
-    world.game = GAME_IDS[world.progress.miniSkin % GAME_IDS.length] as GameId;
-    panel.hidden = true;
-    go("shout");
+    stepRow.appendChild(button);
+  };
+  addStep(t("teacher_slideshow"), "slides");
+  addStep(t("teacher_rap"), "rap");
+  GAME_IDS.forEach((id, index) => addStep(`${index + 1}. ${t(captionKey(id))}`, id));
+  addStep(t("teacher_mini"), "mini");
+  addStep(t("teacher_cards"), "pick");
+  panel.appendChild(stepRow);
+
+  const unlock = document.createElement("button");
+  unlock.type = "button";
+  unlock.textContent = t("teacher_unlock");
+  unlock.addEventListener("click", () => {
+    world.session.teacher = true;
+    const last = letters[letters.length - 1];
+    try {
+      world.progress.unlocked = Math.max(world.progress.unlocked, entryOf(last).index);
+    } catch {
+      world.progress.unlocked = 26;
+    }
+    save();
+    caption("teacher_unlock");
   });
-  games.appendChild(mini);
-  panel.appendChild(games);
+  panel.appendChild(unlock);
 
   const bonus = document.createElement("button");
   bonus.type = "button";
@@ -159,15 +202,54 @@ function buildTeacher(): void {
     if (!window.confirm(t("reset_confirm"))) return;
     replaceProgress(freshProgress());
     world.bonusPermit = false;
-    world.focus = order()[0] || "a";
+    world.focus = letters[0] || "a";
+    world.session.teacher = true;
     save();
     panel.hidden = true;
     caption("reset_done");
-    go("map");
+    go("tap");
   });
   panel.appendChild(reset);
-  void readyForMini;
-  void bonusOpen;
+}
+
+async function jumpTo(letter: string, step: string): Promise<void> {
+  world.session.teacher = true;
+  world.focus = letter;
+  world.pass = "sound";
+  try {
+    await ensureLetter(letter);
+    world.progress.unlocked = Math.max(world.progress.unlocked, entryOf(letter).index);
+    const row = letterState(world.progress, letter);
+    if (step !== "slides") row.slides = true;
+    if (step !== "slides" && step !== "rap") row.rap = true;
+    const gameIndex = GAME_IDS.indexOf(step as GameId);
+    if (gameIndex > 0) {
+      for (let i = 0; i < gameIndex; i++) {
+        const earlier = GAME_IDS[i];
+        if (!row.games.includes(earlier)) row.games.push(earlier);
+      }
+    }
+    if (step === "mini" || step === "pick") {
+      for (const id of GAME_IDS) if (!row.games.includes(id)) row.games.push(id);
+    }
+  } catch {
+    /* The letter list is still the alphabet if the curriculum has not loaded. */
+  }
+  save();
+  const panel = document.getElementById("teacher");
+  if (panel) panel.hidden = true;
+  if (step === "slides") go("slides");
+  else if (step === "rap") go("rap");
+  else if (step === "pick") go("pick");
+  else if (step === "mini") {
+    world.kind = "mini";
+    world.game = GAME_IDS[world.progress.miniSkin % GAME_IDS.length];
+    go("play");
+  } else {
+    world.kind = "practice";
+    world.game = step as GameId;
+    go("play");
+  }
 }
 
 function captionKey(game: GameId): string {

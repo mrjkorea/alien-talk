@@ -20,11 +20,17 @@ export interface Actor {
 
 const badgeCache = new Map<string, THREE.CanvasTexture>();
 
-/** Phonics letters stay lowercase. Long ids keep a single letter. Beep stays a picture. */
+/** The spelling already chosen for this choice. Beep stays a picture. Case is kept. */
 export function letterDisc(label: string): string {
-  if (!label || label === "beep") return label || "?";
-  const text = label.toLowerCase();
-  return text.length > 2 ? text.slice(0, 1) : text;
+  if (!label) return "?";
+  if (label.toLowerCase() === "beep") return "beep";
+  return label;
+}
+
+function facePx(text: string, one: number, two: number, more: number): number {
+  if (text.length <= 1) return one;
+  if (text.length === 2) return two;
+  return more;
 }
 
 /** Load the rounded face used on every letter disc and chalk square. */
@@ -69,7 +75,7 @@ export function badgeTexture(label: string): THREE.CanvasTexture {
     g.arc(128, 128, 62, -0.7, 0.7);
     g.stroke();
   } else {
-    g.font = "700 156px Fredoka, 'Trebuchet MS', Verdana, sans-serif";
+    g.font = `700 ${facePx(key, 156, 112, 84)}px Fredoka, 'Trebuchet MS', Verdana, sans-serif`;
     g.fillText(key, 128, 132);
   }
   const tex = new THREE.CanvasTexture(canvas);
@@ -84,6 +90,75 @@ export function makeBadge(label: string, size = 0.72): THREE.Mesh {
     new THREE.MeshBasicMaterial({ map: badgeTexture(label), transparent: true, alphaTest: 0.15, side: THREE.DoubleSide }),
   );
   mesh.name = "badge";
+  return mesh;
+}
+
+/** A printed patch for a child's shirt. It is parented to the torso so the rig carries it. */
+export function makeShirtPatch(label: string): THREE.Mesh {
+  const text = letterDisc(label);
+  const key = `shirt:${text}`;
+  let map = badgeCache.get(key);
+  if (!map) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 280;
+    const g = canvas.getContext("2d");
+    if (!g) throw new Error("canvas");
+    g.clearRect(0, 0, 512, 280);
+    g.beginPath();
+    g.roundRect(16, 18, 480, 244, 48);
+    g.fillStyle = "#fffdf8";
+    g.fill();
+    g.lineWidth = 18;
+    g.strokeStyle = INK;
+    g.stroke();
+    g.fillStyle = INK;
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.font = `700 ${facePx(text, 196, 150, 112)}px Fredoka, 'Trebuchet MS', Verdana, sans-serif`;
+    g.fillText(text, 256, 152);
+    map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    badgeCache.set(key, map);
+  }
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.5, 0.28),
+    new THREE.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.08, side: THREE.DoubleSide, depthWrite: false }),
+  );
+  mesh.name = "badge";
+  return mesh;
+}
+
+/** Slideshow board: both cases of the call, side by side. */
+export function caseBoard(call: string): THREE.Mesh {
+  const raw = (call || "?").toLowerCase();
+  const titled = raw === "beep" ? "beep" : raw.charAt(0).toUpperCase() + raw.slice(1);
+  const canvas = document.createElement("canvas");
+  canvas.width = 768;
+  canvas.height = 320;
+  const g = canvas.getContext("2d");
+  if (!g) throw new Error("canvas");
+  g.clearRect(0, 0, 768, 320);
+  g.beginPath();
+  g.roundRect(12, 12, 744, 296, 36);
+  g.fillStyle = "#fffdf8";
+  g.fill();
+  g.lineWidth = 16;
+  g.strokeStyle = INK;
+  g.stroke();
+  g.fillStyle = INK;
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.font = "700 128px Fredoka, 'Trebuchet MS', Verdana, sans-serif";
+  g.fillText(titled, 210, 168);
+  g.fillText(raw, 558, 168);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.7, 1.12),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide }),
+  );
+  mesh.name = "case-board";
   return mesh;
 }
 

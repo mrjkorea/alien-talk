@@ -47,7 +47,9 @@ Add a prop as a mesh inside that group. `lit(color, extra)` is a `MeshStandardMa
 
 Poses are `idle`, `run`, `jump`, `catch`, `cheer`, `worry`, `talk`, `hide`, and `dodge`. Call `setPose` for a held action, then `actor.update(dt, stage.camera)` every frame. If the actor's position is changing faster than a walk and the pose is not jump, catch, cheer, worry, hide, or dodge, `update` plays the run cycle itself: opposite legs and arms, a body bob, a forward lean, a squash on each footfall, and a turn into the direction of travel. Side and back art are used when those views exist; a kid who only has a front view stays camera-facing so the plane never turns edge-on. `planted` is true for the landing frame. It is optional on `Actor`. `setFootfalls(fn)` in `src/render/companion.ts` receives every landing; the director points it at `dust`.
 
-`kick(amount)` is an extra squash. `setBadge(label)` hangs a letter disc beside the head. The disc is for targets only: kids, balls, squares, signs. Do not badge the alien. He is the listener. Simon's caller does not wear the called letter either. Every letter is lowercase, in Fredoka (SIL Open Font License, `public/fonts/`), because the calls are sounds and not letter names. `letterDisc` is the shared spelling. Chalk squares use the same face. `KIDS` is Amy, Ben, Mia, and Sam, in that order. Tag lays out all four every round. Dodgeball and Simon use at least three.
+`kick(amount)` is an extra squash. `setBadge(label)` prints the choice on a child's shirt. The patch is parented to the torso pivot, so it swings with the rig. Balls, hopscotch squares, and Hide's peek signs use the same spelling. Do not badge the alien. He is the listener. Simon's caller does not wear the called letter either. Each choice is spelled once, in Fredoka (SIL Open Font License, `public/fonts/`), as a random mix of `A` / `a` or `Sat` / `sat`. A round never shows both cases of the same call. The slideshow board shows both cases on purpose. `letterDisc` keeps that spelling. `spellChoice` is what picks it. Chalk squares use the same face. `KIDS` is Amy, Ben, Mia, and Sam, in that order. Tag lays out all four every round. Dodgeball and Simon use at least three.
+
+Arrow keys, WASD, and the on-screen pad walk the alien on the ground. Up and down move into and out of the scene. The camera stays behind him, so depth changes his size. Space, or the round pad button, jumps in Dodgeball. A click or tap on the ground walks there. In Tag, Hide, and Simon he can walk up to every kid. In Dodgeball he can meet a ball anywhere on the court. Hopscotch still hops onto the labelled square.
 
 `trotZoey(zoey, x, z, dt, t)` walks Zoey after an anchor, with a tail wag, a sniff, and a hop. Games that want her parked simply skip the call. She still wags, and on `cueZoey("happy")` she spins. Hide and Hopscotch call `trotZoey` and do not bounce the root to fake a run.
 
@@ -63,9 +65,15 @@ The director's `spawn(who, x, y, z, pose)` is the same actor, tracked so the nex
 
 Mode changes go through `go(name)`. `go` clears the world first, so a round must not assume it survives a transition. Skip and keyboard advance are handled once per frame. Do not also advance from `keydown`.
 
-## Pick a game
+## Lesson flow
 
-`enterPick` builds one card per game from `src/render/pick-cards.ts`. Each card is a framed picture of that place, a small prop, and one of the cast standing on the lip. The card bobs, and clicking the card or the character starts that game. Zoey stands in front. When the mini-test is ready, a Go card is added. The camera sits far enough back to show the whole row.
+Normal play never shows a game menu. After the opening story the current letter runs by itself: slideshow, rap, Dodgeball, Tag, Simon, Hide, Hopscotch, then the mini-test, then the next letter. Each practice game is followed by its shout-out, and the next game starts on its own. A miss never ends the level. Four correct catches end a practice game. Four answers end the mini-test, and the next letter starts either way. Group stories and the ending still play, then the lesson continues.
+
+`enterPick` is only the teacher Game cards button. It builds one card per game from `src/render/pick-cards.ts`. Each card is a framed picture of that place, a small prop, and one of the cast standing on the lip. The card bobs. Zoey stands in front. When the mini-test is ready, a Go card is added.
+
+## Teacher
+
+Hold `#teacher-zone` or the gear button `#teacher-gear` for three seconds. `?teacher=1` opens the panel immediately. The panel lists all 26 letters and the steps Slideshow, Rap, games 1 to 5, Mini-test, and Game cards. Unlock everything opens every letter. Reset clears the save and returns to the title. A jump marks the earlier steps of that letter done, so finishing the game you opened continues forward.
 
 ## Smoke screenshots
 
@@ -79,6 +87,6 @@ npx vite preview --host 127.0.0.1 --port 4173 --strictPort
 
 Open `http://127.0.0.1:4173/alien-talk/?debug=1&tts=0&guest=1` at 1280×720. Headless Chromium with WebGL (ANGLE or SwiftShader) is the shot that counts. `?gl=soft` is the canvas fallback and must show the same painted characters.
 
-Hold a pointer down on `#teacher-zone` for three seconds, then click the button whose label is the game caption (`Catch the ball with your sound`, `Touch the kid with your sound`, `Step only when you hear your sound`, `Find the kid hiding with your sound`, `Hop only on the matching squares`). Wait until `window.__AT.active` is true. Hide `#debug` with `style.display = "none"` before the shot. Save under `docs/screens/v2/`.
+Open `?teacher=1` or hold `#teacher-zone` or `#teacher-gear` for three seconds. Pick a letter, then a step. Game buttons start `1. Catch the ball with your sound` and the same pattern for the other four. Wait until `window.__AT.active` is true. Hide `#debug` with `style.display = "none"` before the shot. Save under `docs/screens/`.
 
-`window.__AT.probe` is the round's positions (`kind`, `x`, `y`, `z`, `targets`). A keydown and keyup in the same turn never counts as a press; hold the key across a frame. Guest progress sticks in one browser profile. The teacher Reset button (confirm it) returns to the map with a fresh save.
+`window.__AT.probe` is the round's positions (`kind`, `x`, `y`, `z`, `targets`). With `?debug=1`, `__AT.follow(id)` holds the camera on that target for a close look; `__AT.follow(null)` lets the game camera go back. A keydown and keyup in the same turn never counts as a press; hold the key across a frame. Guest progress sticks in one browser profile. The teacher Reset button (confirm it) returns to the title with a fresh save. Up walks into the scene. In Dodgeball, Space jumps.

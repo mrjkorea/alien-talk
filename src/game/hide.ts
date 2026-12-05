@@ -54,8 +54,12 @@ function shuffled<T>(items: T[]): T[] {
   return copy;
 }
 
-function badgeOf(actor: Actor): THREE.Object3D | undefined {
-  return actor.root.children.find((child) => child.name === "badge");
+function badgesOf(actor: Actor): THREE.Object3D[] {
+  const found: THREE.Object3D[] = [];
+  actor.root.traverse((obj) => {
+    if (obj.name === "badge") found.push(obj);
+  });
+  return found;
 }
 
 export function hideRound(host: RoundHost): Round {
@@ -124,12 +128,12 @@ export function hideRound(host: RoundHost): Round {
       let who: Actor | null = null;
       let hint: THREE.Mesh | null = null;
       if (choice) {
-        hint = makeBadge(choice.id, 0.95);
+        hint = makeBadge(choice.label, 0.95);
         hint.position.set(sx, TOP[kind], sz);
         hint.scale.setScalar(0.01);
         stage.world.add(hint);
         who = createActor(kids[slot % kids.length] as Who);
-        who.setBadge(choice.id);
+        who.setBadge(choice.label);
         who.setPose("hide");
         stage.world.add(who.root);
       } else if (slot < KIDS.length) {
@@ -394,7 +398,7 @@ export function hideRound(host: RoundHost): Round {
       }
 
       // Movement: arrows, click on ground, or click a hiding spot to run to it.
-      const speed = 5.4;
+      const speed = 6.8;
       let mx = 0;
       let mz = 0;
       if (input.left) mx -= 1;
@@ -583,11 +587,8 @@ export function hideRound(host: RoundHost): Round {
           spot.kz += (tz - spot.kz) * k;
           who.setPose("hide");
         }
-        const badge = badgeOf(who);
-        if (badge) {
-          badge.visible = spot.state === "out";
-          if (badge.visible) badge.scale.setScalar(discFar(spot.kx, spot.ky + 1.2, spot.kz));
-        }
+        const showShirt = spot.state === "peek" || spot.state === "out";
+        for (const badge of badgesOf(who)) badge.visible = showShirt;
         if (spot.hint) {
           const want = spot.state === "peek" ? 1 : 0;
           spot.hintS += (want - spot.hintS) * Math.min(1, dt * (want ? 14 : 9));

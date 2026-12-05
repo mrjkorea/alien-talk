@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { isCorrectChoice, type Question } from "../curriculum/questions";
+import { choiceLabel, isCorrectChoice, type Question } from "../curriculum/questions";
 import { createActor, KIDS, makeBadge, type Actor, type Who } from "../render/cast";
 import { trotZoey } from "../render/companion";
 import { confetti, dust } from "../render/fx";
@@ -103,20 +103,25 @@ function dodgeball(host: RoundHost): Round {
   }
   let x = 0;
   let y = 0;
+  let z = 0.4;
   let vy = 0;
-  let goal: number | null = null;
+  let vx = 0;
+  let vz = 0;
+  let goal: { x: number; z: number } | null = null;
   const balls: { id: string; mesh: THREE.Group; x: number; y: number; z: number; vy: number; speed: number }[] = [];
   let spawn = 0.2;
 
   function launch(id: string, high: boolean): void {
     const group = new THREE.Group();
+    const spin = new THREE.Group();
     const sphere = new THREE.Mesh(
       new THREE.SphereGeometry(0.34, 16, 12),
       new THREE.MeshStandardMaterial({ color: id === host.question().target ? 0xffd166 : 0xf07167, roughness: 0.45 }),
     );
-    group.add(sphere);
-    const badge = makeBadge(id === "beep" ? "beep" : id, 0.62);
-    badge.position.set(0, 0, 0.36);
+    spin.add(sphere);
+    group.add(spin);
+    const badge = makeBadge(choiceLabel(host.question(), id), 0.72);
+    badge.position.set(0, 0, 0.4);
     group.add(badge);
     group.userData.pick = id;
     const bx = (Math.random() - 0.5) * 7;
@@ -151,20 +156,33 @@ function dodgeball(host: RoundHost): Round {
     },
     update(dt, input) {
       const speed = 7.2;
-      if (input.left) x -= speed * dt;
-      if (input.right) x += speed * dt;
-      if (input.move) goal = input.move.x;
+      let wishX = 0;
+      let wishZ = 0;
+      if (input.left) wishX -= 1;
+      if (input.right) wishX += 1;
+      if (input.up) wishZ -= 1;
+      if (input.down) wishZ += 1;
+      if (input.move) goal = { x: input.move.x, z: input.move.z };
       if (input.pickId) {
         const ball = balls.find((item) => item.id === input.pickId);
-        if (ball) goal = ball.x;
+        if (ball && Math.hypot(ball.x - x, ball.z - z) > 1.6 && ball.z <= -3.2) goal = { x: ball.x, z: ball.z + 0.6 };
       }
-      if (goal != null) {
-        x += Math.sign(goal - x) * Math.min(Math.abs(goal - x), speed * dt);
-        if (Math.abs(goal - x) < 0.08) goal = null;
+      if (input.left || input.right || input.up || input.down) goal = null;
+      if (goal) {
+        wishX = goal.x - x;
+        wishZ = goal.z - z;
+        if (Math.hypot(wishX, wishZ) < 0.12) goal = null;
       }
-      x = Math.max(-6.2, Math.min(6.2, x));
+      const mag = Math.hypot(wishX, wishZ);
+      const tx = mag > 0.001 ? (wishX / mag) * speed : 0;
+      const tz = mag > 0.001 ? (wishZ / mag) * speed : 0;
+      const blend = Math.min(1, dt * 8);
+      vx += (tx - vx) * blend;
+      vz += (tz - vz) * blend;
+      x = Math.max(-6.6, Math.min(6.6, x + vx * dt));
+      z = Math.max(-6.8, Math.min(2.6, z + vz * dt));
       const grounded = y <= 0.001;
-      if ((input.actPressed || input.up) && grounded) {
+      if (input.actPressed && grounded) {
         vy = 7.2;
         alien.setPose("jump");
         juice.whoosh();
@@ -174,18 +192,18 @@ function dodgeball(host: RoundHost): Round {
       if (y <= 0) {
         if (!grounded) {
           juice.land();
-          dust(stage.fx, x, 0.1, 0.4, 8);
+          dust(stage.fx, x, 0.1, z, 8);
           alien.kick(-0.16);
         }
         y = 0;
         vy = 0;
       }
-      const moving = Math.abs(goal != null ? 1 : 0) > 0 || input.left || input.right;
+      const moving = Math.hypot(vx, vz) > 0.45;
       if (y > 0.15) alien.setPose("jump");
       else if (!host.busy()) alien.setPose(moving ? "run" : "idle");
-      alien.root.position.set(x, y, 0.4);
+      alien.root.position.set(x, y, z);
       alien.update(dt, stage.camera);
-      trotZoey(zoey, x, 0.4, dt, performance.now() / 1000);
+      trotZoey(zoey, x, z, dt, performance.now() / 1000);
       zoey.update(dt, stage.camera);
       for (const fan of fans) fan.update(dt, stage.camera);
       spawn -= dt;
@@ -206,19 +224,20 @@ function dodgeball(host: RoundHost): Round {
           ball.vy = Math.abs(ball.vy) * 0.55;
         }
         ball.mesh.position.set(ball.x, ball.y, ball.z);
-        ball.mesh.rotation.x += dt * 3;
-        const close = Math.hypot(ball.x - x, ball.z - 0.4) < 0.62 && Math.abs(ball.y - (1.05 + y)) < 0.7 && ball.z > -0.8;
-        const clicked = input.pickId === ball.id && ball.z > -3.2;
+        const spin = ball.mesh.children[0];
+        if (spin) spin.rotation.x += dt * 3;
+        const close = Math.hypot(ball.x - x, ball.z - z) < 0.78 && Math.abs(ball.y - (1.05 + y)) < 0.75;
+        const clicked = input.pickId === ball.id && ball.z > -7.2;
         if (!host.busy() && (close || clicked)) catchBall(ball);
         else if (ball.z > 3) {
           ball.mesh.removeFromParent();
           balls.splice(i, 1);
         }
       }
-      cam(stage, x * 0.42, 1.72, 5.7, x * 0.5, 0.98, -0.15, 40);
+      cam(stage, x * 0.18, 2.35, 5.1 + z * 0.28, x * 0.22, 1.05, z - 2.4, 42);
     },
     probe() {
-      return { kind: "dodgeball", x, y, z: 0.4, targets: balls.map((ball) => ({ id: ball.id, x: ball.x, y: ball.y, z: ball.z })) };
+      return { kind: "dodgeball", x, y, z, targets: balls.map((ball) => ({ id: ball.id, x: ball.x, y: ball.y, z: ball.z })) };
     },
     destroy() {
       place.removeFromParent();
@@ -254,7 +273,7 @@ function tag(host: RoundHost): Round {
       const who = createActor(name);
       const choice = q.choices[i];
       if (choice) {
-        who.setBadge(choice.id);
+        who.setBadge(choice.label);
         who.root.userData.pick = choice.id;
       }
       const angle = (i / KIDS.length) * Math.PI * 2 + 0.5;
@@ -333,6 +352,7 @@ function tag(host: RoundHost): Round {
       if (input.up) z -= speed * dt;
       if (input.down) z += speed * dt;
       if (input.move) goal = { ...input.move };
+      if (input.left || input.right || input.up || input.down) goal = null;
       if (input.pickId) {
         const kid = kids.find((item) => item.id === input.pickId);
         if (kid) goal = { x: kid.x, z: kid.z };
@@ -345,8 +365,8 @@ function tag(host: RoundHost): Round {
         z += (dz / dist) * Math.min(dist, speed * dt);
         if (dist < 0.15) goal = null;
       }
-      x = Math.max(-6, Math.min(6, x));
-      z = Math.max(-1, Math.min(4, z));
+      x = Math.max(-5.6, Math.min(5.6, x));
+      z = Math.max(-4.55, Math.min(2.4, z));
       alien.root.position.set(x, Math.abs(Math.sin(t * 12)) * 0.05, z);
       alien.setPose(input.left || input.right || input.up || input.down || goal ? "run" : "idle");
       alien.update(dt, stage.camera);
@@ -360,7 +380,7 @@ function tag(host: RoundHost): Round {
           }
         }
       }
-      cam(stage, x * 0.55, 1.7, z + 4.5, x, 1.05, z - 0.6, 40);
+      cam(stage, x * 0.3, 2.25, 5.4 + z * 0.22, x, 1.05, z - 1.6, 40);
     },
     probe() {
       return { kind: "tag", x, y: 0, z, targets: kids.map((kid) => ({ id: kid.id, x: kid.x, y: 1, z: kid.z })) };
@@ -383,6 +403,7 @@ function simon(host: RoundHost): Round {
   const alien = createActor("alien");
   let x = 0;
   let z = 1.2;
+  let goal: { x: number; z: number } | null = null;
   stage.world.add(alien.root);
   const zoey = createActor("zoey");
   zoey.root.position.set(-1.75, 0, 0.35);
@@ -435,17 +456,23 @@ function simon(host: RoundHost): Round {
     update(dt, input) {
       const beforeX = x;
       const beforeZ = z;
-      const speed = 4.6;
+      const speed = 5.4;
       if (input.left) x -= speed * dt;
       if (input.right) x += speed * dt;
       if (input.up) z -= speed * dt;
       if (input.down) z += speed * dt;
-      if (input.move) {
-        x += Math.sign(input.move.x - x) * Math.min(Math.abs(input.move.x - x), speed * dt);
-        z += Math.sign(input.move.z - z) * Math.min(Math.abs(input.move.z - z), speed * dt);
+      if (input.left || input.right || input.up || input.down) goal = null;
+      if (input.move) goal = { x: input.move.x, z: input.move.z };
+      if (goal) {
+        const dx = goal.x - x;
+        const dz = goal.z - z;
+        const dist = Math.hypot(dx, dz) || 1;
+        x += (dx / dist) * Math.min(dist, speed * dt);
+        z += (dz / dist) * Math.min(dist, speed * dt);
+        if (dist < 0.12) goal = null;
       }
-      x = Math.max(-3.2, Math.min(3.2, x));
-      z = Math.max(-0.4, Math.min(2.6, z));
+      x = Math.max(-4.6, Math.min(4.6, x));
+      z = Math.max(-3.8, Math.min(3.2, z));
       const stepping = Math.hypot(x - beforeX, z - beforeZ) > 0.01;
       alien.root.position.set(x, 0, z);
       alien.setPose(stepping ? "run" : called ? "talk" : "idle");
@@ -460,7 +487,7 @@ function simon(host: RoundHost): Round {
       });
       if (stepping) juice.step();
       if (host.busy()) {
-        cam(stage, x, 1.5, z + 4.3, x, 1.05, z - 1.2, 40);
+        cam(stage, x * 0.35, 1.9, 4.7 + z * 0.28, x, 1.05, z - 2.2, 40);
         return;
       }
       if (windowLeft > 0) {
@@ -482,7 +509,7 @@ function simon(host: RoundHost): Round {
           host.hear(choice.assetId);
         }
       }
-      cam(stage, x * 0.55, 1.55, z + 4.15, x, 1.05, z - 2.2, 40);
+      cam(stage, x * 0.35, 1.9, 4.7 + z * 0.28, x, 1.05, z - 2.2, 40);
     },
     probe() {
       return { kind: "simon", x, y: 0, z, called, targets: called ? [{ id: called, x, y: 1, z }] : [] };
