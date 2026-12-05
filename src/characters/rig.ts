@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import type { AssetBook } from "../assets/book";
+import { Puppet, viewParts } from "./sprites";
 
 export type CastId = "amy" | "ben" | "mia" | "sam" | "alien" | "zoey";
 export type ViewId = "side" | "front" | "back" | "top";
@@ -90,6 +91,9 @@ export class Actor {
   facing = 1;
   private g: Phaser.GameObjects.Graphics;
   private images = false;
+  private puppet: Puppet | null = null;
+  private mirrorSide = false;
+  private holder: Phaser.GameObjects.Container | null = null;
   private badge: Phaser.GameObjects.Container | null = null;
 
   constructor(
@@ -140,6 +144,12 @@ export class Actor {
   }
 
   paint(time: number): void {
+    if (this.puppet) {
+      this.puppet.update(time, this.mood, this.moving);
+      // Side rigs face right; front rigs are never mirrored.
+      if (this.mirrorSide && this.holder) this.holder.scaleX = this.facing < 0 ? -1 : 1;
+      return;
+    }
     if (this.images) return;
     const g = this.g;
     g.clear();
@@ -384,6 +394,17 @@ export class Actor {
   }
 
   private mountImages(scene: Phaser.Scene, book?: AssetBook | null): void {
+    // Cut-out rig from data/at_rig_<who>.json, when its parts are loaded.
+    const rig = viewParts(this.who, this.view);
+    if (rig && Puppet.ready(scene, rig.parts)) {
+      this.holder = scene.add.container(0, 0);
+      this.root.add(this.holder);
+      this.puppet = new Puppet(scene, this.holder, rig.parts, rig.poses);
+      this.mirrorSide = rig.real === "side";
+      this.images = true;
+      this.g.setVisible(false);
+      return;
+    }
     const parts = rigParts(this.who, this.view);
     for (const part of parts) {
       const url = book?.note(part.id);

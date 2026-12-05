@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { Actor, KIDS, paintShip } from "../characters/rig";
+import { queueSpriteParts } from "../characters/sprites";
 import { arrive, loadLetterPictures } from "./transition";
 import { letterState } from "../curriculum/progress";
 import { caption } from "./chrome";
@@ -8,6 +9,11 @@ import { GAME_IDS, bonusOpen, canOpen, ensureFinale, ensureLetter, entryOf, orde
 export class TapScene extends Phaser.Scene {
   constructor() {
     super("tap");
+  }
+
+  preload(): void {
+    // Cut-out character parts are small; load them once, before the first Actor is built.
+    queueSpriteParts(this, world.book);
   }
 
   create(): void {
