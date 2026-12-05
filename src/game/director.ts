@@ -1,0 +1,821 @@
+import * as THREE from "three";
+import { letterState } from "../curriculum/progress";
+import type { Question } from "../curriculum/questions";
+import { createActor, KIDS, type Actor } from "../render/cast";
+import { confetti } from "../render/fx";
+import { createJuice, type Juice } from "../render/juice";
+import { buildPark, stone, tickPlace } from "../render/places";
+import { createStage, type Stage } from "../render/stage";
+import { caption, debugLine } from "./chrome";
+import { createRound, type FeelInput, type Probe, type Round } from "./rounds";
+import {
+  bonusOpen,
+  canOpen,
+  ensureFinale,
+  ensureLetter,
+  entryOf,
+  finishMini,
+  GAME_IDS,
+  makeQuestion,
+  markGameCleared,
+  order,
+  readyForMini,
+  recordAnswer,
+  save,
+  world,
+  type GameId,
+} from "./world";
+
+const CAPTION: Record<GameId, string> = {
+  dodgeball: "caption_dodgeball",
+  tag: "caption_tag",
+  simon: "caption_simon",
+  hide: "caption_hide",
+  hopscotch: "caption_hop",
+};
+
+const PRAISE = ["at_line_good_01", "at_line_good_02", "at_line_good_03", "at_line_good_04", "at_line_good_05", "at_line_good_06"];
+
+type Mode = "tap" | "map" | "slides" | "rap" | "pick" | "shout" | "play" | "celebrate" | "story" | "bonus";
+
+interface Held {
+  question: Question | null;
+}
+
+export function startDirector(host: HTMLElement): { go(name: string): void } {
+  const stage = createStage(host);
+  const juice = createJuice();
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  const keys = new Set<string>();
+  let mode: Mode = "tap";
+  let round: Round | null = null;
+  let place: THREE.Object3D | null = null;
+  const cast: Actor[] = [];
+  let token = 0;
+  let corrects = 0;
+  let answers = 0;
+  let streak = 0;
+  let busy = true;
+  let question: Question | null = null;
+  let slideIndex = 0;
+  let slides: { imageId: string; lineId: string }[] = [];
+  let cursor = 0;
+  let prevAct = false;
+  let prevLeft = false;
+  let prevRight = false;
+  const pending: { pickId: string | null; move: { x: number; z: number } | null } = { pickId: null, move: null };
+  const clock = new THREE.Clock();
+  let timeScale = 1;
+  let hitStop = 0;
+  const pads = makePads();
+
+  function clearWorld(): void {
+    round?.destroy();
+    round = null;
+    place?.removeFromParent();
+    place = null;
+    for (const actor of cast) actor.root.removeFromParent();
+    cast.length = 0;
+    while (stage.world.children.length) stage.world.remove(stage.world.children[0]);
+  }
+
+  function spawn(who: Actor["who"], x: number, y: number, z: number, pose: Parameters<Actor["setPose"]>[0] = "idle"): Actor {
+    const actor = createActor(who);
+    actor.root.position.set(x, y, z);
+    actor.setPose(pose);
+    stage.world.add(actor.root);
+    cast.push(actor);
+    return actor;
+  }
+
+  function usePlace(next: THREE.Object3D): void {
+    place = next;
+    stage.world.add(next);
+  }
+
+  async function say(id: string): Promise<void> {
+    juice.duck(true);
+    await world.audio?.play(id);
+    juice.duck(false);
+  }
+
+  function mine(): number {
+    const mineToken = ++token;
+    return mineToken;
+  }
+
+  function live(mineToken: number): boolean {
+    return mineToken === token;
+  }
+
+  function go(name: string): void {
+    const next = name as Mode;
+    const mineToken = mine();
+    clearWorld();
+    mode = next;
+    pads.hidden = next !== "play";
+    busy = true;
+    if (next === "tap") enterTap(mineToken);
+    else if (next === "map") enterMap();
+    else if (next === "slides") void enterSlides(mineToken);
+    else if (next === "rap") void enterRap(mineToken);
+    else if (next === "pick") enterPick();
+    else if (next === "shout") void enterShout(mineToken);
+    else if (next === "play") void enterPlay(mineToken);
+    else if (next === "celebrate") void enterCelebrate(mineToken);
+    else if (next === "story") void enterStory(mineToken);
+    else if (next === "bonus") void enterBonus(mineToken);
+  }
+
+  function enterTap(mineToken: number): void {
+    stage.setSky(0x3aa0ff, 0xb7e4ff, 0xfff3c4);
+    stage.setFog(0xd4f0ff, 20, 40);
+    usePlace(buildPark());
+    const alien = spawn("alien", -0.4, 0, 0.2, "cheer");
+    const zoey = spawn("zoey", 1.3, 0, 0.6);
+    void alien;
+    void zoey;
+    const returning = world.progress.openingSeen || world.progress.unlocked > 1;
+    caption(returning ? "welcome_back" : "tap_start");
+    busy = false;
+    void mineToken;
+  }
+
+  async function beginFromTap(): Promise<void> {
+    const mineToken = token;
+    juice.unlock();
+    world.audio?.unlock();
+    const returning = world.progress.openingSeen || world.progress.unlocked > 1;
+    await say(returning ? "at_line_welcome_back" : "at_line_tap_start");
+    if (!live(mineToken)) return;
+    if (!world.progress.openingSeen) {
+      world.route = { scene: "story", which: "opening", next: "map" };
+      go("story");
+      return;
+    }
+    go("map");
+  }
+
+  function mapNodes(): { letter: string; x: number; z: number; index: number }[] {
+    const groups = world.syllables?.groups || [];
+    const nodes: { letter: string; x: number; z: number; index: number }[] = [];
+    groups.forEach((group, gi) => {
+      group.forEach((letter, i) => {
+        const span = Math.max(1, group.length - 1);
+        const x = group.length === 1 ? 0 : -5.2 + (i * 10.4) / span;
+        nodes.push({ letter, x, z: 1.5 - gi * 2.6, index: entryOf(letter).index });
+      });
+    });
+    return nodes;
+  }
+
+  function enterMap(): void {
+    stage.setSky(0x3aa0ff, 0xc7ecff, 0xfff6d0);
+    stage.setFog(0xd8f3dc, 14, 30);
+    usePlace(buildPark());
+    const nodes = mapNodes();
+    const openIndex = nodes.findIndex((node) => node.index === world.progress.unlocked);
+    cursor = openIndex >= 0 ? openIndex : 0;
+    for (const node of nodes) {
+      const open = canOpen(node.index);
+      const passed = world.progress.letters[node.letter]?.mini === "pass";
+      const rock = stone(node.letter, open, passed);
+      rock.scale.setScalar(1.35);
+      rock.position.set(node.x, 0, node.z);
+      rock.userData.pick = open ? `letter:${node.letter}` : "";
+      stage.world.add(rock);
+    }
+    const here = nodes[cursor] || nodes[0];
+    if (here) spawn("alien", here.x + 0.9, 0, here.z + 0.7, "idle");
+    spawn("zoey", -6.2, 0, 3.2);
+    caption("map_hint");
+    busy = false;
+  }
+
+  async function openLetter(letter: string): Promise<void> {
+    const mineToken = token;
+    await ensureLetter(letter);
+    if (!live(mineToken)) return;
+    world.focus = letter;
+    world.pass = "sound";
+    world.kind = "practice";
+    const row = letterState(world.progress, letter);
+    if (!row.slides) go("slides");
+    else if (!row.rap) go("rap");
+    else go("pick");
+  }
+
+  async function enterSlides(mineToken: number): Promise<void> {
+    stage.setSky(0xfff1c9, 0xffd6a5, 0x8ecae6);
+    stage.setFog(0xffe8c8, 12, 26);
+    usePlace(buildPark());
+    spawn("amy", -1.6, 0, 0.4, "talk");
+    spawn("ben", 1.6, 0, 0.5);
+    spawn("zoey", 2.6, 0, 1.4);
+    slides = world.book?.slidesFor(world.focus) || [];
+    if (!slides.length) slides = [{ imageId: "", lineId: "" }];
+    slideIndex = 0;
+    caption("slides");
+    await showSlide(mineToken);
+  }
+
+  async function showSlide(mineToken: number): Promise<void> {
+    if (!live(mineToken)) return;
+    const slide = slides[slideIndex];
+    const entry = entryOf(world.focus);
+    const board = stone(entry.letter.toUpperCase(), true, false);
+    board.position.set(0, 0, -1.2);
+    board.scale.setScalar(1.8);
+    stage.world.add(board);
+    if (slide?.lineId) {
+      await say(slide.lineId);
+      if (!live(mineToken)) return;
+    }
+    await say(entry.game_call_asset);
+    if (!live(mineToken)) return;
+    advanceSlide();
+  }
+
+  function advanceSlide(): void {
+    if (mode !== "slides") return;
+    slideIndex += 1;
+    if (slideIndex >= slides.length) {
+      letterState(world.progress, world.focus).slides = true;
+      save();
+      go("rap");
+      return;
+    }
+    const mineToken = mine();
+    clearWorld();
+    mode = "slides";
+    stage.setSky(0xfff1c9, 0xffd6a5, 0x8ecae6);
+    usePlace(buildPark());
+    void showSlide(mineToken);
+  }
+
+  async function enterRap(mineToken: number): Promise<void> {
+    stage.setSky(0xff8eb8, 0xffd6e0, 0xfff6d8);
+    stage.setFog(0xffd0e0, 10, 24);
+    usePlace(buildPark());
+    KIDS.forEach((who, i) => spawn(who, -2.4 + i * 1.6, 0, 0, "cheer"));
+    spawn("alien", 0, 0, 1.5, "cheer");
+    spawn("zoey", 3.2, 0, 1.8);
+    caption("rap");
+    await ensureLetter(world.focus);
+    if (!live(mineToken)) return;
+    await say(`at_line_rapintro_${world.focus}`);
+    if (!live(mineToken)) return;
+    await say(`at_rap_${world.focus}`);
+    if (!live(mineToken)) return;
+    finishRap();
+  }
+
+  function finishRap(): void {
+    if (mode !== "rap") return;
+    letterState(world.progress, world.focus).rap = true;
+    save();
+    go("pick");
+  }
+
+  function enterPick(): void {
+    stage.setSky(0x9ad7ff, 0xfff6d8, 0xc7f0c2);
+    stage.setFog(0xe5f6ea, 12, 28);
+    usePlace(buildPark());
+    const names: GameId[] = ["dodgeball", "tag", "simon", "hide", "hopscotch"];
+    const labels = ["Ball", "Tag", "Step", "Find", "Hop"];
+    names.forEach((id, i) => {
+      const marker = stone(labels[i], true, !!world.progress.letters[world.focus]?.games?.includes(id));
+      marker.position.set(-4 + i * 2, 0, -0.4);
+      marker.scale.setScalar(1.15);
+      marker.userData.pick = `game:${id}`;
+      stage.world.add(marker);
+    });
+    if (world.pass === "sound" && readyForMini(world.focus)) {
+      const mini = stone("Go", true, false);
+      mini.position.set(0, 0, 1.8);
+      mini.userData.pick = "mini";
+      stage.world.add(mini);
+    }
+    spawn("zoey", -5.5, 0, 2);
+    spawn("alien", 0, 0, 3.1, "idle");
+    caption("pick_game");
+    void say("at_line_pick_game");
+    busy = false;
+  }
+
+  async function enterShout(mineToken: number): Promise<void> {
+    const who = KIDS[GAME_IDS.indexOf(world.game) % KIDS.length];
+    stage.setSky(0xffe566, 0xfff3b0, 0xfff6e4);
+    stage.setFog(0xfff3c4, 8, 18);
+    usePlace(buildPark());
+    const kid = spawn(who, 0, 0, 0, "cheer");
+    kid.root.scale.setScalar(1.15);
+    spawn("zoey", 1.8, 0, 0.8);
+    caption(CAPTION[world.game]);
+    const video = world.book?.note(`at_vid_shout_${world.game}`);
+    if (video) {
+      const played = await playClip(video);
+      if (!live(mineToken)) return;
+      if (played) {
+        go("play");
+        return;
+      }
+    }
+    const intro = `at_line_intro_${world.game}`;
+    await say(intro);
+    if (!live(mineToken)) return;
+    go("play");
+  }
+
+  async function enterPlay(mineToken: number): Promise<void> {
+    corrects = 0;
+    answers = 0;
+    streak = 0;
+    world.round = 0;
+    question = makeQuestion();
+    busy = true;
+    caption(CAPTION[world.game]);
+    round = createRound(world.game, {
+      stage,
+      juice,
+      question: () => question as Question,
+      busy: () => busy,
+      heat: () => corrects,
+      correct: () => void onCorrect(),
+      wrong: (id) => void onWrong(id),
+      hear: (id) => void say(id),
+    });
+    round.retarget();
+    await say("at_line_listen");
+    if (!live(mineToken) || !question) return;
+    await say(question.assetId);
+    if (!live(mineToken)) return;
+    busy = false;
+  }
+
+  async function onCorrect(): Promise<void> {
+    if (busy || !question) return;
+    busy = true;
+    const outcome = world.pass === "sound" ? recordAnswer(question.target, true) : { event: "none" as const, mastered: false };
+    corrects += 1;
+    answers += 1;
+    streak += 1;
+    juice.correct(streak);
+    stage.kick(0.35 + Math.min(0.3, streak * 0.05));
+    stage.punch();
+    round?.celebrate();
+    confetti(stage.fx, 0, 1.4, 0, 20);
+    const praise = corrects >= 4 ? "at_line_good_08" : corrects >= 3 ? "at_line_good_07" : PRAISE[(corrects - 1) % PRAISE.length];
+    void say(praise);
+    if (outcome.event === "widened") void say("at_line_more_choices");
+    hitStop = 0.09;
+    await wait(620);
+    if (mode !== "play") return;
+    if (world.kind === "mini" && answers >= 4) {
+      const passed = finishMini(world.focus, corrects);
+      world.route = { scene: "celebrate", passed, correct: corrects };
+      go("celebrate");
+      return;
+    }
+    if (world.kind === "practice" && corrects >= 4) {
+      if (world.pass === "sound") markGameCleared(world.focus, world.game);
+      go("pick");
+      return;
+    }
+    question = makeQuestion();
+    round?.retarget();
+    await say(question.assetId);
+    if (mode === "play") busy = false;
+  }
+
+  async function onWrong(choiceId: string): Promise<void> {
+    if (busy || !question) return;
+    busy = true;
+    streak = 0;
+    const outcome = world.pass === "sound" ? recordAnswer(question.target, false) : { event: "none" as const, mastered: false };
+    answers += 1;
+    juice.wrong();
+    const choice = question.choices.find((item) => item.id === choiceId);
+    if (choice) await say(choice.assetId);
+    if (mode !== "play") return;
+    if (outcome.event === "narrowed") await say("at_line_two_choices");
+    if (world.kind === "mini" && answers >= 4) {
+      const passed = finishMini(world.focus, corrects);
+      world.route = { scene: "celebrate", passed, correct: corrects };
+      go("celebrate");
+      return;
+    }
+    if (outcome.event !== "none") {
+      question = makeQuestion();
+      round?.retarget();
+    }
+    await say((question as Question).assetId);
+    if (mode === "play") busy = false;
+  }
+
+  async function enterCelebrate(mineToken: number): Promise<void> {
+    const route = world.route.scene === "celebrate" ? world.route : { scene: "celebrate" as const, passed: true, correct: corrects };
+    stage.setSky(route.passed ? 0xffd166 : 0xfff6e4, 0xfff1c9, 0x8ecae6);
+    stage.setFog(0xfff0c8, 10, 24);
+    usePlace(buildPark());
+    KIDS.forEach((who, i) => spawn(who, -2.2 + i * 1.5, 0, 0, route.passed ? "cheer" : "worry"));
+    spawn("alien", 0, 0, 1.6, "cheer");
+    spawn("zoey", 2.8, 0, 1.2, route.passed ? "cheer" : "worry");
+    caption(route.passed ? "the_end" : "continue");
+    juice.cheer();
+    confetti(stage.fx, 0, 1.6, 0, 40);
+    stage.punch();
+    await say(route.passed ? "at_line_mini_pass" : "at_line_mini_retry");
+    if (!live(mineToken)) return;
+    await say(route.passed ? "at_line_zoey_celebrate" : "at_line_zoey_whine_soft");
+    if (!live(mineToken)) return;
+    await say(route.passed ? "at_line_cheer_group" : "at_line_cheer_04");
+    if (!live(mineToken)) return;
+    nextAfterCelebrate(route.passed);
+  }
+
+  function nextAfterCelebrate(passed: boolean): void {
+    if (mode !== "celebrate") return;
+    const entry = entryOf(world.focus);
+    const groups = world.syllables?.groups || [];
+    const group = groups[entry.group - 1] || [];
+    const last = group[group.length - 1] === entry.letter;
+    if (world.pass === "sound" && last && !world.progress.groupBeats.includes(entry.group)) {
+      world.progress.groupBeats.push(entry.group);
+      save();
+      const next = entry.index >= order().length ? "bonus" : "map";
+      world.route = { scene: "story", which: `g${entry.group}`, next };
+      go("story");
+      return;
+    }
+    if (entry.index >= order().length && !world.progress.endingSeen) {
+      world.route = { scene: "story", which: "ending", next: "map" };
+      go("story");
+      return;
+    }
+    void passed;
+    go("map");
+  }
+
+  async function enterStory(mineToken: number): Promise<void> {
+    const which = world.route.scene === "story" ? world.route.which : "opening";
+    stage.setSky(0x8ecae6, 0xc7f0c2, 0xfff6d8);
+    stage.setFog(0xd7f0e4, 12, 28);
+    usePlace(buildPark());
+    caption("story");
+    if (which === "g5") {
+      spawn("zoey", 0, 0, 0.4);
+      const lineup: { who: Actor["who"]; x: number }[] = [
+        { who: "amy", x: -2.8 },
+        { who: "ben", x: -1.4 },
+        { who: "alien", x: -0.2 },
+        { who: "mia", x: 1.6 },
+        { who: "sam", x: 2.8 },
+      ];
+      for (const member of lineup) {
+        const actor = spawn(member.who, member.x, 0, -0.6, member.who === "alien" ? "talk" : "worry");
+        actor.face(0, 0.4);
+      }
+    } else {
+      spawn("alien", 0.4, 0, 0.2, "talk");
+      KIDS.forEach((who, i) => spawn(who, -2.6 + i * 1.2, 0, -0.4));
+      spawn("zoey", 2.4, 0, 0.8);
+    }
+    if (which.startsWith("g")) await world.book?.ensurePart(which);
+    if (which === "g5" || which === "ending") await ensureFinale();
+    if (!live(mineToken)) return;
+    if (which === "g5") {
+      const url = world.book?.note("at_vid_g5");
+      if (url) await playClip(url, true);
+      else await say("at_line_alien_g5");
+      if (!live(mineToken)) return;
+      await say("at_line_g5_meaning");
+      if (!live(mineToken)) return;
+      await say("at_line_g5_reaction");
+      if (!live(mineToken)) return;
+      releaseClip();
+      const ending = world.book?.note("at_vid_ending");
+      if (ending) await playClip(ending);
+      else {
+        await say("at_line_cheer_group");
+        await say("at_line_zoey_celebrate");
+      }
+    } else if (which === "opening") {
+      const url = world.book?.note("at_vid_opening");
+      if (url && (await playClip(url))) {
+        /* video told the story */
+      } else {
+        await say("at_line_alien_curious");
+        if (!live(mineToken)) return;
+        await say("at_line_tap_start");
+      }
+    } else if (which === "ending") {
+      const url = world.book?.note("at_vid_ending");
+      if (!(url && (await playClip(url)))) {
+        await say("at_line_cheer_group");
+        await say("at_line_zoey_celebrate");
+      }
+    } else {
+      const url = world.book?.note(`at_vid_${which}`);
+      if (!(url && (await playClip(url)))) {
+        await say(`at_line_alien_${which}`);
+        if (!live(mineToken)) return;
+        await say("at_line_alien_happy");
+      }
+    }
+    if (!live(mineToken)) return;
+    finishStory(which);
+  }
+
+  function finishStory(which: string): void {
+    if (mode !== "story") return;
+    world.audio?.stop();
+    releaseClip();
+    if (which === "opening") world.progress.openingSeen = true;
+    if (which === "ending" || which === "g5") {
+      world.progress.endingSeen = true;
+      world.progress.bonusUnlocked = true;
+    }
+    save();
+    const next = which === "g5" ? "bonus" : world.route.scene === "story" ? world.route.next : "map";
+    go(next === "bonus" ? "bonus" : "map");
+  }
+
+  async function enterBonus(mineToken: number): Promise<void> {
+    await ensureFinale();
+    if (!live(mineToken)) return;
+    stage.setSky(0xfff6e4, 0xffd166, 0x8ecae6);
+    stage.setFog(0xfff3d4, 14, 30);
+    usePlace(buildPark());
+    if (!bonusOpen()) {
+      caption("bonus_locked");
+      spawn("zoey", 0, 0, 1);
+      busy = false;
+      return;
+    }
+    caption("names");
+    world.songs.forEach((style, i) => {
+      const orb = stone(style.slice(0, 1), true, false);
+      orb.position.set(-4 + (i % 5) * 2, 0.2, i < 5 ? -1.2 : 0.6);
+      orb.userData.pick = `song:${style}`;
+      stage.world.add(orb);
+    });
+    "abcdefghijklmnopqrstuvwxyz".split("").forEach((letter, i) => {
+      const rock = stone(letter, true, false);
+      rock.position.set(-6 + (i % 13) * 1, 0, 2.4 + Math.floor(i / 13) * 1.3);
+      rock.scale.setScalar(0.72);
+      rock.userData.pick = `name:${letter}`;
+      stage.world.add(rock);
+    });
+    spawn("alien", 0, 0, 4.2, "cheer");
+    spawn("zoey", 1.6, 0, 4.4);
+    busy = false;
+  }
+
+  function onPick(id: string): void {
+    if (mode === "map" && id.startsWith("letter:")) {
+      const letter = id.slice(7);
+      if (canOpen(entryOf(letter).index)) void openLetter(letter);
+      return;
+    }
+    if (mode === "pick" && id.startsWith("game:")) {
+      world.game = id.slice(5) as GameId;
+      world.kind = "practice";
+      go("shout");
+      return;
+    }
+    if (mode === "pick" && id === "mini") {
+      world.kind = "mini";
+      world.pass = "sound";
+      world.game = GAME_IDS[world.progress.miniSkin % GAME_IDS.length];
+      go("shout");
+      return;
+    }
+    if (mode === "bonus" && id.startsWith("song:")) {
+      juice.tap();
+      void say(`at_song_${id.slice(5)}`);
+      return;
+    }
+    if (mode === "bonus" && id.startsWith("name:")) {
+      world.focus = id.slice(5);
+      world.pass = "name";
+      world.kind = "practice";
+      world.game = "dodgeball";
+      go("pick");
+    }
+  }
+
+  function skip(): void {
+    if (mode === "tap") {
+      void beginFromTap();
+      return;
+    }
+    if (mode === "slides") advanceSlide();
+    else if (mode === "rap") finishRap();
+    else if (mode === "shout") go("play");
+    else if (mode === "story") {
+      const which = world.route.scene === "story" ? world.route.which : "opening";
+      finishStory(which);
+    } else if (mode === "celebrate") {
+      const passed = world.route.scene === "celebrate" ? world.route.passed : true;
+      nextAfterCelebrate(passed);
+    } else if (mode === "bonus" && !bonusOpen()) go("map");
+  }
+
+  function readInput(): FeelInput {
+    const left = keys.has("ArrowLeft") || keys.has("KeyA") || padHeld.left;
+    const right = keys.has("ArrowRight") || keys.has("KeyD") || padHeld.right;
+    const up = keys.has("ArrowUp") || keys.has("KeyW") || padHeld.up;
+    const down = keys.has("ArrowDown") || keys.has("KeyS") || padHeld.down;
+    const act = keys.has("Space") || padHeld.act;
+    const input: FeelInput = {
+      left,
+      right,
+      up,
+      down,
+      act,
+      actPressed: act && !prevAct,
+      leftPressed: left && !prevLeft,
+      rightPressed: right && !prevRight,
+      move: pending.move,
+      pickId: pending.pickId,
+    };
+    prevAct = act;
+    prevLeft = left;
+    prevRight = right;
+    pending.move = null;
+    pending.pickId = null;
+    return input;
+  }
+
+  function frame(): void {
+    const real = Math.min(0.05, clock.getDelta());
+    if (hitStop > 0) {
+      hitStop -= real;
+      timeScale = 0.28;
+    } else timeScale += (1 - timeScale) * Math.min(1, real * 6);
+    const dt = real * timeScale;
+    const t = clock.elapsedTime;
+    if (place) tickPlace(place, t);
+    for (const actor of cast) actor.update(dt, stage.camera);
+    const input = readInput();
+    if (mode === "play" && round) round.update(dt, input, t);
+    else if (mode === "map") {
+      if (input.pickId) onPick(input.pickId);
+      else if (input.leftPressed || input.rightPressed) nudgeMap(input.rightPressed ? 1 : -1);
+      else if (input.actPressed) {
+        const nodes = mapNodes();
+        const node = nodes[cursor];
+        if (node && canOpen(node.index)) void openLetter(node.letter);
+      }
+    } else if (input.actPressed && (mode === "tap" || mode === "slides" || mode === "rap" || mode === "shout" || mode === "story" || mode === "celebrate")) skip();
+    else if (input.pickId) onPick(input.pickId);
+    const here = mapNodes()[cursor];
+    if (mode === "map" && here) {
+      stage.aim({ pos: new THREE.Vector3(here.x, 2.6, here.z + 7.4), look: new THREE.Vector3(here.x - 1.2, 0.45, here.z - 0.4), fov: 46 });
+    } else if (mode === "tap") {
+      stage.aim({ pos: new THREE.Vector3(Math.sin(t * 0.25) * 0.2, 1.55, 4.7), look: new THREE.Vector3(0, 0.95, 0), fov: 40 });
+    } else if (mode === "pick") {
+      stage.aim({ pos: new THREE.Vector3(0, 1.85, 4.6), look: new THREE.Vector3(0, 0.65, -0.2), fov: 42 });
+    } else if (mode === "shout" || mode === "slides" || mode === "rap" || mode === "celebrate" || mode === "story" || mode === "bonus") {
+      stage.aim({ pos: new THREE.Vector3(Math.sin(t * 0.2) * 0.2, 1.5, 4.2), look: new THREE.Vector3(0, 1.0, 0), fov: mode === "shout" ? 34 : 40 });
+    }
+    stage.update(real);
+    stage.render();
+    if (world.debug) {
+      const probe: Probe | null = round?.probe() || null;
+      debugLine(`${mode} ${world.game} ${world.focus}\ncorrect ${corrects}`);
+      window.__AT = { active: mode === "play", game: world.game, focus: world.focus, kind: world.kind, corrects, busy, question, probe };
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function nudgeMap(step: number): void {
+    const nodes = mapNodes();
+    const open = nodes.filter((node) => canOpen(node.index));
+    if (!open.length) return;
+    let index = open.findIndex((node) => node.letter === nodes[cursor]?.letter);
+    if (index < 0) index = 0;
+    index = (index + step + open.length) % open.length;
+    cursor = nodes.findIndex((node) => node.letter === open[index].letter);
+    go("map");
+  }
+
+  host.addEventListener("pointerdown", (event) => {
+    const bounds = stage.camera ? host.getBoundingClientRect() : null;
+    if (!bounds) return;
+    pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+    pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, stage.camera);
+    const hits = raycaster.intersectObjects(stage.world.children, true);
+    let pickId: string | null = null;
+    let move: { x: number; z: number } | null = null;
+    for (const hit of hits) {
+      let node: THREE.Object3D | null = hit.object;
+      while (node) {
+        if (typeof node.userData.pick === "string" && node.userData.pick) {
+          pickId = node.userData.pick;
+          break;
+        }
+        node = node.parent;
+      }
+      if (pickId) break;
+      if (!move && hit.point) move = { x: hit.point.x, z: hit.point.z };
+    }
+    pending.pickId = pickId;
+    pending.move = move;
+    if (!pickId && (mode === "tap" || mode === "slides" || mode === "rap" || mode === "shout" || mode === "story" || mode === "celebrate")) skip();
+  });
+
+  window.addEventListener("keydown", (event) => {
+    keys.add(event.code);
+  });
+  window.addEventListener("keyup", (event) => keys.delete(event.code));
+
+  go("tap");
+  clock.getDelta();
+  requestAnimationFrame(frame);
+  return { go };
+}
+
+function wait(ms: number): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+function playClip(url: string, holdLast = false): Promise<boolean> {
+  const video = document.getElementById("clip") as HTMLVideoElement | null;
+  if (!video) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    const finish = (ok: boolean) => {
+      if (!holdLast || !ok) releaseClip();
+      else video.pause();
+      video.onended = null;
+      video.onerror = null;
+      resolve(ok);
+    };
+    video.hidden = false;
+    video.src = url;
+    video.onended = () => finish(true);
+    video.onerror = () => finish(false);
+    void video.play().catch(() => finish(false));
+  });
+}
+
+function releaseClip(): void {
+  const video = document.getElementById("clip") as HTMLVideoElement | null;
+  if (!video) return;
+  video.pause();
+  video.hidden = true;
+  video.removeAttribute("src");
+  video.load();
+}
+
+const padHeld = { left: false, right: false, up: false, down: false, act: false };
+
+function makePads(): HTMLElement {
+  const bar = document.createElement("div");
+  bar.className = "pads";
+  const specs: [keyof typeof padHeld, string][] = [
+    ["left", "◀"],
+    ["right", "▶"],
+    ["up", "▲"],
+    ["down", "▼"],
+    ["act", "●"],
+  ];
+  for (const [key, label] of specs) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      padHeld[key] = true;
+    });
+    const up = () => {
+      padHeld[key] = false;
+    };
+    button.addEventListener("pointerup", up);
+    button.addEventListener("pointerleave", up);
+    button.addEventListener("pointercancel", up);
+    bar.appendChild(button);
+  }
+  bar.hidden = true;
+  document.body.appendChild(bar);
+  return bar;
+}
+
+declare global {
+  interface Window {
+    __AT?: {
+      active: boolean;
+      game: string;
+      focus: string;
+      kind: string;
+      corrects: number;
+      busy: boolean;
+      question: Question | null;
+      probe: Probe | null;
+    };
+  }
+}
+
