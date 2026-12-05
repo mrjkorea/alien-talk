@@ -957,7 +957,9 @@ export function buildCourtSide(): CourtPlace {
 export const CHALK = ["#ff6b6b", "#ffd166", "#06d6a0", "#4cc9f0", "#c77dff", "#ff9f1c"];
 
 export function chalkLabel(id: string): string {
-  return id.length > 2 ? id.slice(0, 1).toUpperCase() : id.toUpperCase();
+  if (!id || id === "beep") return id;
+  const text = id.toLowerCase();
+  return text.length > 2 ? text.slice(0, 1) : text;
 }
 
 /** A hopscotch square drawn in chalk. state: fresh outline, tried (smudged), or done (filled). */
@@ -1003,7 +1005,7 @@ export function chalkSquareTex(id: string, color: string, state: "fresh" | "trie
         g.stroke();
       }
     } else {
-      g.font = "700 150px 'Comic Sans MS', 'Chalkboard SE', Verdana, sans-serif";
+      g.font = "700 156px Fredoka, 'Trebuchet MS', Verdana, sans-serif";
       for (let k = 0; k < 3; k++) {
         g.globalAlpha = 0.6;
         g.fillText(chalkLabel(id), 128 + (r() - 0.5) * 5, 140 + (r() - 0.5) * 5);
