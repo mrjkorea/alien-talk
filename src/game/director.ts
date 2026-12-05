@@ -6,6 +6,7 @@ import { cueZoey, setFootfalls } from "../render/companion";
 import { prepareCutouts } from "../render/puppet";
 import { confetti, dust } from "../render/fx";
 import { createJuice, type Juice } from "../render/juice";
+import { buildGoCard, buildGameCard, PICK_CAST } from "../render/pick-cards";
 import { buildPark, stone, tickPlace } from "../render/places";
 import { createStage, type Stage } from "../render/stage";
 import { onLocale, t } from "../i18n";
@@ -54,6 +55,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   let mode: Mode = "tap";
   let round: Round | null = null;
   let place: THREE.Object3D | null = null;
+  const pickCards: THREE.Group[] = [];
   const cast: Actor[] = [];
   let token = 0;
   let corrects = 0;
@@ -92,6 +94,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     place = null;
     for (const actor of cast) actor.root.removeFromParent();
     cast.length = 0;
+    pickCards.length = 0;
     while (stage.world.children.length) stage.world.remove(stage.world.children[0]);
   }
 
@@ -295,26 +298,29 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   }
 
   function enterPick(): void {
+    pickCards.length = 0;
     stage.setSky(0x9ad7ff, 0xfff6d8, 0xc7f0c2);
-    stage.setFog(0xe5f6ea, 12, 28);
+    stage.setFog(0xe5f6ea, 16, 36);
     usePlace(buildPark());
-    const names: GameId[] = ["dodgeball", "tag", "simon", "hide", "hopscotch"];
-    const labels = ["Ball", "Tag", "Step", "Find", "Hop"];
-    names.forEach((id, i) => {
-      const marker = stone(labels[i], true, !!world.progress.letters[world.focus]?.games?.includes(id));
-      marker.position.set(-4 + i * 2, 0, -0.4);
-      marker.scale.setScalar(1.15);
-      marker.userData.pick = `game:${id}`;
-      stage.world.add(marker);
+    PICK_CAST.forEach((spec, i) => {
+      const card = buildGameCard(spec, !!world.progress.letters[world.focus]?.games?.includes(spec.id));
+      card.position.set(-4.1 + i * 2.05, 0, -1.15);
+      stage.world.add(card);
+      pickCards.push(card);
+      const actor = spawn(spec.who, 0, 0, 0.72, spec.pose);
+      card.add(actor.root);
+      actor.root.position.set(0, 0, 0.72);
+      actor.root.traverse((obj) => {
+        obj.userData.pick = `game:${spec.id}`;
+      });
     });
     if (world.pass === "sound" && readyForMini(world.focus)) {
-      const mini = stone("Go", true, false);
-      mini.position.set(0, 0, 1.8);
-      mini.userData.pick = "mini";
-      stage.world.add(mini);
-    }
-    spawn("zoey", -5.5, 0, 2);
-    spawn("alien", 0, 0, 3.1, "idle");
+      const go = buildGoCard();
+      go.position.set(0, 0, 1.65);
+      stage.world.add(go);
+      pickCards.push(go);
+      spawn("zoey", 1.85, 0, 2.2, "cheer");
+    } else spawn("zoey", -0.2, 0, 2.25, "cheer");
     caption("pick_game");
     void say("at_line_pick_game");
     busy = false;
@@ -698,7 +704,8 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     } else if (mode === "tap") {
       stage.aim({ pos: new THREE.Vector3(Math.sin(t * 0.25) * 0.2, 1.55, 4.7), look: new THREE.Vector3(0, 0.95, 0), fov: 40 });
     } else if (mode === "pick") {
-      stage.aim({ pos: new THREE.Vector3(0, 1.85, 4.6), look: new THREE.Vector3(0, 0.65, -0.2), fov: 42 });
+      for (const card of pickCards) tickPlace(card, t);
+      stage.aim({ pos: new THREE.Vector3(0, 2.55, 8.2), look: new THREE.Vector3(0, 1.2, -0.9), fov: 42 });
     } else if (mode === "shout" || mode === "slides" || mode === "rap" || mode === "celebrate" || mode === "story" || mode === "bonus") {
       stage.aim({ pos: new THREE.Vector3(Math.sin(t * 0.2) * 0.2, 1.5, 4.2), look: new THREE.Vector3(0, 1.0, 0), fov: mode === "shout" ? 34 : 40 });
     }

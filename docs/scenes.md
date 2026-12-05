@@ -63,6 +63,10 @@ The director's `spawn(who, x, y, z, pose)` is the same actor, tracked so the nex
 
 Mode changes go through `go(name)`. `go` clears the world first, so a round must not assume it survives a transition. Skip and keyboard advance are handled once per frame. Do not also advance from `keydown`.
 
+## Pick a game
+
+`enterPick` builds one card per game from `src/render/pick-cards.ts`. Each card is a framed picture of that place, a small prop, and one of the cast standing on the lip. The card bobs, and clicking the card or the character starts that game. Zoey stands in front. When the mini-test is ready, a Go card is added. The camera sits far enough back to show the whole row.
+
 ## Smoke screenshots
 
 Build and serve the production bundle:

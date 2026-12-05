@@ -290,24 +290,39 @@ function tag(host: RoundHost): Round {
         const dx = kid.x - x;
         const dz = kid.z - z;
         const dist = Math.hypot(dx, dz) || 0.001;
-        const awayX = dx / dist;
-        const awayZ = dz / dist;
         const target = kid.id !== "" && isCorrectChoice(q, kid.id);
-        const flee = (target ? 3.45 : 2.35) + host.heat() * 0.22;
-        const ox = -awayZ;
-        const oz = awayX;
-        const orbit = Math.sin(t * 1.6 + kid.phase) * (target ? 1.05 : 2.3);
-        let vx = awayX * flee + ox * orbit;
-        let vz = awayZ * flee * 0.8 + oz * orbit;
-        if (dist < 1.75) {
+        const flee = (target ? 3.3 : 2.15) + host.heat() * 0.18;
+        const cx = Math.cos(t * 0.7 + kid.phase) * 3.1;
+        const cz = -1.5 + Math.sin(t * 0.55 + kid.phase) * 1.7;
+        let vx = cx - kid.x;
+        let vz = cz - kid.z;
+        const to = Math.hypot(vx, vz) || 1;
+        const cruise = target ? 2.4 : 3.1;
+        vx = (vx / to) * cruise;
+        vz = (vz / to) * cruise;
+        if (dist < 3.4) {
+          vx += (dx / dist) * flee;
+          vz += (dz / dist) * flee;
+        }
+        for (const other of kids) {
+          if (other === kid) continue;
+          const ox = kid.x - other.x;
+          const oz = kid.z - other.z;
+          const od = Math.hypot(ox, oz) || 0.001;
+          if (od < 1.35) {
+            vx += (ox / od) * 2.4;
+            vz += (oz / od) * 2.4;
+          }
+        }
+        if (dist < 1.7) {
           kid.dodge = 0.34;
           const juke = Math.sin(kid.phase * 3 + t * 2) >= 0 ? 1 : -1;
-          vx += ox * 5.4 * juke;
-          vz += oz * 5.4 * juke;
+          vx += (-dz / dist) * 5.2 * juke;
+          vz += (dx / dist) * 5.2 * juke;
         }
         kid.dodge = Math.max(0, kid.dodge - dt);
-        kid.x = Math.max(-5.2, Math.min(5.2, kid.x + vx * dt));
-        kid.z = Math.max(-4.4, Math.min(1.05, kid.z + vz * dt));
+        kid.x = Math.max(-5.1, Math.min(5.1, kid.x + vx * dt));
+        kid.z = Math.max(-4.2, Math.min(1.15, kid.z + vz * dt));
         kid.who.root.position.set(kid.x, 0, kid.z);
         kid.who.setPose(kid.dodge > 0 ? "dodge" : "run");
         kid.who.update(dt, stage.camera);
