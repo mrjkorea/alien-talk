@@ -1,0 +1,360 @@
+{
+ "schema": "alien-talk rig v1",
+ "character": "amy",
+ "units": "game pixels at 1920x1080 stage; origin (0,0) = centre of the feet on the ground line; +x right, +y down",
+ "png_px_per_unit": 3,
+ "source": "Drive 01_art/at_img_ref_sheet.png (approved by Jay 2026-12-05), cut by the game side",
+ "how_to_use": "For each part: image origin = part.origin (0-1 of the PNG), display size = part.size, placed at part.pivot relative to its parent pivot chain; rotate a part about its pivot (degrees, clockwise positive); children inherit. Draw in ascending z. eyes_blink swaps for eyes_open.",
+ "views": {
+  "front": {
+   "view": "front",
+   "source": "at_img_ref_sheet.png",
+   "scale_src_to_png": 0.580110497237569,
+   "parts": [
+    {
+     "id": "at_img_spr_amy_front_leg_lower_l",
+     "part": "leg_lower_l",
+     "parent": "at_img_spr_amy_front_leg_upper_l",
+     "z": 1,
+     "size_px": [
+      104,
+      139
+     ],
+     "origin": [
+      0.82,
+      0.1544
+     ],
+     "pivot": [
+      -15.37,
+      -40.99
+     ],
+     "size": [
+      34.67,
+      46.33
+     ]
+    },
+    {
+     "id": "at_img_spr_amy_front_leg_lower_r",
+     "part": "leg_lower_r",
+     "parent": "at_img_spr_amy_front_leg_upper_r",
+     "z": 1,
+     "size_px": [
+      74,
+      147
+     ],
+     "origin": [
+      0.3136,
+      0.1421
+     ],
+     "pivot": [
+      14.41,
+      -40.99
+     ],
+     "size": [
+      24.67,
+      49.0
+     ]
+    },
+    {
+     "id": "at_img_spr_amy_front_leg_upper_l",
+     "part": "leg_upper_l",
+     "parent": "at_img_spr_amy_front_torso",
+     "z": 2,
+     "size_px": [
+      55,
+      90
+     ],
+     "origin": [
+      0.6856,
+      0.0967
+     ],
+     "pivot": [
+      -10.15,
+      -64.2
+     ],
+     "size": [
+      18.33,
+      30.0
+     ]
+    },
+    {
+     "id": "at_img_spr_amy_front_leg_upper_r",
+     "part": "leg_upper_r",
+     "parent": "at_img_spr_amy_front_torso",
+     "z": 2,
+     "size_px": [
+      59,
+      86
+     ],
+     "origin": [
+      0.4228,
+      0.0472
+     ],
+     "pivot": [
+      10.15,
+      -64.2
+     ],
+     "size": [
+      19.67,
+      28.67
+     ]
+    },
+    {
+     "id": "at_img_spr_amy_front_torso",
+     "part": "torso",
+     "parent": null,
+     "z": 3,
+     "size_px": [
+      142,
+      226
+     ],
+     "origin": [
+      0.5127,
+      0.8702
+     ],
+     "pivot": [
+      0.0,
+      -64.2
+     ],
+     "size": [
+      47.33,
+      75.33
+     ]
+    },
+    {
+     "id": "at_img_spr_amy_front_arm_lower_r",
+     "part": "arm_lower_r",
+     "parent": "at_img_spr_amy_front_arm_upper_r",
+     "z": 4,
+     "size_px": [
+      75,
+      95
+     ],
+     "origin": [
+      0.2707,
+      0.1832
+     ],
+     "pivot": [
+      25.23,
+      -89.72
+     ],
+     "size": [
+      25.0,
+      31.67
+     ]
+    },
+    {
+     "id": "at_img_spr_amy_front_arm_upper_r",
+     "part": "arm_upper_r",
+     "parent": "at_img_spr_amy_front_torso",
+     "z": 5,
+     "size_px": [
+      56,
+      104
+     ],
+     "origin": [
+      0.3108,
+      0.3681
+     ],
+     "pivot": [
+      16.34,
+      -108.29
+     ],
+     "size": [
+      18.67,
+      34.67
+     ]
+    },
+    {
+     "id": "at_img_spr_amy_front_arm_lower_l",
+     "part": "arm_lower_l",
+     "parent": "at_img_spr_amy_front_arm_upper_l",
+     "z": 4,
+     "size_px": [
+      71,
+      79
+     ],
+     "origin": [
+      0.6863,
+      0.1615
+     ],
+     "pivot": [
+      -30.07,
+      -89.72
+     ],
+     "size": [
+      23.67,
+      26.33
+     ]
+    },
+    {
+     "id": "at_img_spr_amy_front_arm_upper_l",
+     "part": "arm_upper_l",
+     "parent": "at_img_spr_amy_front_torso",
+     "z": 5,
+     "size_px": [
+      56,
+      99
+     ],
+     "origin": [
+      0.7459,
+      0.293
+     ],
+     "pivot": [
+      -18.47,
+      -108.29
+     ],
+     "size": [
+      18.67,
+      33.0
+     ]
+    },
+    {
+     "id": "at_img_spr_amy_front_head",
+     "part": "head",
+     "parent": "at_img_spr_amy_front_torso",
+     "z": 6,
+     "size_px": [
+      198,
+      170
+     ],
+     "origin": [
+      0.4219,
+      0.935
+     ],
+     "pivot": [
+      -1.45,
+      -122.79
+     ],
+     "size": [
+      66.0,
+      56.67
+     ]
+    },
+    {
+     "id": "at_img_spr_amy_front_eyes_open",
+     "part": "eyes_open",
+     "parent": "at_img_spr_amy_front_head",
+     "z": 7,
+     "size_px": [
+      78,
+      39
+     ],
+     "origin": [
+      0.4983,
+      0.4983
+     ],
+     "pivot": [
+      -5.9,
+      -140.29
+     ],
+     "size": [
+      26.0,
+      13.0
+     ],
+     "overlay": true
+    },
+    {
+     "id": "at_img_spr_amy_front_eyes_blink",
+     "part": "eyes_blink",
+     "parent": "at_img_spr_amy_front_head",
+     "z": 7,
+     "size_px": [
+      78,
+      39
+     ],
+     "origin": [
+      0.4983,
+      0.4983
+     ],
+     "pivot": [
+      -5.9,
+      -140.29
+     ],
+     "size": [
+      26.0,
+      13.0
+     ],
+     "swap_of": "at_img_spr_amy_front_eyes_open",
+     "overlay": true
+    },
+    {
+     "id": "at_img_spr_amy_front_mouth_smile",
+     "part": "mouth_smile",
+     "parent": "at_img_spr_amy_front_head",
+     "z": 8,
+     "size_px": [
+      45,
+      31
+     ],
+     "origin": [
+      0.5028,
+      0.4959
+     ],
+     "pivot": [
+      -4.74,
+      -129.85
+     ],
+     "size": [
+      15.0,
+      10.33
+     ],
+     "overlay": true
+    }
+   ],
+   "height": 175.0
+  },
+  "side": {
+   "alias_of": "front",
+   "note": "No side view of this kid on the approved sheet; engine mirrors the front rig for left/right moves."
+  },
+  "back": {
+   "alias_of": "front",
+   "note": "No back view of this kid on the approved sheet."
+  }
+ },
+ "poses": {
+  "front": {
+   "rest": {},
+   "walk": {
+    "leg_upper_l": 10,
+    "leg_lower_l": -14,
+    "leg_upper_r": -4,
+    "arm_upper_l": -14,
+    "arm_upper_r": -12,
+    "arm_lower_l": -8,
+    "arm_lower_r": 8,
+    "torso": 2,
+    "head": -3,
+    "_root": [
+     0,
+     -3
+    ]
+   },
+   "jump": {
+    "arm_upper_l": 75,
+    "arm_lower_l": 40,
+    "arm_upper_r": -75,
+    "arm_lower_r": -40,
+    "leg_upper_l": 18,
+    "leg_lower_l": -30,
+    "leg_upper_r": -18,
+    "leg_lower_r": 30,
+    "_root": [
+     0,
+     -35
+    ],
+    "_swap": [
+     "eyes_blink"
+    ]
+   },
+   "wave": {
+    "arm_upper_r": -100,
+    "arm_lower_r": -55,
+    "arm_upper_l": -8,
+    "head": 6,
+    "torso": -2
+   }
+  }
+ }
+}

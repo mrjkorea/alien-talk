@@ -77,14 +77,14 @@ function dodgeball(host: RoundHost): Round {
   alien.root.position.set(0, 0, 0.4);
   stage.world.add(alien.root);
   const zoey = createActor("zoey");
-  zoey.root.position.set(-1.85, 0, 0.55);
+  zoey.root.position.set(-2.15, 0, 0.2);
   stage.world.add(zoey.root);
   const amy = createActor("amy");
-  amy.root.position.set(-4.6, 0.35, -2.1);
+  amy.root.position.set(-3.15, 0.34, 0.05);
   amy.setPose("cheer");
   stage.world.add(amy.root);
   const ben = createActor("ben");
-  ben.root.position.set(4.5, 0.35, -2.1);
+  ben.root.position.set(3.15, 0.34, 0.05);
   ben.setPose("cheer");
   stage.world.add(ben.root);
   let x = 0;
@@ -195,7 +195,7 @@ function dodgeball(host: RoundHost): Round {
         }
         ball.mesh.position.set(ball.x, ball.y, ball.z);
         ball.mesh.rotation.x += dt * 3;
-        const close = Math.hypot(ball.x - x, ball.y - (1.05 + y), ball.z - 0.4) < 1.25 && ball.z > -1.2;
+        const close = Math.hypot(ball.x - x, ball.z - 0.4) < 0.62 && Math.abs(ball.y - (1.05 + y)) < 0.7 && ball.z > -0.8;
         const clicked = input.pickId === ball.id && ball.z > -3.2;
         if (!host.busy() && (close || clicked)) catchBall(ball);
         else if (ball.z > 3) {
@@ -203,7 +203,7 @@ function dodgeball(host: RoundHost): Round {
           balls.splice(i, 1);
         }
       }
-      cam(stage, x * 0.72, 1.45, 4.55, x * 0.85, 1.05, 0.2, 40);
+      cam(stage, x * 0.42, 1.72, 5.7, x * 0.5, 0.98, -0.15, 40);
     },
     probe() {
       return { kind: "dodgeball", x, y, z: 0.4, targets: balls.map((ball) => ({ id: ball.id, x: ball.x, y: ball.y, z: ball.z })) };
@@ -231,7 +231,7 @@ function tag(host: RoundHost): Round {
   let goal: { x: number; z: number } | null = null;
   stage.world.add(alien.root);
   const zoey = createActor("zoey");
-  zoey.root.position.set(-2.4, 0, 3.4);
+  zoey.root.position.set(-2.85, 0, 0.15);
   stage.world.add(zoey.root);
   const kids: { id: string; who: Actor; x: number; z: number; phase: number }[] = [];
 

@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { letterState } from "../curriculum/progress";
 import type { Question } from "../curriculum/questions";
 import { createActor, KIDS, type Actor } from "../render/cast";
+import { prepareCutouts } from "../render/puppet";
 import { confetti } from "../render/fx";
 import { createJuice, type Juice } from "../render/juice";
 import { buildPark, stone, tickPlace } from "../render/places";
@@ -188,7 +189,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     }
     const here = nodes[cursor] || nodes[0];
     if (here) spawn("alien", here.x + 0.9, 0, here.z + 0.7, "idle");
-    spawn("zoey", -6.2, 0, 3.2);
+    spawn("zoey", -3.6, 0, 3.4);
     caption("map_hint");
     busy = false;
   }
@@ -673,7 +674,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     else if (input.pickId) onPick(input.pickId);
     const here = mapNodes()[cursor];
     if (mode === "map" && here) {
-      stage.aim({ pos: new THREE.Vector3(here.x, 2.6, here.z + 7.4), look: new THREE.Vector3(here.x - 1.2, 0.45, here.z - 0.4), fov: 46 });
+      stage.aim({ pos: new THREE.Vector3(0, 5.6, here.z + 8.2), look: new THREE.Vector3(0, 0.2, here.z - 3.2), fov: 46 });
     } else if (mode === "tap") {
       stage.aim({ pos: new THREE.Vector3(Math.sin(t * 0.25) * 0.2, 1.55, 4.7), look: new THREE.Vector3(0, 0.95, 0), fov: 40 });
     } else if (mode === "pick") {
@@ -733,9 +734,11 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   });
   window.addEventListener("keyup", (event) => keys.delete(event.code));
 
-  go("tap");
-  clock.getDelta();
-  requestAnimationFrame(frame);
+  void prepareCutouts().then(() => {
+    go("tap");
+    clock.getDelta();
+    requestAnimationFrame(frame);
+  });
   return { go };
 }
 

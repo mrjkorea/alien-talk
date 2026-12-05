@@ -80,3 +80,28 @@ Top view: `at_img_spr_zoey_top_whole`.
 | Zoey | Wheat coat, dark nose, no collar |
 
 Letters on shirts, balls, and backs are drawn by the game from the question, not baked into the sprite.
+
+## Cut-out parts as built (December 2026)
+
+The parts were cut by the game side from the approved reference sheet
+(`01_art/at_img_ref_sheet.png`). No new art was generated. The source of truth is
+now `data/at_rig_<who>.json`, one file per character, and the PNGs are in
+`public/assets/img/at_img_spr_<who>_<view>_<part>.png`. `src/characters/sprites.ts`
+loads them, and `Actor` uses them whenever every part of a view has loaded. The
+painted stand-in remains the fallback.
+
+The JSON format: 3 PNG px = 1 game unit. Each part has `pivot` (game units, relative
+to the root at the feet ground line, y up negative), `origin` (normalised pivot
+inside the PNG), `size` (display size, game units), `parent`, `z`, and optionally
+`overlay` (`eyes`/`mouth`) or `swap_of` (blink frame). Rotation is clockwise-positive,
+the same as Phaser. `poses` gives rest, walk (two keys), jump and wave angles in degrees.
+A view of `{"alias_of": "front"}` means the view has no art yet.
+
+The built parts differ from the table above in these ways (this file wins over the manifest):
+
+- The PNGs are trimmed to the part, not placed on a shared 1024×1024 canvas. That keeps GPU memory small; the pivot data replaces the shared canvas.
+- Sides are named `_l`/`_r` (front and back) and `_near`/`_far` (side). The lower arm includes the hand and the lower leg includes the shoe. The kids' torso includes the neck and the shorts.
+- The alien back view has two antennae (`antenna_left`, `antenna_right`), because the sheet shows two.
+- Zoey has no separate ear part (the ear stays in `head`). Her legs are `leg_front_*` and `leg_back_*` with a soft fur seam, and she has a 3/4 front view.
+- Kids have only a front view: their side and back views are aliased to front. Zoey's back is aliased to front. No character has a top view yet.
+- Expressions: only `eyes_open`, `eyes_blink` (made from the sheet), `mouth_smile` (kids, alien) and `mouth_closed` (Zoey). Wide, happy, worried and talk mouths are still to come.

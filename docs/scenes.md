@@ -1,0 +1,63 @@
+# Building a game scene
+
+Hide and Seek and Hopscotch are left for a later pass. Dodgeball, Tag, and Simon Says are the reference scenes. This is how they are put together.
+
+## Where a scene lives
+
+`src/game/director.ts` owns the flow: tap, map, slides, rap, pick, shout, play, celebrate, story, bonus. Play is the only mode that runs a game. `enterPlay` builds a question, then `createRound(world.game, host)` from `src/game/rounds.ts`, and the frame loop calls `round.update(dt, input, t)`.
+
+A round is a plain object:
+
+- `update(dt, input, t)` moves actors and calls `stage.aim` every frame.
+- `retarget()` rebuilds the targets when the question changes.
+- `celebrate()` is the success pose.
+- `probe()` returns positions for `?debug=1` (`window.__AT`).
+- `destroy()` removes everything the round added to `stage.world`.
+
+`createRound` picks `dodgeball`, `tag`, `simon`, `hide`, or `hopscotch`. Copy `tag` or `simon` when replacing Hide or Hopscotch. Call `host.correct()` and `host.wrong(id)` only. Do not draw a score, a timer, stars, or lives. `host.busy()` is true while a line is speaking; ignore new answers until it is false. `host.heat()` is the number of corrects in this visit and is only for pace.
+
+`FeelInput` is edges, not raw events. `left` / `right` / `up` / `down` are held. `actPressed`, `leftPressed`, and `rightPressed` are true for one frame. `move` is a click on the ground (`{x, z}`). `pickId` is set when the ray hits an object whose `userData.pick` is a non-empty string. Walk up parent groups if the mesh itself has no pick id.
+
+## Places and props
+
+Places are groups in `src/render/places.ts`. `buildGym`, `buildPlayground`, `buildStreet`, `buildForest`, `buildChalk`, and `buildPark` each return a `THREE.Group`. The round does `stage.world.add(place)` and removes it in `destroy`. The director does the same with `usePlace` for the map and the story beats.
+
+Add a prop as a mesh inside that group. `lit(color, extra)` is a `MeshStandardMaterial` (roughness about 0.78) so the hemisphere, sun, and rim lights shade it. `box(w, h, d, color)` is a shaded box. `tex(key, w, h, draw)` caches a canvas texture; use a new key when the drawing changes. Put the texture on a `PlaneGeometry` with default 1×1 segments so the software renderer can draw it as one textured quad.
+
+`tickPlace` swings anything with `userData.swing` and bobs anything with `userData.bob` (it reads `userData.baseY`). The director calls it every frame for the current place. A round that owns its own place should call `tickPlace(place, t)` itself if it wants that motion. Tag, the street, the forest, and the chalk path do not, so their swings stay still unless you add the call.
+
+`stage.setSky(top, mid, bot)` and `stage.setFog(color, near, far)` are per scene. Indoor rooms can use a warm sky and a long fog so the walls stay solid.
+
+## Characters
+
+`createActor(who)` in `src/render/cast.ts` is the only way to put a character on screen. `who` is `amy`, `ben`, `mia`, `sam`, `alien`, or `zoey`. It returns the approved cut-out rig or throws. There is no procedural body.
+
+`prepareCutouts()` in `src/render/puppet.ts` loads `data/at_rig_<who>.json` and every PNG under `public/assets/img/` before the first frame. Parts are `MeshBasicMaterial` planes with `alphaTest`, so the PNG colours stay true and the software canvas draws the same images. Each actor has a soft shadow on the ground. `renderOrder` follows the rig `z` so the face sits in front of the body.
+
+Poses are `idle`, `run`, `jump`, `catch`, `cheer`, `worry`, `talk`, and `hide`. Call `setPose` when the action changes, then `actor.update(dt, stage.camera)` every frame. That update billboards the rig toward the camera unless `face(x, z)` holds the yaw (the Group 5 tableau uses this so the cast looks at Zoey). `kick(amount)` is a squash. `setBadge(label)` hangs a letter disc beside the head. The disc is UI, not part of the character. `KIDS` is Amy, Ben, Mia, Sam in that order.
+
+The director's `spawn(who, x, y, z, pose)` is the same actor, tracked so the next mode can clear it. Feet sit on the ground at `y`. A character about 1.7 m tall reads as roughly a third of the screen when the camera is about 5 m away at fov 40, looking at chest height (`y` about 1).
+
+## Camera, juice, and transitions
+
+`stage.aim({ pos, look, fov })` sets the desired camera. The stage lerps there. Do not write `camera.position` yourself. `stage.kick(amount)` is a trauma shake. `stage.punch()` kicks the fov. Both decay on their own.
+
+`confetti(stage.fx, x, y, z, n)` and `dust(stage.fx, x, y, z, n)` burst pooled particles. `juice` is original synthesis: `tap`, `correct(streak)`, `wrong`, `whoosh`, `land`, `step`, `cheer`. `juice.duck(true)` dips the music while a line plays. Phonics stay on the audio bus, not on juice.
+
+Mode changes go through `go(name)`. `go` clears the world first, so a round must not assume it survives a transition. Skip and keyboard advance are handled once per frame. Do not also advance from `keydown`.
+
+## Smoke screenshots
+
+Build and serve the production bundle:
+
+```
+npm test
+npm run build
+npx vite preview --host 127.0.0.1 --port 4173 --strictPort
+```
+
+Open `http://127.0.0.1:4173/alien-talk/?debug=1&tts=0&guest=1` at 1280×720. Headless Chromium with WebGL (ANGLE or SwiftShader) is the shot that counts. `?gl=soft` is the canvas fallback and must show the same painted characters.
+
+Hold a pointer down on `#teacher-zone` for three seconds, then click the button whose label is the game caption (`Catch the ball with your sound`, `Touch the kid with your sound`, `Step only when you hear your sound`, `Find the kid hiding with your sound`, `Hop only on the matching squares`). Wait until `window.__AT.active` is true. Hide `#debug` with `style.display = "none"` before the shot. Save under `docs/screens/v2/`.
+
+`window.__AT.probe` is the round's positions (`kind`, `x`, `y`, `z`, `targets`). A keydown and keyup in the same turn never counts as a press; hold the key across a frame. Guest progress sticks in one browser profile. The teacher Reset button (confirm it) returns to the map with a fresh save.
