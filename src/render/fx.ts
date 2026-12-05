@@ -20,7 +20,10 @@ const VERT = `
 attribute float size; attribute float alpha; attribute vec3 color;
 varying float vA; varying vec3 vC; uniform float scale;
 void main(){ vA = alpha; vC = color; vec4 mv = modelViewMatrix * vec4(position,1.0);
-  gl_PointSize = size * scale / max(0.1, -mv.z); gl_Position = projectionMatrix * mv; }`;
+  float depth = max(0.8, -mv.z);
+  gl_PointSize = min(18.0, size * scale / depth);
+  if (-mv.z < 0.8) vA = 0.0;
+  gl_Position = projectionMatrix * mv; }`;
 const FRAG = `
 uniform sampler2D map; varying float vA; varying vec3 vC;
 void main(){ vec4 t = texture2D(map, gl_PointCoord); gl_FragColor = vec4(vC, t.a * vA); if (gl_FragColor.a < 0.02) discard; }`;
@@ -49,6 +52,7 @@ export interface Particles {
   update(dt: number): void;
   setBudget(v: number): void;
   setScale(v: number): void;
+  clear(): void;
 }
 
 export function createParticles(max = 480): Particles {
@@ -163,15 +167,18 @@ export function createParticles(max = 480): Particles {
     setScale(v: number) {
       mat.uniforms.scale.value = v;
     },
+    clear() {
+      for (const p of pool) p.life = 0;
+    },
   };
 }
 
 const CONFETTI = [0xffd166, 0xff8eb8, 0x8ecae6, 0xf5d20a, 0x95d5b2, 0xfff6e4, 0xc77dff];
 
-export function confetti(fx: Particles, x: number, y: number, z: number, n = 28): void {
-  fx.burst(x, y, z, n, { colors: CONFETTI, speed: 5.5, up: 6, life: 1.15, size: 0.42, g: 5, spread: 0.8, force: true });
+export function confetti(fx: Particles, x: number, y: number, z: number, n = 12): void {
+  fx.burst(x, y, z, Math.min(n, 10), { colors: CONFETTI, speed: 2.2, up: 2.4, life: 0.7, size: 0.12, g: 6, spread: 0.35, force: true });
 }
 
 export function dust(fx: Particles, x: number, y: number, z: number, n = 8): void {
-  fx.burst(x, y, z, n, { color: 0xe6d3b3, speed: 1.6, up: 1.2, life: 0.45, size: 0.28, g: 2, spread: 0.35 });
+  fx.burst(x, y, z, Math.min(n, 4), { color: 0xe6d3b3, speed: 0.8, up: 0.28, life: 0.22, size: 0.06, g: 4, spread: 0.16 });
 }

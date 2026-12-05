@@ -234,28 +234,13 @@ function gymMural(): THREE.CanvasTexture {
   });
 }
 
-function bleachers(side: number): THREE.Group {
-  const group = new THREE.Group();
-  const metal = lit(0x8d97a3, { metalness: 0.45, roughness: 0.35 });
-  // Sideline seats against the wall, off the court, so nobody stands on them.
-  for (let i = 0; i < 3; i++) {
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.1, 2.2), lit(i === 0 ? 0xd7a15a : 0xc4844a, { roughness: 0.62 }));
-    seat.position.set(side * (6.15 - i * 0.28), 0.28 + i * 0.28, -1.1);
-    const riser = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.28, 2.2), lit(i % 2 ? 0x2a4d78 : 0x3d6ea8));
-    riser.position.set(side * (6.4 - i * 0.28), 0.14 + i * 0.28, -1.1);
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.28 + i * 0.28, 0.08), metal);
-    leg.position.set(side * (6.15 - i * 0.28), (0.28 + i * 0.28) / 2, -2.05);
-    const leg2 = leg.clone();
-    leg2.position.z = -0.15;
-    group.add(seat, riser, leg, leg2);
-  }
-  solid(group, side * 6.15, -1.1, 0.55, 1.2);
-  return group;
-}
-
 export function buildGym(): THREE.Group {
   const group = new THREE.Group();
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(14.2, 15), lit(0xffffff, { map: court(), roughness: 0.42, metalness: 0.04 }));
+  const skirt = new THREE.Mesh(new THREE.PlaneGeometry(48, 48), lit(0xe7d3b0, { roughness: 0.95 }));
+  skirt.rotation.x = -Math.PI / 2;
+  skirt.position.y = -0.03;
+  group.add(skirt);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(14.2, 18), lit(0xffffff, { map: court(), roughness: 0.42, metalness: 0.04 }));
   floor.rotation.x = -Math.PI / 2;
   group.add(floor);
   const mural = new THREE.Mesh(new THREE.PlaneGeometry(14.2, 4.8), lit(0xffffff, { map: gymMural(), roughness: 0.86 }));
@@ -271,6 +256,9 @@ export function buildGym(): THREE.Group {
   ceiling.rotation.x = Math.PI / 2;
   ceiling.position.y = 4.85;
   group.add(mural, left, right, ceiling);
+  solid(group, -6.85, -0.4, 0.28, 7.2);
+  solid(group, 6.85, -0.4, 0.28, 7.2);
+  solid(group, 0, -7.15, 6.6, 0.28);
   const pads = [0xe23b3b, 0x3d6ea8, 0xf5d20a, 0x3cbf6a];
   pads.forEach((color, i) => {
     for (const side of [-1, 1]) {
@@ -279,7 +267,6 @@ export function buildGym(): THREE.Group {
       group.add(pad);
     }
   });
-  group.add(bleachers(-1), bleachers(1));
   const pennant = [0xe23b3b, 0xf5d20a, 0x3d6ea8, 0x3cbf6a, 0xff8eb8, 0x8ecae6, 0xc77dff];
   for (let i = -6; i <= 6; i++) {
     const flag = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.36, 3), lit(pennant[(i + 6) % pennant.length]));
@@ -295,7 +282,7 @@ export function buildGym(): THREE.Group {
       new THREE.MeshStandardMaterial({ color: 0xfff6d0, emissive: 0xffe7a0, emissiveIntensity: 0.9, roughness: 0.35 }),
     );
     bulb.position.set(x, 4.05, z);
-    const pool = new THREE.PointLight(0xfff1c4, 0.55, 9);
+    const pool = new THREE.PointLight(0xfff1c4, 0.22, 8);
     pool.position.set(x, 3.7, z);
     group.add(cord, bulb, pool);
   }
@@ -322,8 +309,8 @@ export function buildPlayground(): THREE.Group {
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 6), frame);
     post.position.set(x, 1.2, -5.5);
     group.add(post);
-    solid(group, x, -5.5, 0.48, 0.48);
   }
+  solid(group, 0, -5.5, 2.05, 0.55);
   const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.4, 6), frame);
   bar.rotation.z = Math.PI / 2;
   bar.position.set(0, 2.35, -5.5);
@@ -347,12 +334,16 @@ export function buildPlayground(): THREE.Group {
   const ladder = box(0.7, 1.6, 0.08, 0x3d6ea8);
   ladder.position.set(4.2, 0.8, -5.6);
   group.add(slide, ladder);
-  solid(group, 4.2, -4.3, 0.55, 1.9);
-  solid(group, 4.2, -5.6, 0.45, 0.4);
+  solid(group, 4.2, -4.4, 0.7, 2.15);
+  solid(group, 4.2, -5.6, 0.5, 0.45);
   for (let i = 0; i < 9; i++) {
     group.add(tree(-7.2, 2.2 - i * 1.7, 0.85 + (i % 3) * 0.12, true));
     group.add(tree(7.4, 1.6 - i * 1.7, 0.9 + (i % 2) * 0.15, i % 3 !== 1));
   }
+  const cover = bush();
+  cover.position.set(-3.85, 0, -3.05);
+  group.add(cover);
+  solid(group, -3.85, -3.05, 0.85, 0.7);
   group.add(tree(-4.5, -8.5, 1.3, true));
   group.add(tree(4.8, -9, 1.15, true));
   group.add(tree(0, -11, 1.5, true));
@@ -361,13 +352,17 @@ export function buildPlayground(): THREE.Group {
 
 export function buildStreet(): THREE.Group {
   const group = new THREE.Group();
-  const sidewalk = new THREE.Mesh(new THREE.PlaneGeometry(22, 48), lit(0xd9d3c7, { roughness: 0.9 }));
+  const city = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), lit(0x7dbe6a, { roughness: 0.95 }));
+  city.rotation.x = -Math.PI / 2;
+  city.position.set(0, -0.02, -28);
+  group.add(city);
+  const sidewalk = new THREE.Mesh(new THREE.PlaneGeometry(36, 80), lit(0xd9d3c7, { roughness: 0.9 }));
   sidewalk.rotation.x = -Math.PI / 2;
-  sidewalk.position.z = -16;
+  sidewalk.position.z = -24;
   group.add(sidewalk);
-  const asphalt = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 48), lit(0xffffff, { map: road(), roughness: 0.86 }));
+  const asphalt = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 62), lit(0xffffff, { map: road(), roughness: 0.86 }));
   asphalt.rotation.x = -Math.PI / 2;
-  asphalt.position.set(0, 0.02, -16);
+  asphalt.position.set(0, 0.02, -22);
   group.add(asphalt);
   const colors = [0xf6d7a8, 0xf08a7a, 0x8ecae6, 0xf7f1e6, 0x95d5b2, 0xffd166];
   const win = windows();
@@ -381,16 +376,37 @@ export function buildStreet(): THREE.Group {
       group.add(building, roof);
       solid(group, side * 5.4, -2.5 - i * 4.6, 1.7, 1.8);
     }
+    const lampX = i % 2 ? 3.35 : -3.35;
+    const lampZ = -1 - i * 4.6;
     const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 6), lit(0x2b2f36, { metalness: 0.4 }));
-    lamp.position.set(i % 2 ? 2.6 : -2.6, 1.2, -1 - i * 4.6);
+    lamp.position.set(lampX, 1.2, lampZ);
     const glow = new THREE.Mesh(
-      new THREE.SphereGeometry(0.14, 8, 6),
-      new THREE.MeshStandardMaterial({ color: 0xfff1c1, emissive: 0xffe08a, emissiveIntensity: 0.7 }),
+      new THREE.SphereGeometry(0.1, 8, 6),
+      new THREE.MeshStandardMaterial({ color: 0xfff1c1, emissive: 0xffe08a, emissiveIntensity: 0.35 }),
     );
     glow.position.y = 1.3;
     lamp.add(glow);
     group.add(lamp);
-    solid(group, i % 2 ? 2.6 : -2.6, -1 - i * 4.6, 0.22, 0.22);
+    solid(group, lampX, lampZ, 0.28, 0.28);
+  }
+  const skyColors = [0xf6d7a8, 0xf08a7a, 0x8ecae6, 0xf7f1e6, 0x95d5b2, 0xffd166];
+  for (let i = 0; i < 15; i++) {
+    const h = 9 + (i % 4) * 2.2;
+    const block = new THREE.Mesh(new THREE.BoxGeometry(4.2, h, 3), lit(0xffffff, { map: win, roughness: 0.75 }));
+    block.position.set(-28 + i * 4, h / 2, -46);
+    group.add(block);
+  }
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 6; i++) {
+      const h = 8 + (i % 3) * 2;
+      const flank = new THREE.Mesh(new THREE.BoxGeometry(4, h, 6), lit(skyColors[(i + (side > 0 ? 1 : 0)) % skyColors.length], { map: win, roughness: 0.75 }));
+      flank.position.set(side * 18, h / 2, -6 - i * 7);
+      group.add(flank);
+    }
+  }
+  for (let i = 0; i < 8; i++) {
+    group.add(tree(-16, 6 - i * 6, 1.25, true));
+    group.add(tree(16, 3 - i * 6, 1.15, i % 2 === 0));
   }
   return group;
 }

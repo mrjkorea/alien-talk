@@ -355,7 +355,8 @@ export function hideBush(seed: number): HideSpot {
     dot.position.set(Math.cos(a) * 0.75, 0.5 + r() * 0.8, 0.35 + Math.abs(Math.sin(a)) * 0.35);
     group.add(dot);
   }
-  return { kind: "bush", group, half: 1.05, radius: 1.15 };
+  group.userData.block = { hx: 1.4, hz: 1.25 };
+  return { kind: "bush", group, half: 1.2, radius: 1.35 };
 }
 
 export function crateStack(): HideSpot {
@@ -373,6 +374,7 @@ export function crateStack(): HideSpot {
   const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.8, 12), lit(0x2a9d8f, { roughness: 0.55 }));
   barrel.position.set(1.25, 0.4, 0.35);
   group.add(barrel);
+  group.userData.block = { hx: 1.15, hz: 0.7 };
   return { kind: "crate", group, half: 1.05, radius: 1.2 };
 }
 
@@ -399,6 +401,7 @@ export function bigTrunk(seed: number): HideSpot {
   }
   group.add(mushroom(0.75, 0.55, 1.1));
   group.add(mushroom(0.95, 0.35, 0.7));
+  group.userData.block = { hx: 0.85, hz: 0.85 };
   return { kind: "trunk", group, half: 0.62, radius: 0.95 };
 }
 
@@ -444,6 +447,7 @@ export function landedShip(): HideSpot {
   scorch.position.y = 0.02;
   group.add(scorch);
   group.scale.setScalar(0.9);
+  group.userData.block = { hx: 1.6, hz: 1.6 };
   return { kind: "ship", group, half: 1.55, radius: 1.75 };
 }
 
@@ -791,6 +795,7 @@ function bench(x: number, z: number, ry: number): THREE.Group {
   }
   group.position.set(x, 0, z);
   group.rotation.y = ry;
+  group.userData.block = { hx: 0.95, hz: 0.42 };
   return group;
 }
 

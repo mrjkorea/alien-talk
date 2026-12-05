@@ -7,7 +7,7 @@ import type { Juice } from "../render/juice";
 import { buildGym, buildPlayground, buildStreet } from "../render/places";
 import type { Stage } from "../render/stage";
 import type { GameId } from "./world";
-import { collectBlocks, createChase, createMover, separate, slide, steer, type Bounds, type Solid } from "./feel";
+import { collectBlocks, createChase, createMover, publishMotion, separate, slide, steer, type Bounds, type Solid } from "./feel";
 import { hideRound } from "./hide";
 import { hopRound } from "./hop";
 
@@ -46,6 +46,7 @@ export interface RoundHost {
   correct: () => void;
   wrong: (id: string) => void;
   hear: (id: string) => void;
+  effect: (name: "step" | "throw" | "catch" | "swoosh" | "hop" | "cheer") => void;
 }
 
 export interface Round {
@@ -102,8 +103,9 @@ function dodgeball(host: RoundHost): Round {
   const solids = collectBlocks(place);
   solids.push({ x: 0, z: -1.15, hx: 6.4, hz: 0.16 });
   const body = createMover(0, 1.7);
-  const chase = createChase(0, 1.7, 6.6, 3.2);
+  const chase = createChase(0, 1.7, 5.1, 2.55);
   const half: Bounds = { minX: -5.7, maxX: 5.7, minZ: -0.9, maxZ: 3.5 };
+  const camLane: Bounds = { minX: -2.4, maxX: 2.4, minZ: 2.4, maxZ: 6.4 };
   const throwers: { id: string; who: Actor; x: number; z: number; wind: number; pose: number }[] = [];
   const balls: {
     id: string;
@@ -129,8 +131,8 @@ function dodgeball(host: RoundHost): Round {
     const n = q.choices.length;
     q.choices.forEach((choice, i) => {
       const who = createActor(KIDS[i % KIDS.length]);
-      const kx = n <= 1 ? 0 : -2.7 + (i * 5.4) / (n - 1);
-      const kz = -4.15;
+      const kx = n <= 1 ? 0 : -2.35 + (i * 4.7) / (n - 1);
+      const kz = -2.7;
       who.setBadge(choice.label);
       who.root.position.set(kx, 0, kz);
       who.root.userData.pick = choice.id;
@@ -142,49 +144,60 @@ function dodgeball(host: RoundHost): Round {
   function toss(kid: (typeof throwers)[number]): void {
     const group = new THREE.Group();
     const sphere = new THREE.Mesh(
-      new THREE.SphereGeometry(0.32, 20, 16),
-      new THREE.MeshStandardMaterial({ color: 0xd32626, roughness: 0.55 }),
+      new THREE.SphereGeometry(0.13, 20, 16),
+      new THREE.MeshStandardMaterial({ color: 0xd32626, roughness: 0.48 }),
     );
-    group.add(sphere);
+    const band = new THREE.Mesh(
+      new THREE.TorusGeometry(0.132, 0.02, 8, 20),
+      new THREE.MeshStandardMaterial({ color: 0xfff6ee, roughness: 0.4 }),
+    );
+    band.rotation.y = Math.PI / 2;
+    group.add(sphere, band);
     group.userData.pick = kid.id;
     const shadow = new THREE.Mesh(
-      new THREE.CircleGeometry(0.34, 16),
+      new THREE.CircleGeometry(0.18, 16),
       new THREE.MeshBasicMaterial({ color: 0x1b2830, transparent: true, opacity: 0.28 }),
     );
     shadow.rotation.x = -Math.PI / 2;
     stage.world.add(group, shadow);
-    const x1 = THREE.MathUtils.clamp(x + (Math.random() - 0.5) * 0.7, half.minX + 0.4, half.maxX - 0.4);
-    const z1 = THREE.MathUtils.clamp(z, half.minZ + 0.2, half.maxZ - 0.3);
+    const side = kid.x >= 0 ? 1 : -1;
+    const x0 = kid.x + side * 0.42;
+    const z0 = kid.z + 0.62;
+    const x1 = THREE.MathUtils.clamp(x + side * 0.75, half.minX + 0.6, half.maxX - 0.6);
+    const z1 = THREE.MathUtils.clamp(z + 0.35, half.minZ + 0.45, half.maxZ - 0.35);
     balls.push({
       id: kid.id,
       mesh: group,
       shadow,
-      x: kid.x,
-      y: 1.15,
-      z: kid.z + 0.35,
-      x0: kid.x,
-      z0: kid.z + 0.35,
+      x: x0,
+      y: 1.2,
+      z: z0,
+      x0,
+      z0,
       x1,
       z1,
       t: 0,
-      dur: 1.85,
+      dur: 1.12,
     });
+    host.effect("throw");
+    host.effect("swoosh");
   }
 
   function take(ball: (typeof balls)[number], caught: boolean): void {
     ball.mesh.removeFromParent();
     ball.shadow.removeFromParent();
     balls.splice(balls.indexOf(ball), 1);
-    if (caught && isCorrectChoice(host.question(), ball.id)) {
-      confetti(stage.fx, ball.x, ball.y, ball.z, 22);
+      if (caught && isCorrectChoice(host.question(), ball.id)) {
+      confetti(stage.fx, ball.x, ball.y, ball.z, 8);
       stage.kick(0.4);
       stage.punch();
-      juice.whoosh();
+      host.effect("catch");
+      host.effect("cheer");
       alien.setPose("catch");
       alien.kick(-0.16);
       host.correct();
     } else {
-      juice.whoosh();
+      host.effect("catch");
       alien.kick(-0.12);
       host.wrong(ball.id);
     }
@@ -198,7 +211,7 @@ function dodgeball(host: RoundHost): Round {
       }
       balls.length = 0;
       layout();
-      gap = 1.15;
+      gap = 0.35;
       cursor = 0;
     },
     celebrate() {
@@ -219,7 +232,8 @@ function dodgeball(host: RoundHost): Round {
       if (input.actPressed && grounded) {
         vy = 6.4;
         alien.setPose("jump");
-        juice.whoosh();
+        host.effect("hop");
+        host.effect("swoosh");
       }
       vy -= 16 * dt;
       y += vy * dt;
@@ -240,27 +254,25 @@ function dodgeball(host: RoundHost): Round {
       settle(zoey.root, 0.34, solids, { minX: -5.9, maxX: 5.9, minZ: -0.7, maxZ: 3.6 });
       zoey.update(dt, stage.camera);
 
-      if (!host.busy()) {
-        for (const kid of throwers) {
-          if (kid.wind > 0) {
-            kid.wind -= dt;
-            kid.who.setPose("dodge");
-            if (kid.wind <= 0) {
-              toss(kid);
-              kid.pose = 0.35;
-            }
-          } else if (kid.pose > 0) {
-            kid.pose -= dt;
-            kid.who.setPose("idle");
-          } else kid.who.setPose("idle");
-        }
-        gap -= dt;
-        if (gap <= 0 && balls.length < 2 && throwers.length) {
-          const kid = throwers[cursor % throwers.length];
-          cursor += 1;
-          if (kid.wind <= 0) kid.wind = 0.48;
-          gap = 2.35;
-        }
+      for (const kid of throwers) {
+        if (kid.wind > 0) {
+          kid.wind -= dt;
+          kid.who.setThrow((1 - kid.wind / 0.72) * 0.45);
+          if (kid.wind <= 0) {
+            toss(kid);
+            kid.pose = 0.5;
+          }
+        } else if (kid.pose > 0) {
+          kid.pose -= dt;
+          kid.who.setThrow(0.45 + (1 - kid.pose / 0.5) * 0.55);
+        } else kid.who.setPose("idle");
+      }
+      gap -= dt;
+      if (gap <= 0 && balls.length < 2 && throwers.length) {
+        const kid = throwers[cursor % throwers.length];
+        cursor += 1;
+        if (kid.wind <= 0 && kid.pose <= 0) kid.wind = 0.72;
+        gap = 2.6;
       }
       for (const kid of throwers) kid.who.update(dt, stage.camera);
 
@@ -276,20 +288,29 @@ function dodgeball(host: RoundHost): Round {
         const u = ball.t;
         ball.x = ball.x0 + (ball.x1 - ball.x0) * u;
         ball.z = ball.z0 + (ball.z1 - ball.z0) * u;
-        ball.y = 1.05 + Math.sin(u * Math.PI) * 2.05;
+        ball.y = 1.2 + Math.sin(u * Math.PI) * 1.35;
         ball.mesh.position.set(ball.x, ball.y, ball.z);
         ball.mesh.rotation.x += dt * 4;
         ball.shadow.position.set(ball.x, 0.03, ball.z);
         const lift = 1 - Math.min(1, ball.y / 3.2);
         ball.shadow.scale.setScalar(0.55 + lift * 0.7);
         (ball.shadow.material as THREE.MeshBasicMaterial).opacity = 0.12 + lift * 0.22;
-        const close = Math.hypot(ball.x - x, ball.z - z) < 0.7 && ball.y < 1.65 && ball.y > 0.45;
+        const close = u > 0.58 && Math.hypot(ball.x - x, ball.z - z) < 0.72 && ball.y < 1.9 && ball.y > 0.4;
         if (!host.busy() && close) {
           take(ball, true);
           break;
         }
       }
-      chase.follow(stage, body, dt, 40);
+      chase.follow(stage, body, dt, 40, solids, camLane);
+      stage.setBlockers(solids);
+      publishMotion({
+        solids,
+        actors: [
+          { x, z, r: 0.42 },
+          { x: zoey.root.position.x, z: zoey.root.position.z, r: 0.34 },
+          ...throwers.map((kid) => ({ x: kid.x, z: kid.z, r: 0.38 })),
+        ],
+      });
     },
     probe() {
       return { kind: "dodgeball", x, y, z, targets: balls.map((ball) => ({ id: ball.id, x: ball.x, y: ball.y, z: ball.z })) };
@@ -323,11 +344,10 @@ function tag(host: RoundHost): Round {
   const chase = createChase(0, 2.2, 8.2, 3.85);
   const yard: Bounds = { minX: -5.6, maxX: 5.6, minZ: -7.4, maxZ: 1.8 };
   const covers = [
-    { x: -2.1, z: -6.2 },
-    { x: 2.1, z: -6.2 },
-    { x: 3.4, z: -5.4 },
-    { x: -4.2, z: -4.8 },
-    { x: 0.2, z: -6.6 },
+    { x: -3.85, z: -4.2 },
+    { x: 2.6, z: -6.25 },
+    { x: 5.45, z: -5.15 },
+    { x: -2.75, z: -6.15 },
   ];
   stage.world.add(alien.root);
   const zoey = createActor("zoey");
@@ -356,10 +376,10 @@ function tag(host: RoundHost): Round {
     const q = host.question();
     const choices = q.choices;
     const slots = [
-      [-4.05, -0.25],
-      [4.05, -0.25],
-      [-2.45, -2.2],
-      [2.45, -2.2],
+      [-1.3, 0.55],
+      [1.45, 0.25],
+      [-2.5, -0.35],
+      [2.35, -0.55],
     ];
     choices.forEach((choice, i) => {
       const who = createActor(KIDS[i % KIDS.length]);
@@ -402,12 +422,12 @@ function tag(host: RoundHost): Round {
   function tagKid(kid: (typeof kids)[number]): void {
     if (!kid.id) return;
     kid.who.setPose("cheer");
-    kid.who.kick(0.4);
-    kid.hop = 0.38;
-    confetti(stage.fx, kid.x, 1.2, kid.z, 24);
-    stage.kick(0.45);
+    kid.who.kick(0.2);
+    kid.hop = 0.22;
+    dust(stage.fx, kid.x, 0.2, kid.z, 6);
+    stage.kick(0.35);
     stage.punch();
-    juice.whoosh();
+    host.effect("cheer");
     alien.setPose("catch");
     if (isCorrectChoice(host.question(), kid.id)) host.correct();
     else host.wrong(kid.id);
@@ -429,23 +449,18 @@ function tag(host: RoundHost): Round {
     },
     update(dt, input, t) {
       for (const kid of kids) {
-        if (kid.bench) {
-          kid.who.setPose("idle");
-          kid.who.update(dt, stage.camera);
-          continue;
-        }
+        const home = covers[kids.indexOf(kid) % covers.length];
         const dx = kid.x - x;
         const dz = kid.z - z;
         const dist = Math.hypot(dx, dz) || 0.001;
-        if ((kid.mode === "hide" || kid.mode === "peek") && dist < 1.85) kid.mode = "flee";
-        else if (kid.mode !== "hide" && kid.mode !== "peek" && dist < 4.4) kid.mode = "flee";
+        if ((kid.mode === "hide" || kid.mode === "peek") && dist < 1.7) kid.mode = "flee";
+        else if (kid.mode !== "hide" && kid.mode !== "peek" && dist < 8) kid.mode = "flee";
         if (kid.mode === "flee") {
-          const cover = covers.slice().sort((a, b) => Math.hypot(b.x - x, b.z - z) - Math.hypot(a.x - x, a.z - z))[0];
-          if (Math.hypot(kid.x - cover.x, kid.z - cover.z) < 0.65 && dist > 2.05) {
+          kid.tx = home.x;
+          kid.tz = home.z;
+          if (Math.hypot(kid.x - home.x, kid.z - home.z) < 0.55 && dist > 1.8) {
             kid.mode = "hide";
-            kid.tx = cover.x;
-            kid.tz = cover.z;
-            kid.wait = 1.15 + Math.random() * 0.9;
+            kid.wait = 3.2;
           }
         }
         if (kid.mode === "roam" && Math.hypot(kid.tx - kid.x, kid.tz - kid.z) < 0.45) {
@@ -460,13 +475,13 @@ function tag(host: RoundHost): Round {
             } else pickRoam(kid);
           }
         }
-        if (kid.mode === "hide" && Math.hypot(kid.tx - kid.x, kid.tz - kid.z) < 0.4) {
+        if (kid.mode === "hide" && Math.hypot(kid.tx - kid.x, kid.tz - kid.z) < 0.7) {
           kid.wait -= dt;
           if (kid.wait <= 0) {
             kid.mode = "peek";
-            kid.wait = 0.65;
-            kid.tx = kid.x + (kid.x >= x ? 1.3 : -1.3);
-            kid.tz = kid.z + 0.8;
+            kid.wait = 0.7;
+            kid.tx = kid.x + (kid.x >= x ? 0.7 : -0.7);
+            kid.tz = kid.z + 0.35;
           }
         }
         if (kid.mode === "peek") {
@@ -475,18 +490,16 @@ function tag(host: RoundHost): Round {
         }
         let wx = 0;
         let wz = 0;
-        const pace = dist < 2.15 ? 6.6 : kid.mode === "flee" ? 5.3 : 3.5;
+        const pace = dist < 1.6 ? 7.4 : kid.mode === "flee" || kid.mode === "hide" ? 7.1 : 3.2;
         if (kid.mode === "flee") {
-          wx = dx / dist;
-          wz = dz / dist;
-          const cover = covers.slice().sort((a, b) => Math.hypot(b.x - x, b.z - z) - Math.hypot(a.x - x, a.z - z))[0];
-          wx += (cover.x - kid.x) * 0.35;
-          wz += (cover.z - kid.z) * 0.35;
-          if (dist < 1.8) {
-            const juke = Math.sin(kid.phase + t) >= 0 ? 1 : -1;
-            wx += (-dz / dist) * 0.35 * juke;
-            wz += (dx / dist) * 0.35 * juke;
-          }
+          const tx = kid.tx - kid.x;
+          const tz = kid.tz - kid.z;
+          const td = Math.hypot(tx, tz) || 1;
+          wx = tx / td + (dx / dist) * 0.35;
+          wz = tz / td + (dz / dist) * 0.35;
+        } else if (kid.mode === "hide") {
+          wx = 0;
+          wz = 0;
         } else {
           const tx = kid.tx - kid.x;
           const tz = kid.tz - kid.z;
@@ -501,9 +514,9 @@ function tag(host: RoundHost): Round {
           const ox = kid.x - other.x;
           const oz = kid.z - other.z;
           const od = Math.hypot(ox, oz) || 0.001;
-          if (od < 1.35) {
-            wx += (ox / od) * 1.4;
-            wz += (oz / od) * 1.4;
+          if (od < 0.85) {
+            wx += (ox / od) * 0.8;
+            wz += (oz / od) * 0.8;
           }
         }
         const wish = Math.hypot(wx, wz);
@@ -522,17 +535,18 @@ function tag(host: RoundHost): Round {
         kid.hop = Math.max(0, kid.hop - dt);
         const hopY = kid.hop > 0 ? Math.sin(((0.38 - kid.hop) / 0.38) * Math.PI) * 0.42 : 0;
         kid.who.root.position.set(kid.x, hopY, kid.z);
-        kid.who.setPose(kid.hop > 0.05 ? "cheer" : wish > 0.05 ? "run" : kid.mode === "hide" ? "hide" : "idle");
+        kid.who.setPose(kid.hop > 0.05 ? "cheer" : kid.mode === "hide" ? "hide" : wish > 0.15 ? "run" : "idle");
         kid.who.update(dt, stage.camera);
       }
       if (input.pickId) {
         const kid = kids.find((item) => item.id === input.pickId);
         if (kid) goal = { x: kid.x, z: kid.z };
       }
-      const stepped = steer(body, dt, input, goal, chase.yaw, 6.6, 0.42, solids, yard);
+      const crowd = kids.map((kid) => ({ x: kid.x, z: kid.z, hx: 0.36, hz: 0.36 }));
+      const stepped = steer(body, dt, input, goal, chase.yaw, 6.6, 0.42, [...solids, ...crowd], yard);
       goal = stepped.goal;
-      const apart = separate(body.x, body.z, 0.42, kids.filter((kid) => !kid.bench).map((kid) => ({ x: kid.x, z: kid.z, r: 0.42 })));
-      const held = slide(apart.x, apart.z, 0.42, solids, yard);
+      const apart = separate(body.x, body.z, 0.42, kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.4 })));
+      const held = slide(apart.x, apart.z, 0.42, [...solids, ...crowd], yard);
       body.x = held.x;
       body.z = held.z;
       x = body.x;
@@ -545,13 +559,22 @@ function tag(host: RoundHost): Round {
       zoey.update(dt, stage.camera);
       if (!host.busy()) {
         for (const kid of kids) {
-          if (kid.id && Math.hypot(kid.x - x, kid.z - z) < 0.92) {
+          if (kid.id && Math.hypot(kid.x - x, kid.z - z) < 1.05) {
             tagKid(kid);
             break;
           }
         }
       }
-      chase.follow(stage, body, dt, 40);
+      chase.follow(stage, body, dt, 40, solids);
+      stage.setBlockers(solids);
+      publishMotion({
+        solids,
+        actors: [
+          { x, z, r: 0.42 },
+          { x: zoey.root.position.x, z: zoey.root.position.z, r: 0.34 },
+          ...kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.38 })),
+        ],
+      });
     },
     probe() {
       return { kind: "tag", x, y: 0, z, targets: kids.map((kid) => ({ id: kid.id, x: kid.x, y: 1, z: kid.z })) };
@@ -570,15 +593,16 @@ function simon(host: RoundHost): Round {
   const place = buildStreet();
   stage.world.add(place);
   stage.setSky(0xffb38a, 0xffe1b5, 0x8ecae6);
-  stage.setFog(0xffe1c4, 12, 34);
+  stage.setFog(0xffe1c4, 28, 72);
   const alien = createActor("alien");
   let x = 0;
   let z = 1.2;
   let goal: { x: number; z: number } | null = null;
   const solids = collectBlocks(place);
   const body = createMover(0, 1.2);
-  const chase = createChase(0, 1.2, 7.4, 3.4);
-  const street: Bounds = { minX: -4.15, maxX: 4.15, minZ: -20, maxZ: 2.6 };
+  const chase = createChase(0, 1.2, 6.4, 3.15);
+  const street: Bounds = { minX: -3.35, maxX: 3.35, minZ: -20, maxZ: 2.6 };
+  const camLane: Bounds = { minX: -1.15, maxX: 1.15, minZ: -12, maxZ: 4.2 };
   stage.world.add(alien.root);
   const zoey = createActor("zoey");
   zoey.root.position.set(-1.75, 0, 0.35);
@@ -633,10 +657,11 @@ function simon(host: RoundHost): Round {
     update(dt, input) {
       const beforeX = x;
       const beforeZ = z;
-      const stepped = steer(body, dt, input, goal, chase.yaw, 5.6, 0.4, solids, street);
+      const people = [caller, ...crowd].map((kid) => ({ x: kid.root.position.x, z: kid.root.position.z, hx: 0.55, hz: 0.48 }));
+      const stepped = steer(body, dt, input, goal, chase.yaw, 5.6, 0.42, [...solids, ...people], street);
       goal = stepped.goal;
-      const apart = separate(body.x, body.z, 0.4, [caller, ...crowd].map((kid) => ({ x: kid.root.position.x, z: kid.root.position.z, r: 0.42 })));
-      const held = slide(apart.x, apart.z, 0.4, solids, street);
+      const apart = separate(body.x, body.z, 0.5, [caller, ...crowd].map((kid) => ({ x: kid.root.position.x, z: kid.root.position.z, r: 0.58 })));
+      const held = slide(apart.x, apart.z, 0.42, [...solids, ...people], street);
       body.x = held.x;
       body.z = held.z;
       x = body.x;
@@ -648,16 +673,23 @@ function simon(host: RoundHost): Round {
       trotZoey(zoey, x, z, dt, performance.now() / 1000);
       settle(zoey.root, 0.34, solids, street);
       zoey.update(dt, stage.camera);
-      caller.root.position.x = 2.4 + Math.sin(performance.now() / 700) * 0.55;
+      caller.setPose(called ? "talk" : "idle");
       caller.update(dt, stage.camera);
-      crowd.forEach((kid, i) => {
-        kid.root.position.x += Math.sin(performance.now() / 900 + i) * 0.004;
+      for (const kid of crowd) {
+        kid.setPose("idle");
         kid.update(dt, stage.camera);
-      });
-      if (host.busy()) {
-        chase.follow(stage, body, dt, 40);
-        return;
       }
+      chase.follow(stage, body, dt, 42, solids, camLane);
+      stage.setBlockers(solids);
+      publishMotion({
+        solids,
+        actors: [
+          { x, z, r: 0.42 },
+          { x: zoey.root.position.x, z: zoey.root.position.z, r: 0.34 },
+          ...[caller, ...crowd].map((kid) => ({ x: kid.root.position.x, z: kid.root.position.z, r: 0.36 })),
+        ],
+      });
+      if (host.busy()) return;
       if (windowLeft > 0) {
         if (Math.hypot(x - ox, z - oz) > 0.35) moved = true;
         windowLeft -= dt;
@@ -677,7 +709,6 @@ function simon(host: RoundHost): Round {
           host.hear(choice.assetId);
         }
       }
-      chase.follow(stage, body, dt, 40);
     },
     probe() {
       return { kind: "simon", x, y: 0, z, called, targets: called ? [{ id: called, x, y: 1, z }] : [] };

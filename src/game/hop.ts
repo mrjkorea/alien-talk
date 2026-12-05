@@ -4,6 +4,7 @@ import { createActor, KIDS, type Actor, type Who } from "../render/cast";
 import { trotZoey } from "../render/companion";
 import { confetti } from "../render/fx";
 import { buildCourtSide, CHALK, chalkSquareTex, decal, homeTex, ringTex } from "../render/scenery";
+import { collectBlocks, publishMotion } from "./feel";
 import type { Probe, Round, RoundHost } from "./rounds";
 
 type SqState = "fresh" | "tried" | "done" | "faded";
@@ -58,6 +59,7 @@ export function hopRound(host: RoundHost): Round {
   const { stage, juice } = host;
   const court = buildCourtSide();
   stage.world.add(court.group);
+  const solids = collectBlocks(court.group);
   stage.setSky(0x3d9cff, 0xbfe6ff, 0xfff4d6);
   stage.setFog(0xdff1ff, 22, 60);
 
@@ -162,20 +164,16 @@ export function hopRound(host: RoundHost): Round {
   }
 
   function startHop(tx: number, tz: number, h: number, dur: number, then: () => void): void {
-    hop = { fx: ax, fz: az, tx, tz, t: 0, dur, h, crouch: 0.09, then };
+    hop = { fx: ax, fz: az, tx, tz, t: 0, dur, h, crouch: 0.16, then };
     alien.kick(-0.28);
   }
 
   function chalkBurst(px: number, pz: number, color: string, n: number): void {
-    stage.fx.burst(px, 0.15, pz, n, { colors: [hex(color), 0xffffff, hex(color)], speed: 3.4, up: 3.6, life: 0.9, size: 0.32, g: 5, spread: 0.9 });
+    stage.fx.burst(px, 0.15, pz, Math.min(n, 6), { colors: [hex(color), 0xffffff, hex(color)], speed: 1.4, up: 1.2, life: 0.45, size: 0.08, g: 5, spread: 0.4 });
   }
 
   function puff(px: number, pz: number, n = 12): void {
-    stage.fx.burst(px, 0.08, pz, n, { color: 0xf3f4f6, speed: 2.2, up: 0.9, life: 0.55, size: 0.36, g: 0.8, spread: 0.6 });
-  }
-
-  function sparkle(px: number, py: number, pz: number, n: number): void {
-    stage.fx.burst(px, py, pz, n, { colors: [0xffffff, 0xfff3b0, 0xbde0fe], speed: 1.6, up: 2.6, life: 0.8, size: 0.2, g: -0.6, spread: 0.8, force: true });
+    stage.fx.burst(px, 0.08, pz, Math.min(n, 4), { color: 0xf3f4f6, speed: 1.1, up: 0.4, life: 0.3, size: 0.08, g: 2, spread: 0.25 });
   }
 
   function tryHop(index: number): void {
@@ -184,12 +182,13 @@ export function hopRound(host: RoundHost): Round {
     const sq = row.squares[index];
     if (!sq) return;
     lane = index;
-    juice.whoosh();
-    startHop(sq.x, sq.z, 0.95, 0.5, () => land(sq));
+    host.effect("hop");
+    host.effect("swoosh");
+    startHop(sq.x, sq.z, 1.55, 0.78, () => land(sq));
   }
 
   function land(sq: Sq): void {
-    alien.kick(-0.42);
+    alien.kick(-0.75);
     puff(sq.x, sq.z, 14);
     juice.land();
     stage.kick(0.18);
@@ -204,8 +203,8 @@ export function hopRound(host: RoundHost): Round {
       (sq.plane.material as THREE.MeshStandardMaterial).needsUpdate = true;
       sq.shake = 1;
       for (const other of row.squares) if (other !== sq) other.state = "faded";
-      chalkBurst(sq.x, sq.z, row.color, 34);
-      sparkle(sq.x, 1.2, sq.z, 16);
+      chalkBurst(sq.x, sq.z, row.color, 8);
+      host.effect("cheer");
       juice.tap();
       stage.punch();
       base = { x: sq.x, z: sq.z };
@@ -283,9 +282,9 @@ export function hopRound(host: RoundHost): Round {
       if (hop) {
         if (hop.crouch > 0) {
           hop.crouch -= dt;
-          alien.setPose("idle");
+          alien.setPose("jump");
           if (hop.crouch <= 0) {
-            alien.kick(0.5);
+            alien.kick(1.05);
             juice.whoosh();
             puff(ax, az, 5);
           }
@@ -320,15 +319,14 @@ export function hopRound(host: RoundHost): Round {
       if (finale && finaleT >= 0) {
         finaleT -= dt;
         if (finaleT < 0) {
-          juice.whoosh();
-          startHop(0, homeZ - 1.1, 1.3, 0.42, () => {
+          host.effect("hop");
+          host.effect("swoosh");
+          startHop(0, homeZ - 1.1, 1.25, 0.48, () => {
             alien.kick(-0.5);
             juice.cheer();
             stage.kick(0.6);
             stage.punch();
-            confetti(stage.fx, 0, 1.5, homeZ - 1.1, 60);
-            sparkle(-1.2, 1.4, homeZ - 1.4, 20);
-            sparkle(1.2, 1.4, homeZ - 1.4, 20);
+            confetti(stage.fx, 0, 1.5, homeZ - 1.1, 10);
             celebrateT = 2.4;
             for (const kid of kids) kid.cheer = 2.4;
             base = { x: 0, z: homeZ - 1.1 };
@@ -383,8 +381,7 @@ export function hopRound(host: RoundHost): Round {
           const gk = Math.max(0, sq.grow);
           if (gk > 0 && !sq.puffed) {
             sq.puffed = true;
-            puff(sq.x, sq.z, 8);
-            sparkle(sq.x, 0.3, sq.z, 4);
+            puff(sq.x, sq.z, 4);
           }
           const s = gk <= 0 ? 0.01 : 1 + 2.70158 * Math.pow(gk - 1, 3) + 1.70158 * Math.pow(gk - 1, 2);
           sq.shake = Math.max(0, sq.shake - dt * 2);
@@ -402,14 +399,20 @@ export function hopRound(host: RoundHost): Round {
         ring.position.set(sel.x, 0.02, sel.z);
         ring.scale.setScalar(((sel.size + 0.22) / 1.6) * pulse);
       }
-      if (Math.random() < dt * 2.5) sparkle((Math.random() - 0.5) * 3, 0.2, homeZ - 1.2 + (Math.random() - 0.5) * 2, 2);
-
-      // Camera: just behind and above, following the hop with a little lag.
       if (finale && celebrateT > 0) {
         stage.aim({ pos: new THREE.Vector3(ax + 0.9, 2.5, az + 4.6), look: new THREE.Vector3(ax, 1.1, az - 0.8), fov: 46 });
       } else {
-        stage.aim({ pos: new THREE.Vector3(ax * 0.5, 2.85 + ay * 0.3, az + 5.8), look: new THREE.Vector3(ax * 0.6, 0.75, az - 2.5), fov: 42 });
+        stage.aim({ pos: new THREE.Vector3(ax * 0.5, 2.85, az + 5.8), look: new THREE.Vector3(ax * 0.6, 0.9, az - 2.5), fov: 42 });
       }
+      stage.setBlockers(solids);
+      publishMotion({
+        solids,
+        actors: [
+          { x: ax, z: az, r: 0.42 },
+          { x: zoey.root.position.x, z: zoey.root.position.z, r: 0.34 },
+          ...kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.38 })),
+        ],
+      });
     },
     probe(): Probe {
       const row = rows[rowIndex];

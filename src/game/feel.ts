@@ -83,6 +83,44 @@ export function slide(x: number, z: number, radius: number, solids: Solid[], bou
   return { x: px, z: pz };
 }
 
+const OPEN: Bounds = { minX: -200, maxX: 200, minZ: -200, maxZ: 200 };
+
+/** How far a circle sits inside a box. Positive means it overlaps. */
+export function overlap(x: number, z: number, radius: number, solid: Solid): number {
+  const cx = clamp(x, solid.x - solid.hx, solid.x + solid.hx);
+  const cz = clamp(z, solid.z - solid.hz, solid.z + solid.hz);
+  return radius - Math.hypot(x - cx, z - cz);
+}
+
+/** Keep a camera out of walls and props. */
+export function parkCamera(x: number, z: number, solids: Solid[], radius = 0.55): { x: number; z: number } {
+  return slide(x, z, radius, solids, OPEN);
+}
+
+export interface BodyMark {
+  x: number;
+  z: number;
+  r: number;
+}
+
+export interface MotionSample {
+  solids: Solid[];
+  actors: BodyMark[];
+}
+
+let sample: MotionSample = { solids: [], actors: [] };
+
+export function publishMotion(next: MotionSample): void {
+  sample = {
+    solids: next.solids.map((item) => ({ ...item })),
+    actors: next.actors.map((item) => ({ ...item })),
+  };
+}
+
+export function readMotion(): MotionSample {
+  return sample;
+}
+
 export function dampAngle(from: number, to: number, dt: number, rate: number): number {
   let delta = to - from;
   while (delta > Math.PI) delta -= Math.PI * 2;
@@ -217,16 +255,39 @@ export function createChase(x: number, z: number, dist = 7.6, height = 3.55) {
     get yaw() {
       return yaw;
     },
-    follow(stage: Stage, body: Mover, dt: number, fov = 40): void {
-      const tx = body.x - Math.sin(body.yaw) * dist;
-      const tz = body.z + Math.cos(body.yaw) * dist;
+    follow(stage: Stage, body: Mover, dt: number, fov = 40, solids: Solid[] = [], lane?: Bounds): void {
+      // A full orbit swings the lens into the building across the street.
+      // Keep it behind the player, with only a little of the facing direction.
+      const orbitX = body.x - Math.sin(body.yaw) * dist;
+      const orbitZ = body.z + Math.cos(body.yaw) * dist;
+      let tx = body.x * 0.55 + orbitX * 0.12;
+      let tz = body.z + dist * 0.78 + (orbitZ - body.z - dist) * 0.18;
+      if (lane) {
+        tx = clamp(tx, lane.minX, lane.maxX);
+        tz = clamp(tz, lane.minZ, lane.maxZ);
+      }
+      const parked = parkCamera(tx, tz, solids, 1.15);
       const k = 1 - Math.exp(-dt * 2.6);
-      cx += (tx - cx) * k;
-      cz += (tz - cz) * k;
-      cy += (height - cy) * k;
+      cx += (parked.x - cx) * k;
+      cz += (parked.z - cz) * k;
+      if (lane) {
+        cx = clamp(cx, lane.minX, lane.maxX);
+        cz = clamp(cz, lane.minZ, lane.maxZ);
+      }
+      const held = parkCamera(cx, cz, solids, 1.15);
+      cx = held.x;
+      cz = held.z;
+      const gap = Math.hypot(cx - body.x, cz - body.z);
+      const lift = gap < dist * 0.62 ? (dist * 0.62 - gap) * 0.45 : 0;
+      cy += (height + lift - cy) * k;
       yaw = dampAngle(yaw, body.yaw, dt, 3.1);
       aim.set(cx, cy, cz);
-      look.set(body.x + Math.sin(yaw) * 2.8, 1.0, body.z - Math.cos(yaw) * 2.8);
+      const narrow = !!lane && lane.maxX - lane.minX < 3;
+      look.set(
+        narrow ? body.x * 0.35 : body.x + Math.sin(yaw) * 1.4,
+        1.05,
+        narrow ? body.z - 2.5 : body.z - Math.cos(yaw) * 2.4,
+      );
       stage.aim({ pos: aim, look, fov });
     },
   };

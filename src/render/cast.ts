@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { tryCutout } from "./puppet";
 
 export type Who = "amy" | "ben" | "mia" | "sam" | "alien" | "zoey";
-export type Pose = "idle" | "run" | "jump" | "catch" | "cheer" | "worry" | "talk" | "hide" | "dodge";
+export type Pose = "idle" | "run" | "jump" | "catch" | "cheer" | "worry" | "talk" | "hide" | "dodge" | "throw";
 
 const INK = "#1b2830";
 
@@ -10,6 +10,8 @@ export interface Actor {
   who: Who;
   root: THREE.Group;
   setPose(pose: Pose): void;
+  /** 0 is the start of a windup, 1 is the follow-through. Drives the throwing arm. */
+  setThrow(phase: number): void;
   kick(amount: number): void;
   setBadge(label: string | null): void;
   face(x: number, z: number): void;

@@ -128,40 +128,31 @@ export function createJuice(): Juice {
           data[i] = last;
         }
       }
-      startMusic();
     },
     duck(on: boolean) {
       if (!ctx || !musicGain) return;
       musicGain.gain.setTargetAtTime(on ? 0.07 : 0.2, ctx.currentTime, 0.12);
     },
     tap() {
-      tone(640, 0.06, { type: "sine", vol: 0.08, slide: 180 });
+      /* Recorded effects live on the audio bus. These oscillators were the drone. */
     },
-    correct(streak: number) {
-      const step = [0, 2, 4, 7, 9, 12, 14, 16][Math.min(7, Math.max(0, streak - 1))];
-      const base = 494 * Math.pow(2, step / 12);
-      tone(base, 0.16, { vol: 0.2 });
-      tone(base * 1.25, 0.16, { vol: 0.16, at: 0.07 });
-      tone(base * 1.5, 0.28, { vol: 0.18, at: 0.14 });
-      burst(0.18, 0.12, 1.4 + streak * 0.05);
+    correct(_streak: number) {
+      /* Zoey's bark and the cheer clip play instead. */
     },
     wrong() {
-      tone(311, 0.14, { type: "sine", vol: 0.08 });
-      tone(247, 0.22, { type: "sine", vol: 0.07, at: 0.1, slide: -40 });
+      /* Zoey's whine plays instead. */
     },
     whoosh() {
-      burst(0.22, 0.2, 1.6);
+      /* The swoosh clip plays from the round. */
     },
     land() {
-      tone(140, 0.09, { type: "sine", vol: 0.1 });
-      burst(0.16, 0.08, 0.6);
+      /* The hop clip plays from the round. */
     },
     step() {
       /* Silent on purpose. Simon used to call this every frame, which was the buzz while moving. */
     },
     cheer() {
-      [0, 4, 7, 12].forEach((semi, i) => tone(392 * Math.pow(2, semi / 12), 0.34, { vol: 0.16, at: i * 0.09 }));
-      burst(0.2, 0.3, 1.1);
+      /* The cheer clip plays from the round. */
     },
   };
 }

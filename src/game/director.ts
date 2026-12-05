@@ -10,6 +10,7 @@ import { buildGoCard, buildGameCard, PICK_CAST } from "../render/pick-cards";
 import { buildPark, stone, tickPlace } from "../render/places";
 import { createStage, type Stage } from "../render/stage";
 import { caption, debugLine, showTeacher } from "./chrome";
+import { readMotion } from "./feel";
 import { createRound, type FeelInput, type Probe, type Round } from "./rounds";
 import {
   bonusOpen,
@@ -76,7 +77,14 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   let callLeft = 3;
   let callHeld = true;
   const pads = makePads();
-  setFootfalls((x, z) => dust(stage.fx, x, 0.08, z, 6));
+  let lastStep = 0;
+  setFootfalls((x, z) => {
+    dust(stage.fx, x, 0.04, z, 2);
+    const now = performance.now();
+    if (now - lastStep < 180) return;
+    lastStep = now;
+    world.audio?.effect("step");
+  });
   const armAudio = () => {
     juice.unlock();
     world.audio?.unlock();
@@ -444,7 +452,9 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       correct: () => void onCorrect(),
       wrong: (id) => void onWrong(id),
       hear: (id) => void say(id),
+      effect: (name) => world.audio?.effect(name),
     });
+    stage.fx.clear();
     round.retarget();
     await say("at_line_listen");
     if (!live(mineToken) || !question) return;
@@ -462,11 +472,12 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     streak += 1;
     juice.correct(streak);
     world.audio?.aside("yip");
+    world.audio?.effect("cheer");
     cueZoey("happy");
     stage.kick(0.35 + Math.min(0.3, streak * 0.05));
     stage.punch();
     round?.celebrate();
-    confetti(stage.fx, 0, 1.4, 0, 20);
+    confetti(stage.fx, 0, 1.4, 0, 8);
     const praise = corrects >= 4 ? "at_line_good_08" : corrects >= 3 ? "at_line_good_07" : PRAISE[(corrects - 1) % PRAISE.length];
     void say(praise);
     if (outcome.event === "widened") void say("at_line_more_choices");
@@ -867,6 +878,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
         busy,
         question,
         probe,
+        motion: { ...readMotion(), camera: { x: stage.camera.position.x, y: stage.camera.position.y, z: stage.camera.position.z } },
         audio: world.audio?.report() ?? { state: "none", trace: [] },
         follow(id) {
           followId = id;
@@ -1041,6 +1053,11 @@ declare global {
       busy: boolean;
       question: Question | null;
       probe: Probe | null;
+      motion?: {
+        solids: { x: number; z: number; hx: number; hz: number }[];
+        actors: { x: number; z: number; r: number }[];
+        camera: { x: number; y: number; z: number };
+      };
       audio?: { state: string; trace: { id: string; via: string; state: string }[] };
       follow?: (id: string | null) => void;
     };

@@ -32,6 +32,14 @@ export class AudioBus {
     if (params.get("tts") === "0") this.tts = false;
   }
 
+  private clips = new Map<string, AudioBuffer>();
+
+  /** A short recorded effect. It plays beside the call and does not stop it. */
+  effect(name: "step" | "throw" | "catch" | "swoosh" | "hop" | "cheer"): void {
+    const gain = name === "step" ? 0.28 : name === "cheer" ? 0.34 : 0.32;
+    void this.playClip(`sfx/${name}.wav`, name, gain);
+  }
+
   /** A recorded bark or whine. It plays beside the call and does not stop it. */
   aside(kind: "yip" | "whine"): void {
     const ctx = this.ensure();
@@ -42,6 +50,32 @@ export class AudioBus {
     void this.playAside(`${root}audio/sfx/${file}`, kind === "yip" ? "zoey-bark" : "zoey-whine");
   }
 
+  private async playClip(file: string, id: string, volume: number): Promise<void> {
+    try {
+      const ctx = this.ensure();
+      void ctx.resume();
+      let audio = this.clips.get(file);
+      if (!audio) {
+        const base = import.meta.env.BASE_URL || "/";
+        const root = base.endsWith("/") ? base : `${base}/`;
+        const res = await fetch(`${root}audio/${file}`);
+        if (!res.ok) return;
+        audio = await ctx.decodeAudioData((await res.arrayBuffer()).slice(0));
+        this.clips.set(file, audio);
+      }
+      const src = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      gain.gain.value = volume;
+      src.buffer = audio;
+      src.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+      this.mark(id, "file");
+    } catch {
+      /* A missing clip stays silent. The phonics call still plays. */
+    }
+  }
+
   private async playAside(url: string, id: string): Promise<void> {
     try {
       const res = await fetch(url);
@@ -50,7 +84,7 @@ export class AudioBus {
       const audio = await ctx.decodeAudioData((await res.arrayBuffer()).slice(0));
       const src = ctx.createBufferSource();
       const gain = ctx.createGain();
-      gain.gain.value = 0.95;
+      gain.gain.value = 0.7;
       src.buffer = audio;
       src.connect(gain);
       gain.connect(ctx.destination);

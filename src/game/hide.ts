@@ -4,7 +4,7 @@ import { createActor, KIDS, type Actor, type Who } from "../render/cast";
 import { trotZoey } from "../render/companion";
 import { confetti, dust } from "../render/fx";
 import { bigTrunk, buildDeepForest, crateStack, flapBird, hideBush, landedShip, makeBird, type Bird, type HideSpot } from "../render/scenery";
-import { collectBlocks, createChase, createMover, slide, steer, type Bounds } from "./feel";
+import { collectBlocks, createChase, createMover, publishMotion, slide, steer, type Bounds, type Solid } from "./feel";
 import type { Probe, Round, RoundHost } from "./rounds";
 
 type SpotState = "hidden" | "peek" | "out" | "empty" | "flushed";
@@ -76,6 +76,7 @@ export function hideRound(host: RoundHost): Round {
   let goal: { x: number; z: number } | null = null;
   let goalSpot: Spot | null = null;
   const solids = collectBlocks(forest.group);
+  const spotSolids: Solid[] = [];
   const body = createMover(0, 3);
   const chase = createChase(0, 3, 7.4, 3.65);
   const woods: Bounds = { minX: -8.2, maxX: 8.2, minZ: -14, maxZ: 5.2 };
@@ -98,6 +99,7 @@ export function hideRound(host: RoundHost): Round {
   let revealing = false;
 
   function clearSpots(): void {
+    spotSolids.length = 0;
     for (const spot of spots) {
       spot.spot.group.removeFromParent();
       spot.who?.root.removeFromParent();
@@ -168,14 +170,15 @@ export function hideRound(host: RoundHost): Round {
       who?.root.traverse((obj) => {
         obj.userData.pick = tag;
       });
+      spotSolids.push({ x: sx, z: sz, hx: spot.radius * 1.2, hz: spot.radius });
       spots.push(item);
     });
     KIDS.forEach((name, i) => {
       if (used.has(name)) return;
       const who = createActor(name);
       const side = i % 2 === 0 ? -1 : 1;
-      const wx = side * 3.4;
-      const wz = 1.15;
+      const wx = side * 2.2;
+      const wz = 2.6;
       who.setPose("cheer");
       who.root.position.set(wx, 0, wz);
       stage.world.add(who.root);
@@ -215,7 +218,7 @@ export function hideRound(host: RoundHost): Round {
     leaves(spot.x, 1.3, spot.z, spot.spot.kind === "ship" ? 4 : 18);
     stage.kick(0.32);
     stage.punch();
-    juice.whoosh();
+    host.effect("swoosh");
     slow = 0.28;
     focus = { x: spot.x, z: spot.z, t: 1.5 };
     goal = null;
@@ -421,7 +424,8 @@ export function hideRound(host: RoundHost): Round {
           }
         }
       }
-      const stepped = celebrateT > 0 ? { goal, moving: false } : steer(body, dt, { ...input, move: null }, goal, chase.yaw, 6.8, 0.42, solids, woods);
+      const blocked = [...solids, ...spotSolids];
+      const stepped = celebrateT > 0 ? { goal, moving: false } : steer(body, dt, { ...input, move: null }, goal, chase.yaw, 6.8, 0.42, blocked, woods);
       goal = stepped.goal;
       x = body.x;
       z = body.z;
@@ -443,7 +447,7 @@ export function hideRound(host: RoundHost): Round {
           z = spot.z + (dz / d) * r;
         }
       }
-      const held = slide(x, z, 0.42, solids, woods);
+      const held = slide(x, z, 0.42, blocked, woods);
       x = held.x;
       z = held.z;
       body.x = x;
@@ -454,7 +458,8 @@ export function hideRound(host: RoundHost): Round {
         if (near && !busy) reveal(near);
         else if (y <= 0) {
           vy = 5.4;
-          juice.whoosh();
+          host.effect("hop");
+          host.effect("swoosh");
           alien.kick(0.25);
         }
       }
@@ -466,7 +471,7 @@ export function hideRound(host: RoundHost): Round {
           vy = 0;
           alien.kick(-0.25);
           dust(stage.fx, x, 0.05, z, 8);
-          juice.land();
+          host.effect("hop");
         }
       }
       alien.root.position.set(x, y, z);
@@ -477,7 +482,7 @@ export function hideRound(host: RoundHost): Round {
       alien.update(dt, stage.camera);
 
       trotZoey(zoey, x, z, dt, clock);
-      const beside = slide(zoey.root.position.x, zoey.root.position.z, 0.34, solids, woods);
+      const beside = slide(zoey.root.position.x, zoey.root.position.z, 0.34, blocked, woods);
       zoey.root.position.x = beside.x;
       zoey.root.position.z = beside.z;
       if (celebrateT > 0) zoey.setPose("cheer");
@@ -614,9 +619,19 @@ export function hideRound(host: RoundHost): Round {
           focus.t -= rawDt;
           if (focus.t <= 0) focus = null;
         }
-        chase.follow(stage, body, dt, 42);
+        chase.follow(stage, body, dt, 42, blocked);
         fadeBlockers(stage.camera.position.x, stage.camera.position.y, stage.camera.position.z);
       }
+      stage.setBlockers(blocked);
+      publishMotion({
+        solids: blocked,
+        actors: [
+          { x, z, r: 0.42 },
+          { x: zoey.root.position.x, z: zoey.root.position.z, r: 0.34 },
+          ...watchers.map((w) => ({ x: w.x, z: w.z, r: 0.36 })),
+          ...spots.filter((spot) => spot.who && spot.state === "out").map((spot) => ({ x: spot.kx, z: spot.kz, r: 0.36 })),
+        ],
+      });
       void t;
     },
     probe(): Probe {
