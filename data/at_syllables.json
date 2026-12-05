@@ -1,0 +1,1973 @@
+{
+ "schema": "at_syllables/1.0",
+ "project": "Alien Talk",
+ "generated": "2026-12-05",
+ "owner": "Grok Bot (content). Audio for every entry is made by OpenBot 'Alien Talk'. Do not invent syllables outside this file.",
+ "groups": [
+  [
+   "a",
+   "s",
+   "t",
+   "p",
+   "i",
+   "n"
+  ],
+  [
+   "m",
+   "d",
+   "g",
+   "o",
+   "c",
+   "k"
+  ],
+  [
+   "e",
+   "u",
+   "r",
+   "h",
+   "b",
+   "f"
+  ],
+  [
+   "l",
+   "j",
+   "v",
+   "w",
+   "x"
+  ],
+  [
+   "y",
+   "z",
+   "q"
+  ]
+ ],
+ "order": [
+  "a",
+  "s",
+  "t",
+  "p",
+  "i",
+  "n",
+  "m",
+  "d",
+  "g",
+  "o",
+  "c",
+  "k",
+  "e",
+  "u",
+  "r",
+  "h",
+  "b",
+  "f",
+  "l",
+  "j",
+  "v",
+  "w",
+  "x",
+  "y",
+  "z",
+  "q"
+ ],
+ "rules": [
+  "One common sound per letter. Short vowels only. No long vowels, no digraphs, no tricky words, no word pictures.",
+  "c and k share /k/ (either counts as correct in sound mode). g is hard /g/ (goat). x is /ks/ at the END of a syllable (fox). q is always qu = /kw/.",
+  "Every syllable is closed: vowel+consonant (vc) first, then consonant+vowel+consonant (cvc). 'qu' counts as one consonant unit.",
+  "A syllable may use only letters taught up to and including its own letter. Each letter's vc/cvc lists below are the NEW syllables that letter introduces (they all contain that letter).",
+  "Bare consonants are never spoken. The sound clip of a consonant is its game_call (a closed syllable).",
+  "Every s in a syllable is /s/, never /z/ (so 'as' = /æs/, 'is' and 'us' likewise). IPA below is the only pronunciation authority.",
+  "No soft c or soft g: c is never before e or i at the start of a syllable; g is never before e or i at the start of a syllable.",
+  "r, h, j, w, y, q begin syllables only (no r-controlled vowels, no 'aw' diphthongs). x ends syllables only.",
+  "No lookalike pair (b/d, p/q, m/n, i/e) appears together inside one syllable while the newer letter is introduced.",
+  "Rude or awkward words are excluded (e.g. tit, sex, nig, dik, quim, jiz). 'sit' is excluded from every list on purpose (the alien never says it)."
+ ],
+ "distractor_rules": {
+  "pool": "Wrong choices come only from taught letters (index <= current index in the fixed group order).",
+  "exclude_heard_letters": "Any letter heard inside the called syllable (other than the target) is never offered as a wrong choice. Example: call 'as' for target s never offers a.",
+  "c_k_equivalent": "In sound mode c and k are both correct for the /k/ call and never appear as wrong choices against each other.",
+  "lookalikes": [
+   {
+    "pair": [
+     "b",
+     "d"
+    ],
+    "newer": "b",
+    "older": "d"
+   },
+   {
+    "pair": [
+     "p",
+     "q"
+    ],
+    "newer": "q",
+    "older": "p"
+   },
+   {
+    "pair": [
+     "m",
+     "n"
+    ],
+    "newer": "m",
+    "older": "n"
+   },
+   {
+    "pair": [
+     "i",
+     "e"
+    ],
+    "newer": "e",
+    "older": "i"
+   }
+  ],
+  "lookalike_rule": "While the newer letter of a pair is still new (from its first level until its mini-test is passed at 3 of 4), the pair never appears together as target and wrong choice, in either direction. Teacher jumps obey the same rule.",
+  "beep": "The alien beep (id 'beep', asset at_line_alien_beep) is a legal wrong choice only for targets a and s.",
+  "suggested_choice_counts": "idx1-3: 2 choices; idx4-9: up to 3; idx10+: up to 4 (engine-tunable). Two misses in a row on one syllable: drop to 2, then widen again.",
+  "wrong_tap": "Speak the sound asset of the letter actually hit (at_sound_<hit>, or at_line_alien_beep for the beep), then replay the call. Never a buzzer, no red X, no silent retry."
+ },
+ "rule_tensions": [
+  "1. Consonant calls hear a vowel: for s the call 'as' contains a, so a cannot be a fair wrong choice. Decision: exclude every heard letter from wrong choices, and use the alien beep as the wrong choice at s (as at a). Needs Jay's yes.",
+  "2. r, h, j, w, y, q cannot end a closed syllable and x cannot start one, so 'vowel+consonant first' is impossible for them. Decision: their calls are closed CVC syllables (e.g. 'rat', 'quit'); x uses 'ax'.",
+  "3. The English word 'as' is /æz/ and 'is' is /ɪz/. Here s is always /s/, so the clips must follow the IPA. /æs/ sounds like a mildly rude word; 'as' is kept because the brief names it. Swap option: call s with 'sas'.",
+  "4. 'o' is American /ɑ/ (as in hot). Voices must keep a, o and u clearly different."
+ ],
+ "lookalike_pairs": [
+  [
+   "b",
+   "d"
+  ],
+  [
+   "p",
+   "q"
+  ],
+  [
+   "m",
+   "n"
+  ],
+  [
+   "i",
+   "e"
+  ]
+ ],
+ "syllable_ipa": {
+  "as": "æs",
+  "sas": "sæs",
+  "at": "æt",
+  "sat": "sæt",
+  "tat": "tæt",
+  "tas": "tæs",
+  "ap": "æp",
+  "pat": "pæt",
+  "tap": "tæp",
+  "sap": "sæp",
+  "pap": "pæp",
+  "it": "ɪt",
+  "ip": "ɪp",
+  "tip": "tɪp",
+  "sip": "sɪp",
+  "pit": "pɪt",
+  "pip": "pɪp",
+  "an": "æn",
+  "in": "ɪn",
+  "nap": "næp",
+  "tan": "tæn",
+  "pan": "pæn",
+  "pin": "pɪn",
+  "tin": "tɪn",
+  "am": "æm",
+  "im": "ɪm",
+  "mat": "mæt",
+  "map": "mæp",
+  "tam": "tæm",
+  "mim": "mɪm",
+  "mip": "mɪp",
+  "ad": "æd",
+  "id": "ɪd",
+  "dad": "dæd",
+  "did": "dɪd",
+  "dip": "dɪp",
+  "mad": "mæd",
+  "sad": "sæd",
+  "pad": "pæd",
+  "ag": "æɡ",
+  "ig": "ɪɡ",
+  "gap": "ɡæp",
+  "gag": "ɡæɡ",
+  "tag": "tæɡ",
+  "sag": "sæɡ",
+  "dig": "dɪɡ",
+  "pig": "pɪɡ",
+  "ot": "ɑt",
+  "op": "ɑp",
+  "on": "ɑn",
+  "om": "ɑm",
+  "od": "ɑd",
+  "og": "ɑɡ",
+  "dot": "dɑt",
+  "pot": "pɑt",
+  "top": "tɑp",
+  "mop": "mɑp",
+  "dog": "dɑɡ",
+  "nod": "nɑd",
+  "ac": "æk",
+  "ic": "ɪk",
+  "oc": "ɑk",
+  "cat": "kæt",
+  "cap": "kæp",
+  "can": "kæn",
+  "cot": "kɑt",
+  "cog": "kɑɡ",
+  "cop": "kɑp",
+  "ak": "æk",
+  "ik": "ɪk",
+  "ok": "ɑk",
+  "kid": "kɪd",
+  "kit": "kɪt",
+  "kin": "kɪn",
+  "tak": "tæk",
+  "pak": "pæk",
+  "en": "ɛn",
+  "et": "ɛt",
+  "ed": "ɛd",
+  "em": "ɛm",
+  "eg": "ɛɡ",
+  "ep": "ɛp",
+  "pen": "pɛn",
+  "ten": "tɛn",
+  "net": "nɛt",
+  "men": "mɛn",
+  "pet": "pɛt",
+  "set": "sɛt",
+  "un": "ʌn",
+  "up": "ʌp",
+  "us": "ʌs",
+  "um": "ʌm",
+  "ug": "ʌɡ",
+  "ud": "ʌd",
+  "sun": "sʌn",
+  "mud": "mʌd",
+  "dug": "dʌɡ",
+  "tug": "tʌɡ",
+  "cup": "kʌp",
+  "nut": "nʌt",
+  "rat": "ɹæt",
+  "ran": "ɹæn",
+  "rip": "ɹɪp",
+  "rod": "ɹɑd",
+  "rug": "ɹʌɡ",
+  "run": "ɹʌn",
+  "hat": "hæt",
+  "hen": "hɛn",
+  "hid": "hɪd",
+  "hop": "hɑp",
+  "hug": "hʌɡ",
+  "hum": "hʌm",
+  "ab": "æb",
+  "ib": "ɪb",
+  "ob": "ɑb",
+  "ub": "ʌb",
+  "eb": "ɛb",
+  "bat": "bæt",
+  "bet": "bɛt",
+  "big": "bɪɡ",
+  "bug": "bʌɡ",
+  "bus": "bʌs",
+  "tub": "tʌb",
+  "af": "æf",
+  "if": "ɪf",
+  "ef": "ɛf",
+  "uf": "ʌf",
+  "fan": "fæn",
+  "fin": "fɪn",
+  "fig": "fɪɡ",
+  "fun": "fʌn",
+  "fog": "fɑɡ",
+  "fit": "fɪt",
+  "al": "æl",
+  "il": "ɪl",
+  "el": "ɛl",
+  "ol": "ɑl",
+  "ul": "ʌl",
+  "lap": "læp",
+  "lip": "lɪp",
+  "lid": "lɪd",
+  "log": "lɑɡ",
+  "lug": "lʌɡ",
+  "pal": "pæl",
+  "jam": "dʒæm",
+  "jet": "dʒɛt",
+  "jig": "dʒɪɡ",
+  "job": "dʒɑb",
+  "jog": "dʒɑɡ",
+  "jug": "dʒʌɡ",
+  "av": "æv",
+  "iv": "ɪv",
+  "ev": "ɛv",
+  "ov": "ɑv",
+  "uv": "ʌv",
+  "van": "væn",
+  "vet": "vɛt",
+  "vat": "væt",
+  "vim": "vɪm",
+  "tav": "tæv",
+  "wag": "wæɡ",
+  "web": "wɛb",
+  "wed": "wɛd",
+  "wig": "wɪɡ",
+  "win": "wɪn",
+  "wet": "wɛt",
+  "ax": "æks",
+  "ix": "ɪks",
+  "ox": "ɑks",
+  "ex": "ɛks",
+  "ux": "ʌks",
+  "box": "bɑks",
+  "fox": "fɑks",
+  "fix": "fɪks",
+  "mix": "mɪks",
+  "wax": "wæks",
+  "tax": "tæks",
+  "yap": "jæp",
+  "yes": "jɛs",
+  "yet": "jɛt",
+  "yak": "jæk",
+  "yum": "jʌm",
+  "yup": "jʌp",
+  "az": "æz",
+  "iz": "ɪz",
+  "oz": "ɑz",
+  "uz": "ʌz",
+  "zap": "zæp",
+  "zip": "zɪp",
+  "zag": "zæɡ",
+  "zig": "zɪɡ",
+  "wiz": "wɪz",
+  "fez": "fɛz",
+  "quit": "kwɪt",
+  "quiz": "kwɪz",
+  "quid": "kwɪd",
+  "quig": "kwɪɡ",
+  "quib": "kwɪb",
+  "quin": "kwɪn",
+  "a": "æ",
+  "e": "ɛ",
+  "i": "ɪ",
+  "o": "ɑ",
+  "u": "ʌ"
+ },
+ "letters": [
+  {
+   "letter": "a",
+   "index": 1,
+   "group": 1,
+   "stage": 1,
+   "position_in_group": 1,
+   "type": "vowel",
+   "taught_through": [
+    "a"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/æ/",
+    "plain": "short a, the vowel in 'at' and 'cat' (never the letter name 'ay')"
+   },
+   "sound_asset": "at_sound_a",
+   "game_call": "a",
+   "game_call_ipa": "/æ/",
+   "game_call_asset": "at_sound_a",
+   "calls": [],
+   "vc": [],
+   "cvc": [],
+   "choice_note": "Letter a: the wrong choice is the alien beep (at_line_alien_beep), not a letter."
+  },
+  {
+   "letter": "s",
+   "index": 2,
+   "group": 1,
+   "stage": 1,
+   "position_in_group": 2,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/s/",
+    "plain": "/s/, the hissing end of 'us' (always /s/, never /z/, even in 'as')"
+   },
+   "sound_asset": "at_sound_s",
+   "game_call": "as",
+   "game_call_ipa": "/æs/",
+   "game_call_asset": "at_sound_s",
+   "calls": [
+    {
+     "syl": "as",
+     "available_from_index": 2
+    },
+    {
+     "syl": "us",
+     "available_from_index": 14
+    }
+   ],
+   "vc": [
+    "as"
+   ],
+   "cvc": [
+    "sas"
+   ],
+   "choice_note": "Letter s: nothing else is legal as a wrong choice (a is heard in 'as'), so the wrong choice is the alien beep. See rule_tensions[0]."
+  },
+  {
+   "letter": "t",
+   "index": 3,
+   "group": 1,
+   "stage": 1,
+   "position_in_group": 3,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/t/",
+    "plain": "/t/, the crisp end of 'at'; no 'tuh'"
+   },
+   "sound_asset": "at_sound_t",
+   "game_call": "at",
+   "game_call_ipa": "/æt/",
+   "game_call_asset": "at_sound_t",
+   "calls": [
+    {
+     "syl": "at",
+     "available_from_index": 3
+    },
+    {
+     "syl": "it",
+     "available_from_index": 5
+    },
+    {
+     "syl": "ot",
+     "available_from_index": 10
+    },
+    {
+     "syl": "et",
+     "available_from_index": 13
+    }
+   ],
+   "vc": [
+    "at"
+   ],
+   "cvc": [
+    "sat",
+    "tat",
+    "tas"
+   ]
+  },
+  {
+   "letter": "p",
+   "index": 4,
+   "group": 1,
+   "stage": 1,
+   "position_in_group": 4,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/p/",
+    "plain": "/p/, the popped end of 'up'; no 'puh'"
+   },
+   "sound_asset": "at_sound_p",
+   "game_call": "ap",
+   "game_call_ipa": "/æp/",
+   "game_call_asset": "at_sound_p",
+   "calls": [
+    {
+     "syl": "ap",
+     "available_from_index": 4
+    },
+    {
+     "syl": "ip",
+     "available_from_index": 5
+    },
+    {
+     "syl": "op",
+     "available_from_index": 10
+    },
+    {
+     "syl": "ep",
+     "available_from_index": 13
+    },
+    {
+     "syl": "up",
+     "available_from_index": 14
+    }
+   ],
+   "vc": [
+    "ap"
+   ],
+   "cvc": [
+    "pat",
+    "tap",
+    "sap",
+    "pap"
+   ]
+  },
+  {
+   "letter": "i",
+   "index": 5,
+   "group": 1,
+   "stage": 1,
+   "position_in_group": 5,
+   "type": "vowel",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/ɪ/",
+    "plain": "short i, the vowel in 'it' and 'sit' (never the letter name 'eye')"
+   },
+   "sound_asset": "at_sound_i",
+   "game_call": "i",
+   "game_call_ipa": "/ɪ/",
+   "game_call_asset": "at_sound_i",
+   "calls": [],
+   "vc": [
+    "it",
+    "ip"
+   ],
+   "cvc": [
+    "tip",
+    "sip",
+    "pit",
+    "pip"
+   ]
+  },
+  {
+   "letter": "n",
+   "index": 6,
+   "group": 1,
+   "stage": 1,
+   "position_in_group": 6,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/n/",
+    "plain": "/n/, the nasal end of 'an'"
+   },
+   "sound_asset": "at_sound_n",
+   "game_call": "an",
+   "game_call_ipa": "/æn/",
+   "game_call_asset": "at_sound_n",
+   "calls": [
+    {
+     "syl": "an",
+     "available_from_index": 6
+    },
+    {
+     "syl": "in",
+     "available_from_index": 6
+    },
+    {
+     "syl": "on",
+     "available_from_index": 10
+    },
+    {
+     "syl": "en",
+     "available_from_index": 13
+    },
+    {
+     "syl": "un",
+     "available_from_index": 14
+    }
+   ],
+   "vc": [
+    "an",
+    "in"
+   ],
+   "cvc": [
+    "nap",
+    "tan",
+    "pan",
+    "pin",
+    "tin"
+   ]
+  },
+  {
+   "letter": "m",
+   "index": 7,
+   "group": 2,
+   "stage": 2,
+   "position_in_group": 1,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/m/",
+    "plain": "/m/, the lips-closed end of 'am'"
+   },
+   "sound_asset": "at_sound_m",
+   "game_call": "am",
+   "game_call_ipa": "/æm/",
+   "game_call_asset": "at_sound_m",
+   "calls": [
+    {
+     "syl": "am",
+     "available_from_index": 7
+    },
+    {
+     "syl": "im",
+     "available_from_index": 7
+    },
+    {
+     "syl": "om",
+     "available_from_index": 10
+    },
+    {
+     "syl": "em",
+     "available_from_index": 13
+    },
+    {
+     "syl": "um",
+     "available_from_index": 14
+    }
+   ],
+   "vc": [
+    "am",
+    "im"
+   ],
+   "cvc": [
+    "mat",
+    "map",
+    "tam",
+    "mim",
+    "mip"
+   ]
+  },
+  {
+   "letter": "d",
+   "index": 8,
+   "group": 2,
+   "stage": 2,
+   "position_in_group": 2,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/d/",
+    "plain": "/d/, the end of 'add'; no 'duh'"
+   },
+   "sound_asset": "at_sound_d",
+   "game_call": "ad",
+   "game_call_ipa": "/æd/",
+   "game_call_asset": "at_sound_d",
+   "calls": [
+    {
+     "syl": "ad",
+     "available_from_index": 8
+    },
+    {
+     "syl": "id",
+     "available_from_index": 8
+    },
+    {
+     "syl": "od",
+     "available_from_index": 10
+    },
+    {
+     "syl": "ed",
+     "available_from_index": 13
+    },
+    {
+     "syl": "ud",
+     "available_from_index": 14
+    }
+   ],
+   "vc": [
+    "ad",
+    "id"
+   ],
+   "cvc": [
+    "dad",
+    "did",
+    "dip",
+    "mad",
+    "sad",
+    "pad"
+   ]
+  },
+  {
+   "letter": "g",
+   "index": 9,
+   "group": 2,
+   "stage": 2,
+   "position_in_group": 3,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/ɡ/",
+    "plain": "hard /g/ as in goat; never /j/; no 'guh'"
+   },
+   "sound_asset": "at_sound_g",
+   "game_call": "ag",
+   "game_call_ipa": "/æɡ/",
+   "game_call_asset": "at_sound_g",
+   "calls": [
+    {
+     "syl": "ag",
+     "available_from_index": 9
+    },
+    {
+     "syl": "ig",
+     "available_from_index": 9
+    },
+    {
+     "syl": "og",
+     "available_from_index": 10
+    },
+    {
+     "syl": "eg",
+     "available_from_index": 13
+    },
+    {
+     "syl": "ug",
+     "available_from_index": 14
+    }
+   ],
+   "vc": [
+    "ag",
+    "ig"
+   ],
+   "cvc": [
+    "gap",
+    "gag",
+    "tag",
+    "sag",
+    "dig",
+    "pig"
+   ]
+  },
+  {
+   "letter": "o",
+   "index": 10,
+   "group": 2,
+   "stage": 2,
+   "position_in_group": 4,
+   "type": "vowel",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/ɑ/",
+    "plain": "short o, the vowel in 'hot' and 'pot' (American /ɑ/; never the letter name 'oh')"
+   },
+   "sound_asset": "at_sound_o",
+   "game_call": "o",
+   "game_call_ipa": "/ɑ/",
+   "game_call_asset": "at_sound_o",
+   "calls": [],
+   "vc": [
+    "ot",
+    "op",
+    "on",
+    "om",
+    "od",
+    "og"
+   ],
+   "cvc": [
+    "dot",
+    "pot",
+    "top",
+    "mop",
+    "dog",
+    "nod"
+   ]
+  },
+  {
+   "letter": "c",
+   "index": 11,
+   "group": 2,
+   "stage": 2,
+   "position_in_group": 5,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/k/",
+    "plain": "/k/ as in cat; same sound as k; only before a, o, u or at the end (never soft /s/)"
+   },
+   "sound_asset": "at_sound_c",
+   "game_call": "ac",
+   "game_call_ipa": "/æk/",
+   "game_call_asset": "at_sound_c",
+   "calls": [
+    {
+     "syl": "ac",
+     "available_from_index": 11
+    },
+    {
+     "syl": "ic",
+     "available_from_index": 11
+    },
+    {
+     "syl": "oc",
+     "available_from_index": 11
+    }
+   ],
+   "vc": [
+    "ac",
+    "ic",
+    "oc"
+   ],
+   "cvc": [
+    "cat",
+    "cap",
+    "can",
+    "cot",
+    "cog",
+    "cop"
+   ],
+   "also_correct_in_sound_mode": [
+    "k"
+   ]
+  },
+  {
+   "letter": "k",
+   "index": 12,
+   "group": 2,
+   "stage": 2,
+   "position_in_group": 6,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/k/",
+    "plain": "/k/ as in cat; same sound as c"
+   },
+   "sound_asset": "at_sound_k",
+   "game_call": "ak",
+   "game_call_ipa": "/æk/",
+   "game_call_asset": "at_sound_k",
+   "calls": [
+    {
+     "syl": "ak",
+     "available_from_index": 12
+    },
+    {
+     "syl": "ik",
+     "available_from_index": 12
+    },
+    {
+     "syl": "ok",
+     "available_from_index": 12
+    }
+   ],
+   "vc": [
+    "ak",
+    "ik",
+    "ok"
+   ],
+   "cvc": [
+    "kid",
+    "kit",
+    "kin",
+    "tak",
+    "pak"
+   ],
+   "also_correct_in_sound_mode": [
+    "c"
+   ]
+  },
+  {
+   "letter": "e",
+   "index": 13,
+   "group": 3,
+   "stage": 3,
+   "position_in_group": 1,
+   "type": "vowel",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k",
+    "e"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/ɛ/",
+    "plain": "short e, the vowel in 'pen' and 'ten' (never the letter name 'ee')"
+   },
+   "sound_asset": "at_sound_e",
+   "game_call": "e",
+   "game_call_ipa": "/ɛ/",
+   "game_call_asset": "at_sound_e",
+   "calls": [],
+   "vc": [
+    "en",
+    "et",
+    "ed",
+    "em",
+    "eg",
+    "ep"
+   ],
+   "cvc": [
+    "pen",
+    "ten",
+    "net",
+    "men",
+    "pet",
+    "set"
+   ]
+  },
+  {
+   "letter": "u",
+   "index": 14,
+   "group": 3,
+   "stage": 3,
+   "position_in_group": 2,
+   "type": "vowel",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k",
+    "e",
+    "u"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/ʌ/",
+    "plain": "short u, the vowel in 'up' and 'cup' (never the letter name 'you')"
+   },
+   "sound_asset": "at_sound_u",
+   "game_call": "u",
+   "game_call_ipa": "/ʌ/",
+   "game_call_asset": "at_sound_u",
+   "calls": [],
+   "vc": [
+    "un",
+    "up",
+    "us",
+    "um",
+    "ug",
+    "ud"
+   ],
+   "cvc": [
+    "sun",
+    "mud",
+    "dug",
+    "tug",
+    "cup",
+    "nut"
+   ]
+  },
+  {
+   "letter": "r",
+   "index": 15,
+   "group": 3,
+   "stage": 3,
+   "position_in_group": 3,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k",
+    "e",
+    "u",
+    "r"
+   ],
+   "position": "initial_only",
+   "sound": {
+    "ipa": "/ɹ/",
+    "plain": "/r/ as the start of 'rat'; only at the start of a syllable (no r-controlled vowels)"
+   },
+   "sound_asset": "at_sound_r",
+   "game_call": "rat",
+   "game_call_ipa": "/ɹæt/",
+   "game_call_asset": "at_sound_r",
+   "calls": [
+    {
+     "syl": "ran",
+     "available_from_index": 15
+    },
+    {
+     "syl": "rat",
+     "available_from_index": 15
+    },
+    {
+     "syl": "rip",
+     "available_from_index": 15
+    },
+    {
+     "syl": "rod",
+     "available_from_index": 15
+    },
+    {
+     "syl": "rug",
+     "available_from_index": 15
+    },
+    {
+     "syl": "run",
+     "available_from_index": 15
+    }
+   ],
+   "vc": [],
+   "cvc": [
+    "rat",
+    "ran",
+    "rip",
+    "rod",
+    "rug",
+    "run"
+   ],
+   "call_note": "Cannot end a closed syllable with its own sound, so the call is a closed CVC with this letter first. No vc list."
+  },
+  {
+   "letter": "h",
+   "index": 16,
+   "group": 3,
+   "stage": 3,
+   "position_in_group": 4,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k",
+    "e",
+    "u",
+    "r",
+    "h"
+   ],
+   "position": "initial_only",
+   "sound": {
+    "ipa": "/h/",
+    "plain": "/h/ as the start of 'hat'; a soft breath, only at the start of a syllable"
+   },
+   "sound_asset": "at_sound_h",
+   "game_call": "hat",
+   "game_call_ipa": "/hæt/",
+   "game_call_asset": "at_sound_h",
+   "calls": [
+    {
+     "syl": "hat",
+     "available_from_index": 16
+    },
+    {
+     "syl": "hen",
+     "available_from_index": 16
+    },
+    {
+     "syl": "hid",
+     "available_from_index": 16
+    },
+    {
+     "syl": "hop",
+     "available_from_index": 16
+    },
+    {
+     "syl": "hug",
+     "available_from_index": 16
+    },
+    {
+     "syl": "hum",
+     "available_from_index": 16
+    }
+   ],
+   "vc": [],
+   "cvc": [
+    "hat",
+    "hen",
+    "hid",
+    "hop",
+    "hug",
+    "hum"
+   ],
+   "call_note": "Cannot end a closed syllable with its own sound, so the call is a closed CVC with this letter first. No vc list."
+  },
+  {
+   "letter": "b",
+   "index": 17,
+   "group": 3,
+   "stage": 3,
+   "position_in_group": 5,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k",
+    "e",
+    "u",
+    "r",
+    "h",
+    "b"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/b/",
+    "plain": "/b/, the end of 'rub'; no 'buh'"
+   },
+   "sound_asset": "at_sound_b",
+   "game_call": "ab",
+   "game_call_ipa": "/æb/",
+   "game_call_asset": "at_sound_b",
+   "calls": [
+    {
+     "syl": "ab",
+     "available_from_index": 17
+    },
+    {
+     "syl": "eb",
+     "available_from_index": 17
+    },
+    {
+     "syl": "ib",
+     "available_from_index": 17
+    },
+    {
+     "syl": "ob",
+     "available_from_index": 17
+    },
+    {
+     "syl": "ub",
+     "available_from_index": 17
+    }
+   ],
+   "vc": [
+    "ab",
+    "ib",
+    "ob",
+    "ub",
+    "eb"
+   ],
+   "cvc": [
+    "bat",
+    "bet",
+    "big",
+    "bug",
+    "bus",
+    "tub"
+   ]
+  },
+  {
+   "letter": "f",
+   "index": 18,
+   "group": 3,
+   "stage": 3,
+   "position_in_group": 6,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k",
+    "e",
+    "u",
+    "r",
+    "h",
+    "b",
+    "f"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/f/",
+    "plain": "/f/, the end of 'if'"
+   },
+   "sound_asset": "at_sound_f",
+   "game_call": "af",
+   "game_call_ipa": "/æf/",
+   "game_call_asset": "at_sound_f",
+   "calls": [
+    {
+     "syl": "af",
+     "available_from_index": 18
+    },
+    {
+     "syl": "ef",
+     "available_from_index": 18
+    },
+    {
+     "syl": "if",
+     "available_from_index": 18
+    },
+    {
+     "syl": "uf",
+     "available_from_index": 18
+    }
+   ],
+   "vc": [
+    "af",
+    "if",
+    "ef",
+    "uf"
+   ],
+   "cvc": [
+    "fan",
+    "fin",
+    "fig",
+    "fun",
+    "fog",
+    "fit"
+   ]
+  },
+  {
+   "letter": "l",
+   "index": 19,
+   "group": 4,
+   "stage": 4,
+   "position_in_group": 1,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k",
+    "e",
+    "u",
+    "r",
+    "h",
+    "b",
+    "f",
+    "l"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/l/",
+    "plain": "/l/, light l; end of 'pal', start of 'lap'"
+   },
+   "sound_asset": "at_sound_l",
+   "game_call": "al",
+   "game_call_ipa": "/æl/",
+   "game_call_asset": "at_sound_l",
+   "calls": [
+    {
+     "syl": "al",
+     "available_from_index": 19
+    },
+    {
+     "syl": "el",
+     "available_from_index": 19
+    },
+    {
+     "syl": "il",
+     "available_from_index": 19
+    },
+    {
+     "syl": "ol",
+     "available_from_index": 19
+    },
+    {
+     "syl": "ul",
+     "available_from_index": 19
+    }
+   ],
+   "vc": [
+    "al",
+    "il",
+    "el",
+    "ol",
+    "ul"
+   ],
+   "cvc": [
+    "lap",
+    "lip",
+    "lid",
+    "log",
+    "lug",
+    "pal"
+   ]
+  },
+  {
+   "letter": "j",
+   "index": 20,
+   "group": 4,
+   "stage": 4,
+   "position_in_group": 2,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k",
+    "e",
+    "u",
+    "r",
+    "h",
+    "b",
+    "f",
+    "l",
+    "j"
+   ],
+   "position": "initial_only",
+   "sound": {
+    "ipa": "/dʒ/",
+    "plain": "/dʒ/ as the start of 'jam'; only at the start of a syllable"
+   },
+   "sound_asset": "at_sound_j",
+   "game_call": "jam",
+   "game_call_ipa": "/dʒæm/",
+   "game_call_asset": "at_sound_j",
+   "calls": [
+    {
+     "syl": "jam",
+     "available_from_index": 20
+    },
+    {
+     "syl": "jet",
+     "available_from_index": 20
+    },
+    {
+     "syl": "jig",
+     "available_from_index": 20
+    },
+    {
+     "syl": "job",
+     "available_from_index": 20
+    },
+    {
+     "syl": "jog",
+     "available_from_index": 20
+    },
+    {
+     "syl": "jug",
+     "available_from_index": 20
+    }
+   ],
+   "vc": [],
+   "cvc": [
+    "jam",
+    "jet",
+    "jig",
+    "job",
+    "jog",
+    "jug"
+   ],
+   "call_note": "Cannot end a closed syllable with its own sound, so the call is a closed CVC with this letter first. No vc list."
+  },
+  {
+   "letter": "v",
+   "index": 21,
+   "group": 4,
+   "stage": 4,
+   "position_in_group": 3,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k",
+    "e",
+    "u",
+    "r",
+    "h",
+    "b",
+    "f",
+    "l",
+    "j",
+    "v"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/v/",
+    "plain": "/v/ as in 'van'; voiced, buzzing lip-teeth sound"
+   },
+   "sound_asset": "at_sound_v",
+   "game_call": "av",
+   "game_call_ipa": "/æv/",
+   "game_call_asset": "at_sound_v",
+   "calls": [
+    {
+     "syl": "av",
+     "available_from_index": 21
+    },
+    {
+     "syl": "ev",
+     "available_from_index": 21
+    },
+    {
+     "syl": "iv",
+     "available_from_index": 21
+    },
+    {
+     "syl": "ov",
+     "available_from_index": 21
+    },
+    {
+     "syl": "uv",
+     "available_from_index": 21
+    }
+   ],
+   "vc": [
+    "av",
+    "iv",
+    "ev",
+    "ov",
+    "uv"
+   ],
+   "cvc": [
+    "van",
+    "vet",
+    "vat",
+    "vim",
+    "tav"
+   ]
+  },
+  {
+   "letter": "w",
+   "index": 22,
+   "group": 4,
+   "stage": 4,
+   "position_in_group": 4,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k",
+    "e",
+    "u",
+    "r",
+    "h",
+    "b",
+    "f",
+    "l",
+    "j",
+    "v",
+    "w"
+   ],
+   "position": "initial_only",
+   "sound": {
+    "ipa": "/w/",
+    "plain": "/w/ as the start of 'wag'; only at the start of a syllable (never 'double-u')"
+   },
+   "sound_asset": "at_sound_w",
+   "game_call": "wag",
+   "game_call_ipa": "/wæɡ/",
+   "game_call_asset": "at_sound_w",
+   "calls": [
+    {
+     "syl": "wag",
+     "available_from_index": 22
+    },
+    {
+     "syl": "web",
+     "available_from_index": 22
+    },
+    {
+     "syl": "wed",
+     "available_from_index": 22
+    },
+    {
+     "syl": "wet",
+     "available_from_index": 22
+    },
+    {
+     "syl": "wig",
+     "available_from_index": 22
+    },
+    {
+     "syl": "win",
+     "available_from_index": 22
+    },
+    {
+     "syl": "wax",
+     "available_from_index": 23
+    },
+    {
+     "syl": "wiz",
+     "available_from_index": 25
+    }
+   ],
+   "vc": [],
+   "cvc": [
+    "wag",
+    "web",
+    "wed",
+    "wig",
+    "win",
+    "wet"
+   ],
+   "call_note": "Cannot end a closed syllable with its own sound, so the call is a closed CVC with this letter first. No vc list."
+  },
+  {
+   "letter": "x",
+   "index": 23,
+   "group": 4,
+   "stage": 4,
+   "position_in_group": 5,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k",
+    "e",
+    "u",
+    "r",
+    "h",
+    "b",
+    "f",
+    "l",
+    "j",
+    "v",
+    "w",
+    "x"
+   ],
+   "position": "final_only",
+   "sound": {
+    "ipa": "/ks/",
+    "plain": "/ks/ as the end of 'fox'; only at the end of a syllable"
+   },
+   "sound_asset": "at_sound_x",
+   "game_call": "ax",
+   "game_call_ipa": "/æks/",
+   "game_call_asset": "at_sound_x",
+   "calls": [
+    {
+     "syl": "ax",
+     "available_from_index": 23
+    },
+    {
+     "syl": "ex",
+     "available_from_index": 23
+    },
+    {
+     "syl": "ix",
+     "available_from_index": 23
+    },
+    {
+     "syl": "ox",
+     "available_from_index": 23
+    },
+    {
+     "syl": "ux",
+     "available_from_index": 23
+    }
+   ],
+   "vc": [
+    "ax",
+    "ix",
+    "ox",
+    "ex",
+    "ux"
+   ],
+   "cvc": [
+    "box",
+    "fox",
+    "fix",
+    "mix",
+    "wax",
+    "tax"
+   ],
+   "call_note": "x only ends a syllable (end of fox)."
+  },
+  {
+   "letter": "y",
+   "index": 24,
+   "group": 5,
+   "stage": 5,
+   "position_in_group": 1,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k",
+    "e",
+    "u",
+    "r",
+    "h",
+    "b",
+    "f",
+    "l",
+    "j",
+    "v",
+    "w",
+    "x",
+    "y"
+   ],
+   "position": "initial_only",
+   "sound": {
+    "ipa": "/j/",
+    "plain": "/j/ as the start of 'yes'; consonant sound only, at the start of a syllable (never the letter name 'why')"
+   },
+   "sound_asset": "at_sound_y",
+   "game_call": "yap",
+   "game_call_ipa": "/jæp/",
+   "game_call_asset": "at_sound_y",
+   "calls": [
+    {
+     "syl": "yak",
+     "available_from_index": 24
+    },
+    {
+     "syl": "yap",
+     "available_from_index": 24
+    },
+    {
+     "syl": "yes",
+     "available_from_index": 24
+    },
+    {
+     "syl": "yet",
+     "available_from_index": 24
+    },
+    {
+     "syl": "yum",
+     "available_from_index": 24
+    },
+    {
+     "syl": "yup",
+     "available_from_index": 24
+    }
+   ],
+   "vc": [],
+   "cvc": [
+    "yap",
+    "yes",
+    "yet",
+    "yak",
+    "yum",
+    "yup"
+   ],
+   "call_note": "Cannot end a closed syllable with its own sound, so the call is a closed CVC with this letter first. No vc list."
+  },
+  {
+   "letter": "z",
+   "index": 25,
+   "group": 5,
+   "stage": 5,
+   "position_in_group": 2,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k",
+    "e",
+    "u",
+    "r",
+    "h",
+    "b",
+    "f",
+    "l",
+    "j",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z"
+   ],
+   "position": "both",
+   "sound": {
+    "ipa": "/z/",
+    "plain": "/z/, the buzzing end of 'jazz'"
+   },
+   "sound_asset": "at_sound_z",
+   "game_call": "az",
+   "game_call_ipa": "/æz/",
+   "game_call_asset": "at_sound_z",
+   "calls": [
+    {
+     "syl": "az",
+     "available_from_index": 25
+    },
+    {
+     "syl": "iz",
+     "available_from_index": 25
+    },
+    {
+     "syl": "oz",
+     "available_from_index": 25
+    },
+    {
+     "syl": "uz",
+     "available_from_index": 25
+    }
+   ],
+   "vc": [
+    "az",
+    "iz",
+    "oz",
+    "uz"
+   ],
+   "cvc": [
+    "zap",
+    "zip",
+    "zag",
+    "zig",
+    "wiz",
+    "fez"
+   ]
+  },
+  {
+   "letter": "q",
+   "index": 26,
+   "group": 5,
+   "stage": 5,
+   "position_in_group": 3,
+   "type": "consonant",
+   "taught_through": [
+    "a",
+    "s",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k",
+    "e",
+    "u",
+    "r",
+    "h",
+    "b",
+    "f",
+    "l",
+    "j",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z",
+    "q"
+   ],
+   "position": "initial_only",
+   "sound": {
+    "ipa": "/kw/",
+    "plain": "always 'qu' = /kw/ as the start of 'quit'; only at the start of a syllable"
+   },
+   "sound_asset": "at_sound_q",
+   "game_call": "quit",
+   "game_call_ipa": "/kwɪt/",
+   "game_call_asset": "at_sound_q",
+   "calls": [
+    {
+     "syl": "quib",
+     "available_from_index": 26
+    },
+    {
+     "syl": "quid",
+     "available_from_index": 26
+    },
+    {
+     "syl": "quig",
+     "available_from_index": 26
+    },
+    {
+     "syl": "quin",
+     "available_from_index": 26
+    },
+    {
+     "syl": "quit",
+     "available_from_index": 26
+    },
+    {
+     "syl": "quiz",
+     "available_from_index": 26
+    }
+   ],
+   "vc": [],
+   "cvc": [
+    "quit",
+    "quiz",
+    "quid",
+    "quig",
+    "quib",
+    "quin"
+   ],
+   "call_note": "q is always qu (/kw/) at the start of a syllable; the u in 'qu' counts as heard."
+  }
+ ]
+}

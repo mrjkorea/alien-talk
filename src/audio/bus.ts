@@ -1,0 +1,226 @@
+import type { AssetBook } from "../assets/book";
+
+/**
+ * Plays a real file when one is present. Otherwise a stand-in tone.
+ * Spoken lines may use speechSynthesis (dev fallback). Phonics stay tones,
+ * so a missing clip never speaks a letter name.
+ */
+export class AudioBus {
+  private ctx: AudioContext | null = null;
+  private token = 0;
+  private tts = true;
+  private noise: AudioBuffer | null = null;
+  private live: AudioScheduledSourceNode[] = [];
+
+  constructor(private book: AssetBook) {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tts") === "0") this.tts = false;
+  }
+
+  unlock(): void {
+    const ctx = this.ensure();
+    void ctx.resume();
+  }
+
+  stop(): void {
+    this.token += 1;
+    try {
+      window.speechSynthesis?.cancel();
+    } catch {
+      /* ignore */
+    }
+    for (const node of this.live) {
+      try {
+        node.stop();
+      } catch {
+        /* already stopped */
+      }
+    }
+    this.live = [];
+  }
+
+  async play(id: string): Promise<void> {
+    const my = ++this.token;
+    this.unlock();
+    const url = this.book.note(id);
+    if (url && /\.(wav|m4a|mp3|webm|ogg)$/i.test(url)) {
+      const played = await this.playUrl(url, my);
+      if (played) return;
+    }
+    const entry = this.book.entry(id);
+    const script = entry && typeof entry.script === "string" ? entry.script : "";
+    if (this.tts && script && spoken(entry?.type, id)) {
+      await this.speak(script, my);
+      return;
+    }
+    await this.pattern(id, my);
+  }
+
+  private ensure(): AudioContext {
+    if (!this.ctx) {
+      const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      this.ctx = new Ctx();
+    }
+    return this.ctx;
+  }
+
+  private async playUrl(url: string, my: number): Promise<boolean> {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) return false;
+      const buf = await res.arrayBuffer();
+      if (my !== this.token) return true;
+      const ctx = this.ensure();
+      const audio = await ctx.decodeAudioData(buf.slice(0));
+      if (my !== this.token) return true;
+      const src = ctx.createBufferSource();
+      src.buffer = audio;
+      src.connect(ctx.destination);
+      this.live.push(src);
+      src.start();
+      await wait(audio.duration * 1000 + 30, my, this);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  private speak(text: string, my: number): Promise<void> {
+    return new Promise((resolve) => {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        resolve();
+      };
+      try {
+        if (!window.speechSynthesis) {
+          finish();
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = 0.96;
+        utter.onend = finish;
+        utter.onerror = finish;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utter);
+      } catch {
+        finish();
+      }
+      window.setTimeout(finish, Math.min(9000, 900 + text.length * 68));
+      void my;
+    });
+  }
+
+  private async pattern(id: string, my: number): Promise<void> {
+    const ctx = this.ensure();
+    const t0 = ctx.currentTime + 0.02;
+    let length = 0.45;
+    if (id === "at_line_alien_beep") {
+      this.beep(t0, 520, 0.16);
+      this.beep(t0 + 0.18, 780, 0.22);
+      length = 0.5;
+    } else if (id === "at_line_alien_happy") {
+      [520, 660, 880].forEach((f, i) => this.beep(t0 + i * 0.16, f, 0.16));
+      length = 0.7;
+    } else if (id === "at_line_alien_curious") {
+      this.slide(t0, 400, 720, 0.45);
+      length = 0.5;
+    } else if (id === "at_line_alien_cheer") {
+      [523, 659, 784, 1046].forEach((f, i) => this.beep(t0 + i * 0.12, f, 0.14));
+      length = 0.7;
+    } else if (id.startsWith("at_line_zoey")) {
+      this.bark(t0, id.endsWith("celebrate") ? 3 : id.endsWith("bark_big") ? 2 : 1);
+      length = id.endsWith("pant") ? 0.8 : 0.45;
+    } else if (id.startsWith("at_rap_") || id.startsWith("at_song_")) {
+      for (let i = 0; i < 8; i++) this.beep(t0 + i * 0.28, 180 + (i % 4) * 40, 0.08, "triangle");
+      length = 2.3;
+    } else {
+      const h = hash(id);
+      const a = 280 + (h % 340);
+      const b = 360 + ((h >> 8) % 420);
+      this.beep(t0, a, 0.18, "triangle");
+      this.beep(t0 + 0.2, b, 0.22, "sine");
+      length = 0.5;
+    }
+    await wait(length * 1000, my, this);
+  }
+
+  private beep(when: number, freq: number, dur: number, type: OscillatorType = "sine"): void {
+    const ctx = this.ensure();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, when);
+    gain.gain.exponentialRampToValueAtTime(0.09, when + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    this.live.push(osc);
+    osc.start(when);
+    osc.stop(when + dur + 0.02);
+  }
+
+  private slide(when: number, from: number, to: number, dur: number): void {
+    const ctx = this.ensure();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(from, when);
+    osc.frequency.linearRampToValueAtTime(to, when + dur);
+    gain.gain.setValueAtTime(0.08, when);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    this.live.push(osc);
+    osc.start(when);
+    osc.stop(when + dur + 0.02);
+  }
+
+  private bark(when: number, times: number): void {
+    const ctx = this.ensure();
+    if (!this.noise) {
+      const buffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.18), ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) {
+        const env = 1 - i / data.length;
+        data[i] = (Math.random() * 2 - 1) * env * env;
+      }
+      this.noise = buffer;
+    }
+    for (let i = 0; i < times; i++) {
+      const src = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      src.buffer = this.noise;
+      filter.type = "bandpass";
+      filter.frequency.value = 900;
+      gain.gain.value = 0.35;
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      this.live.push(src);
+      src.start(when + i * 0.22);
+    }
+  }
+}
+
+function spoken(type: string | undefined, id: string): boolean {
+  if (id.startsWith("at_line_alien") || id.startsWith("at_line_zoey")) return false;
+  if (id.startsWith("at_sound_") || id.startsWith("at_syl_") || id.startsWith("at_name_")) return false;
+  return type === "game_line" || type === "slide_line" || type === "rap_intro" || type === "video_shoutout" || type === "video_story";
+}
+
+function hash(value: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < value.length; i++) h = Math.imul(h ^ value.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+function wait(ms: number, my: number, bus: { stop?: () => void } & object): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+  void my;
+  void bus;
+}
