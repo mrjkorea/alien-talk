@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { tryCutout } from "./puppet";
 
 export type Who = "amy" | "ben" | "mia" | "sam" | "alien" | "zoey";
-export type Pose = "idle" | "run" | "jump" | "catch" | "cheer" | "worry" | "talk" | "hide";
+export type Pose = "idle" | "run" | "jump" | "catch" | "cheer" | "worry" | "talk" | "hide" | "dodge";
 
 const INK = "#1b2830";
 
@@ -14,6 +14,8 @@ export interface Actor {
   setBadge(label: string | null): void;
   face(x: number, z: number): void;
   update(dt: number, camera: THREE.Camera): void;
+  /** True on the frame a running foot lands. Optional so older callers stay valid. */
+  planted?: boolean;
 }
 
 const badgeCache = new Map<string, THREE.CanvasTexture>();

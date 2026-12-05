@@ -11,6 +11,7 @@ A round is a plain object:
 - `update(dt, input, t)` moves actors and calls `stage.aim` every frame.
 - `retarget()` rebuilds the targets when the question changes.
 - `celebrate()` is the success pose.
+- `celebrateHold()` is optional. Return seconds to keep the round up after `celebrate()` (Hide uses about 2.2, Hopscotch about 2.6 on the hop home). If it is missing, the director still waits 0.62s.
 - `probe()` returns positions for `?debug=1` (`window.__AT`).
 - `destroy()` removes everything the round added to `stage.world`.
 
@@ -25,6 +26,8 @@ The call is the lesson. `enterPlay` plays `question.assetId` after the listen li
 A real file under `public/assets/audio/` wins. If that file is missing, `at_sound_` and `at_syl_` play `public/audio/standin/<id>.wav`. Those clips are eSpeak NG readings of the manifest IPA (the sound, not the letter name). Rebuild them with `python3 scripts/standin-audio.py`. Other ids still use speech or a tone. `?debug=1` puts `{ state, trace }` on `window.__AT.audio`, including each play's id and whether it came from `file`, `standin`, `speech`, or `tone`.
 
 `#replay` is the big "Hear it again" button. It is shown only during play and speaks the current call without scoring.
+
+`audio.aside("yip")` and `audio.aside("whine")` are short original synthesis (a cheerful chirp, a soft falling tone). They do not cancel the call. `host.correct` and `host.wrong` play them and call `cueZoey("happy" | "sad")`, so every game gets Zoey's reaction without extra code.
 
 ## Places and props
 
@@ -42,7 +45,11 @@ Add a prop as a mesh inside that group. `lit(color, extra)` is a `MeshStandardMa
 
 `prepareCutouts()` in `src/render/puppet.ts` loads `data/at_rig_<who>.json` and every PNG under `public/assets/img/` before the first frame. Parts are `MeshBasicMaterial` planes with `alphaTest`, so the PNG colours stay true and the software canvas draws the same images. Each actor has a soft shadow on the ground. `renderOrder` follows the rig `z` so the face sits in front of the body.
 
-Poses are `idle`, `run`, `jump`, `catch`, `cheer`, `worry`, `talk`, and `hide`. Call `setPose` when the action changes, then `actor.update(dt, stage.camera)` every frame. That update billboards the rig toward the camera unless `face(x, z)` holds the yaw (the Group 5 tableau uses this so the cast looks at Zoey). `kick(amount)` is a squash. `setBadge(label)` hangs a letter disc beside the head. The disc is UI, not part of the character. `KIDS` is Amy, Ben, Mia, Sam in that order.
+Poses are `idle`, `run`, `jump`, `catch`, `cheer`, `worry`, `talk`, `hide`, and `dodge`. Call `setPose` for a held action, then `actor.update(dt, stage.camera)` every frame. If the actor's position is changing faster than a walk and the pose is not jump, catch, cheer, worry, hide, or dodge, `update` plays the run cycle itself: opposite legs and arms, a body bob, a forward lean, a squash on each footfall, and a turn into the direction of travel. Side and back art are used when those views exist; a kid who only has a front view stays camera-facing so the plane never turns edge-on. `planted` is true for the landing frame. It is optional on `Actor`. `setFootfalls(fn)` in `src/render/companion.ts` receives every landing; the director points it at `dust`.
+
+`kick(amount)` is an extra squash. `setBadge(label)` hangs a letter disc beside the head. The disc is for targets only: kids, balls, squares, signs. Do not badge the alien. He is the listener. Simon's caller does not wear the called letter either. `KIDS` is Amy, Ben, Mia, and Sam, in that order. Tag lays out all four every round. Dodgeball and Simon use at least three.
+
+`trotZoey(zoey, x, z, dt, t)` walks Zoey after an anchor, with a tail wag, a sniff, and a hop. Games that want her parked simply skip the call. She still wags, and on `cueZoey("happy")` she spins. Hide and Hopscotch call `trotZoey` and do not bounce the root to fake a run.
 
 The director's `spawn(who, x, y, z, pose)` is the same actor, tracked so the next mode can clear it. Feet sit on the ground at `y`. A character about 1.7 m tall reads as roughly a third of the screen when the camera is about 5 m away at fov 40, looking at chest height (`y` about 1).
 

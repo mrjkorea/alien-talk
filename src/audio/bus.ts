@@ -32,6 +32,20 @@ export class AudioBus {
     if (params.get("tts") === "0") this.tts = false;
   }
 
+  /** A short dog reaction that does not cancel the phonics call. */
+  aside(kind: "yip" | "whine"): void {
+    const ctx = this.ensure();
+    void ctx.resume();
+    const when = ctx.currentTime + 0.02;
+    if (kind === "yip") {
+      this.chirp(when, 780, 1460, 0.08, 0.2);
+      this.chirp(when + 0.11, 980, 1680, 0.09, 0.18);
+    } else {
+      this.chirp(when, 440, 260, 0.46, 0.06);
+    }
+    this.mark(kind === "yip" ? "zoey-yip" : "zoey-whine", "tone");
+  }
+
   /** Context state plus the latest play events. Used by the audio smoke test. */
   report(): { state: string; trace: AudioTrace[] } {
     return { state: this.ctx?.state ?? "none", trace: this.trace.slice(-24) };
@@ -188,6 +202,23 @@ export class AudioBus {
       length = 0.5;
     }
     await wait(length * 1000, my, this);
+  }
+
+  private chirp(when: number, from: number, to: number, dur: number, peak: number): void {
+    const ctx = this.ensure();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(Math.max(40, from), when);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(40, to), when + dur);
+    gain.gain.setValueAtTime(0.0001, when);
+    gain.gain.exponentialRampToValueAtTime(peak, when + Math.min(0.03, dur * 0.3));
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    this.live.push(osc);
+    osc.start(when);
+    osc.stop(when + dur + 0.02);
   }
 
   private beep(when: number, freq: number, dur: number, type: OscillatorType = "sine"): void {
