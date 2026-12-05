@@ -87,13 +87,14 @@ export function badgeTexture(label: string): THREE.CanvasTexture {
 export function makeBadge(label: string, size = 0.72): THREE.Mesh {
   const mesh = new THREE.Mesh(
     new THREE.PlaneGeometry(size, size),
-    new THREE.MeshBasicMaterial({ map: badgeTexture(label), transparent: true, alphaTest: 0.15, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ map: badgeTexture(label), transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide }),
   );
   mesh.name = "badge";
+  mesh.renderOrder = 80;
   return mesh;
 }
 
-/** A printed patch for a child's shirt. It is parented to the torso so the rig carries it. */
+/** A printed patch for a child's shirt. The puppet parks it on the chest each frame. */
 export function makeShirtPatch(label: string): THREE.Mesh {
   const text = letterDisc(label);
   const key = `shirt:${text}`;
@@ -122,10 +123,11 @@ export function makeShirtPatch(label: string): THREE.Mesh {
     badgeCache.set(key, map);
   }
   const mesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.5, 0.28),
-    new THREE.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.08, side: THREE.DoubleSide, depthWrite: false }),
+    new THREE.PlaneGeometry(0.64, 0.36),
+    new THREE.MeshBasicMaterial({ map, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide }),
   );
   mesh.name = "badge";
+  mesh.renderOrder = 100;
   return mesh;
 }
 

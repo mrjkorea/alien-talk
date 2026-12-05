@@ -303,6 +303,10 @@ export function tryCutout(who: Who): Actor | null {
   let planted = false;
   let shown: ViewId = "front";
   const worldPos = new THREE.Vector3();
+  const chest = new THREE.Vector3();
+  const toCam = new THREE.Vector3();
+  const parentQuat = new THREE.Quaternion();
+  const patches: THREE.Mesh[] = [];
 
   return {
     who,
@@ -317,25 +321,12 @@ export function tryCutout(who: Who): Actor | null {
       squashV += amount;
     },
     setBadge(label) {
-      for (const view of built) {
-        for (const part of view.parts) {
-          if (part.part !== "torso") continue;
-          const pivot = view.pivots.get(part.id);
-          if (!pivot) continue;
-          for (const child of [...pivot.children]) {
-            if (child.name === "badge") child.removeFromParent();
-          }
-          if (!label || who === "alien" || who === "zoey") continue;
-          const mesh = pivot.children.find((child) => (child as THREE.Mesh).isMesh) as THREE.Mesh | undefined;
-          const patch = makeShirtPatch(label);
-          if (mesh) {
-            patch.position.copy(mesh.position);
-            patch.position.z += 0.03;
-          } else patch.position.set(0, 0.32, 0.04);
-          patch.renderOrder = part.z + 6;
-          pivot.add(patch);
-        }
-      }
+      for (const patch of patches) patch.removeFromParent();
+      patches.length = 0;
+      if (!label || who === "alien" || who === "zoey") return;
+      const patch = makeShirtPatch(label);
+      root.add(patch);
+      patches.push(patch);
     },
     face(x, z) {
       yawLock = Math.atan2(x - root.position.x, z - root.position.z);
@@ -404,6 +395,24 @@ export function tryCutout(who: Who): Actor | null {
         pivot.rotation.z = -w.r;
         if (part.swap_of) pivot.visible = blink;
         else if (part.part === "eyes_open") pivot.visible = !blink || !active.parts.some((other) => other.swap_of === part.id);
+      }
+      const patch = patches[0];
+      if (patch && patch.visible) {
+        const torso = active.parts.find((part) => part.part === "torso");
+        const pivot = torso ? active.pivots.get(torso.id) : undefined;
+        if (pivot) {
+          pivot.getWorldPosition(chest);
+          chest.y += 0.04;
+          toCam.copy(camera.position).sub(chest);
+          toCam.y = 0;
+          if (toCam.lengthSq() > 0.0001) chest.add(toCam.normalize().multiplyScalar(0.1));
+          const dist = camera.position.distanceTo(chest) || 1;
+          root.worldToLocal(chest);
+          patch.position.copy(chest);
+          root.getWorldQuaternion(parentQuat);
+          patch.quaternion.copy(parentQuat).invert().multiply(camera.quaternion);
+          patch.scale.setScalar(THREE.MathUtils.clamp(dist * 0.145, 0.85, 1.2));
+        }
       }
     },
   };
