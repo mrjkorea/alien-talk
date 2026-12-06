@@ -248,6 +248,56 @@ body {
   white-space: pre-wrap;
 }
 
+#karaoke[hidden] { display: none; }
+#karaoke {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: #16303a center / cover no-repeat;
+  cursor: pointer;
+}
+
+#karaoke .karaoke-lines {
+  width: min(960px, 94vw);
+  margin-bottom: 14vh;
+  text-align: center;
+  color: #fff;
+  font-weight: 800;
+  text-shadow: 0 2px 0 #16303a;
+  pointer-events: none;
+}
+
+#karaoke .karaoke-line {
+  margin: 8px 0;
+  font-size: 28px;
+  line-height: 1.25;
+  opacity: 0.62;
+}
+
+#karaoke .karaoke-line.on {
+  font-size: 44px;
+  opacity: 1;
+}
+
+#karaoke .karaoke-word.now {
+  background: #ffd166;
+  color: #16303a;
+  border-radius: 12px;
+  padding: 0 8px;
+  text-shadow: none;
+}
+
+#karaoke .karaoke-word.sung {
+  opacity: 0.85;
+}
+
+#karaoke-audio {
+  display: none;
+}
+
 #clip {
   position: fixed;
   inset: 0;

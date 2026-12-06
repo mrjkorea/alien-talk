@@ -11,6 +11,7 @@ import { buildGoCard, buildGameCard, PICK_CAST } from "../render/pick-cards";
 import { buildPark, stone, tickPlace } from "../render/places";
 import { createStage, type Stage } from "../render/stage";
 import { caption, debugLine, showTeacher } from "./chrome";
+import { closeKaraoke, karaokeScreen, loadAbcSong, loadLetterChant, songsForGroup } from "./karaoke";
 import { reel } from "./story-reels";
 import { readMotion } from "./feel";
 import { createRound, type FeelInput, type Probe, type Round } from "./rounds";
@@ -43,7 +44,7 @@ const CAPTION: Record<GameId, string> = {
 
 const PRAISE = ["at_line_good_01", "at_line_good_02", "at_line_good_03", "at_line_good_04", "at_line_good_05", "at_line_good_06"];
 
-type Mode = "tap" | "map" | "slides" | "rap" | "pick" | "shout" | "play" | "celebrate" | "story" | "bonus";
+type Mode = "tap" | "map" | "slides" | "chant" | "song" | "pick" | "shout" | "play" | "celebrate" | "story" | "bonus";
 
 interface Held {
   question: Question | null;
@@ -143,6 +144,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     const mineToken = mine();
     autoLock = false;
     releaseClip();
+    closeKaraoke();
     clearWorld();
     mode = next;
     pads.hidden = next !== "play";
@@ -152,7 +154,8 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (next === "tap") enterTap(mineToken);
     else if (next === "map") enterMap();
     else if (next === "slides") void enterSlides(mineToken);
-    else if (next === "rap") void enterRap(mineToken);
+    else if (next === "chant") void enterChant(mineToken);
+    else if (next === "song") void enterSong(mineToken);
     else if (next === "pick") enterPick();
     else if (next === "shout") void enterShout(mineToken);
     else if (next === "play") void enterPlay(mineToken);
@@ -206,7 +209,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     world.focus = letters[letters.length - 1];
   }
 
-  /** Slideshow, then the rap, then games 1–5, then the mini-test. No game menu. */
+  /** Slideshow, then the chant, then games 1–5, then the mini-test. No game menu. */
   function continueLesson(): void {
     world.pass = "sound";
     const row = letterState(world.progress, world.focus);
@@ -215,7 +218,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       return;
     }
     if (!row.rap) {
-      go("rap");
+      go("chant");
       return;
     }
     const next = GAME_IDS.find((id) => !row.games.includes(id));
@@ -321,9 +324,22 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (!live(mineToken)) return;
     const slide = slides[slideIndex];
     const entry = entryOf(world.focus);
-    const board = caseBoard(entry.game_call || entry.letter);
-    board.position.set(0, 1.55, -1.15);
-    stage.world.add(board);
+    const picture = slide?.imageId ? world.book?.note(slide.imageId) : null;
+    if (picture) {
+      const tex = new THREE.TextureLoader().load(picture);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.7, 1.8),
+        new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, side: THREE.DoubleSide }),
+      );
+      mesh.position.set(0, 1.65, -1.15);
+      mesh.name = "slide-picture";
+      stage.world.add(mesh);
+    } else {
+      const board = caseBoard(entry.game_call || entry.letter);
+      board.position.set(0, 1.55, -1.15);
+      stage.world.add(board);
+    }
     if (slide?.lineId) {
       await say(slide.lineId);
       if (!live(mineToken)) return;
@@ -347,7 +363,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
         showTeacher();
         return;
       }
-      go("rap");
+      go("chant");
       return;
     }
     const mineToken = mine();
@@ -358,29 +374,22 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     void showSlide(mineToken);
   }
 
-  async function enterRap(mineToken: number): Promise<void> {
+  async function enterChant(mineToken: number): Promise<void> {
     stage.setSky(0xff8eb8, 0xffd6e0, 0xfff6d8);
     stage.setFog(0xffd0e0, 10, 24);
     usePlace(buildPark());
-    KIDS.forEach((who, i) => spawn(who, -2.4 + i * 1.6, 0, 0, "cheer"));
-    spawn("alien", 0, 0, 1.5, "cheer");
-    spawn("zoey", 3.2, 0, 1.8);
-    caption("rap");
-    await ensureLetter(world.focus);
+    caption("chant");
+    world.audio?.stop();
+    const track = await loadLetterChant(world.focus);
     if (!live(mineToken)) return;
-    await say(`at_line_rapintro_${world.focus}`);
+    await karaokeScreen().play(track);
     if (!live(mineToken)) return;
-    await say(`at_rap_${world.focus}`);
-    if (!live(mineToken)) return;
-    if (world.session.teacher) {
-      busy = false;
-      return;
-    }
-    finishRap();
+    finishChant();
   }
 
-  function finishRap(): void {
-    if (mode !== "rap") return;
+  function finishChant(): void {
+    if (mode !== "chant") return;
+    closeKaraoke();
     letterState(world.progress, world.focus).rap = true;
     save();
     if (world.session.teacher) {
@@ -388,6 +397,30 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       return;
     }
     continueLesson();
+  }
+
+  async function enterSong(mineToken: number): Promise<void> {
+    const route = world.route.scene === "song" ? world.route : { scene: "song" as const, which: "01", next: "map" as const };
+    const ids = /^g[1-5]$/.test(route.which) ? songsForGroup(Number(route.which.slice(1))) : [route.which];
+    caption("teacher_songs");
+    world.audio?.stop();
+    const view = karaokeScreen();
+    for (const id of ids) {
+      if (!live(mineToken)) return;
+      const track = await loadAbcSong(id);
+      if (!live(mineToken)) return;
+      const how = await view.play(track);
+      if (!live(mineToken)) return;
+      if (how === "skipped") break;
+    }
+    if (!live(mineToken)) return;
+    closeKaraoke();
+    if (/^g[1-5]$/.test(route.which)) {
+      mode = "story";
+      finishStory(route.which, true);
+      return;
+    }
+    if (world.session.teacher) showTeacher();
   }
 
   function enterPick(): void {
@@ -767,10 +800,15 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     finishStory(which);
   }
 
-  function finishStory(which: string): void {
-    if (mode !== "story") return;
+  function finishStory(which: string, songsPlayed = false): void {
+    if (mode !== "story" && mode !== "song") return;
     world.audio?.stop();
     releaseClip();
+    if (!songsPlayed && /^g[1-5]$/.test(which)) {
+      world.route = { scene: "song", which, next: which === "g5" ? "bonus" : "map" };
+      go("song");
+      return;
+    }
     if (which === "opening") {
       world.progress.openingSeen = true;
       save();
@@ -862,7 +900,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       return;
     }
     if (mode === "slides") advanceSlide();
-    else if (mode === "rap") finishRap();
+    else if (mode === "chant" || mode === "song") karaokeScreen().skip();
     else if (mode === "shout") go("play");
     else if (mode === "story") {
       const which = world.route.scene === "story" ? world.route.which : "opening";
@@ -930,7 +968,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
         const node = nodes[cursor];
         if (node && canOpen(node.index)) void openLetter(node.letter);
       }
-    } else if (input.actPressed && (mode === "tap" || mode === "slides" || mode === "rap" || mode === "shout" || mode === "story" || mode === "celebrate")) skip();
+    } else if (input.actPressed && (mode === "tap" || mode === "slides" || mode === "chant" || mode === "song" || mode === "shout" || mode === "story" || mode === "celebrate")) skip();
     else if (input.pickId) onPick(input.pickId);
     const here = mapNodes()[cursor];
     if (mode === "map" && here) {
@@ -940,7 +978,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     } else if (mode === "pick") {
       for (const card of pickCards) tickPlace(card, t);
       stage.aim({ pos: new THREE.Vector3(0, 2.55, 8.2), look: new THREE.Vector3(0, 1.2, -0.9), fov: 42 });
-    } else if (mode === "shout" || mode === "slides" || mode === "rap" || mode === "celebrate" || mode === "story" || mode === "bonus") {
+    } else if (mode === "shout" || mode === "slides" || mode === "chant" || mode === "song" || mode === "celebrate" || mode === "story" || mode === "bonus") {
       stage.aim({ pos: new THREE.Vector3(Math.sin(t * 0.2) * 0.2, 1.5, 4.2), look: new THREE.Vector3(0, 1.0, 0), fov: mode === "shout" ? 34 : 40 });
     }
     if (followId && mode === "play" && round) {
@@ -1040,7 +1078,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     }
     pending.pickId = pickId;
     pending.move = move;
-    if (!pickId && (mode === "tap" || mode === "slides" || mode === "rap" || mode === "shout" || mode === "story" || mode === "celebrate")) skip();
+    if (!pickId && (mode === "tap" || mode === "slides" || mode === "chant" || mode === "song" || mode === "shout" || mode === "story" || mode === "celebrate")) skip();
   });
 
   window.addEventListener("keydown", (event) => {

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
  * Copy every file listed in the public game-assets index into this repo.
- * Missing slideshow images and translations stay as the game's placeholders.
- * Songs, chants, raps and OpenBot voices are never pulled.
+ * OpenBot audio is approved, including chants and ABC songs.
+ * Karaoke JSON and chant audio are also fetched from their known paths.
+ * A missing file leaves the stub already in the repo.
  */
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -12,11 +13,8 @@ const INDEX = "https://mrjkorea.github.io/alien-talk-videos/game-assets/index.js
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 function blocked(rel) {
-  const base = rel.split("/").pop() || "";
-  if (/at_song_|at_rap_|at_chant_|at_voice_|openbot/i.test(base)) return true;
-  // Only the first letter group is approved. Later slideshow stills stay placeholders.
-  const slide = base.match(/^at_img_sl_([a-z])_/i);
-  if (slide && !"astpin".includes(slide[1].toLowerCase())) return true;
+  // The pack is published under public/. A second copy at the repo root is not used.
+  if (!rel.startsWith("public/")) return true;
   return false;
 }
 
@@ -44,9 +42,96 @@ for (const entry of files) {
   }
   const dest = path.join(root, rel);
   await mkdir(path.dirname(dest), { recursive: true });
-  const buf = Buffer.from(await file.arrayBuffer());
+  let buf = Buffer.from(await file.arrayBuffer());
+  if (rel.endsWith("at_ui_strings_to_translate.json")) {
+    buf = await keepLocalKeys(dest, buf);
+  }
   await writeFile(dest, buf);
   wrote += 1;
   console.log("got", rel, buf.length);
 }
 console.log(`pulled ${wrote}, skipped ${skipped}, listed ${files.length}`);
+
+const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
+await pullKaraoke(index.base || "https://mrjkorea.github.io/alien-talk-videos/game-assets");
+
+/** Karaoke is published beside the index, not inside public/. A 404 keeps the stub. */
+async function pullKaraoke(base) {
+  const rootUrl = String(base).replace(/\/$/, "");
+  for (const letter of LETTERS) {
+    const json = await pullOne(`${rootUrl}/karaoke/${letter}.json`, `public/assets/karaoke/${letter}.json`, "json");
+    await pullOne(`${rootUrl}/audio/chants/chant6_${letter}.mp3`, `public/assets/audio/chants/chant6_${letter}.mp3`, "audio");
+    if (json) await pullLinked(rootUrl, json);
+  }
+  for (let n = 1; n <= 10; n++) {
+    const id = String(n).padStart(2, "0");
+    const json =
+      (await pullOne(`${rootUrl}/karaoke/songs/${id}.json`, `public/assets/karaoke/songs/${id}.json`, "json")) ||
+      (await pullOne(`${rootUrl}/karaoke/songs/${n}.json`, `public/assets/karaoke/songs/${id}.json`, "json"));
+    if (json) await pullLinked(rootUrl, json);
+  }
+}
+
+async function pullLinked(rootUrl, track) {
+  if (track.audio) await pullOne(assetUrl(rootUrl, track.audio), destFor(track.audio), "audio");
+  for (const bg of track.backgrounds || []) {
+    if (bg.src) await pullOne(assetUrl(rootUrl, bg.src), destFor(bg.src), "image");
+  }
+}
+
+function assetUrl(rootUrl, src) {
+  if (/^https?:\/\//i.test(src)) return src;
+  let clean = String(src).replace(/^\/+/, "");
+  if (clean.startsWith("public/")) clean = clean.slice("public/".length);
+  if (clean.startsWith("assets/")) clean = clean.slice("assets/".length);
+  return `${rootUrl}/${clean}`;
+}
+
+function destFor(src) {
+  if (/^https?:\/\//i.test(src)) return "";
+  let clean = String(src).replace(/^\/+/, "");
+  if (clean.startsWith("public/")) return clean;
+  if (clean.startsWith("assets/")) return `public/${clean}`;
+  return `public/assets/${clean}`;
+}
+
+async function pullOne(url, rel, kind) {
+  if (!rel || rel.includes("..")) return null;
+  const res = await fetch(url);
+  if (!res.ok) return null;
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (kind === "json") {
+    try {
+      const data = JSON.parse(buf.toString("utf8"));
+      if (!data || !Array.isArray(data.lines)) return null;
+      const dest = path.join(root, rel);
+      await mkdir(path.dirname(dest), { recursive: true });
+      await writeFile(dest, buf);
+      console.log("got", rel, buf.length);
+      return data;
+    } catch {
+      return null;
+    }
+  }
+  if (buf.length < 64) return null;
+  const dest = path.join(root, rel);
+  await mkdir(path.dirname(dest), { recursive: true });
+  await writeFile(dest, buf);
+  console.log("got", rel, buf.length);
+  return true;
+}
+
+/** The teacher panel still needs keys the drop-in sometimes omits, such as teacher_videos. */
+async function keepLocalKeys(dest, buf) {
+  try {
+    const prev = JSON.parse(await readFile(dest, "utf8"));
+    const next = JSON.parse(buf.toString("utf8"));
+    if (!next.strings || !prev.strings) return buf;
+    for (const [key, row] of Object.entries(prev.strings)) {
+      if (!next.strings[key]) next.strings[key] = row;
+    }
+    return Buffer.from(JSON.stringify(next, null, 2) + "\n");
+  } catch {
+    return buf;
+  }
+}

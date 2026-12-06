@@ -29,6 +29,11 @@ export interface RouteSlides {
 export interface RouteRap {
   scene: "rap";
 }
+export interface RouteSong {
+  scene: "song";
+  which: string;
+  next: "map" | "bonus";
+}
 export interface RoutePick {
   scene: "pick";
 }
@@ -59,6 +64,7 @@ export type Route =
   | RouteMap
   | RouteSlides
   | RouteRap
+  | RouteSong
   | RoutePick
   | RouteShout
   | RoutePlay

@@ -1,0 +1,99 @@
+{
+  "audio": "audio/songs/abc_10.mp3",
+  "title": "ABC 10",
+  "stub": true,
+  "lines": [
+    {
+      "t0": 0,
+      "t1": 3.25,
+      "text": "k l m n o p",
+      "words": [
+        {
+          "t0": 0.0,
+          "t1": 0.5,
+          "w": "k"
+        },
+        {
+          "t0": 0.55,
+          "t1": 1.05,
+          "w": "l"
+        },
+        {
+          "t0": 1.1,
+          "t1": 1.6,
+          "w": "m"
+        },
+        {
+          "t0": 1.65,
+          "t1": 2.15,
+          "w": "n"
+        },
+        {
+          "t0": 2.2,
+          "t1": 2.7,
+          "w": "o"
+        },
+        {
+          "t0": 2.75,
+          "t1": 3.25,
+          "w": "p"
+        }
+      ]
+    },
+    {
+      "t0": 3.55,
+      "t1": 6.8,
+      "text": "k l m n o p",
+      "words": [
+        {
+          "t0": 3.55,
+          "t1": 4.05,
+          "w": "k"
+        },
+        {
+          "t0": 4.1,
+          "t1": 4.6,
+          "w": "l"
+        },
+        {
+          "t0": 4.65,
+          "t1": 5.15,
+          "w": "m"
+        },
+        {
+          "t0": 5.2,
+          "t1": 5.7,
+          "w": "n"
+        },
+        {
+          "t0": 5.75,
+          "t1": 6.25,
+          "w": "o"
+        },
+        {
+          "t0": 6.3,
+          "t1": 6.8,
+          "w": "p"
+        }
+      ]
+    }
+  ],
+  "backgrounds": [
+    {
+      "t0": 0.0,
+      "src": "assets/img/at_img_bg_clearing.png"
+    },
+    {
+      "t0": 1.2,
+      "src": "assets/img/at_img_bg_playground.png"
+    },
+    {
+      "t0": 2.4,
+      "src": "assets/img/at_img_bg_forest.png"
+    },
+    {
+      "t0": 3.6,
+      "src": "assets/img/at_img_bg_street.png"
+    }
+  ]
+}

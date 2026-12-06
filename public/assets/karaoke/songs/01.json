@@ -1,0 +1,79 @@
+{
+  "audio": "audio/songs/abc_01.mp3",
+  "title": "ABC 01",
+  "stub": true,
+  "lines": [
+    {
+      "t0": 0,
+      "t1": 2.15,
+      "text": "A B C D",
+      "words": [
+        {
+          "t0": 0.0,
+          "t1": 0.5,
+          "w": "A"
+        },
+        {
+          "t0": 0.55,
+          "t1": 1.05,
+          "w": "B"
+        },
+        {
+          "t0": 1.1,
+          "t1": 1.6,
+          "w": "C"
+        },
+        {
+          "t0": 1.65,
+          "t1": 2.15,
+          "w": "D"
+        }
+      ]
+    },
+    {
+      "t0": 2.45,
+      "t1": 4.6,
+      "text": "A B C D",
+      "words": [
+        {
+          "t0": 2.45,
+          "t1": 2.95,
+          "w": "A"
+        },
+        {
+          "t0": 3.0,
+          "t1": 3.5,
+          "w": "B"
+        },
+        {
+          "t0": 3.55,
+          "t1": 4.05,
+          "w": "C"
+        },
+        {
+          "t0": 4.1,
+          "t1": 4.6,
+          "w": "D"
+        }
+      ]
+    }
+  ],
+  "backgrounds": [
+    {
+      "t0": 0.0,
+      "src": "assets/img/at_img_bg_clearing.png"
+    },
+    {
+      "t0": 1.2,
+      "src": "assets/img/at_img_bg_playground.png"
+    },
+    {
+      "t0": 2.4,
+      "src": "assets/img/at_img_bg_forest.png"
+    },
+    {
+      "t0": 3.6,
+      "src": "assets/img/at_img_bg_street.png"
+    }
+  ]
+}

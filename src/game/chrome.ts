@@ -1,6 +1,7 @@
 import { t, fillLanguageSelect, onLocale, setLocale, getLocale } from "../i18n";
 import { freshProgress, letterState } from "../curriculum/progress";
 import { GAME_IDS, ensureFinale, ensureLetter, entryOf, order, replaceProgress, save, setLocaleOnProgress, world, type GameId } from "./world";
+import { ABC_SONGS, songId } from "./karaoke";
 import { everyVideo } from "./story-reels";
 
 let goImpl: (name: string) => void = () => undefined;
@@ -61,8 +62,13 @@ export function bindChrome(): void {
     const letter = (params.get("letter") || "").toLowerCase();
     const step = params.get("step") || "";
     const video = params.get("video") || "";
+    const song = params.get("song") || "";
     if (video.startsWith("at_vid_")) {
       const start = () => playTeacherVideo(video);
+      if (document.documentElement.dataset.atReady === "1") start();
+      else window.addEventListener("at-ready", start, { once: true });
+    } else if (songId(song)) {
+      const start = () => playTeacherSong(song);
       if (document.documentElement.dataset.atReady === "1") start();
       else window.addEventListener("at-ready", start, { once: true });
     } else if (letter && canonStep(step)) {
@@ -197,7 +203,7 @@ function buildTeacher(): void {
   grid.className = "grid";
   const steps: { id: string; label: string }[] = [
     { id: "slideshow", label: t("teacher_slideshow") },
-    { id: "rap", label: t("teacher_rap") },
+    { id: "chant", label: t("teacher_chant") },
     { id: "dodgeball", label: t("teacher_col_dodge") },
     { id: "tag", label: t("teacher_col_tag") },
     { id: "simon", label: t("teacher_col_simon") },
@@ -247,6 +253,20 @@ function buildTeacher(): void {
     videoRow.appendChild(button);
   }
   panel.appendChild(videoRow);
+  const songs = document.createElement("p");
+  songs.textContent = t("teacher_songs");
+  panel.appendChild(songs);
+  const songRow = document.createElement("div");
+  songRow.className = "row";
+  for (const id of ABC_SONGS) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.song = id;
+    button.textContent = t("abc_song", { n: String(Number(id)) });
+    button.addEventListener("click", () => playTeacherSong(id));
+    songRow.appendChild(button);
+  }
+  panel.appendChild(songRow);
   const cards = document.createElement("button");
   cards.type = "button";
   cards.textContent = t("teacher_cards");
@@ -303,15 +323,28 @@ function buildTeacher(): void {
   syncBack();
 }
 
-function canonStep(step: string): "slides" | "rap" | "pick" | "mini" | GameId | "" {
+function canonStep(step: string): "slides" | "chant" | "pick" | "mini" | GameId | "" {
   const name = step.toLowerCase();
   if (name === "slideshow" || name === "slides") return "slides";
-  if (name === "rap") return "rap";
+  if (name === "chant" || name === "rap") return "chant";
   if (name === "test" || name === "mini") return "mini";
   if (name === "cards" || name === "pick") return "pick";
   if (name === "hop") return "hopscotch";
   if ((GAME_IDS as readonly string[]).includes(name)) return name as GameId;
   return "";
+}
+
+function playTeacherSong(id: string): void {
+  const which = songId(id);
+  if (!which) return;
+  window.setTimeout(() => {
+    world.session.teacher = true;
+    world.route = { scene: "song", which, next: "map" };
+    const panel = document.getElementById("teacher");
+    if (panel) panel.hidden = true;
+    syncBack();
+    go("song");
+  }, 0);
 }
 
 function playTeacherVideo(id: string): void {
@@ -339,7 +372,7 @@ async function jumpTo(letter: string, step: string): Promise<void> {
     world.progress.unlocked = Math.max(world.progress.unlocked, entryOf(letter).index);
     const row = letterState(world.progress, letter);
     if (target !== "slides") row.slides = true;
-    if (target !== "slides" && target !== "rap") row.rap = true;
+    if (target !== "slides" && target !== "chant") row.rap = true;
     const gameIndex = GAME_IDS.indexOf(target as GameId);
     if (gameIndex > 0) {
       for (let i = 0; i < gameIndex; i++) {
@@ -358,7 +391,7 @@ async function jumpTo(letter: string, step: string): Promise<void> {
   if (panel) panel.hidden = true;
   syncBack();
   if (target === "slides") go("slides");
-  else if (target === "rap") go("rap");
+  else if (target === "chant") go("chant");
   else if (target === "pick") go("pick");
   else if (target === "mini") {
     world.kind = "mini";

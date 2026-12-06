@@ -1,0 +1,79 @@
+{
+  "audio": "audio/songs/abc_07.mp3",
+  "title": "ABC 07",
+  "stub": true,
+  "lines": [
+    {
+      "t0": 0,
+      "t1": 2.15,
+      "text": "W X Y Z",
+      "words": [
+        {
+          "t0": 0.0,
+          "t1": 0.5,
+          "w": "W"
+        },
+        {
+          "t0": 0.55,
+          "t1": 1.05,
+          "w": "X"
+        },
+        {
+          "t0": 1.1,
+          "t1": 1.6,
+          "w": "Y"
+        },
+        {
+          "t0": 1.65,
+          "t1": 2.15,
+          "w": "Z"
+        }
+      ]
+    },
+    {
+      "t0": 2.45,
+      "t1": 4.6,
+      "text": "W X Y Z",
+      "words": [
+        {
+          "t0": 2.45,
+          "t1": 2.95,
+          "w": "W"
+        },
+        {
+          "t0": 3.0,
+          "t1": 3.5,
+          "w": "X"
+        },
+        {
+          "t0": 3.55,
+          "t1": 4.05,
+          "w": "Y"
+        },
+        {
+          "t0": 4.1,
+          "t1": 4.6,
+          "w": "Z"
+        }
+      ]
+    }
+  ],
+  "backgrounds": [
+    {
+      "t0": 0.0,
+      "src": "assets/img/at_img_bg_clearing.png"
+    },
+    {
+      "t0": 1.2,
+      "src": "assets/img/at_img_bg_playground.png"
+    },
+    {
+      "t0": 2.4,
+      "src": "assets/img/at_img_bg_forest.png"
+    },
+    {
+      "t0": 3.6,
+      "src": "assets/img/at_img_bg_street.png"
+    }
+  ]
+}

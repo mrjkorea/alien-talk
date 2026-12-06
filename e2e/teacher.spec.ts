@@ -2,7 +2,7 @@ import { inflateSync } from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
 
 const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
-const STEPS = ["slideshow", "rap", "dodgeball", "tag", "simon", "hide", "hopscotch", "test"] as const;
+const STEPS = ["slideshow", "chant", "dodgeball", "tag", "simon", "hide", "hopscotch", "test"] as const;
 
 interface Probe {
   mode?: string;
@@ -31,7 +31,7 @@ async function ready(page: Page, letter: string, step: string): Promise<void> {
       const at = (window as unknown as { __AT?: Probe }).__AT;
       if (!at || at.focus !== letter) return false;
       if (step === "slideshow") return at.mode === "slides";
-      if (step === "rap") return at.mode === "rap";
+      if (step === "chant" || step === "rap") return at.mode === "chant";
       if (step === "test") return at.mode === "play" && at.kind === "mini" && at.question?.target === letter;
       return at.mode === "play" && at.game === step && at.kind === "practice" && at.question?.target === letter;
     },
@@ -153,10 +153,31 @@ test("teacher panel opens every letter and step", async ({ page }) => {
       }
       await page.locator(`#teacher [data-letter="${letter}"][data-step="${step}"]`).click();
       await ready(page, letter, step);
-      if (step !== "slideshow" && step !== "rap") await letterBadges(page);
+      if (step !== "slideshow" && step !== "chant") await letterBadges(page);
       await painted(page);
       await expect(page.locator("#teacher-back")).toBeVisible();
       open = false;
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
+test("teacher deep links open every letter and step", async ({ page }) => {
+  test.setTimeout(1_200_000);
+  const errors: string[] = [];
+  watch(page, errors);
+  for (const letter of LETTERS) {
+    for (const step of STEPS) {
+      await page.goto(`/alien-talk/?teacher=1&debug=1&tts=0&guest=1&letter=${letter}&step=${step}`);
+      await ready(page, letter, step);
+      if (letter === "q" && step === "test") {
+        const ids = await page.evaluate(() => {
+          const at = (window as unknown as { __AT?: Probe }).__AT;
+          return (at?.question?.choices || []).map((choice) => choice.id);
+        });
+        expect(ids).toContain("q");
+        expect(ids).toContain("p");
+      }
     }
   }
   expect(errors).toEqual([]);

@@ -1,0 +1,89 @@
+{
+  "audio": "audio/songs/abc_09.mp3",
+  "title": "ABC 09",
+  "stub": true,
+  "lines": [
+    {
+      "t0": 0,
+      "t1": 2.7,
+      "text": "f g h i j",
+      "words": [
+        {
+          "t0": 0.0,
+          "t1": 0.5,
+          "w": "f"
+        },
+        {
+          "t0": 0.55,
+          "t1": 1.05,
+          "w": "g"
+        },
+        {
+          "t0": 1.1,
+          "t1": 1.6,
+          "w": "h"
+        },
+        {
+          "t0": 1.65,
+          "t1": 2.15,
+          "w": "i"
+        },
+        {
+          "t0": 2.2,
+          "t1": 2.7,
+          "w": "j"
+        }
+      ]
+    },
+    {
+      "t0": 3.0,
+      "t1": 5.7,
+      "text": "f g h i j",
+      "words": [
+        {
+          "t0": 3.0,
+          "t1": 3.5,
+          "w": "f"
+        },
+        {
+          "t0": 3.55,
+          "t1": 4.05,
+          "w": "g"
+        },
+        {
+          "t0": 4.1,
+          "t1": 4.6,
+          "w": "h"
+        },
+        {
+          "t0": 4.65,
+          "t1": 5.15,
+          "w": "i"
+        },
+        {
+          "t0": 5.2,
+          "t1": 5.7,
+          "w": "j"
+        }
+      ]
+    }
+  ],
+  "backgrounds": [
+    {
+      "t0": 0.0,
+      "src": "assets/img/at_img_bg_clearing.png"
+    },
+    {
+      "t0": 1.2,
+      "src": "assets/img/at_img_bg_playground.png"
+    },
+    {
+      "t0": 2.4,
+      "src": "assets/img/at_img_bg_forest.png"
+    },
+    {
+      "t0": 3.6,
+      "src": "assets/img/at_img_bg_street.png"
+    }
+  ]
+}

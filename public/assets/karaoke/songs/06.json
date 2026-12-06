@@ -1,0 +1,69 @@
+{
+  "audio": "audio/songs/abc_06.mp3",
+  "title": "ABC 06",
+  "stub": true,
+  "lines": [
+    {
+      "t0": 0,
+      "t1": 1.6,
+      "text": "T U V",
+      "words": [
+        {
+          "t0": 0.0,
+          "t1": 0.5,
+          "w": "T"
+        },
+        {
+          "t0": 0.55,
+          "t1": 1.05,
+          "w": "U"
+        },
+        {
+          "t0": 1.1,
+          "t1": 1.6,
+          "w": "V"
+        }
+      ]
+    },
+    {
+      "t0": 1.9,
+      "t1": 3.5,
+      "text": "T U V",
+      "words": [
+        {
+          "t0": 1.9,
+          "t1": 2.4,
+          "w": "T"
+        },
+        {
+          "t0": 2.45,
+          "t1": 2.95,
+          "w": "U"
+        },
+        {
+          "t0": 3.0,
+          "t1": 3.5,
+          "w": "V"
+        }
+      ]
+    }
+  ],
+  "backgrounds": [
+    {
+      "t0": 0.0,
+      "src": "assets/img/at_img_bg_clearing.png"
+    },
+    {
+      "t0": 1.2,
+      "src": "assets/img/at_img_bg_playground.png"
+    },
+    {
+      "t0": 2.4,
+      "src": "assets/img/at_img_bg_forest.png"
+    },
+    {
+      "t0": 3.6,
+      "src": "assets/img/at_img_bg_street.png"
+    }
+  ]
+}
