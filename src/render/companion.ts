@@ -51,6 +51,6 @@ export function trotZoey(zoey: Actor, x: number, z: number, dt: number, t: numbe
     zoey.setPose(sniff ? "talk" : "run");
   } else if (zoeyMood() === "happy") zoey.setPose("cheer");
   else if (zoeyMood() === "sad") zoey.setPose("worry");
-  else zoey.setPose(sniff ? "talk" : "idle");
+  else zoey.setPose("sit");
   zoey.root.position.y = 0;
 }

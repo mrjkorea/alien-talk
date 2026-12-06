@@ -331,24 +331,17 @@ function dodgeball(host: RoundHost): Round {
       for (let i = balls.length - 1; i >= 0; i--) {
         const ball = balls[i];
         if (ball.held && ball.kid) {
-          const pose = ball.kid.who.anim;
-          // The sheet paints the ball through the release frame. The mesh takes over on the empty-hand follow.
-          if (pose === "throw_release") {
-            ball.kid.who.hand(hand);
-            ball.x = hand.x;
-            ball.y = hand.y;
-            ball.z = hand.z;
-            ball.mesh.visible = false;
-            ball.shadow.visible = false;
-            continue;
-          }
-          if (pose === "throw_follow") {
-            ball.mesh.visible = true;
+          ball.kid.who.hand(hand);
+          ball.x = hand.x;
+          ball.y = hand.y;
+          ball.z = hand.z;
+          ball.mesh.position.set(hand.x, hand.y, hand.z);
+          ball.mesh.visible = true;
+          if (ball.kid.who.anim === "throw_follow") {
             ball.shadow.visible = true;
             releaseBall(ball);
             continue;
           }
-          ball.mesh.visible = false;
           ball.shadow.visible = false;
           continue;
         }

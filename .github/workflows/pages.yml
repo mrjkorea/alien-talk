@@ -27,7 +27,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test e2e/teacher.spec.ts e2e/overlap.spec.ts
+      - run: npx playwright test e2e/teacher.spec.ts e2e/overlap.spec.ts e2e/rig.spec.ts
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

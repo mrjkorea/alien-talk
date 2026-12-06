@@ -4,7 +4,7 @@ import { createActor, KIDS, type Actor, type Who } from "../render/cast";
 import { trotZoey } from "../render/companion";
 import { confetti, dust } from "../render/fx";
 import { bigTrunk, buildDeepForest, crateStack, flapBird, hideBush, landedShip, makeBird, type Bird, type HideSpot } from "../render/scenery";
-import { collectBlocks, createChase, createMover, easeFromCamera, overlap, publishMotion, separate, slide, steer, type Bounds, type Solid } from "./feel";
+import { capStep, collectBlocks, createChase, createMover, easeFromCamera, overlap, publishMotion, separate, slide, steer, type Bounds, type Solid } from "./feel";
 import type { Probe, Round, RoundHost } from "./rounds";
 
 type SpotState = "hidden" | "peek" | "out" | "empty" | "flushed";
@@ -32,6 +32,8 @@ interface Spot {
   arc: { t: number; dur: number; fx: number; fy: number; fz: number; tx: number; tz: number; then: () => void } | null;
   cheerT: number;
   featured: boolean;
+  /** The first placement may jump. After that the kid only walks. */
+  parked: boolean;
 }
 
 const LEAVES = [0x7cc35a, 0xa8d86a, 0xf4b942, 0xe76f51, 0x95d5b2];
@@ -166,6 +168,7 @@ export function hideRound(host: RoundHost): Round {
         arc: null,
         cheerT: 0,
         featured: i === 0,
+        parked: false,
       };
       const tag = `hide:${spots.length}`;
       spot.group.traverse((obj) => {
@@ -659,11 +662,18 @@ export function hideRound(host: RoundHost): Round {
               if (found) break;
             }
           }
-          spot.kx = placed.x;
+          if (!spot.parked) {
+            spot.kx = placed.x;
+            spot.kz = placed.z;
+            spot.parked = true;
+          } else {
+            const walked = capStep(spot.kx, spot.kz, placed.x, placed.z, 2.6, dt);
+            spot.kx = walked.x;
+            spot.kz = walked.z;
+          }
           spot.ky = 0;
-          spot.kz = placed.z;
-          // A full stand while peeking puts the head out past the bush. The body stays on the far side.
-          who.setPose(spot.state === "peek" ? "idle" : "hide");
+          const arrived = Math.hypot(placed.x - spot.kx, placed.z - spot.kz) < 0.2;
+          who.setPose(arrived ? (spot.state === "peek" ? "peek" : "hide") : "run");
         }
         who.root.userData.cover = { x: spot.x, z: spot.z };
         who.hiding = (spot.state === "hidden" || spot.state === "peek") && !spot.arc && stage.camera.position.y > 1.2;

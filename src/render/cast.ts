@@ -1,8 +1,8 @@
 import * as THREE from "three";
-import { createSprite } from "./views";
+import { createRig } from "./rig";
 
 export type Who = "amy" | "ben" | "mia" | "sam" | "alien" | "zoey";
-export type Pose = "idle" | "run" | "jump" | "catch" | "cheer" | "worry" | "talk" | "hide" | "dodge" | "throw";
+export type Pose = "idle" | "run" | "jump" | "hop" | "catch" | "cheer" | "worry" | "talk" | "hide" | "peek" | "dodge" | "throw" | "sit" | "bark";
 
 const INK = "#1b2830";
 
@@ -175,9 +175,9 @@ export function caseBoard(call: string): THREE.Mesh {
   return mesh;
 }
 
-/** Whole-frame views. A missing manifest frame is a load error, not a drawn stand-in. */
+/** Skinned glTF body. A missing rig is a load error, not a drawn stand-in. */
 export function createActor(who: Who): Actor {
-  return createSprite(who, makeShirtPatch);
+  return createRig(who, makeShirtPatch);
 }
 
 export const KIDS: Who[] = ["amy", "ben", "mia", "sam"];

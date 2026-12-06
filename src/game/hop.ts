@@ -285,7 +285,7 @@ export function hopRound(host: RoundHost): Round {
       if (hop) {
         if (hop.crouch > 0) {
           hop.crouch -= dt;
-          alien.setPose("jump");
+          alien.setPose("hop");
           if (hop.crouch <= 0) {
             alien.kick(1.05);
             juice.whoosh();
@@ -300,7 +300,7 @@ export function hopRound(host: RoundHost): Round {
           ax = hop.fx + (hop.tx - hop.fx) * e;
           az = hop.fz + (hop.tz - hop.fz) * e;
           ay = Math.sin(k * Math.PI) * hop.h;
-          alien.setPose("jump");
+          alien.setPose("hop");
           if (k >= 1) {
             const done = hop.then;
             hop = null;
@@ -347,7 +347,7 @@ export function hopRound(host: RoundHost): Round {
           ay = 0;
         } else if (landT > 0) {
           ay = 0;
-          alien.setPose("jump");
+          alien.setPose("hop");
         } else {
           ay = 0;
           alien.setPose(busy ? "talk" : "idle");

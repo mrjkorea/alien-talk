@@ -4,7 +4,7 @@ import { letterState } from "../curriculum/progress";
 import type { Question } from "../curriculum/questions";
 import { caseBoard, createActor, KIDS, loadKidFont, type Actor } from "../render/cast";
 import { cueZoey, setFootfalls } from "../render/companion";
-import { prepareViews } from "../render/views";
+import { loadRigs } from "../render/rig";
 import { confetti } from "../render/fx";
 import { createJuice, type Juice } from "../render/juice";
 import { buildGoCard, buildGameCard, PICK_CAST } from "../render/pick-cards";
@@ -1048,7 +1048,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   });
   window.addEventListener("keyup", (event) => keys.delete(event.code));
 
-  void Promise.all([prepareViews(), loadKidFont()]).then(() => {
+  void Promise.all([loadRigs(), loadKidFont()]).then(() => {
     document.documentElement.dataset.atReady = "1";
     window.dispatchEvent(new Event("at-ready"));
     go("tap");

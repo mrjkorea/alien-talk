@@ -1,0 +1,48 @@
+#!/usr/bin/env node
+/**
+ * Copy every file listed in the public game-assets index into this repo.
+ * Missing slideshow images and translations stay as the game's placeholders.
+ * Songs, chants, raps and OpenBot voices are never pulled.
+ */
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const INDEX = "https://mrjkorea.github.io/alien-talk-videos/game-assets/index.json";
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+function blocked(rel) {
+  const base = rel.split("/").pop() || "";
+  return /at_song_|at_rap_|at_chant_|at_voice_|openbot/i.test(base);
+}
+
+const res = await fetch(INDEX);
+if (!res.ok) {
+  console.error(`index ${res.status}`);
+  process.exit(1);
+}
+const index = await res.json();
+const files = Array.isArray(index.files) ? index.files : [];
+let wrote = 0;
+let skipped = 0;
+for (const entry of files) {
+  const rel = String(entry.path || "").replace(/^\/+/, "");
+  if (!rel || rel.includes("..") || blocked(rel)) {
+    skipped += 1;
+    console.log("skip", rel || "(empty)");
+    continue;
+  }
+  const url = entry.url || `${index.base || ""}/${rel}`;
+  const file = await fetch(url);
+  if (!file.ok) {
+    console.log("miss", rel, file.status);
+    continue;
+  }
+  const dest = path.join(root, rel);
+  await mkdir(path.dirname(dest), { recursive: true });
+  const buf = Buffer.from(await file.arrayBuffer());
+  await writeFile(dest, buf);
+  wrote += 1;
+  console.log("got", rel, buf.length);
+}
+console.log(`pulled ${wrote}, skipped ${skipped}, listed ${files.length}`);

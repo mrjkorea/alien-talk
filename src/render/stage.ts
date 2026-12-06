@@ -108,6 +108,21 @@ export function createStage(host: HTMLElement): Stage {
   const sun = new THREE.DirectionalLight(0xfff1d2, 1.7);
   sun.position.set(8, 14, 6);
   scene.add(sun);
+  if (!renderer.isSoft) {
+    const gl = renderer as unknown as THREE.WebGLRenderer;
+    gl.shadowMap.enabled = true;
+    gl.shadowMap.type = THREE.PCFSoftShadowMap;
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.camera.near = 1;
+    sun.shadow.camera.far = 48;
+    sun.shadow.camera.left = -18;
+    sun.shadow.camera.right = 18;
+    sun.shadow.camera.top = 18;
+    sun.shadow.camera.bottom = -18;
+    sun.shadow.bias = -0.0008;
+    sun.shadow.normalBias = 0.04;
+  }
   const rim = new THREE.DirectionalLight(0x9ecfff, 0.45);
   rim.position.set(-8, 6, -10);
   scene.add(rim);
@@ -262,6 +277,13 @@ export function createStage(host: HTMLElement): Stage {
       }
     },
     render() {
+      world.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        if (!mesh.isMesh || mesh.userData.shaded) return;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.userData.shaded = 1;
+      });
       renderer.render(scene, camera);
     },
   };

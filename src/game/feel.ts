@@ -125,6 +125,13 @@ export interface BodyMark {
   occluded?: boolean;
   /** Largest step this actor has taken, in world units. */
   step?: number;
+  who?: string;
+  /** Fitted stature in metres. It does not change between poses. */
+  height?: number;
+  /** Knee offset in front of the thigh-foot line. Negative bends backward. */
+  knee?: number;
+  frameStep?: number;
+  dt?: number;
 }
 
 export interface MotionSample {
@@ -206,6 +213,11 @@ export function publishMotion(next: MotionSample): void {
       hiding: best.hiding,
       occluded: best.occluded,
       step: best.step,
+      who: best.who,
+      height: best.height,
+      knee: best.knee,
+      frameStep: best.frameStep,
+      dt: best.dt,
     };
   });
   noteFaults(actors, next.solids);
@@ -367,6 +379,24 @@ export function easeFromCamera(
   if (blocked?.solids?.some((solid) => overlap(nx, nz, radius, solid) > 0.02)) return { x, z };
   if (blocked?.others?.some((other) => Math.hypot(nx - other.x, nz - other.z) < radius + other.r - 0.02)) return { x, z };
   return { x: nx, z: nz };
+}
+
+/** The furthest a person may move in one frame without it reading as a teleport. */
+export function capStep(
+  fromX: number,
+  fromZ: number,
+  toX: number,
+  toZ: number,
+  speed: number,
+  dt: number,
+): { x: number; z: number } {
+  const dx = toX - fromX;
+  const dz = toZ - fromZ;
+  const dist = Math.hypot(dx, dz);
+  const allow = Math.min(Math.max(0, speed) * Math.max(0, dt), 0.2);
+  if (dist <= allow || dist < 1e-6) return { x: toX, z: toZ };
+  const k = allow / dist;
+  return { x: fromX + dx * k, z: fromZ + dz * k };
 }
 
 /**
