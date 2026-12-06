@@ -622,7 +622,7 @@
      "t": "toe",
      "start": 98.12,
      "end": 98.56,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_toe.webp"
     }
    ],
    "timing": "measured"
@@ -653,7 +653,7 @@
      "t": "upkeep",
      "start": 100.54,
      "end": 101.4,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_upkeep.webp"
     }
    ],
    "timing": "measured"
@@ -684,7 +684,7 @@
      "t": "vacuum",
      "start": 103.42,
      "end": 104.12,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_vacuum.webp"
     }
    ],
    "timing": "measured"
@@ -715,7 +715,7 @@
      "t": "wig",
      "start": 132.4,
      "end": 132.44,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_wig.webp"
     }
    ],
    "timing": "measured-heard-differently"
@@ -746,7 +746,7 @@
      "t": "suffix",
      "start": 134.98,
      "end": 136.02,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_suffix.webp"
     }
    ],
    "timing": "measured"
@@ -777,7 +777,7 @@
      "t": "youth",
      "start": 137.68,
      "end": 138.28,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_youth.webp"
     }
    ],
    "timing": "measured"
@@ -808,7 +808,7 @@
      "t": "zest",
      "start": 141.4,
      "end": 141.94,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_zest.webp"
     }
    ],
    "timing": "measured"

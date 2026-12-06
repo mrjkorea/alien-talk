@@ -33,7 +33,7 @@
      "t": "atom",
      "start": 2.46,
      "end": 3.06,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_atom.webp"
     }
    ],
    "timing": "measured"
@@ -64,7 +64,7 @@
      "t": "butterfly",
      "start": 7.7,
      "end": 8.88,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_butterfly.webp"
     }
    ],
    "timing": "measured"
@@ -95,7 +95,7 @@
      "t": "cactus",
      "start": 12.72,
      "end": 13.62,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_cactus.webp"
     }
    ],
    "timing": "measured"
@@ -126,7 +126,7 @@
      "t": "dolphin",
      "start": 18.12,
      "end": 18.76,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_dolphin.webp"
     }
    ],
    "timing": "measured"
@@ -157,7 +157,7 @@
      "t": "escalator",
      "start": 22.76,
      "end": 24.7,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_escalator.webp"
     }
    ],
    "timing": "measured"
@@ -188,7 +188,7 @@
      "t": "forest",
      "start": 28.44,
      "end": 29.82,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_forest.webp"
     }
    ],
    "timing": "measured"
@@ -219,7 +219,7 @@
      "t": "garbage",
      "start": 33.66,
      "end": 35.0,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_garbage.webp"
     }
    ],
    "timing": "measured"
@@ -250,7 +250,7 @@
      "t": "hotel",
      "start": 39.02,
      "end": 40.22,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_hotel.webp"
     }
    ],
    "timing": "measured"
@@ -281,7 +281,7 @@
      "t": "injury",
      "start": 44.26,
      "end": 44.94,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_injury.webp"
     }
    ],
    "timing": "measured"
@@ -312,7 +312,7 @@
      "t": "jaguar",
      "start": 49.44,
      "end": 51.0,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_jaguar.webp"
     }
    ],
    "timing": "measured"
@@ -343,7 +343,7 @@
      "t": "ketchup",
      "start": 57.14,
      "end": 57.88,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_ketchup.webp"
     }
    ],
    "timing": "measured"
@@ -374,7 +374,7 @@
      "t": "lake",
      "start": 62.32,
      "end": 62.92,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_lake.webp"
     }
    ],
    "timing": "measured"
@@ -405,7 +405,7 @@
      "t": "mitten",
      "start": 67.62,
      "end": 68.3,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_mitten.webp"
     }
    ],
    "timing": "measured"
@@ -436,7 +436,7 @@
      "t": "noodle",
      "start": 72.8,
      "end": 73.68,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_noodle.webp"
     }
    ],
    "timing": "measured"
@@ -467,7 +467,7 @@
      "t": "obstacle",
      "start": 78.04,
      "end": 78.86,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_obstacle.webp"
     }
    ],
    "timing": "measured"
@@ -498,7 +498,7 @@
      "t": "penguin",
      "start": 83.32,
      "end": 83.98,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_penguin.webp"
     }
    ],
    "timing": "measured"
@@ -529,7 +529,7 @@
      "t": "quack",
      "start": 88.2,
      "end": 88.92,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_quack.webp"
     }
    ],
    "timing": "measured"
@@ -560,7 +560,7 @@
      "t": "rock",
      "start": 93.46,
      "end": 94.16,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_rock.webp"
     }
    ],
    "timing": "measured"
@@ -591,7 +591,7 @@
      "t": "sink",
      "start": 98.7,
      "end": 99.36,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_sink.webp"
     }
    ],
    "timing": "measured"
@@ -622,7 +622,7 @@
      "t": "train",
      "start": 103.86,
      "end": 104.58,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_train.webp"
     }
    ],
    "timing": "measured"
@@ -653,7 +653,7 @@
      "t": "upgrade",
      "start": 106.9,
      "end": 108.16,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_upgrade.webp"
     }
    ],
    "timing": "measured"
@@ -684,7 +684,7 @@
      "t": "volcano",
      "start": 111.76,
      "end": 112.52,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_volcano.webp"
     }
    ],
    "timing": "measured"
@@ -715,7 +715,7 @@
      "t": "wood",
      "start": 119.56,
      "end": 120.22,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_wood.webp"
     }
    ],
    "timing": "measured"
@@ -746,7 +746,7 @@
      "t": "hoax",
      "start": 124.76,
      "end": 125.5,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_hoax.webp"
     }
    ],
    "timing": "measured"
@@ -777,7 +777,7 @@
      "t": "yodel",
      "start": 129.66,
      "end": 130.42,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_yodel.webp"
     }
    ],
    "timing": "measured"
@@ -808,7 +808,7 @@
      "t": "zucchini",
      "start": 134.74,
      "end": 135.96,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/10_zucchini.webp"
     }
    ],
    "timing": "measured"
