@@ -82,9 +82,8 @@ body {
 #lang-wrap {
   position: fixed;
   top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 6;
+  right: 82px;
+  z-index: 50;
   display: flex;
   gap: 8px;
   align-items: center;
@@ -605,3 +604,12 @@ html[dir="rtl"] #lang-wrap {
   line-height: 1;
   color: #1d3557;
 }
+
+/* Jay 2026-12-07: the language menu is a small collapsed globe in the top-right corner, out of the play area. */
+#lang-wrap { padding: 4px; gap: 4px; }
+#lang-wrap #lang-label { display: none; }
+#lang-wrap:not(.open) #lang { display: none; }
+#lang-globe { font-size: 26px; width: 48px; height: 48px; border-radius: 50%; border: 3px solid #16303a; background: #fff6e4; cursor: pointer; padding: 0; line-height: 1; }
+/* The Index button and the gear stay above every screen (the slideshow page is z 40). */
+#teacher-back, #teacher-gear { z-index: 55; }
+#teacher { z-index: 60; }

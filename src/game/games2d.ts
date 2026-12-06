@@ -502,7 +502,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     zoey.a!.y = 712;
     zoey.a!.flip = true;
     const lanes = [250, 510, 770, 1030];
-    const kids = KIDS.map((who, i) => actor(who, lanes[i], 470));
+    const kids = KIDS.map((who, i) => actor(who, lanes[i], 548));
     const alien = actor("alien", lanes[0], 705);
     let lane = 0;
     hint = "← → move   ·   click a spot";
@@ -570,7 +570,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
         const ballP = new Promise<boolean>((r) => (resolveRound = r));
         const now = performance.now();
         const throwBall = (from: number, good: boolean) =>
-          balls.push({ x: lanes[from] + 50, y: 400, fx: lanes[from] + 50, fy: 400, tx: lanes[from], ty: 705 - KID_H * 0.55, t0: now, dur: 2600, img: good ? "at_img_prop_ball_red.png" : "at_img_prop_ball_blue.png", good, lane: from, state: "fly" });
+          balls.push({ x: lanes[from] + 50, y: 430, fx: lanes[from] + 50, fy: 430, tx: lanes[from], ty: 705 - KID_H * 0.55, t0: now, dur: 1850, img: good ? "at_img_prop_ball_red.png" : "at_img_prop_ball_blue.png", good, lane: from, state: "fly" });
         throwBall(goodLane, true);
         throwBall(badLane, false);
         kids[goodLane].jump = now;

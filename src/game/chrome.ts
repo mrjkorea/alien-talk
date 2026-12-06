@@ -102,7 +102,7 @@ function ensureBack(): HTMLButtonElement {
   const back = document.createElement("button");
   back.id = "teacher-back";
   back.type = "button";
-  back.textContent = t("teacher_back");
+  back.textContent = "🏠 Index";
   back.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
@@ -117,7 +117,7 @@ function syncBack(): void {
   const back = ensureBack();
   const panel = document.getElementById("teacher");
   back.hidden = !panel || !panel.hidden;
-  back.textContent = t("teacher_back");
+  back.textContent = "🏠 Index";
 }
 
 function ensureGear(instant: boolean): HTMLButtonElement {
@@ -403,3 +403,26 @@ async function jumpTo(letter: string, step: string): Promise<void> {
   }
 }
 
+
+/** Jay 2026-12-07: collapse the language menu into a small globe button in the corner. */
+function collapseLanguage(): void {
+  const wrap = document.getElementById("lang-wrap");
+  const select = document.getElementById("lang") as HTMLSelectElement | null;
+  if (!wrap || !select || document.getElementById("lang-globe")) return;
+  const globe = document.createElement("button");
+  globe.id = "lang-globe";
+  globe.type = "button";
+  globe.textContent = "🌐";
+  globe.setAttribute("aria-label", "Language");
+  globe.addEventListener("click", (event) => {
+    event.stopPropagation();
+    wrap.classList.toggle("open");
+    if (wrap.classList.contains("open")) select.focus();
+  });
+  select.addEventListener("change", () => wrap.classList.remove("open"));
+  wrap.prepend(globe);
+}
+if (typeof document !== "undefined") {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", collapseLanguage);
+  else collapseLanguage();
+}
