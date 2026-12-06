@@ -128,6 +128,8 @@ export interface BodyMark {
   who?: string;
   /** Fitted stature in metres. It does not change between poses. */
   height?: number;
+  /** Neck-to-crown divided by stature. Compared with Ben for the alien's age. */
+  headShare?: number;
   /** Knee offset in front of the thigh-foot line. Negative bends backward. */
   knee?: number;
   frameStep?: number;
@@ -215,6 +217,7 @@ export function publishMotion(next: MotionSample): void {
       step: best.step,
       who: best.who,
       height: best.height,
+      headShare: best.headShare,
       knee: best.knee,
       frameStep: best.frameStep,
       dt: best.dt,

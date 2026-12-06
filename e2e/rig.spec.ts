@@ -8,6 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
 interface Actor {
   who?: string;
   height?: number;
+  headShare?: number;
   footY?: number;
   jumping?: boolean;
   knee?: number;
@@ -54,6 +55,7 @@ test("skinned bodies keep their height, feet and knees", async ({ page }) => {
   for (const game of games) {
     await boot(page, game.step, game.letter);
     const heights = new Map<string, number[]>();
+    const heads = new Map<string, number[]>();
     for (let i = 0; i < 8; i++) {
       if (i === 2) await page.keyboard.down("ArrowUp");
       if (i === 6) await page.keyboard.up("ArrowUp");
@@ -64,6 +66,11 @@ test("skinned bodies keep their height, feet and knees", async ({ page }) => {
         const seen = heights.get(actor.who) || [];
         seen.push(actor.height);
         heights.set(actor.who, seen);
+        if (typeof actor.headShare === "number") {
+          const shares = heads.get(actor.who) || [];
+          shares.push(actor.headShare);
+          heads.set(actor.who, shares);
+        }
         const dt = Math.max(1 / 120, actor.dt || 1 / 60);
         expect(actor.frameStep || 0, `${game.step} ${actor.who} step`).toBeLessThanOrEqual(7.5 * dt + 0.05);
         expect(actor.footY || 0, `${game.step} ${actor.who} underground`).toBeGreaterThanOrEqual(-0.02);
@@ -92,6 +99,20 @@ test("skinned bodies keep their height, feet and knees", async ({ page }) => {
     if (ben && sam) {
       const kids = (Math.min(...ben) + Math.min(...sam)) / 2;
       expect(Math.abs(alienLo - kids), `${game.step} alien age`).toBeLessThanOrEqual(0.08);
+    }
+    const alienHead = heads.get("alien");
+    const benHead = heads.get("ben");
+    if (heights.has("ben")) {
+      expect(alienHead?.length || 0, `${game.step} alien head share`).toBeGreaterThan(0);
+      expect(benHead?.length || 0, `${game.step} Ben head share`).toBeGreaterThan(0);
+    }
+    if (alienHead && benHead) {
+      const alienShare = alienHead.reduce((sum, value) => sum + value, 0) / alienHead.length;
+      const benShare = benHead.reduce((sum, value) => sum + value, 0) / benHead.length;
+      expect(
+        Math.abs(alienShare - benShare) / benShare,
+        `${game.step} alien head ${alienShare.toFixed(3)} vs Ben ${benShare.toFixed(3)}`,
+      ).toBeLessThanOrEqual(0.1);
     }
   }
 });

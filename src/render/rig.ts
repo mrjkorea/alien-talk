@@ -17,8 +17,57 @@ const TARGET: Record<Who, number> = {
 /**
  * The alien file stands at 1.42 m, which reads as an adult next to Ben (1.25) and Sam (1.22).
  * Fitted to 1.27 m so he is the same age as the kids, about 7 or 8, in every scene.
+ * The file's own proportions still read as a teen (small head, long limbs), so the bones
+ * below reshape him to a child before that height is applied.
  */
 export const ALIEN_STATURE = 1.27;
+
+/**
+ * Child shape applied to the alien skeleton only. The head bone lands at 1.3 in world
+ * space, the top of the 1.2–1.3 range, because 1.25 still read small next to the kids'
+ * hair. Legs and arms shorten along their rest joints until they match Ben's fraction
+ * of height. The chest and hips grow in width, and the neck, spine and limbs cancel
+ * that scale so only the torso thickens. The neck is also shorter, so the head sits
+ * down on the shoulders the way the kids' heads do.
+ */
+const ALIEN_CHILD = { head: 1.3, chest: 1.18, leg: 0.66, arm: 0.84, neck: 0.74, neckWide: 1.12, hips: 1.08 };
+
+function applyChildShape(scene: THREE.Object3D): void {
+  const bone = (name: string) => scene.getObjectByName(name);
+  const { head, chest: wide, leg, arm, neck: neckLen, neckWide, hips } = ALIEN_CHILD;
+  const hip = bone("hips");
+  const spine = bone("spine");
+  if (hip) hip.scale.set(hips, 1, hips);
+  if (spine) spine.scale.set(1 / hips, 1, 1 / hips);
+  const chest = bone("chest");
+  const neck = bone("neck");
+  if (chest) chest.scale.set(wide, 1, wide);
+  if (neck) {
+    neck.scale.set(neckWide / wide, 1, neckWide / wide);
+    neck.position.y *= neckLen;
+  }
+  for (const side of ["L", "R"]) {
+    const upper = bone(`upperArm_${side}`);
+    if (upper) upper.scale.set(1 / wide, 1, 1 / wide);
+    const thigh = bone(`thigh_${side}`);
+    if (thigh) thigh.scale.set(1 / hips, 1, 1 / hips);
+    bone(`forearm_${side}`)?.position.multiplyScalar(arm);
+    bone(`hand_${side}`)?.position.multiplyScalar(arm);
+    const shin = bone(`shin_${side}`);
+    const foot = bone(`foot_${side}`);
+    if (shin) shin.position.y *= leg;
+    if (foot) foot.position.y *= leg;
+  }
+  bone("head")?.scale.set(head / neckWide, head, head / neckWide);
+}
+
+function headShareOf(scene: THREE.Object3D, box: THREE.Box3): number {
+  const neck = scene.getObjectByName("neck");
+  const span = Math.max(0.2, box.max.y - box.min.y);
+  if (!neck) return 0;
+  const neckY = neck.getWorldPosition(new THREE.Vector3()).y;
+  return (box.max.y - neckY) / span;
+}
 
 /**
  * A requested clip plays when the file has it. Otherwise the closest pose.
@@ -60,6 +109,8 @@ interface Fit {
   drop: number;
   restFoot: number;
   height: number;
+  /** Neck-to-crown divided by stature. The same measure on every humanoid. */
+  headShare: number;
   /** Metres the in-place cycle travels, so playback can match the root. */
   walkStride: number;
   runStride: number;
@@ -117,6 +168,7 @@ function groundedClip(clip: THREE.AnimationClip): THREE.AnimationClip {
 }
 
 function fitOf(who: Who, scene: THREE.Group, clips: THREE.AnimationClip[]): Fit {
+  if (who === "alien") applyChildShape(scene);
   const foot = who === "zoey" ? "fP_L" : "foot_L";
   const walkStride = gaitStride(scene, clips.find((clip) => clip.name === "walk"), foot);
   const runStride = gaitStride(scene, clips.find((clip) => clip.name === "run"), foot);
@@ -126,7 +178,9 @@ function fitOf(who: Who, scene: THREE.Group, clips: THREE.AnimationClip[]): Fit 
   mixer.update(0.05);
   scene.updateMatrixWorld(true);
   const box = bodyBox(scene, who);
-  const height = Math.max(0.2, box.max.y - Math.min(0, box.min.y));
+  const span = Math.max(0.2, box.max.y - box.min.y);
+  const height = who === "alien" ? span : Math.max(0.2, box.max.y - Math.min(0, box.min.y));
+  const headShare = headShareOf(scene, box);
   const feet = who === "zoey" ? ["fP_L", "fP_R", "hP_L", "hP_R"] : ["foot_L", "foot_R"];
   let restFoot = Number.POSITIVE_INFINITY;
   for (const name of feet) {
@@ -145,14 +199,16 @@ function fitOf(who: Who, scene: THREE.Group, clips: THREE.AnimationClip[]): Fit 
   const map = new Map(clips.map((clip) => [clip.name, groundedClip(clip)]));
   // Kids and Zoey stay at the file size. Only the alien is fitted, and to the same stature everywhere.
   const scale = who === "alien" ? ALIEN_STATURE / height : 1;
+  const drop = who === "alien" ? -box.min.y * scale : 0;
   return {
     scene,
     clips: map,
     names,
     scale,
-    drop: 0,
-    restFoot: Math.max(0, restFoot),
+    drop,
+    restFoot: Math.max(0, restFoot * scale + drop),
     height: height * scale,
+    headShare,
     walkStride: walkStride * scale,
     runStride: runStride * scale,
     chestY: chestPos.y || height * 0.55,
@@ -472,6 +528,7 @@ export function createRig(who: Who, makePatch: (label: string) => THREE.Mesh): A
         step: frameStep,
         who,
         height: fit.height,
+        headShare: fit.headShare,
         knee,
         frameStep,
         dt: stepDt,
