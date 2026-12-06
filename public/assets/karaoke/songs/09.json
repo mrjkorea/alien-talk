@@ -33,7 +33,7 @@
      "t": "ambulance",
      "start": 25.66,
      "end": 26.5,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_ambulance.webp"
     }
    ],
    "timing": "measured"
@@ -64,7 +64,7 @@
      "t": "bottle",
      "start": 29.9,
      "end": 30.46,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_bottle.webp"
     }
    ],
    "timing": "measured"
@@ -95,7 +95,7 @@
      "t": "cookie",
      "start": 32.48,
      "end": 33.1,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_cookie.webp"
     }
    ],
    "timing": "measured"
@@ -126,7 +126,7 @@
      "t": "dentist",
      "start": 36.44,
      "end": 37.0,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_dentist.webp"
     }
    ],
    "timing": "measured"
@@ -157,7 +157,7 @@
      "t": "echo",
      "start": 40.52,
      "end": 41.02,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_echo.webp"
     }
    ],
    "timing": "measured"
@@ -188,7 +188,7 @@
      "t": "finger",
      "start": 43.02,
      "end": 43.62,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_finger.webp"
     }
    ],
    "timing": "measured"
@@ -219,7 +219,7 @@
      "t": "gorilla",
      "start": 48.06,
      "end": 48.8,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_gorilla.webp"
     }
    ],
    "timing": "measured"
@@ -250,7 +250,7 @@
      "t": "hippo",
      "start": 51.02,
      "end": 51.74,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_hippo.webp"
     }
    ],
    "timing": "measured"
@@ -281,7 +281,7 @@
      "t": "inbox",
      "start": 56.32,
      "end": 56.9,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_inbox.webp"
     }
    ],
    "timing": "measured"
@@ -312,7 +312,7 @@
      "t": "jungle",
      "start": 58.88,
      "end": 59.34,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_jungle.webp"
     }
    ],
    "timing": "measured"
@@ -343,7 +343,7 @@
      "t": "koala",
      "start": 61.54,
      "end": 62.46,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_koala.webp"
     }
    ],
    "timing": "measured"
@@ -374,7 +374,7 @@
      "t": "lizard",
      "start": 64.18,
      "end": 64.98,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_lizard.webp"
     }
    ],
    "timing": "measured"
@@ -405,7 +405,7 @@
      "t": "mirror",
      "start": 68.22,
      "end": 68.7,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_mirror.webp"
     }
    ],
    "timing": "measured"
@@ -436,7 +436,7 @@
      "t": "needle",
      "start": 74.84,
      "end": 75.54,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_needle.webp"
     }
    ],
    "timing": "measured"
@@ -467,7 +467,7 @@
      "t": "object",
      "start": 78.72,
      "end": 79.28,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_object.webp"
     }
    ],
    "timing": "measured"
@@ -498,7 +498,7 @@
      "t": "pillow",
      "start": 82.68,
      "end": 83.48,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_pillow.webp"
     }
    ],
    "timing": "measured"
@@ -529,7 +529,7 @@
      "t": "quiche",
      "start": 85.28,
      "end": 86.0,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_quiche.webp"
     }
    ],
    "timing": "measured-heard-differently"
@@ -560,7 +560,7 @@
      "t": "river",
      "start": 90.22,
      "end": 90.78,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_river.webp"
     }
    ],
    "timing": "measured"
@@ -591,7 +591,7 @@
      "t": "sail",
      "start": 92.82,
      "end": 93.48,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/09_sail.webp"
     }
    ],
    "timing": "measured"
