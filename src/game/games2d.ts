@@ -545,7 +545,8 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     };
     await say("at_line_intro_dodgeball");
     while (roundsDone < 5 && !closed) {
-      const letters = shuffle([target, ...shuffle(others).slice(0, 3)]);
+      let letters = shuffle([target, ...shuffle(others).slice(0, 3)]);
+      while (letters.indexOf(target) === lane) letters = shuffle(letters);
       kids.forEach((k, i) => (k.letter = letters[i]));
       const goodLane = letters.indexOf(target);
       const badLanes = [0, 1, 2, 3].filter((i) => i !== goodLane);
@@ -699,9 +700,9 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
 
   async function simon(): Promise<void> {
     bg = "at_img_bg_clearing.png";
-    const caller = actor("sam", 1130, 690);
+    const caller = actor("sam", 1100, 690);
     caller.flip = true;
-    zoey.a!.x = 1220;
+    zoey.a!.x = 1230;
     zoey.a!.y = 715;
     const stepsX = [130, 290, 450, 610, 770, 930];
     const alien = actor("alien", stepsX[0], 700, target);
@@ -715,7 +716,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     let pos = 0;
     let answer: (go: boolean) => void = () => undefined;
     hint = "→ or Space = GO   ·   ↓ = STAY";
-    buttons.push({ id: "go", x: 360, y: 26, w: 230, h: 84, label: "GO ➜", color: "#2bb24c" }, { id: "stay", x: 620, y: 26, w: 230, h: 84, label: "STAY ✋", color: "#e0752d" });
+    buttons.push({ id: "go", x: 380, y: 92, w: 230, h: 84, label: "GO ➜", color: "#2bb24c" }, { id: "stay", x: 670, y: 92, w: 230, h: 84, label: "STAY ✋", color: "#e0752d" });
     onKey = (k) => {
       if (busy) return;
       if (k === "go" || k === "ArrowRight" || k === "ArrowUp" || k === " " || k === "Enter" || k === "d" || k === "w") answer(true);
