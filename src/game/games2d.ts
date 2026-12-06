@@ -397,8 +397,13 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
       ctx.save();
       ctx.font = `700 30px Fredoka, Arial, sans-serif`;
       ctx.textAlign = "center";
-      ctx.fillStyle = "rgba(29,29,58,0.75)";
-      ctx.fillText(hint, W / 2, H - 14);
+      const tw = ctx.measureText(hint).width + 40;
+      ctx.fillStyle = "rgba(255,255,255,0.8)";
+      ctx.beginPath();
+      ctx.roundRect(W / 2 - tw / 2, 54, tw, 44, 18);
+      ctx.fill();
+      ctx.fillStyle = "rgba(29,29,58,0.9)";
+      ctx.fillText(hint, W / 2, 87);
       ctx.restore();
     }
     raf = requestAnimationFrame(render);
@@ -718,7 +723,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     let pos = 0;
     let answer: (go: boolean) => void = () => undefined;
     hint = "→ or Space = GO   ·   ↓ = STAY";
-    buttons.push({ id: "go", x: 380, y: 92, w: 230, h: 84, label: "GO ➜", color: "#2bb24c" }, { id: "stay", x: 670, y: 92, w: 230, h: 84, label: "STAY ✋", color: "#e0752d" });
+    buttons.push({ id: "go", x: 380, y: 112, w: 230, h: 84, label: "GO ➜", color: "#2bb24c" }, { id: "stay", x: 670, y: 112, w: 230, h: 84, label: "STAY ✋", color: "#e0752d" });
     onKey = (k) => {
       if (busy) return;
       if (k === "go" || k === "ArrowRight" || k === "ArrowUp" || k === " " || k === "Enter" || k === "d" || k === "w") answer(true);
