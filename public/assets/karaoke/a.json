@@ -1,0 +1,199 @@
+{
+ "id": "chant_a",
+ "kind": "chant",
+ "letter": "a",
+ "title": "Chant A",
+ "audio": "audio/chants/chant6_A.mp3",
+ "duration": 62.18,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   0.14,
+   54.76
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "apple apple apple apple apple",
+   "start": 0.14,
+   "end": 13.79,
+   "pic": "A_apple",
+   "words": [
+    {
+     "t": "apple",
+     "start": 0.14,
+     "end": 2.87
+    },
+    {
+     "t": "apple",
+     "start": 2.87,
+     "end": 5.6
+    },
+    {
+     "t": "apple",
+     "start": 5.6,
+     "end": 8.33
+    },
+    {
+     "t": "apple",
+     "start": 8.33,
+     "end": 11.06
+    },
+    {
+     "t": "apple",
+     "start": 11.06,
+     "end": 13.79
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "animal animal animal animal animal",
+   "start": 13.8,
+   "end": 27.45,
+   "pic": "A_animal",
+   "words": [
+    {
+     "t": "animal",
+     "start": 13.8,
+     "end": 16.53
+    },
+    {
+     "t": "animal",
+     "start": 16.53,
+     "end": 19.26
+    },
+    {
+     "t": "animal",
+     "start": 19.26,
+     "end": 21.99
+    },
+    {
+     "t": "animal",
+     "start": 21.99,
+     "end": 24.72
+    },
+    {
+     "t": "animal",
+     "start": 24.72,
+     "end": 27.45
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "attic attic attic attic attic",
+   "start": 27.45,
+   "end": 36.55,
+   "pic": "A_attic",
+   "words": [
+    {
+     "t": "attic",
+     "start": 27.45,
+     "end": 29.27
+    },
+    {
+     "t": "attic",
+     "start": 29.27,
+     "end": 31.09
+    },
+    {
+     "t": "attic",
+     "start": 31.09,
+     "end": 32.91
+    },
+    {
+     "t": "attic",
+     "start": 32.91,
+     "end": 34.73
+    },
+    {
+     "t": "attic",
+     "start": 34.73,
+     "end": 36.55
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "ant ant ant ant ant",
+   "start": 36.55,
+   "end": 41.11,
+   "pic": "A_ant",
+   "words": [
+    {
+     "t": "ant",
+     "start": 36.55,
+     "end": 37.46
+    },
+    {
+     "t": "ant",
+     "start": 37.46,
+     "end": 38.37
+    },
+    {
+     "t": "ant",
+     "start": 38.37,
+     "end": 39.28
+    },
+    {
+     "t": "ant",
+     "start": 39.28,
+     "end": 40.19
+    },
+    {
+     "t": "ant",
+     "start": 40.19,
+     "end": 41.11
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "ax ax ax ax ax",
+   "start": 41.11,
+   "end": 54.76,
+   "pic": "A_ax",
+   "words": [
+    {
+     "t": "ax",
+     "start": 41.11,
+     "end": 43.84
+    },
+    {
+     "t": "ax",
+     "start": 43.84,
+     "end": 46.57
+    },
+    {
+     "t": "ax",
+     "start": 46.57,
+     "end": 49.3
+    },
+    {
+     "t": "ax",
+     "start": 49.3,
+     "end": 52.03
+    },
+    {
+     "t": "ax",
+     "start": 52.03,
+     "end": 54.76
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

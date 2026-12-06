@@ -90,6 +90,11 @@ export class AssetBook {
     const baseName = String(entry?.file || id).replace(/\.[A-Za-z0-9]+$/, "");
     const names = [baseName];
     if (entry?.file && entry.file !== baseName) names.push(entry.file.replace(/\.[A-Za-z0-9]+$/, ""));
+    // Letter names ship as at_name_a and at_vo_lettername_a. Either id plays the file we have.
+    const letter = baseName.match(/^(?:at_name_|at_vo_lettername_)([a-z])$/)?.[1];
+    if (letter) {
+      names.push(`at_name_${letter}`, `at_vo_lettername_${letter}`);
+    }
     for (const name of names) {
       for (const ext of exts) {
         const rel = `assets/${folder}/${name}${ext}`;

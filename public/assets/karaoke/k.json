@@ -1,0 +1,227 @@
+{
+ "id": "chant_k",
+ "kind": "chant",
+ "letter": "k",
+ "title": "Chant K",
+ "audio": "audio/chants/chant6_K.mp3",
+ "duration": 120.6,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   4.62,
+   11.39
+  ],
+  [
+   14.06,
+   20.93
+  ],
+  [
+   25.87,
+   46.75
+  ],
+  [
+   56.38,
+   63.2
+  ],
+  [
+   65.66,
+   72.61
+  ],
+  [
+   79.83,
+   86.74
+  ],
+  [
+   89.37,
+   96.31
+  ],
+  [
+   98.11,
+   117.33
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "kid kid kid kid kid",
+   "start": 4.62,
+   "end": 31.09,
+   "pic": "K_kid",
+   "words": [
+    {
+     "t": "kid",
+     "start": 4.62,
+     "end": 8.39
+    },
+    {
+     "t": "kid",
+     "start": 8.39,
+     "end": 11.39
+    },
+    {
+     "t": "kid",
+     "start": 14.83,
+     "end": 18.61
+    },
+    {
+     "t": "kid",
+     "start": 18.61,
+     "end": 20.93
+    },
+    {
+     "t": "kid",
+     "start": 27.32,
+     "end": 31.09
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "king king king king king",
+   "start": 31.09,
+   "end": 46.75,
+   "pic": "K_king",
+   "words": [
+    {
+     "t": "king",
+     "start": 31.09,
+     "end": 34.22
+    },
+    {
+     "t": "king",
+     "start": 34.22,
+     "end": 37.35
+    },
+    {
+     "t": "king",
+     "start": 37.35,
+     "end": 40.49
+    },
+    {
+     "t": "king",
+     "start": 40.49,
+     "end": 43.62
+    },
+    {
+     "t": "king",
+     "start": 43.62,
+     "end": 46.75
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "kite kite kite kite kite",
+   "start": 56.38,
+   "end": 72.61,
+   "pic": "K_kite",
+   "words": [
+    {
+     "t": "kite",
+     "start": 56.38,
+     "end": 59.13
+    },
+    {
+     "t": "kite",
+     "start": 59.13,
+     "end": 61.89
+    },
+    {
+     "t": "kite",
+     "start": 61.89,
+     "end": 63.2
+    },
+    {
+     "t": "kite",
+     "start": 67.1,
+     "end": 69.86
+    },
+    {
+     "t": "kite",
+     "start": 69.86,
+     "end": 72.61
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "kitten kitten kitten kitten kitten",
+   "start": 79.83,
+   "end": 96.31,
+   "pic": "K_kitten",
+   "words": [
+    {
+     "t": "kitten",
+     "start": 79.83,
+     "end": 82.6
+    },
+    {
+     "t": "kitten",
+     "start": 82.6,
+     "end": 85.37
+    },
+    {
+     "t": "kitten",
+     "start": 85.37,
+     "end": 86.74
+    },
+    {
+     "t": "kitten",
+     "start": 90.77,
+     "end": 93.54
+    },
+    {
+     "t": "kitten",
+     "start": 93.54,
+     "end": 96.31
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "kitchen kitchen kitchen kitchen kitchen",
+   "start": 98.11,
+   "end": 117.33,
+   "pic": "K_kitchen",
+   "words": [
+    {
+     "t": "kitchen",
+     "start": 98.11,
+     "end": 101.95
+    },
+    {
+     "t": "kitchen",
+     "start": 101.95,
+     "end": 105.8
+    },
+    {
+     "t": "kitchen",
+     "start": 105.8,
+     "end": 109.64
+    },
+    {
+     "t": "kitchen",
+     "start": 109.64,
+     "end": 113.49
+    },
+    {
+     "t": "kitchen",
+     "start": 113.49,
+     "end": 117.33
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

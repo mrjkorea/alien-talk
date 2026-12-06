@@ -161,12 +161,18 @@ export function mergeProgress(a: SavedProgress, b: SavedProgress): SavedProgress
   return out;
 }
 
+/**
+ * Every earlier letter stays in the review pool, including ones whose mini-test was passed.
+ * A letter that is still inside its fail window is offered first.
+ */
 export function reviewLetters(progress: SavedProgress, entries: LetterEntry[], currentIndex: number): string[] {
-  const out: string[] = [];
-  for (const entry of entries) {
+  const earlier = entries.filter((entry) => entry.index > 0 && entry.index < currentIndex);
+  const failed: string[] = [];
+  const rest: string[] = [];
+  for (const entry of earlier) {
     const row = progress.letters[entry.letter];
-    if (!row) continue;
-    if (isReviewLetter(entry.index, row.reviewUntil, currentIndex)) out.push(entry.letter);
+    const due = !!row && isReviewLetter(entry.index, row.reviewUntil, currentIndex);
+    (due ? failed : rest).push(entry.letter);
   }
-  return out;
+  return failed.concat(rest);
 }

@@ -240,6 +240,7 @@ function mushroom(x: number, z: number, s: number): THREE.Group {
     group.add(dot);
   }
   group.position.set(x, 0, z);
+  group.userData.block = { hx: 0.32 * s, hz: 0.32 * s };
   return group;
 }
 
@@ -335,12 +336,16 @@ export function hideBush(seed: number): HideSpot {
   const r = rand(seed * 97 + 3);
   const group = new THREE.Group();
   const balls: [number, number, number, number][] = [
-    [0, 0.72, 0, 0.82],
-    [-0.62, 0.55, 0.18, 0.62],
-    [0.64, 0.52, 0.14, 0.6],
-    [-0.3, 1.12, -0.05, 0.55],
-    [0.34, 1.08, 0.02, 0.52],
-    [0, 0.42, 0.48, 0.5],
+    [0, 0.78, 0.22, 0.9],
+    [-0.7, 0.62, 0.28, 0.68],
+    [0.72, 0.58, 0.32, 0.7],
+    [-0.28, 1.2, 0.08, 0.58],
+    [0.36, 1.15, 0.12, 0.56],
+    [0.15, 0.7, 0.62, 0.72],
+    [0.48, 0.95, 0.4, 0.62],
+    [-0.2, 0.85, -0.45, 0.74],
+    [0.35, 0.7, -0.38, 0.66],
+    [-0.55, 1.05, -0.2, 0.52],
   ];
   const tints = [0x2d8a4e, 0x3aa35a, 0x2a7a44, 0x4cb563];
   for (const [x, y, z, s] of balls) {
@@ -355,7 +360,8 @@ export function hideBush(seed: number): HideSpot {
     dot.position.set(Math.cos(a) * 0.75, 0.5 + r() * 0.8, 0.35 + Math.abs(Math.sin(a)) * 0.35);
     group.add(dot);
   }
-  return { kind: "bush", group, half: 1.05, radius: 1.15 };
+  group.userData.block = { hx: 0.58, hz: 0.46 };
+  return { kind: "bush", group, half: 1.15, radius: 1.15 };
 }
 
 export function crateStack(): HideSpot {
@@ -373,6 +379,7 @@ export function crateStack(): HideSpot {
   const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.8, 12), lit(0x2a9d8f, { roughness: 0.55 }));
   barrel.position.set(1.25, 0.4, 0.35);
   group.add(barrel);
+  group.userData.block = { hx: 1.15, hz: 0.7 };
   return { kind: "crate", group, half: 1.05, radius: 1.2 };
 }
 
@@ -399,6 +406,7 @@ export function bigTrunk(seed: number): HideSpot {
   }
   group.add(mushroom(0.75, 0.55, 1.1));
   group.add(mushroom(0.95, 0.35, 0.7));
+  group.userData.block = { hx: 0.85, hz: 0.85 };
   return { kind: "trunk", group, half: 0.62, radius: 0.95 };
 }
 
@@ -415,7 +423,7 @@ export function landedShip(): HideSpot {
   band.position.y = 1.0;
   const dome = new THREE.Mesh(
     new THREE.SphereGeometry(0.72, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2),
-    lit(0x9ee7ff, { metalness: 0.1, roughness: 0.12, transparent: true, opacity: 0.85, emissive: 0x2a7fa8, emissiveIntensity: 0.25 }),
+    lit(0x9ee7ff, { metalness: 0.1, roughness: 0.12, transparent: true, opacity: 0.85, depthWrite: true, emissive: 0x2a7fa8, emissiveIntensity: 0.25 }),
   );
   dome.position.y = 1.3;
   const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.55, 5), lit(0xbfcbd4, { metalness: 0.5 }));
@@ -444,6 +452,7 @@ export function landedShip(): HideSpot {
   scorch.position.y = 0.02;
   group.add(scorch);
   group.scale.setScalar(0.9);
+  group.userData.block = { hx: 1.6, hz: 1.6 };
   return { kind: "ship", group, half: 1.55, radius: 1.75 };
 }
 
@@ -791,6 +800,7 @@ function bench(x: number, z: number, ry: number): THREE.Group {
   }
   group.position.set(x, 0, z);
   group.rotation.y = ry;
+  group.userData.block = { hx: 0.95, hz: 0.42 };
   return group;
 }
 
@@ -1004,23 +1014,14 @@ export function chalkSquareTex(id: string, color: string, state: "fresh" | "trie
     g.strokeStyle = g.fillStyle;
     g.textAlign = "center";
     g.textBaseline = "middle";
-    if (id === "beep") {
-      g.lineWidth = 14;
-      for (let k = 0; k < 2; k++) {
-        g.beginPath();
-        g.arc(110, 128, 40 + k * 36, -0.8, 0.8);
-        g.stroke();
-      }
-    } else {
-      const word = chalkLabel(id);
-      const chalkPx = word.length <= 1 ? 156 : word.length === 2 ? 112 : 84;
-      g.font = `700 ${chalkPx}px Fredoka, 'Trebuchet MS', Verdana, sans-serif`;
-      for (let k = 0; k < 3; k++) {
-        g.globalAlpha = 0.6;
-        g.fillText(chalkLabel(id), 128 + (r() - 0.5) * 5, 140 + (r() - 0.5) * 5);
-      }
-      g.globalAlpha = 1;
+    const word = chalkLabel(id);
+    const chalkPx = word.length <= 1 ? 156 : word.length === 2 ? 112 : 84;
+    g.font = `700 ${chalkPx}px Fredoka, 'Trebuchet MS', Verdana, sans-serif`;
+    for (let k = 0; k < 3; k++) {
+      g.globalAlpha = 0.6;
+      g.fillText(word, 128 + (r() - 0.5) * 5, 140 + (r() - 0.5) * 5);
     }
+    g.globalAlpha = 1;
     g.globalCompositeOperation = "destination-out";
     for (let i = 0; i < 1800; i++) g.fillRect(r() * 256, r() * 256, 2, 2);
     g.globalCompositeOperation = "source-over";

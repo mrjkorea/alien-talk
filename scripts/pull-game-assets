@@ -1,0 +1,164 @@
+#!/usr/bin/env node
+/**
+ * Copy every file listed in the public game-assets index into this repo.
+ * OpenBot audio is approved, including chants and ABC songs.
+ * Karaoke JSON and chant audio are also fetched from their known paths.
+ * A missing file leaves the stub already in the repo.
+ */
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const INDEX = "https://mrjkorea.github.io/alien-talk-videos/game-assets/index.json";
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+function blocked(rel) {
+  // The pack is published under public/. A second copy at the repo root is not used.
+  if (!rel.startsWith("public/")) return true;
+  return false;
+}
+
+const res = await fetch(INDEX);
+if (!res.ok) {
+  console.error(`index ${res.status}`);
+  process.exit(1);
+}
+const index = await res.json();
+const files = Array.isArray(index.files) ? index.files : [];
+let wrote = 0;
+let skipped = 0;
+for (const entry of files) {
+  const rel = String(entry.path || "").replace(/^\/+/, "");
+  if (!rel || rel.includes("..") || blocked(rel)) {
+    skipped += 1;
+    console.log("skip", rel || "(empty)");
+    continue;
+  }
+  const url = entry.url || `${index.base || ""}/${rel}`;
+  const file = await fetch(url);
+  if (!file.ok) {
+    console.log("miss", rel, file.status);
+    continue;
+  }
+  const dest = path.join(root, rel);
+  await mkdir(path.dirname(dest), { recursive: true });
+  let buf = Buffer.from(await file.arrayBuffer());
+  if (rel.endsWith("at_ui_strings_to_translate.json")) {
+    buf = await keepLocalKeys(dest, buf);
+  }
+  await writeFile(dest, buf);
+  wrote += 1;
+  console.log("got", rel, buf.length);
+}
+console.log(`pulled ${wrote}, skipped ${skipped}, listed ${files.length}`);
+
+const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
+await pullKaraoke(index.base || "https://mrjkorea.github.io/alien-talk-videos/game-assets");
+await pullVoice(files);
+
+/** Karaoke is published beside the index, not inside public/. A 404 keeps the stub. */
+async function pullKaraoke(base) {
+  const rootUrl = String(base).replace(/\/$/, "");
+  for (const letter of LETTERS) {
+    const json = await pullOne(`${rootUrl}/karaoke/${letter}.json`, `public/assets/karaoke/${letter}.json`, "json");
+    if (json) await pullLinked(rootUrl, json);
+  }
+  for (let n = 1; n <= 10; n++) {
+    const id = String(n).padStart(2, "0");
+    const json =
+      (await pullOne(`${rootUrl}/karaoke/songs/${id}.json`, `public/assets/karaoke/songs/${id}.json`, "json")) ||
+      (await pullOne(`${rootUrl}/karaoke/songs/${n}.json`, `public/assets/karaoke/songs/${id}.json`, "json"));
+    if (json) await pullLinked(rootUrl, json);
+  }
+}
+
+async function pullLinked(rootUrl, track) {
+  if (track.audio) await pullOne(assetUrl(rootUrl, track.audio), destFor(track.audio), "audio");
+  const base = String(track.picBase || "");
+  const ext = String(track.picExt || "");
+  // Jay forbids letter cards as backdrops. Never vendor karaoke/img/letter_cards.
+  if (!/letter_cards/i.test(base)) {
+    for (const line of track.lines || []) {
+      if (line.pic) await pullOne(assetUrl(rootUrl, `${base}${line.pic}${ext}`), destFor(`${base}${line.pic}${ext}`), "image");
+      for (const word of line.words || []) {
+        const spoken = String(word.t || word.w || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9']/g, "");
+        if (spoken) {
+          const rel = `audio/words/${spoken}.mp3`;
+          await pullOne(assetUrl(rootUrl, rel), destFor(rel), "audio");
+        }
+      }
+    }
+  }
+}
+
+function assetUrl(rootUrl, src) {
+  if (/^https?:\/\//i.test(src)) return src;
+  let clean = String(src).replace(/^\/+/, "");
+  if (clean.startsWith("public/")) clean = clean.slice("public/".length);
+  if (clean.startsWith("assets/")) clean = clean.slice("assets/".length);
+  return `${rootUrl}/${clean}`;
+}
+
+function destFor(src) {
+  if (/^https?:\/\//i.test(src)) return "";
+  let clean = String(src).replace(/^\/+/, "");
+  if (clean.startsWith("public/")) return clean;
+  if (clean.startsWith("assets/")) return `public/${clean}`;
+  return `public/assets/${clean}`;
+}
+
+async function pullOne(url, rel, kind) {
+  if (!rel || rel.includes("..")) return null;
+  const res = await fetch(url);
+  if (!res.ok) return null;
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (kind === "json") {
+    try {
+      const data = JSON.parse(buf.toString("utf8"));
+      if (!data || !Array.isArray(data.lines)) return null;
+      const dest = path.join(root, rel);
+      await mkdir(path.dirname(dest), { recursive: true });
+      await writeFile(dest, buf);
+      console.log("got", rel, buf.length);
+      return data;
+    } catch {
+      return null;
+    }
+  }
+  if (buf.length < 64) return null;
+  const dest = path.join(root, rel);
+  await mkdir(path.dirname(dest), { recursive: true });
+  await writeFile(dest, buf);
+  console.log("got", rel, buf.length);
+  return true;
+}
+
+/** OpenBot's voice bank. Dog sounds stay the Grok Bot files already in the repo. */
+async function pullVoice(entries) {
+  for (const entry of entries) {
+    const rel = String(entry.path || "");
+    if (!rel.includes("audio/voice/")) continue;
+    const name = rel.split("/").pop() || "";
+    if (/zoey|bark|whine|yip|sniff|pant/i.test(name)) continue;
+    const url = entry.url || "";
+    if (!url) continue;
+    await pullOne(url, `public/assets/audio/${name}`, "audio");
+  }
+}
+
+/** The teacher panel still needs keys the drop-in sometimes omits, such as teacher_videos. */
+async function keepLocalKeys(dest, buf) {
+  try {
+    const prev = JSON.parse(await readFile(dest, "utf8"));
+    const next = JSON.parse(buf.toString("utf8"));
+    if (!next.strings || !prev.strings) return buf;
+    for (const [key, row] of Object.entries(prev.strings)) {
+      if (!next.strings[key]) next.strings[key] = row;
+    }
+    return Buffer.from(JSON.stringify(next, null, 2) + "\n");
+  } catch {
+    return buf;
+  }
+}

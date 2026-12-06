@@ -1,0 +1,817 @@
+{
+ "id": "song_09_metal",
+ "kind": "song",
+ "title": "Alphabet song 9: Heavy metal",
+ "audio": "audio/songs/09-heavy-metal.mp3",
+ "duration": 155.74,
+ "picBase": "karaoke/img/letter_cards/",
+ "picExt": ".jpg",
+ "lines": [
+  {
+   "section": "Letter A",
+   "n": 1,
+   "text": "A is for ambulance.",
+   "start": 22.84,
+   "end": 26.5,
+   "pic": "metal_A",
+   "words": [
+    {
+     "t": "A",
+     "start": 22.84,
+     "end": 24.04
+    },
+    {
+     "t": "is",
+     "start": 24.04,
+     "end": 25.24
+    },
+    {
+     "t": "for",
+     "start": 25.24,
+     "end": 25.66
+    },
+    {
+     "t": "ambulance",
+     "start": 25.66,
+     "end": 26.5
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter B",
+   "n": 2,
+   "text": "B is for bottle.",
+   "start": 27.68,
+   "end": 30.46,
+   "pic": "metal_B",
+   "words": [
+    {
+     "t": "B",
+     "start": 27.68,
+     "end": 28.92
+    },
+    {
+     "t": "is",
+     "start": 28.92,
+     "end": 29.58
+    },
+    {
+     "t": "for",
+     "start": 29.58,
+     "end": 29.9
+    },
+    {
+     "t": "bottle",
+     "start": 29.9,
+     "end": 30.46
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter C",
+   "n": 3,
+   "text": "C is for cookie.",
+   "start": 30.46,
+   "end": 33.1,
+   "pic": "metal_C",
+   "words": [
+    {
+     "t": "C",
+     "start": 30.46,
+     "end": 31.44
+    },
+    {
+     "t": "is",
+     "start": 31.44,
+     "end": 32.18
+    },
+    {
+     "t": "for",
+     "start": 32.18,
+     "end": 32.48
+    },
+    {
+     "t": "cookie",
+     "start": 32.48,
+     "end": 33.1
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter D",
+   "n": 4,
+   "text": "D is for dentist.",
+   "start": 33.58,
+   "end": 37.0,
+   "pic": "metal_D",
+   "words": [
+    {
+     "t": "D",
+     "start": 33.58,
+     "end": 34.2
+    },
+    {
+     "t": "is",
+     "start": 34.2,
+     "end": 36.12
+    },
+    {
+     "t": "for",
+     "start": 36.12,
+     "end": 36.44
+    },
+    {
+     "t": "dentist",
+     "start": 36.44,
+     "end": 37.0
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter E",
+   "n": 5,
+   "text": "E is for echo.",
+   "start": 38.52,
+   "end": 41.02,
+   "pic": "metal_E",
+   "words": [
+    {
+     "t": "E",
+     "start": 38.52,
+     "end": 39.48
+    },
+    {
+     "t": "is",
+     "start": 39.48,
+     "end": 40.1
+    },
+    {
+     "t": "for",
+     "start": 40.1,
+     "end": 40.52
+    },
+    {
+     "t": "echo",
+     "start": 40.52,
+     "end": 41.02
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter F",
+   "n": 6,
+   "text": "F is for finger.",
+   "start": 41.74,
+   "end": 43.62,
+   "pic": "metal_F",
+   "words": [
+    {
+     "t": "F",
+     "start": 41.74,
+     "end": 42.2
+    },
+    {
+     "t": "is",
+     "start": 42.2,
+     "end": 42.72
+    },
+    {
+     "t": "for",
+     "start": 42.72,
+     "end": 43.02
+    },
+    {
+     "t": "finger",
+     "start": 43.02,
+     "end": 43.62
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter G",
+   "n": 7,
+   "text": "G is for gorilla.",
+   "start": 46.68,
+   "end": 48.8,
+   "pic": "metal_G",
+   "words": [
+    {
+     "t": "G",
+     "start": 46.68,
+     "end": 47.3
+    },
+    {
+     "t": "is",
+     "start": 47.3,
+     "end": 47.7
+    },
+    {
+     "t": "for",
+     "start": 47.7,
+     "end": 48.06
+    },
+    {
+     "t": "gorilla",
+     "start": 48.06,
+     "end": 48.8
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter H",
+   "n": 8,
+   "text": "H is for hippo.",
+   "start": 49.62,
+   "end": 51.74,
+   "pic": "metal_H",
+   "words": [
+    {
+     "t": "H",
+     "start": 49.62,
+     "end": 50.26
+    },
+    {
+     "t": "is",
+     "start": 50.26,
+     "end": 50.64
+    },
+    {
+     "t": "for",
+     "start": 50.64,
+     "end": 51.02
+    },
+    {
+     "t": "hippo",
+     "start": 51.02,
+     "end": 51.74
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter I",
+   "n": 9,
+   "text": "I is for inbox.",
+   "start": 54.14,
+   "end": 56.9,
+   "pic": "metal_I",
+   "words": [
+    {
+     "t": "I",
+     "start": 54.14,
+     "end": 55.38
+    },
+    {
+     "t": "is",
+     "start": 55.38,
+     "end": 55.92
+    },
+    {
+     "t": "for",
+     "start": 55.92,
+     "end": 56.32
+    },
+    {
+     "t": "inbox",
+     "start": 56.32,
+     "end": 56.9
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter J",
+   "n": 10,
+   "text": "J is for jungle.",
+   "start": 57.54,
+   "end": 59.34,
+   "pic": "metal_J",
+   "words": [
+    {
+     "t": "J",
+     "start": 57.54,
+     "end": 57.84
+    },
+    {
+     "t": "is",
+     "start": 57.84,
+     "end": 58.56
+    },
+    {
+     "t": "for",
+     "start": 58.56,
+     "end": 58.88
+    },
+    {
+     "t": "jungle",
+     "start": 58.88,
+     "end": 59.34
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter K",
+   "n": 11,
+   "text": "K is for koala.",
+   "start": 59.98,
+   "end": 62.46,
+   "pic": "metal_K",
+   "words": [
+    {
+     "t": "K",
+     "start": 59.98,
+     "end": 60.64
+    },
+    {
+     "t": "is",
+     "start": 60.64,
+     "end": 61.22
+    },
+    {
+     "t": "for",
+     "start": 61.22,
+     "end": 61.54
+    },
+    {
+     "t": "koala",
+     "start": 61.54,
+     "end": 62.46
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter L",
+   "n": 12,
+   "text": "L is for lizard.",
+   "start": 62.76,
+   "end": 64.98,
+   "pic": "metal_L",
+   "words": [
+    {
+     "t": "L",
+     "start": 62.76,
+     "end": 63.48
+    },
+    {
+     "t": "is",
+     "start": 63.48,
+     "end": 63.84
+    },
+    {
+     "t": "for",
+     "start": 63.84,
+     "end": 64.18
+    },
+    {
+     "t": "lizard",
+     "start": 64.18,
+     "end": 64.98
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter M",
+   "n": 13,
+   "text": "M is for mirror.",
+   "start": 65.56,
+   "end": 68.7,
+   "pic": "metal_M",
+   "words": [
+    {
+     "t": "M",
+     "start": 65.56,
+     "end": 66.76
+    },
+    {
+     "t": "is",
+     "start": 66.76,
+     "end": 67.78
+    },
+    {
+     "t": "for",
+     "start": 67.78,
+     "end": 68.22
+    },
+    {
+     "t": "mirror",
+     "start": 68.22,
+     "end": 68.7
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter N",
+   "n": 14,
+   "text": "N is for needle.",
+   "start": 73.28,
+   "end": 75.54,
+   "pic": "metal_N",
+   "words": [
+    {
+     "t": "N",
+     "start": 73.28,
+     "end": 74.0
+    },
+    {
+     "t": "is",
+     "start": 74.0,
+     "end": 74.34
+    },
+    {
+     "t": "for",
+     "start": 74.34,
+     "end": 74.84
+    },
+    {
+     "t": "needle",
+     "start": 74.84,
+     "end": 75.54
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter O",
+   "n": 15,
+   "text": "O is for object.",
+   "start": 76.12,
+   "end": 79.28,
+   "pic": "metal_O",
+   "words": [
+    {
+     "t": "O",
+     "start": 76.12,
+     "end": 76.44
+    },
+    {
+     "t": "is",
+     "start": 76.44,
+     "end": 78.28
+    },
+    {
+     "t": "for",
+     "start": 78.28,
+     "end": 78.72
+    },
+    {
+     "t": "object",
+     "start": 78.72,
+     "end": 79.28
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter P",
+   "n": 16,
+   "text": "P is for pillow.",
+   "start": 80.88,
+   "end": 83.48,
+   "pic": "metal_P",
+   "words": [
+    {
+     "t": "P",
+     "start": 80.88,
+     "end": 81.7
+    },
+    {
+     "t": "is",
+     "start": 81.7,
+     "end": 82.3
+    },
+    {
+     "t": "for",
+     "start": 82.3,
+     "end": 82.68
+    },
+    {
+     "t": "pillow",
+     "start": 82.68,
+     "end": 83.48
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Q",
+   "n": 17,
+   "text": "Q is for quiche.",
+   "start": 83.88,
+   "end": 86.0,
+   "pic": "metal_Q",
+   "words": [
+    {
+     "t": "Q",
+     "start": 83.88,
+     "end": 84.3
+    },
+    {
+     "t": "is",
+     "start": 84.3,
+     "end": 84.94
+    },
+    {
+     "t": "for",
+     "start": 84.94,
+     "end": 85.28
+    },
+    {
+     "t": "quiche",
+     "start": 85.28,
+     "end": 86.0
+    }
+   ],
+   "timing": "measured-heard-differently"
+  },
+  {
+   "section": "Letter R",
+   "n": 18,
+   "text": "R is for river.",
+   "start": 88.38,
+   "end": 90.78,
+   "pic": "metal_R",
+   "words": [
+    {
+     "t": "R",
+     "start": 88.38,
+     "end": 89.46
+    },
+    {
+     "t": "is",
+     "start": 89.46,
+     "end": 89.9
+    },
+    {
+     "t": "for",
+     "start": 89.9,
+     "end": 90.22
+    },
+    {
+     "t": "river",
+     "start": 90.22,
+     "end": 90.78
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter S",
+   "n": 19,
+   "text": "S is for sail.",
+   "start": 90.78,
+   "end": 93.48,
+   "pic": "metal_S",
+   "words": [
+    {
+     "t": "S",
+     "start": 90.78,
+     "end": 91.96
+    },
+    {
+     "t": "is",
+     "start": 91.96,
+     "end": 92.5
+    },
+    {
+     "t": "for",
+     "start": 92.5,
+     "end": 92.82
+    },
+    {
+     "t": "sail",
+     "start": 92.82,
+     "end": 93.48
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter T",
+   "n": 20,
+   "text": "T is for toe.",
+   "start": 93.48,
+   "end": 98.56,
+   "pic": "metal_T",
+   "words": [
+    {
+     "t": "T",
+     "start": 93.48,
+     "end": 94.94
+    },
+    {
+     "t": "is",
+     "start": 94.94,
+     "end": 97.78
+    },
+    {
+     "t": "for",
+     "start": 97.78,
+     "end": 98.12
+    },
+    {
+     "t": "toe",
+     "start": 98.12,
+     "end": 98.56
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter U",
+   "n": 21,
+   "text": "U is for upkeep.",
+   "start": 98.56,
+   "end": 101.4,
+   "pic": "metal_U",
+   "words": [
+    {
+     "t": "U",
+     "start": 98.56,
+     "end": 99.7
+    },
+    {
+     "t": "is",
+     "start": 99.7,
+     "end": 100.12
+    },
+    {
+     "t": "for",
+     "start": 100.12,
+     "end": 100.54
+    },
+    {
+     "t": "upkeep",
+     "start": 100.54,
+     "end": 101.4
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter V",
+   "n": 22,
+   "text": "V is for vacuum.",
+   "start": 101.4,
+   "end": 104.12,
+   "pic": "metal_V",
+   "words": [
+    {
+     "t": "V",
+     "start": 101.4,
+     "end": 102.42
+    },
+    {
+     "t": "is",
+     "start": 102.42,
+     "end": 103.1
+    },
+    {
+     "t": "for",
+     "start": 103.1,
+     "end": 103.42
+    },
+    {
+     "t": "vacuum",
+     "start": 103.42,
+     "end": 104.12
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter W",
+   "n": 23,
+   "text": "W is for wig.",
+   "start": 131.42,
+   "end": 132.44,
+   "pic": "metal_W",
+   "words": [
+    {
+     "t": "W",
+     "start": 131.42,
+     "end": 131.9
+    },
+    {
+     "t": "is",
+     "start": 131.9,
+     "end": 132.2
+    },
+    {
+     "t": "for",
+     "start": 132.2,
+     "end": 132.4
+    },
+    {
+     "t": "wig",
+     "start": 132.4,
+     "end": 132.44
+    }
+   ],
+   "timing": "measured-heard-differently"
+  },
+  {
+   "section": "Letter X",
+   "n": 24,
+   "text": "X is for suffix.",
+   "start": 132.44,
+   "end": 136.02,
+   "pic": "metal_X",
+   "words": [
+    {
+     "t": "X",
+     "start": 132.44,
+     "end": 134.28
+    },
+    {
+     "t": "is",
+     "start": 134.28,
+     "end": 134.64
+    },
+    {
+     "t": "for",
+     "start": 134.64,
+     "end": 134.98
+    },
+    {
+     "t": "suffix",
+     "start": 134.98,
+     "end": 136.02
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Y",
+   "n": 25,
+   "text": "Y is for youth.",
+   "start": 136.02,
+   "end": 138.28,
+   "pic": "metal_Y",
+   "words": [
+    {
+     "t": "Y",
+     "start": 136.02,
+     "end": 136.68
+    },
+    {
+     "t": "is",
+     "start": 136.68,
+     "end": 137.36
+    },
+    {
+     "t": "for",
+     "start": 137.36,
+     "end": 137.68
+    },
+    {
+     "t": "youth",
+     "start": 137.68,
+     "end": 138.28
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Z",
+   "n": 26,
+   "text": "Z is for zest.",
+   "start": 138.28,
+   "end": 141.94,
+   "pic": "metal_Z",
+   "words": [
+    {
+     "t": "Z",
+     "start": 138.28,
+     "end": 139.36
+    },
+    {
+     "t": "is",
+     "start": 139.36,
+     "end": 140.3
+    },
+    {
+     "t": "for",
+     "start": 140.3,
+     "end": 141.4
+    },
+    {
+     "t": "zest",
+     "start": 141.4,
+     "end": 141.94
+    }
+   ],
+   "timing": "measured"
+  }
+ ]
+}

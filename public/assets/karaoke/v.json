@@ -1,0 +1,211 @@
+{
+ "id": "chant_v",
+ "kind": "chant",
+ "letter": "v",
+ "title": "Chant V",
+ "audio": "audio/chants/chant6_V.mp3",
+ "duration": 62.57,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   4.63,
+   25.07
+  ],
+  [
+   27.49,
+   29.57
+  ],
+  [
+   36.08,
+   36.77
+  ],
+  [
+   41.0,
+   59.41
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "van van van van van",
+   "start": 4.63,
+   "end": 11.44,
+   "pic": "V_van",
+   "words": [
+    {
+     "t": "van",
+     "start": 4.63,
+     "end": 5.99
+    },
+    {
+     "t": "van",
+     "start": 5.99,
+     "end": 7.36
+    },
+    {
+     "t": "van",
+     "start": 7.36,
+     "end": 8.72
+    },
+    {
+     "t": "van",
+     "start": 8.72,
+     "end": 10.08
+    },
+    {
+     "t": "van",
+     "start": 10.08,
+     "end": 11.44
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "vase vase vase vase vase",
+   "start": 11.44,
+   "end": 19.96,
+   "pic": "V_vase",
+   "words": [
+    {
+     "t": "vase",
+     "start": 11.44,
+     "end": 13.15
+    },
+    {
+     "t": "vase",
+     "start": 13.15,
+     "end": 14.85
+    },
+    {
+     "t": "vase",
+     "start": 14.85,
+     "end": 16.55
+    },
+    {
+     "t": "vase",
+     "start": 16.55,
+     "end": 18.26
+    },
+    {
+     "t": "vase",
+     "start": 18.26,
+     "end": 19.96
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "vest vest vest vest vest",
+   "start": 19.96,
+   "end": 29.57,
+   "pic": "V_vest",
+   "words": [
+    {
+     "t": "vest",
+     "start": 19.96,
+     "end": 21.4
+    },
+    {
+     "t": "vest",
+     "start": 21.4,
+     "end": 22.84
+    },
+    {
+     "t": "vest",
+     "start": 22.84,
+     "end": 24.27
+    },
+    {
+     "t": "vest",
+     "start": 24.27,
+     "end": 25.07
+    },
+    {
+     "t": "vest",
+     "start": 28.13,
+     "end": 29.57
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "violin violin violin violin violin",
+   "start": 36.08,
+   "end": 50.2,
+   "pic": "V_violin",
+   "words": [
+    {
+     "t": "violin",
+     "start": 36.08,
+     "end": 36.77
+    },
+    {
+     "t": "violin",
+     "start": 42.29,
+     "end": 44.27
+    },
+    {
+     "t": "violin",
+     "start": 44.27,
+     "end": 46.25
+    },
+    {
+     "t": "violin",
+     "start": 46.25,
+     "end": 48.23
+    },
+    {
+     "t": "violin",
+     "start": 48.23,
+     "end": 50.2
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "video video video video video",
+   "start": 50.21,
+   "end": 59.41,
+   "pic": "V_video",
+   "words": [
+    {
+     "t": "video",
+     "start": 50.21,
+     "end": 52.05
+    },
+    {
+     "t": "video",
+     "start": 52.05,
+     "end": 53.89
+    },
+    {
+     "t": "video",
+     "start": 53.89,
+     "end": 55.73
+    },
+    {
+     "t": "video",
+     "start": 55.73,
+     "end": 57.57
+    },
+    {
+     "t": "video",
+     "start": 57.57,
+     "end": 59.41
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

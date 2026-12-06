@@ -1,0 +1,207 @@
+{
+ "id": "chant_b",
+ "kind": "chant",
+ "letter": "b",
+ "title": "Chant B",
+ "audio": "audio/chants/chant6_B.mp3",
+ "duration": 62.62,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   18.27,
+   26.75
+  ],
+  [
+   27.69,
+   36.79
+  ],
+  [
+   55.08,
+   59.1
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "ball ball ball ball ball",
+   "start": 18.27,
+   "end": 22.51,
+   "pic": "B_ball",
+   "words": [
+    {
+     "t": "ball",
+     "start": 18.27,
+     "end": 19.12
+    },
+    {
+     "t": "ball",
+     "start": 19.12,
+     "end": 19.97
+    },
+    {
+     "t": "ball",
+     "start": 19.97,
+     "end": 20.81
+    },
+    {
+     "t": "ball",
+     "start": 20.81,
+     "end": 21.66
+    },
+    {
+     "t": "ball",
+     "start": 21.66,
+     "end": 22.51
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "bed bed bed bed bed",
+   "start": 22.51,
+   "end": 26.75,
+   "pic": "B_bed",
+   "words": [
+    {
+     "t": "bed",
+     "start": 22.51,
+     "end": 23.36
+    },
+    {
+     "t": "bed",
+     "start": 23.36,
+     "end": 24.21
+    },
+    {
+     "t": "bed",
+     "start": 24.21,
+     "end": 25.05
+    },
+    {
+     "t": "bed",
+     "start": 25.05,
+     "end": 25.9
+    },
+    {
+     "t": "bed",
+     "start": 25.9,
+     "end": 26.75
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "book book book book book",
+   "start": 27.69,
+   "end": 32.24,
+   "pic": "B_book",
+   "words": [
+    {
+     "t": "book",
+     "start": 27.69,
+     "end": 28.6
+    },
+    {
+     "t": "book",
+     "start": 28.6,
+     "end": 29.51
+    },
+    {
+     "t": "book",
+     "start": 29.51,
+     "end": 30.42
+    },
+    {
+     "t": "book",
+     "start": 30.42,
+     "end": 31.33
+    },
+    {
+     "t": "book",
+     "start": 31.33,
+     "end": 32.24
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "box box box box box",
+   "start": 32.24,
+   "end": 36.79,
+   "pic": "B_box",
+   "words": [
+    {
+     "t": "box",
+     "start": 32.24,
+     "end": 33.15
+    },
+    {
+     "t": "box",
+     "start": 33.15,
+     "end": 34.06
+    },
+    {
+     "t": "box",
+     "start": 34.06,
+     "end": 34.97
+    },
+    {
+     "t": "box",
+     "start": 34.97,
+     "end": 35.88
+    },
+    {
+     "t": "box",
+     "start": 35.88,
+     "end": 36.79
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "bus bus bus bus bus",
+   "start": 55.08,
+   "end": 59.1,
+   "pic": "B_bus",
+   "words": [
+    {
+     "t": "bus",
+     "start": 55.08,
+     "end": 55.88
+    },
+    {
+     "t": "bus",
+     "start": 55.88,
+     "end": 56.69
+    },
+    {
+     "t": "bus",
+     "start": 56.69,
+     "end": 57.49
+    },
+    {
+     "t": "bus",
+     "start": 57.49,
+     "end": 58.3
+    },
+    {
+     "t": "bus",
+     "start": 58.3,
+     "end": 59.1
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

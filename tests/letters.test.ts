@@ -53,9 +53,7 @@ describe("mixed-case phonics letters", () => {
         expect(choice.label).toBe("beep");
         continue;
       }
-      const call = letter(choice.id).game_call.toLowerCase();
-      const titled = call.charAt(0).toUpperCase() + call.slice(1);
-      expect([call, titled]).toContain(choice.label);
+      expect(choice.label.toLowerCase()).toBe(choice.id);
     }
     const names = buildNameQuestion("d", () => 0.2);
     const nameFold = names.choices.map((choice) => choice.label.toLowerCase());

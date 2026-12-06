@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { parkCamera, type Solid } from "../game/feel";
 import { clearGlMsg, guardContext, makeRenderer } from "./gl-guard.js";
 import { SoftRenderer } from "./soft-renderer.js";
 import { createParticles, type Particles } from "./fx";
@@ -58,6 +59,7 @@ export interface Stage {
   punch(): void;
   setSky(top: number, mid: number, bot: number): void;
   setFog(color: number, near: number, far: number): void;
+  setBlockers(solids: Solid[]): void;
   update(realDt: number): void;
   render(): void;
 }
@@ -81,6 +83,7 @@ export function createStage(host: HTMLElement): Stage {
   const scene = new THREE.Scene();
   scene.userData.softSky = ["#3aa0ff", "#9ad7ff", "#fff1d6"];
   const camera = new THREE.PerspectiveCamera(44, 1, 0.08, 240);
+  let blockers: Solid[] = [];
   const world = new THREE.Group();
   scene.add(world);
 
@@ -105,6 +108,21 @@ export function createStage(host: HTMLElement): Stage {
   const sun = new THREE.DirectionalLight(0xfff1d2, 1.7);
   sun.position.set(8, 14, 6);
   scene.add(sun);
+  if (!renderer.isSoft) {
+    const gl = renderer as unknown as THREE.WebGLRenderer;
+    gl.shadowMap.enabled = true;
+    gl.shadowMap.type = THREE.PCFSoftShadowMap;
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.camera.near = 1;
+    sun.shadow.camera.far = 48;
+    sun.shadow.camera.left = -18;
+    sun.shadow.camera.right = 18;
+    sun.shadow.camera.top = 18;
+    sun.shadow.camera.bottom = -18;
+    sun.shadow.bias = -0.0008;
+    sun.shadow.normalBias = 0.04;
+  }
   const rim = new THREE.DirectionalLight(0x9ecfff, 0.45);
   rim.position.set(-8, 6, -10);
   scene.add(rim);
@@ -205,6 +223,9 @@ export function createStage(host: HTMLElement): Stage {
     setFog(color, near, far) {
       scene.fog = new THREE.Fog(color, near, far);
     },
+    setBlockers(solids) {
+      blockers = solids;
+    },
     update(realDt) {
       clock += realDt;
       skyMat.uniforms.uTime.value = clock;
@@ -219,6 +240,11 @@ export function createStage(host: HTMLElement): Stage {
         camera.position.y += Math.sin(wobble * 1.7 + 1) * s;
         camera.position.z += Math.sin(wobble * 1.1 + 2) * s * 0.4;
         trauma = Math.max(0, trauma - realDt * 1.5);
+      }
+      if (blockers.length) {
+        const held = parkCamera(camera.position.x, camera.position.z, blockers, 1.05);
+        camera.position.x = held.x;
+        camera.position.z = held.z;
       }
       camera.lookAt(camLook);
       fovKick = Math.max(0, fovKick - realDt * 1.4);
@@ -251,6 +277,13 @@ export function createStage(host: HTMLElement): Stage {
       }
     },
     render() {
+      world.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        if (!mesh.isMesh || mesh.userData.shaded) return;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.userData.shaded = 1;
+      });
       renderer.render(scene, camera);
     },
   };

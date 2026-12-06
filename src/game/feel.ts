@@ -32,6 +32,9 @@ export function createMover(x: number, z: number): Mover {
 }
 
 const blockPos = new THREE.Vector3();
+const blockQuat = new THREE.Quaternion();
+const blockEuler = new THREE.Euler();
+const blockScale = new THREE.Vector3();
 
 /** Read `userData.block = { hx, hz }` from a place and turn it into world-space boxes. */
 export function collectBlocks(root: THREE.Object3D): Solid[] {
@@ -41,7 +44,20 @@ export function collectBlocks(root: THREE.Object3D): Solid[] {
     const block = obj.userData.block as { hx?: number; hz?: number } | undefined;
     if (!block || !block.hx || !block.hz) return;
     obj.getWorldPosition(blockPos);
-    solids.push({ x: blockPos.x, z: blockPos.z, hx: block.hx, hz: block.hz });
+    obj.getWorldQuaternion(blockQuat);
+    obj.getWorldScale(blockScale);
+    blockEuler.setFromQuaternion(blockQuat, "YXZ");
+    const yaw = blockEuler.y;
+    const cos = Math.abs(Math.cos(yaw));
+    const sin = Math.abs(Math.sin(yaw));
+    const hx0 = block.hx * Math.abs(blockScale.x);
+    const hz0 = block.hz * Math.abs(blockScale.z);
+    solids.push({
+      x: blockPos.x,
+      z: blockPos.z,
+      hx: hx0 * cos + hz0 * sin,
+      hz: hx0 * sin + hz0 * cos,
+    });
   });
   return solids;
 }
@@ -81,6 +97,142 @@ export function slide(x: number, z: number, radius: number, solids: Solid[], bou
     pz = clamp(pz, bounds.minZ + radius, bounds.maxZ - radius);
   }
   return { x: px, z: pz };
+}
+
+const OPEN: Bounds = { minX: -200, maxX: 200, minZ: -200, maxZ: 200 };
+
+/** How far a circle sits inside a box. Positive means it overlaps. */
+export function overlap(x: number, z: number, radius: number, solid: Solid): number {
+  const cx = clamp(x, solid.x - solid.hx, solid.x + solid.hx);
+  const cz = clamp(z, solid.z - solid.hz, solid.z + solid.hz);
+  return radius - Math.hypot(x - cx, z - cz);
+}
+
+/** Keep a camera out of walls and props. */
+export function parkCamera(x: number, z: number, solids: Solid[], radius = 0.55): { x: number; z: number } {
+  return slide(x, z, radius, solids, OPEN);
+}
+
+export interface BodyMark {
+  x: number;
+  z: number;
+  r: number;
+  anim?: string;
+  speed?: number;
+  footY?: number;
+  jumping?: boolean;
+  hiding?: boolean;
+  occluded?: boolean;
+  /** Largest step this actor has taken, in world units. */
+  step?: number;
+  who?: string;
+  /** Fitted stature in metres. It does not change between poses. */
+  height?: number;
+  /** Neck-to-crown divided by stature. Compared with Ben for the alien's age. */
+  headShare?: number;
+  /** Knee offset in front of the thigh-foot line. Negative bends backward. */
+  knee?: number;
+  frameStep?: number;
+  dt?: number;
+}
+
+export interface MotionSample {
+  solids: Solid[];
+  actors: BodyMark[];
+  /** Latched failures: teleport, slide, overlap, exposed hider, feet off the ground. */
+  faults?: string[];
+}
+
+let sample: MotionSample = { solids: [], actors: [] };
+const reports: BodyMark[] = [];
+const faultSeen = new Set<string>();
+const faults: string[] = [];
+const streak = new Map<string, number>();
+
+/** A sprite reports itself every frame. publishMotion copies the fields onto the game's actors. */
+export function reportBody(mark: BodyMark): void {
+  reports.push(mark);
+}
+
+function latch(kind: string, index: number, hold = 1): void {
+  const key = `${kind}#${index}`;
+  if (faultSeen.has(key)) return;
+  const seen = (streak.get(key) || 0) + 1;
+  streak.set(key, seen);
+  if (seen < hold) return;
+  faultSeen.add(key);
+  faults.push(key);
+}
+
+function clearStreak(kind: string, index: number): void {
+  streak.delete(`${kind}#${index}`);
+}
+
+function noteFaults(actors: BodyMark[], solids: Solid[]): void {
+  for (let i = 0; i < actors.length; i++) {
+    const actor = actors[i];
+    if ((actor.step || 0) > 1.35) latch("teleport", i);
+    else clearStreak("teleport", i);
+    const movingPose = actor.anim === "walk" || actor.anim === "run" || actor.jumping;
+    if ((actor.speed || 0) > 1.15 && !movingPose) latch("slide", i);
+    else clearStreak("slide", i);
+    if ((actor.footY || 0) > 0.08 && !actor.jumping) latch("air", i);
+    else clearStreak("air", i);
+    if (actor.hiding && !actor.occluded) latch("exposed", i, 3);
+    else clearStreak("exposed", i);
+    const inProp = solids.some((solid) => overlap(actor.x, actor.z, actor.r, solid) > 0.04);
+    if (inProp) latch("prop", i, 4);
+    else clearStreak("prop", i);
+    for (let j = i + 1; j < actors.length; j++) {
+      const other = actors[j];
+      const need = actor.r + other.r;
+      const id = i * 20 + j;
+      if (Math.hypot(actor.x - other.x, actor.z - other.z) < need - 0.04) latch("actor", id, 4);
+      else clearStreak("actor", id);
+    }
+  }
+}
+
+export function publishMotion(next: MotionSample): void {
+  const extras = reports.splice(0, reports.length);
+  const actors = next.actors.map((actor) => {
+    let best: BodyMark | null = null;
+    let bestD = 0.45;
+    for (const extra of extras) {
+      const dist = Math.hypot(extra.x - actor.x, extra.z - actor.z);
+      if (dist < bestD) {
+        best = extra;
+        bestD = dist;
+      }
+    }
+    if (!best) return { ...actor };
+    return {
+      ...actor,
+      anim: best.anim,
+      speed: best.speed,
+      footY: best.footY,
+      jumping: best.jumping,
+      hiding: best.hiding,
+      occluded: best.occluded,
+      step: best.step,
+      who: best.who,
+      height: best.height,
+      headShare: best.headShare,
+      knee: best.knee,
+      frameStep: best.frameStep,
+      dt: best.dt,
+    };
+  });
+  noteFaults(actors, next.solids);
+  sample = {
+    solids: next.solids.map((item) => ({ ...item })),
+    actors,
+    faults: faults.slice(),
+  };
+}
+
+export function readMotion(): MotionSample {
+  return sample;
 }
 
 export function dampAngle(from: number, to: number, dt: number, rate: number): number {
@@ -207,6 +359,76 @@ export function separate(x: number, z: number, radius: number, others: { x: numb
 const aim = new THREE.Vector3();
 const look = new THREE.Vector3();
 
+/**
+ * Keep a person from reaching the lens. The step is capped so they walk back,
+ * they do not pop, and their drawn size stays the standing size.
+ */
+export function easeFromCamera(
+  x: number,
+  z: number,
+  camera: THREE.Camera,
+  minDist: number,
+  cap: number,
+  blocked?: { solids?: Solid[]; radius?: number; others?: { x: number; z: number; r: number }[] },
+): { x: number; z: number } {
+  const dx = x - camera.position.x;
+  const dz = z - camera.position.z;
+  const d = Math.hypot(dx, dz);
+  if (d >= minDist || d < 1e-3) return { x, z };
+  const need = Math.min(cap, minDist - d);
+  const nx = x + (dx / d) * need;
+  const nz = z + (dz / d) * need;
+  const radius = blocked?.radius ?? 0.42;
+  if (blocked?.solids?.some((solid) => overlap(nx, nz, radius, solid) > 0.02)) return { x, z };
+  if (blocked?.others?.some((other) => Math.hypot(nx - other.x, nz - other.z) < radius + other.r - 0.02)) return { x, z };
+  return { x: nx, z: nz };
+}
+
+/** The furthest a person may move in one frame without it reading as a teleport. */
+export function capStep(
+  fromX: number,
+  fromZ: number,
+  toX: number,
+  toZ: number,
+  speed: number,
+  dt: number,
+): { x: number; z: number } {
+  const dx = toX - fromX;
+  const dz = toZ - fromZ;
+  const dist = Math.hypot(dx, dz);
+  const allow = Math.min(Math.max(0, speed) * Math.max(0, dt), 0.2);
+  if (dist <= allow || dist < 1e-6) return { x: toX, z: toZ };
+  const k = allow / dist;
+  return { x: fromX + dx * k, z: fromZ + dz * k };
+}
+
+/**
+ * Apparent size is the camera's perspective and nothing else.
+ * A person closer than the anchor is walked back along the same view ray
+ * until they share that depth, so a kid at the edge of the picture is not a giant.
+ */
+export function holdDepth(
+  x: number,
+  z: number,
+  anchorX: number,
+  anchorZ: number,
+  camera: THREE.Camera,
+  slack = 0.45,
+): { x: number; z: number } {
+  const ax = anchorX - camera.position.x;
+  const az = anchorZ - camera.position.z;
+  const ad = Math.hypot(ax, az) || 1;
+  const dx = x - camera.position.x;
+  const dz = z - camera.position.z;
+  const d = Math.hypot(dx, dz) || 1;
+  const minD = Math.max(1.4, ad - slack);
+  if (d >= minD) return { x, z };
+  return {
+    x: camera.position.x + (dx / d) * minD,
+    z: camera.position.z + (dz / d) * minD,
+  };
+}
+
 /** A camera that eases in behind and above the mover, looking further into the scene. */
 export function createChase(x: number, z: number, dist = 7.6, height = 3.55) {
   let cx = x;
@@ -217,16 +439,41 @@ export function createChase(x: number, z: number, dist = 7.6, height = 3.55) {
     get yaw() {
       return yaw;
     },
-    follow(stage: Stage, body: Mover, dt: number, fov = 40): void {
-      const tx = body.x - Math.sin(body.yaw) * dist;
-      const tz = body.z + Math.cos(body.yaw) * dist;
+    follow(stage: Stage, body: Mover, dt: number, fov = 40, solids: Solid[] = [], lane?: Bounds): void {
+      // A full orbit swings the lens into the building across the street.
+      // Keep it behind the player, with only a little of the facing direction.
+      const orbitX = body.x - Math.sin(body.yaw) * dist;
+      const orbitZ = body.z + Math.cos(body.yaw) * dist;
+      let tx = body.x * 0.55 + orbitX * 0.12;
+      let tz = body.z + dist * 0.78 + (orbitZ - body.z - dist) * 0.18;
+      if (lane) {
+        tx = clamp(tx, lane.minX, lane.maxX);
+        tz = clamp(tz, lane.minZ, lane.maxZ);
+      }
+      const parked = parkCamera(tx, tz, solids, 1.15);
       const k = 1 - Math.exp(-dt * 2.6);
-      cx += (tx - cx) * k;
-      cz += (tz - cz) * k;
-      cy += (height - cy) * k;
+      cx += (parked.x - cx) * k;
+      cz += (parked.z - cz) * k;
+      if (lane) {
+        cx = clamp(cx, lane.minX, lane.maxX);
+        cz = clamp(cz, lane.minZ, lane.maxZ);
+      }
+      const held = parkCamera(cx, cz, solids, 1.15);
+      cx = held.x;
+      cz = held.z;
+      const gap = Math.hypot(cx - body.x, cz - body.z);
+      const lift = Math.min(1.1, gap < dist * 0.62 ? (dist * 0.62 - gap) * 0.28 : 0);
+      cy += (height + lift - cy) * k;
       yaw = dampAngle(yaw, body.yaw, dt, 3.1);
       aim.set(cx, cy, cz);
-      look.set(body.x + Math.sin(yaw) * 2.8, 1.0, body.z - Math.cos(yaw) * 2.8);
+      const narrow = !!lane && lane.maxX - lane.minX < 3;
+      // When a wall shoves the lens in, look at the player. A point far ahead becomes the floor.
+      const lead = Math.max(0.7, Math.min(2.2, gap * 0.38));
+      look.set(
+        narrow ? body.x * 0.35 : body.x + Math.sin(yaw) * Math.min(1.1, lead),
+        1.2,
+        narrow ? body.z - 1.5 : body.z - Math.cos(yaw) * lead,
+      );
       stage.aim({ pos: aim, look, fov });
     },
   };

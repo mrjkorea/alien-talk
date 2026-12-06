@@ -1,0 +1,215 @@
+{
+ "id": "chant_n",
+ "kind": "chant",
+ "letter": "n",
+ "title": "Chant N",
+ "audio": "audio/chants/chant6_N.mp3",
+ "duration": 62.69,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   8.35,
+   11.92
+  ],
+  [
+   13.72,
+   16.47
+  ],
+  [
+   18.38,
+   25.74
+  ],
+  [
+   39.01,
+   46.92
+  ],
+  [
+   48.36,
+   56.56
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "nest nest nest nest nest",
+   "start": 8.35,
+   "end": 16.47,
+   "pic": "N_nest",
+   "words": [
+    {
+     "t": "nest",
+     "start": 8.35,
+     "end": 9.61
+    },
+    {
+     "t": "nest",
+     "start": 9.61,
+     "end": 10.88
+    },
+    {
+     "t": "nest",
+     "start": 10.88,
+     "end": 11.92
+    },
+    {
+     "t": "nest",
+     "start": 13.94,
+     "end": 15.21
+    },
+    {
+     "t": "nest",
+     "start": 15.21,
+     "end": 16.47
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "nose nose nose nose nose",
+   "start": 18.38,
+   "end": 25.74,
+   "pic": "N_nose",
+   "words": [
+    {
+     "t": "nose",
+     "start": 18.38,
+     "end": 19.85
+    },
+    {
+     "t": "nose",
+     "start": 19.85,
+     "end": 21.32
+    },
+    {
+     "t": "nose",
+     "start": 21.32,
+     "end": 22.8
+    },
+    {
+     "t": "nose",
+     "start": 22.8,
+     "end": 24.27
+    },
+    {
+     "t": "nose",
+     "start": 24.27,
+     "end": 25.74
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "net net net net net",
+   "start": 39.01,
+   "end": 44.28,
+   "pic": "N_net",
+   "words": [
+    {
+     "t": "net",
+     "start": 39.01,
+     "end": 40.06
+    },
+    {
+     "t": "net",
+     "start": 40.06,
+     "end": 41.12
+    },
+    {
+     "t": "net",
+     "start": 41.12,
+     "end": 42.17
+    },
+    {
+     "t": "net",
+     "start": 42.17,
+     "end": 43.23
+    },
+    {
+     "t": "net",
+     "start": 43.23,
+     "end": 44.28
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "nail nail nail nail nail",
+   "start": 44.28,
+   "end": 51.09,
+   "pic": "N_nail",
+   "words": [
+    {
+     "t": "nail",
+     "start": 44.28,
+     "end": 45.36
+    },
+    {
+     "t": "nail",
+     "start": 45.36,
+     "end": 46.43
+    },
+    {
+     "t": "nail",
+     "start": 46.43,
+     "end": 46.92
+    },
+    {
+     "t": "nail",
+     "start": 48.95,
+     "end": 50.02
+    },
+    {
+     "t": "nail",
+     "start": 50.02,
+     "end": 51.09
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "nut nut nut nut nut",
+   "start": 51.09,
+   "end": 56.56,
+   "pic": "N_nut",
+   "words": [
+    {
+     "t": "nut",
+     "start": 51.09,
+     "end": 52.19
+    },
+    {
+     "t": "nut",
+     "start": 52.19,
+     "end": 53.28
+    },
+    {
+     "t": "nut",
+     "start": 53.28,
+     "end": 54.37
+    },
+    {
+     "t": "nut",
+     "start": 54.37,
+     "end": 55.47
+    },
+    {
+     "t": "nut",
+     "start": 55.47,
+     "end": 56.56
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

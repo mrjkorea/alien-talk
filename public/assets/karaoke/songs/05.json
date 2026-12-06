@@ -1,0 +1,817 @@
+{
+ "id": "song_05_hiphop",
+ "kind": "song",
+ "title": "Alphabet song 5: Hip-hop",
+ "audio": "audio/songs/05-hip-hop.mp3",
+ "duration": 130.39,
+ "picBase": "karaoke/img/letter_cards/",
+ "picExt": ".jpg",
+ "lines": [
+  {
+   "section": "Letter A",
+   "n": 1,
+   "text": "A is for animal.",
+   "start": 15.04,
+   "end": 17.7,
+   "pic": "hiphop_A",
+   "words": [
+    {
+     "t": "A",
+     "start": 15.04,
+     "end": 16.26
+    },
+    {
+     "t": "is",
+     "start": 16.26,
+     "end": 16.86
+    },
+    {
+     "t": "for",
+     "start": 16.86,
+     "end": 17.16
+    },
+    {
+     "t": "animal",
+     "start": 17.16,
+     "end": 17.7
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter B",
+   "n": 2,
+   "text": "B is for box.",
+   "start": 18.12,
+   "end": 20.4,
+   "pic": "hiphop_B",
+   "words": [
+    {
+     "t": "B",
+     "start": 18.12,
+     "end": 18.84
+    },
+    {
+     "t": "is",
+     "start": 18.84,
+     "end": 19.52
+    },
+    {
+     "t": "for",
+     "start": 19.52,
+     "end": 19.78
+    },
+    {
+     "t": "box",
+     "start": 19.78,
+     "end": 20.4
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter C",
+   "n": 3,
+   "text": "C is for cow.",
+   "start": 20.7,
+   "end": 23.0,
+   "pic": "hiphop_C",
+   "words": [
+    {
+     "t": "C",
+     "start": 20.7,
+     "end": 21.5
+    },
+    {
+     "t": "is",
+     "start": 21.5,
+     "end": 22.2
+    },
+    {
+     "t": "for",
+     "start": 22.2,
+     "end": 22.44
+    },
+    {
+     "t": "cow",
+     "start": 22.44,
+     "end": 23.0
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter D",
+   "n": 4,
+   "text": "D is for doll.",
+   "start": 23.56,
+   "end": 25.52,
+   "pic": "hiphop_D",
+   "words": [
+    {
+     "t": "D",
+     "start": 23.56,
+     "end": 24.18
+    },
+    {
+     "t": "is",
+     "start": 24.18,
+     "end": 24.88
+    },
+    {
+     "t": "for",
+     "start": 24.88,
+     "end": 25.32
+    },
+    {
+     "t": "doll",
+     "start": 25.32,
+     "end": 25.52
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter E",
+   "n": 5,
+   "text": "E is for envelope.",
+   "start": 25.98,
+   "end": 28.58,
+   "pic": "hiphop_E",
+   "words": [
+    {
+     "t": "E",
+     "start": 25.98,
+     "end": 26.86
+    },
+    {
+     "t": "is",
+     "start": 26.86,
+     "end": 27.54
+    },
+    {
+     "t": "for",
+     "start": 27.54,
+     "end": 27.84
+    },
+    {
+     "t": "envelope",
+     "start": 27.84,
+     "end": 28.58
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter F",
+   "n": 6,
+   "text": "F is for farm.",
+   "start": 28.58,
+   "end": 31.2,
+   "pic": "hiphop_F",
+   "words": [
+    {
+     "t": "F",
+     "start": 28.58,
+     "end": 29.6
+    },
+    {
+     "t": "is",
+     "start": 29.6,
+     "end": 30.16
+    },
+    {
+     "t": "for",
+     "start": 30.16,
+     "end": 30.44
+    },
+    {
+     "t": "farm",
+     "start": 30.44,
+     "end": 31.2
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter G",
+   "n": 7,
+   "text": "G is for game.",
+   "start": 31.48,
+   "end": 33.66,
+   "pic": "hiphop_G",
+   "words": [
+    {
+     "t": "G",
+     "start": 31.48,
+     "end": 32.2
+    },
+    {
+     "t": "is",
+     "start": 32.2,
+     "end": 32.86
+    },
+    {
+     "t": "for",
+     "start": 32.86,
+     "end": 33.12
+    },
+    {
+     "t": "game",
+     "start": 33.12,
+     "end": 33.66
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter H",
+   "n": 8,
+   "text": "H is for hand.",
+   "start": 34.34,
+   "end": 36.34,
+   "pic": "hiphop_H",
+   "words": [
+    {
+     "t": "H",
+     "start": 34.34,
+     "end": 35.02
+    },
+    {
+     "t": "is",
+     "start": 35.02,
+     "end": 35.54
+    },
+    {
+     "t": "for",
+     "start": 35.54,
+     "end": 35.8
+    },
+    {
+     "t": "hand",
+     "start": 35.8,
+     "end": 36.34
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter I",
+   "n": 9,
+   "text": "I is for infant.",
+   "start": 37.14,
+   "end": 39.04,
+   "pic": "hiphop_I",
+   "words": [
+    {
+     "t": "I",
+     "start": 37.14,
+     "end": 37.7
+    },
+    {
+     "t": "is",
+     "start": 37.7,
+     "end": 38.2
+    },
+    {
+     "t": "for",
+     "start": 38.2,
+     "end": 38.48
+    },
+    {
+     "t": "infant",
+     "start": 38.48,
+     "end": 39.04
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter J",
+   "n": 10,
+   "text": "J is for jeep.",
+   "start": 40.32,
+   "end": 41.7,
+   "pic": "hiphop_J",
+   "words": [
+    {
+     "t": "J",
+     "start": 40.32,
+     "end": 40.44
+    },
+    {
+     "t": "is",
+     "start": 40.44,
+     "end": 40.86
+    },
+    {
+     "t": "for",
+     "start": 40.86,
+     "end": 41.12
+    },
+    {
+     "t": "jeep",
+     "start": 41.12,
+     "end": 41.7
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter K",
+   "n": 11,
+   "text": "K is for kitchen.",
+   "start": 42.46,
+   "end": 44.34,
+   "pic": "hiphop_K",
+   "words": [
+    {
+     "t": "K",
+     "start": 42.46,
+     "end": 42.82
+    },
+    {
+     "t": "is",
+     "start": 42.82,
+     "end": 43.54
+    },
+    {
+     "t": "for",
+     "start": 43.54,
+     "end": 43.82
+    },
+    {
+     "t": "kitchen",
+     "start": 43.82,
+     "end": 44.34
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter L",
+   "n": 12,
+   "text": "L is for lamp.",
+   "start": 45.18,
+   "end": 46.96,
+   "pic": "hiphop_L",
+   "words": [
+    {
+     "t": "L",
+     "start": 45.18,
+     "end": 45.76
+    },
+    {
+     "t": "is",
+     "start": 45.76,
+     "end": 46.18
+    },
+    {
+     "t": "for",
+     "start": 46.18,
+     "end": 46.44
+    },
+    {
+     "t": "lamp",
+     "start": 46.44,
+     "end": 46.96
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter M",
+   "n": 13,
+   "text": "M is for mouse.",
+   "start": 47.84,
+   "end": 49.76,
+   "pic": "hiphop_M",
+   "words": [
+    {
+     "t": "M",
+     "start": 47.84,
+     "end": 48.34
+    },
+    {
+     "t": "is",
+     "start": 48.34,
+     "end": 48.86
+    },
+    {
+     "t": "for",
+     "start": 48.86,
+     "end": 49.14
+    },
+    {
+     "t": "mouse",
+     "start": 49.14,
+     "end": 49.76
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter N",
+   "n": 14,
+   "text": "N is for nut.",
+   "start": 50.54,
+   "end": 52.42,
+   "pic": "hiphop_N",
+   "words": [
+    {
+     "t": "N",
+     "start": 50.54,
+     "end": 50.98
+    },
+    {
+     "t": "is",
+     "start": 50.98,
+     "end": 51.56
+    },
+    {
+     "t": "for",
+     "start": 51.56,
+     "end": 51.88
+    },
+    {
+     "t": "nut",
+     "start": 51.88,
+     "end": 52.42
+    }
+   ],
+   "timing": "measured-heard-differently"
+  },
+  {
+   "section": "Letter O",
+   "n": 15,
+   "text": "O is for office.",
+   "start": 53.06,
+   "end": 55.08,
+   "pic": "hiphop_O",
+   "words": [
+    {
+     "t": "O",
+     "start": 53.06,
+     "end": 53.6
+    },
+    {
+     "t": "is",
+     "start": 53.6,
+     "end": 54.22
+    },
+    {
+     "t": "for",
+     "start": 54.22,
+     "end": 54.48
+    },
+    {
+     "t": "office",
+     "start": 54.48,
+     "end": 55.08
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter P",
+   "n": 16,
+   "text": "P is for pin.",
+   "start": 55.86,
+   "end": 57.62,
+   "pic": "hiphop_P",
+   "words": [
+    {
+     "t": "P",
+     "start": 55.86,
+     "end": 56.18
+    },
+    {
+     "t": "is",
+     "start": 56.18,
+     "end": 56.86
+    },
+    {
+     "t": "for",
+     "start": 56.86,
+     "end": 57.16
+    },
+    {
+     "t": "pin",
+     "start": 57.16,
+     "end": 57.62
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Q",
+   "n": 17,
+   "text": "Q is for question.",
+   "start": 58.4,
+   "end": 60.4,
+   "pic": "hiphop_Q",
+   "words": [
+    {
+     "t": "Q",
+     "start": 58.4,
+     "end": 58.94
+    },
+    {
+     "t": "is",
+     "start": 58.94,
+     "end": 59.56
+    },
+    {
+     "t": "for",
+     "start": 59.56,
+     "end": 59.8
+    },
+    {
+     "t": "question",
+     "start": 59.8,
+     "end": 60.4
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter R",
+   "n": 18,
+   "text": "R is for roof.",
+   "start": 60.46,
+   "end": 63.1,
+   "pic": "hiphop_R",
+   "words": [
+    {
+     "t": "R",
+     "start": 60.46,
+     "end": 61.64
+    },
+    {
+     "t": "is",
+     "start": 61.64,
+     "end": 62.2
+    },
+    {
+     "t": "for",
+     "start": 62.2,
+     "end": 62.48
+    },
+    {
+     "t": "roof",
+     "start": 62.48,
+     "end": 63.1
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter S",
+   "n": 19,
+   "text": "S is for seal.",
+   "start": 90.0,
+   "end": 92.4,
+   "pic": "hiphop_S",
+   "words": [
+    {
+     "t": "S",
+     "start": 90.0,
+     "end": 91.06
+    },
+    {
+     "t": "is",
+     "start": 91.06,
+     "end": 91.54
+    },
+    {
+     "t": "for",
+     "start": 91.54,
+     "end": 91.8
+    },
+    {
+     "t": "seal",
+     "start": 91.8,
+     "end": 92.4
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter T",
+   "n": 20,
+   "text": "T is for toy.",
+   "start": 92.68,
+   "end": 95.1,
+   "pic": "hiphop_T",
+   "words": [
+    {
+     "t": "T",
+     "start": 92.68,
+     "end": 93.5
+    },
+    {
+     "t": "is",
+     "start": 93.5,
+     "end": 94.24
+    },
+    {
+     "t": "for",
+     "start": 94.24,
+     "end": 94.48
+    },
+    {
+     "t": "toy",
+     "start": 94.48,
+     "end": 95.1
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter U",
+   "n": 21,
+   "text": "U is for underpass.",
+   "start": 95.71,
+   "end": 98.16,
+   "pic": "hiphop_U",
+   "words": [
+    {
+     "t": "U",
+     "start": 95.71,
+     "end": 96.24
+    },
+    {
+     "t": "is",
+     "start": 96.24,
+     "end": 96.9
+    },
+    {
+     "t": "for",
+     "start": 96.9,
+     "end": 97.24
+    },
+    {
+     "t": "underpass",
+     "start": 97.24,
+     "end": 98.16
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter V",
+   "n": 22,
+   "text": "V is for video.",
+   "start": 98.62,
+   "end": 100.4,
+   "pic": "hiphop_V",
+   "words": [
+    {
+     "t": "V",
+     "start": 98.62,
+     "end": 98.86
+    },
+    {
+     "t": "is",
+     "start": 98.86,
+     "end": 99.54
+    },
+    {
+     "t": "for",
+     "start": 99.54,
+     "end": 99.82
+    },
+    {
+     "t": "video",
+     "start": 99.82,
+     "end": 100.4
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter W",
+   "n": 23,
+   "text": "W is for window.",
+   "start": 101.34,
+   "end": 103.08,
+   "pic": "hiphop_W",
+   "words": [
+    {
+     "t": "W",
+     "start": 101.34,
+     "end": 101.6
+    },
+    {
+     "t": "is",
+     "start": 101.6,
+     "end": 102.38
+    },
+    {
+     "t": "for",
+     "start": 102.38,
+     "end": 102.62
+    },
+    {
+     "t": "window",
+     "start": 102.62,
+     "end": 103.08
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter X",
+   "n": 24,
+   "text": "X is for ox.",
+   "start": 103.78,
+   "end": 105.74,
+   "pic": "hiphop_X",
+   "words": [
+    {
+     "t": "X",
+     "start": 103.78,
+     "end": 104.42
+    },
+    {
+     "t": "is",
+     "start": 104.42,
+     "end": 104.9
+    },
+    {
+     "t": "for",
+     "start": 104.9,
+     "end": 105.2
+    },
+    {
+     "t": "ox",
+     "start": 105.2,
+     "end": 105.74
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Y",
+   "n": 25,
+   "text": "Y is for yolk.",
+   "start": 106.33,
+   "end": 108.46,
+   "pic": "hiphop_Y",
+   "words": [
+    {
+     "t": "Y",
+     "start": 106.33,
+     "end": 106.86
+    },
+    {
+     "t": "is",
+     "start": 106.86,
+     "end": 107.56
+    },
+    {
+     "t": "for",
+     "start": 107.56,
+     "end": 107.86
+    },
+    {
+     "t": "yolk",
+     "start": 107.86,
+     "end": 108.46
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Z",
+   "n": 26,
+   "text": "Z is for zero.",
+   "start": 109.14,
+   "end": 111.02,
+   "pic": "hiphop_Z",
+   "words": [
+    {
+     "t": "Z",
+     "start": 109.14,
+     "end": 109.52
+    },
+    {
+     "t": "is",
+     "start": 109.52,
+     "end": 110.24
+    },
+    {
+     "t": "for",
+     "start": 110.24,
+     "end": 110.5
+    },
+    {
+     "t": "zero",
+     "start": 110.5,
+     "end": 111.02
+    }
+   ],
+   "timing": "measured"
+  }
+ ]
+}

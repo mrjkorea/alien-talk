@@ -1,8 +1,26 @@
 import * as THREE from "three";
-import { tryCutout } from "./puppet";
+import { createRig } from "./rig";
 
 export type Who = "amy" | "ben" | "mia" | "sam" | "alien" | "zoey";
-export type Pose = "idle" | "run" | "jump" | "catch" | "cheer" | "worry" | "talk" | "hide" | "dodge";
+export type Pose =
+  | "idle"
+  | "run"
+  | "jump"
+  | "hop"
+  | "catch"
+  | "cheer"
+  | "worry"
+  | "talk"
+  | "hide"
+  | "peek"
+  | "dodge"
+  | "throw"
+  | "sit"
+  | "bark"
+  | "wave"
+  | "hands_up"
+  | "touch_head"
+  | "clap";
 
 const INK = "#1b2830";
 
@@ -10,12 +28,28 @@ export interface Actor {
   who: Who;
   root: THREE.Group;
   setPose(pose: Pose): void;
+  /** 0 is the start of a windup, 1 is the release. Holds the manifest throw frames. */
+  setThrow(phase: number): void;
   kick(amount: number): void;
   setBadge(label: string | null): void;
   face(x: number, z: number): void;
+  /** World position of the throwing hand on the current frame. */
+  hand(out: THREE.Vector3): THREE.Vector3;
   update(dt: number, camera: THREE.Camera): void;
   /** True on the frame a running foot lands. Optional so older callers stay valid. */
   planted?: boolean;
+  /** Manifest anim currently showing: idle, walk, run, jump, throw, hide, and the rest. */
+  anim: string;
+  speed: number;
+  /** Feet above the ground plane. Jump frames may leave it. */
+  footY: number;
+  jumping: boolean;
+  /** Game marks a kid who should be hidden behind a prop. */
+  hiding: boolean;
+  /** True when a prop mesh sits between the camera and this sprite. */
+  occluded: boolean;
+  /** Largest ground step, in world units, after the spawn fade. */
+  step: number;
 }
 
 const badgeCache = new Map<string, THREE.CanvasTexture>();
@@ -65,19 +99,8 @@ export function badgeTexture(label: string): THREE.CanvasTexture {
   g.fillStyle = INK;
   g.textAlign = "center";
   g.textBaseline = "middle";
-  if (key === "beep") {
-    g.lineWidth = 12;
-    g.lineCap = "round";
-    g.beginPath();
-    g.arc(128, 128, 36, -0.8, 0.8);
-    g.stroke();
-    g.beginPath();
-    g.arc(128, 128, 62, -0.7, 0.7);
-    g.stroke();
-  } else {
-    g.font = `700 ${facePx(key, 156, 112, 84)}px Fredoka, 'Trebuchet MS', Verdana, sans-serif`;
-    g.fillText(key, 128, 132);
-  }
+  g.font = `700 ${facePx(key, 156, 112, 84)}px Fredoka, 'Trebuchet MS', Verdana, sans-serif`;
+  g.fillText(key, 128, 132);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   badgeCache.set(key, tex);
@@ -108,18 +131,7 @@ export function makeShirtPatch(label: string): THREE.Mesh {
     g.clearRect(0, 0, 512, 256);
     g.textAlign = "center";
     g.textBaseline = "middle";
-    if (text === "beep") {
-      g.strokeStyle = INK;
-      g.lineWidth = 30;
-      g.lineCap = "round";
-      g.beginPath();
-      g.arc(256, 128, 48, -0.9, 0.9);
-      g.stroke();
-      g.lineWidth = 24;
-      g.beginPath();
-      g.arc(256, 128, 96, -0.75, 0.75);
-      g.stroke();
-    } else {
+    {
       let size = facePx(text, 176, 168, 128);
       const family = "700 " + size + "px Fredoka, 'Trebuchet MS', Verdana, sans-serif";
       g.font = family;
@@ -181,11 +193,9 @@ export function caseBoard(call: string): THREE.Mesh {
   return mesh;
 }
 
-/** Approved cut-outs only. A missing rig is a load error, not a drawn stand-in. */
+/** Skinned glTF body. A missing rig is a load error, not a drawn stand-in. */
 export function createActor(who: Who): Actor {
-  const cut = tryCutout(who);
-  if (!cut) throw new Error(`approved cut-out missing for ${who}`);
-  return cut;
+  return createRig(who, makeShirtPatch);
 }
 
 export const KIDS: Who[] = ["amy", "ben", "mia", "sam"];

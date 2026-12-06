@@ -1,0 +1,207 @@
+{
+ "id": "chant_o",
+ "kind": "chant",
+ "letter": "o",
+ "title": "Chant O",
+ "audio": "audio/chants/chant6_O.mp3",
+ "duration": 120.72,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   0.11,
+   0.87
+  ],
+  [
+   2.43,
+   45.94
+  ],
+  [
+   48.58,
+   117.55
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "octopus octopus octopus octopus octopus",
+   "start": 0.11,
+   "end": 24.18,
+   "pic": "O_octopus",
+   "words": [
+    {
+     "t": "octopus",
+     "start": 0.11,
+     "end": 0.87
+    },
+    {
+     "t": "octopus",
+     "start": 6.17,
+     "end": 10.68
+    },
+    {
+     "t": "octopus",
+     "start": 10.68,
+     "end": 15.18
+    },
+    {
+     "t": "octopus",
+     "start": 15.18,
+     "end": 19.68
+    },
+    {
+     "t": "octopus",
+     "start": 19.68,
+     "end": 24.18
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "olive olive olive olive olive",
+   "start": 24.19,
+   "end": 45.94,
+   "pic": "O_olive",
+   "words": [
+    {
+     "t": "olive",
+     "start": 24.19,
+     "end": 28.54
+    },
+    {
+     "t": "olive",
+     "start": 28.54,
+     "end": 32.89
+    },
+    {
+     "t": "olive",
+     "start": 32.89,
+     "end": 37.24
+    },
+    {
+     "t": "olive",
+     "start": 37.24,
+     "end": 41.59
+    },
+    {
+     "t": "olive",
+     "start": 41.59,
+     "end": 45.94
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "otter otter otter otter otter",
+   "start": 48.58,
+   "end": 71.57,
+   "pic": "O_otter",
+   "words": [
+    {
+     "t": "otter",
+     "start": 48.58,
+     "end": 53.18
+    },
+    {
+     "t": "otter",
+     "start": 53.18,
+     "end": 57.78
+    },
+    {
+     "t": "otter",
+     "start": 57.78,
+     "end": 62.37
+    },
+    {
+     "t": "otter",
+     "start": 62.37,
+     "end": 66.97
+    },
+    {
+     "t": "otter",
+     "start": 66.97,
+     "end": 71.57
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "ox ox ox ox ox",
+   "start": 71.57,
+   "end": 94.56,
+   "pic": "O_ox",
+   "words": [
+    {
+     "t": "ox",
+     "start": 71.57,
+     "end": 76.17
+    },
+    {
+     "t": "ox",
+     "start": 76.17,
+     "end": 80.77
+    },
+    {
+     "t": "ox",
+     "start": 80.77,
+     "end": 85.36
+    },
+    {
+     "t": "ox",
+     "start": 85.36,
+     "end": 89.96
+    },
+    {
+     "t": "ox",
+     "start": 89.96,
+     "end": 94.56
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "office office office office office",
+   "start": 94.56,
+   "end": 117.55,
+   "pic": "O_office",
+   "words": [
+    {
+     "t": "office",
+     "start": 94.56,
+     "end": 99.16
+    },
+    {
+     "t": "office",
+     "start": 99.16,
+     "end": 103.76
+    },
+    {
+     "t": "office",
+     "start": 103.76,
+     "end": 108.35
+    },
+    {
+     "t": "office",
+     "start": 108.35,
+     "end": 112.95
+    },
+    {
+     "t": "office",
+     "start": 112.95,
+     "end": 117.55
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "id": "chant_t",
+ "kind": "chant",
+ "letter": "t",
+ "title": "Chant T",
+ "audio": "audio/chants/chant6_T.mp3",
+ "duration": 122.14,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   8.52,
+   45.1
+  ],
+  [
+   55.08,
+   118.41
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "tree tree tree tree tree",
+   "start": 8.52,
+   "end": 26.81,
+   "pic": "T_tree",
+   "words": [
+    {
+     "t": "tree",
+     "start": 8.52,
+     "end": 12.18
+    },
+    {
+     "t": "tree",
+     "start": 12.18,
+     "end": 15.84
+    },
+    {
+     "t": "tree",
+     "start": 15.84,
+     "end": 19.49
+    },
+    {
+     "t": "tree",
+     "start": 19.49,
+     "end": 23.15
+    },
+    {
+     "t": "tree",
+     "start": 23.15,
+     "end": 26.81
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "top top top top top",
+   "start": 26.81,
+   "end": 45.1,
+   "pic": "T_top",
+   "words": [
+    {
+     "t": "top",
+     "start": 26.81,
+     "end": 30.47
+    },
+    {
+     "t": "top",
+     "start": 30.47,
+     "end": 34.13
+    },
+    {
+     "t": "top",
+     "start": 34.13,
+     "end": 37.78
+    },
+    {
+     "t": "top",
+     "start": 37.78,
+     "end": 41.44
+    },
+    {
+     "t": "top",
+     "start": 41.44,
+     "end": 45.1
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "tub tub tub tub tub",
+   "start": 55.08,
+   "end": 76.19,
+   "pic": "T_tub",
+   "words": [
+    {
+     "t": "tub",
+     "start": 55.08,
+     "end": 59.3
+    },
+    {
+     "t": "tub",
+     "start": 59.3,
+     "end": 63.52
+    },
+    {
+     "t": "tub",
+     "start": 63.52,
+     "end": 67.75
+    },
+    {
+     "t": "tub",
+     "start": 67.75,
+     "end": 71.97
+    },
+    {
+     "t": "tub",
+     "start": 71.97,
+     "end": 76.19
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "tent tent tent tent tent",
+   "start": 76.19,
+   "end": 97.3,
+   "pic": "T_tent",
+   "words": [
+    {
+     "t": "tent",
+     "start": 76.19,
+     "end": 80.41
+    },
+    {
+     "t": "tent",
+     "start": 80.41,
+     "end": 84.63
+    },
+    {
+     "t": "tent",
+     "start": 84.63,
+     "end": 88.86
+    },
+    {
+     "t": "tent",
+     "start": 88.86,
+     "end": 93.08
+    },
+    {
+     "t": "tent",
+     "start": 93.08,
+     "end": 97.3
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "toy toy toy toy toy",
+   "start": 97.3,
+   "end": 118.41,
+   "pic": "T_toy",
+   "words": [
+    {
+     "t": "toy",
+     "start": 97.3,
+     "end": 101.52
+    },
+    {
+     "t": "toy",
+     "start": 101.52,
+     "end": 105.74
+    },
+    {
+     "t": "toy",
+     "start": 105.74,
+     "end": 109.97
+    },
+    {
+     "t": "toy",
+     "start": 109.97,
+     "end": 114.19
+    },
+    {
+     "t": "toy",
+     "start": 114.19,
+     "end": 118.41
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

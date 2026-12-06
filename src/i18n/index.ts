@@ -17,7 +17,7 @@ export const LANGS: { code: string; name: string }[] = [
   { code: "pl", name: "Polski" },
 ];
 
-/** Translator file. Empty string means that language still needs a translation. */
+/** Translator file. A missing line falls back to English. Audio stays English. */
 export interface UiStringsFile {
   languages: string[];
   strings: Record<string, Record<string, string>>;

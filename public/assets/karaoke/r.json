@@ -1,0 +1,219 @@
+{
+ "id": "chant_r",
+ "kind": "chant",
+ "letter": "r",
+ "title": "Chant R",
+ "audio": "audio/chants/chant6_R.mp3",
+ "duration": 60.67,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   4.59,
+   7.52
+  ],
+  [
+   9.13,
+   11.84
+  ],
+  [
+   13.67,
+   17.71
+  ],
+  [
+   20.78,
+   24.35
+  ],
+  [
+   28.08,
+   33.19
+  ],
+  [
+   36.64,
+   55.98
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "rabbit rabbit rabbit rabbit rabbit",
+   "start": 4.59,
+   "end": 17.71,
+   "pic": "R_rabbit",
+   "words": [
+    {
+     "t": "rabbit",
+     "start": 4.59,
+     "end": 6.53
+    },
+    {
+     "t": "rabbit",
+     "start": 6.53,
+     "end": 7.52
+    },
+    {
+     "t": "rabbit",
+     "start": 10.07,
+     "end": 11.84
+    },
+    {
+     "t": "rabbit",
+     "start": 13.84,
+     "end": 15.77
+    },
+    {
+     "t": "rabbit",
+     "start": 15.77,
+     "end": 17.71
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "rat rat rat rat rat",
+   "start": 20.78,
+   "end": 33.19,
+   "pic": "R_rat",
+   "words": [
+    {
+     "t": "rat",
+     "start": 20.78,
+     "end": 22.52
+    },
+    {
+     "t": "rat",
+     "start": 22.52,
+     "end": 24.25
+    },
+    {
+     "t": "rat",
+     "start": 24.25,
+     "end": 24.4
+    },
+    {
+     "t": "rat",
+     "start": 29.72,
+     "end": 31.45
+    },
+    {
+     "t": "rat",
+     "start": 31.45,
+     "end": 33.19
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "rug rug rug rug rug",
+   "start": 36.64,
+   "end": 43.09,
+   "pic": "R_rug",
+   "words": [
+    {
+     "t": "rug",
+     "start": 36.64,
+     "end": 37.93
+    },
+    {
+     "t": "rug",
+     "start": 37.93,
+     "end": 39.22
+    },
+    {
+     "t": "rug",
+     "start": 39.22,
+     "end": 40.51
+    },
+    {
+     "t": "rug",
+     "start": 40.51,
+     "end": 41.8
+    },
+    {
+     "t": "rug",
+     "start": 41.8,
+     "end": 43.09
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "ring ring ring ring ring",
+   "start": 43.09,
+   "end": 49.53,
+   "pic": "R_ring",
+   "words": [
+    {
+     "t": "ring",
+     "start": 43.09,
+     "end": 44.38
+    },
+    {
+     "t": "ring",
+     "start": 44.38,
+     "end": 45.67
+    },
+    {
+     "t": "ring",
+     "start": 45.67,
+     "end": 46.95
+    },
+    {
+     "t": "ring",
+     "start": 46.95,
+     "end": 48.24
+    },
+    {
+     "t": "ring",
+     "start": 48.24,
+     "end": 49.53
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "roof roof roof roof roof",
+   "start": 49.53,
+   "end": 55.98,
+   "pic": "R_roof",
+   "words": [
+    {
+     "t": "roof",
+     "start": 49.53,
+     "end": 50.82
+    },
+    {
+     "t": "roof",
+     "start": 50.82,
+     "end": 52.11
+    },
+    {
+     "t": "roof",
+     "start": 52.11,
+     "end": 53.4
+    },
+    {
+     "t": "roof",
+     "start": 53.4,
+     "end": 54.69
+    },
+    {
+     "t": "roof",
+     "start": 54.69,
+     "end": 55.98
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

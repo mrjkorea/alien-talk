@@ -1,0 +1,203 @@
+{
+ "id": "chant_l",
+ "kind": "chant",
+ "letter": "l",
+ "title": "Chant L",
+ "audio": "audio/chants/chant6_L.mp3",
+ "duration": 122.54,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   6.91,
+   109.9
+  ],
+  [
+   110.9,
+   112.28
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "lion lion lion lion lion",
+   "start": 6.91,
+   "end": 32.66,
+   "pic": "L_lion",
+   "words": [
+    {
+     "t": "lion",
+     "start": 6.91,
+     "end": 12.06
+    },
+    {
+     "t": "lion",
+     "start": 12.06,
+     "end": 17.21
+    },
+    {
+     "t": "lion",
+     "start": 17.21,
+     "end": 22.36
+    },
+    {
+     "t": "lion",
+     "start": 22.36,
+     "end": 27.51
+    },
+    {
+     "t": "lion",
+     "start": 27.51,
+     "end": 32.66
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "leaf leaf leaf leaf leaf",
+   "start": 32.66,
+   "end": 58.41,
+   "pic": "L_leaf",
+   "words": [
+    {
+     "t": "leaf",
+     "start": 32.66,
+     "end": 37.81
+    },
+    {
+     "t": "leaf",
+     "start": 37.81,
+     "end": 42.96
+    },
+    {
+     "t": "leaf",
+     "start": 42.96,
+     "end": 48.11
+    },
+    {
+     "t": "leaf",
+     "start": 48.11,
+     "end": 53.26
+    },
+    {
+     "t": "leaf",
+     "start": 53.26,
+     "end": 58.41
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "leg leg leg leg leg",
+   "start": 58.41,
+   "end": 75.57,
+   "pic": "L_leg",
+   "words": [
+    {
+     "t": "leg",
+     "start": 58.41,
+     "end": 61.84
+    },
+    {
+     "t": "leg",
+     "start": 61.84,
+     "end": 65.27
+    },
+    {
+     "t": "leg",
+     "start": 65.27,
+     "end": 68.7
+    },
+    {
+     "t": "leg",
+     "start": 68.7,
+     "end": 72.14
+    },
+    {
+     "t": "leg",
+     "start": 72.14,
+     "end": 75.57
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "log log log log log",
+   "start": 75.57,
+   "end": 84.15,
+   "pic": "L_log",
+   "words": [
+    {
+     "t": "log",
+     "start": 75.57,
+     "end": 77.29
+    },
+    {
+     "t": "log",
+     "start": 77.29,
+     "end": 79.0
+    },
+    {
+     "t": "log",
+     "start": 79.0,
+     "end": 80.72
+    },
+    {
+     "t": "log",
+     "start": 80.72,
+     "end": 82.44
+    },
+    {
+     "t": "log",
+     "start": 82.44,
+     "end": 84.15
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "lamp lamp lamp lamp lamp",
+   "start": 84.15,
+   "end": 109.9,
+   "pic": "L_lamp",
+   "words": [
+    {
+     "t": "lamp",
+     "start": 84.15,
+     "end": 89.58
+    },
+    {
+     "t": "lamp",
+     "start": 89.58,
+     "end": 95.0
+    },
+    {
+     "t": "lamp",
+     "start": 95.0,
+     "end": 100.43
+    },
+    {
+     "t": "lamp",
+     "start": 100.43,
+     "end": 105.85
+    },
+    {
+     "t": "lamp",
+     "start": 105.85,
+     "end": 109.9
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

@@ -2,8 +2,8 @@ import * as THREE from "three";
 import { isCorrectChoice } from "../curriculum/questions";
 import { createActor, KIDS, type Actor, type Who } from "../render/cast";
 import { trotZoey } from "../render/companion";
-import { confetti } from "../render/fx";
 import { buildCourtSide, CHALK, chalkSquareTex, decal, homeTex, ringTex } from "../render/scenery";
+import { collectBlocks, easeFromCamera, publishMotion, separate, slide } from "./feel";
 import type { Probe, Round, RoundHost } from "./rounds";
 
 type SqState = "fresh" | "tried" | "done" | "faded";
@@ -39,6 +39,8 @@ interface Hop {
   dur: number;
   h: number;
   crouch: number;
+  /** Seconds to hold the top of the arc so the jump frame stays readable. */
+  hang: number;
   then: () => void;
 }
 
@@ -50,14 +52,11 @@ function rowZ(index: number): number {
   return START_Z - (index + 1) * GAP;
 }
 
-function hex(color: string): number {
-  return new THREE.Color(color).getHex();
-}
-
 export function hopRound(host: RoundHost): Round {
   const { stage, juice } = host;
   const court = buildCourtSide();
   stage.world.add(court.group);
+  const solids = collectBlocks(court.group);
   stage.setSky(0x3d9cff, 0xbfe6ff, 0xfff4d6);
   stage.setFog(0xdff1ff, 22, 60);
 
@@ -96,6 +95,7 @@ export function hopRound(host: RoundHost): Round {
   let celebrateT = 0;
   let finale = false;
   let finaleT = -1;
+  let landT = 0;
   let clock = 0;
   let upPrev = false;
   zoey.root.position.set(-1.3, 0, START_Z + 0.4);
@@ -130,7 +130,12 @@ export function hopRound(host: RoundHost): Round {
 
   function buildRow(): void {
     const q = host.question();
-    const n = q.choices.length;
+    // Squares carry one letter. The alien-beep distractor is a word, so it stays off the court.
+    const letters = q.choices.filter((choice) => choice.id !== "beep" && choice.label.length === 1);
+    const shown = letters.length ? letters : q.choices.filter((choice) => choice.id !== "beep" && !choice.label.includes(" "));
+    const choices = shown.length ? shown : q.choices.filter((choice) => choice.label.length === 1);
+    const use = choices.length ? choices : q.choices;
+    const n = use.length;
     let row = rows[rowIndex];
     if (row) dropRow(row);
     else {
@@ -138,7 +143,7 @@ export function hopRound(host: RoundHost): Round {
       rows[rowIndex] = row;
     }
     const size = n > 3 ? 1.2 : 1.42;
-    q.choices.forEach((choice, i) => {
+    use.forEach((choice, i) => {
       const group = new THREE.Group();
       const color = CHALK[(rowIndex + i) % CHALK.length];
       const plane = decal(chalkSquareTex(choice.label, color, "fresh"), size, size);
@@ -147,13 +152,13 @@ export function hopRound(host: RoundHost): Round {
       group.add(plane);
       const sx = laneX(i, n);
       group.position.set(sx, 0, row.z);
-      group.scale.setScalar(0.01);
+      group.scale.setScalar(1);
       const tag = `hop:${rowIndex}:${i}`;
       group.traverse((obj) => {
         obj.userData.pick = tag;
       });
       stage.world.add(group);
-      row.squares.push({ id: choice.id, label: choice.label, lane: i, x: sx, z: row.z, size, group, plane, state: "fresh", grow: -0.12 * i - 0.05, shake: 0, puffed: false });
+      row.squares.push({ id: choice.id, label: choice.label, lane: i, x: sx, z: row.z, size, group, plane, state: "fresh", grow: 1, shake: 0, puffed: true });
     });
     lane = Math.max(0, Math.min(n - 1, row.squares.reduce((best, sq, i) => (Math.abs(sq.x - base.x) < Math.abs(row.squares[best].x - base.x) ? i : best), 0)));
     buildGhosts(n);
@@ -162,20 +167,16 @@ export function hopRound(host: RoundHost): Round {
   }
 
   function startHop(tx: number, tz: number, h: number, dur: number, then: () => void): void {
-    hop = { fx: ax, fz: az, tx, tz, t: 0, dur, h, crouch: 0.09, then };
+    hop = { fx: ax, fz: az, tx, tz, t: 0, dur, h, crouch: 0.16, hang: 0.38, then };
     alien.kick(-0.28);
   }
 
-  function chalkBurst(px: number, pz: number, color: string, n: number): void {
-    stage.fx.burst(px, 0.15, pz, n, { colors: [hex(color), 0xffffff, hex(color)], speed: 3.4, up: 3.6, life: 0.9, size: 0.32, g: 5, spread: 0.9 });
+  function chalkBurst(_px: number, _pz: number, _color: string, _n: number): void {
+    /* Hopscotch stays free of the white and yellow bursts. */
   }
 
-  function puff(px: number, pz: number, n = 12): void {
-    stage.fx.burst(px, 0.08, pz, n, { color: 0xf3f4f6, speed: 2.2, up: 0.9, life: 0.55, size: 0.36, g: 0.8, spread: 0.6 });
-  }
-
-  function sparkle(px: number, py: number, pz: number, n: number): void {
-    stage.fx.burst(px, py, pz, n, { colors: [0xffffff, 0xfff3b0, 0xbde0fe], speed: 1.6, up: 2.6, life: 0.8, size: 0.2, g: -0.6, spread: 0.8, force: true });
+  function puff(_px: number, _pz: number, _n = 12): void {
+    /* No dust orbs under the feet. The hop is the jump frame. */
   }
 
   function tryHop(index: number): void {
@@ -184,12 +185,14 @@ export function hopRound(host: RoundHost): Round {
     const sq = row.squares[index];
     if (!sq) return;
     lane = index;
-    juice.whoosh();
-    startHop(sq.x, sq.z, 0.95, 0.5, () => land(sq));
+    host.effect("hop");
+    host.effect("swoosh");
+    startHop(sq.x, sq.z, 1.25, 1.05, () => land(sq));
   }
 
   function land(sq: Sq): void {
-    alien.kick(-0.42);
+    alien.kick(-0.75);
+    landT = 0.22;
     puff(sq.x, sq.z, 14);
     juice.land();
     stage.kick(0.18);
@@ -204,8 +207,8 @@ export function hopRound(host: RoundHost): Round {
       (sq.plane.material as THREE.MeshStandardMaterial).needsUpdate = true;
       sq.shake = 1;
       for (const other of row.squares) if (other !== sq) other.state = "faded";
-      chalkBurst(sq.x, sq.z, row.color, 34);
-      sparkle(sq.x, 1.2, sq.z, 16);
+      chalkBurst(sq.x, sq.z, row.color, 8);
+      host.effect("cheer");
       juice.tap();
       stage.punch();
       base = { x: sq.x, z: sq.z };
@@ -246,7 +249,6 @@ export function hopRound(host: RoundHost): Round {
         finale = true;
         finaleT = 0.05;
         juice.cheer();
-        confetti(stage.fx, ax, 2.2, az - 0.6, 40);
         for (const kid of kids) kid.cheer = 3;
       }
     },
@@ -283,20 +285,22 @@ export function hopRound(host: RoundHost): Round {
       if (hop) {
         if (hop.crouch > 0) {
           hop.crouch -= dt;
-          alien.setPose("idle");
+          alien.setPose("hop");
           if (hop.crouch <= 0) {
-            alien.kick(0.5);
+            alien.kick(1.05);
             juice.whoosh();
             puff(ax, az, 5);
           }
         } else {
-          hop.t += dt;
+          const kNow = Math.min(1, hop.t / hop.dur);
+          if (kNow > 0.42 && kNow < 0.62 && hop.hang > 0) hop.hang -= dt;
+          else hop.t += dt;
           const k = Math.min(1, hop.t / hop.dur);
           const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
           ax = hop.fx + (hop.tx - hop.fx) * e;
           az = hop.fz + (hop.tz - hop.fz) * e;
           ay = Math.sin(k * Math.PI) * hop.h;
-          alien.setPose("jump");
+          alien.setPose("hop");
           if (k >= 1) {
             const done = hop.then;
             hop = null;
@@ -320,15 +324,14 @@ export function hopRound(host: RoundHost): Round {
       if (finale && finaleT >= 0) {
         finaleT -= dt;
         if (finaleT < 0) {
-          juice.whoosh();
-          startHop(0, homeZ - 1.1, 1.3, 0.42, () => {
+          host.effect("hop");
+          host.effect("swoosh");
+          startHop(0, homeZ - 1.1, 0.7, 0.48, () => {
             alien.kick(-0.5);
+            landT = 0.2;
             juice.cheer();
             stage.kick(0.6);
             stage.punch();
-            confetti(stage.fx, 0, 1.5, homeZ - 1.1, 60);
-            sparkle(-1.2, 1.4, homeZ - 1.4, 20);
-            sparkle(1.2, 1.4, homeZ - 1.4, 20);
             celebrateT = 2.4;
             for (const kid of kids) kid.cheer = 2.4;
             base = { x: 0, z: homeZ - 1.1 };
@@ -336,11 +339,15 @@ export function hopRound(host: RoundHost): Round {
         }
       }
 
+      if (landT > 0) landT -= dt;
       if (!hop && wobble <= 0) {
         if (celebrateT > 0) {
           celebrateT -= dt;
           alien.setPose("cheer");
           ay = 0;
+        } else if (landT > 0) {
+          ay = 0;
+          alien.setPose("hop");
         } else {
           ay = 0;
           alien.setPose(busy ? "talk" : "idle");
@@ -355,6 +362,22 @@ export function hopRound(host: RoundHost): Round {
       alien.update(dt, stage.camera);
 
       trotZoey(zoey, ax, az, dt, clock);
+      const dog = separate(zoey.root.position.x, zoey.root.position.z, 0.42, [
+        { x: ax, z: az, r: 0.55 },
+        ...kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.48 })),
+      ]);
+      const parked = slide(dog.x, dog.z, 0.42, solids, {
+        minX: -8,
+        maxX: 8,
+        minZ: -16,
+        maxZ: 6,
+      });
+      const dogOff = easeFromCamera(parked.x, parked.z, stage.camera, 3.2, 0.7, {
+        solids,
+        radius: 0.4,
+        others: [{ x: ax, z: az, r: 0.55 }, ...kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.48 }))],
+      });
+      zoey.root.position.set(dogOff.x, 0, dogOff.z);
       if (celebrateT > 0) zoey.setPose("cheer");
       zoey.update(dt, stage.camera);
 
@@ -365,10 +388,17 @@ export function hopRound(host: RoundHost): Round {
         const d = Math.hypot(tx - kid.x, tz - kid.z);
         const walking = d > 0.3;
         if (walking) {
-          const k = Math.min(1, (4 * dt) / d);
-          kid.x += (tx - kid.x) * k;
-          kid.z += (tz - kid.z) * k;
+          const step = Math.min(d, 3.2 * dt, 0.85);
+          kid.x += ((tx - kid.x) / d) * step;
+          kid.z += ((tz - kid.z) / d) * step;
         }
+        const off = easeFromCamera(kid.x, kid.z, stage.camera, 3.4, 0.6, {
+          solids,
+          radius: 0.4,
+          others: [{ x: ax, z: az, r: 0.5 }, ...kids.filter((other) => other !== kid).map((other) => ({ x: other.x, z: other.z, r: 0.48 }))],
+        });
+        kid.x = off.x;
+        kid.z = off.z;
         kid.cheer -= dt;
         kid.actor.setPose(kid.cheer > 0 ? "cheer" : walking ? "run" : "idle");
         kid.actor.root.position.set(kid.x, 0, kid.z);
@@ -383,8 +413,7 @@ export function hopRound(host: RoundHost): Round {
           const gk = Math.max(0, sq.grow);
           if (gk > 0 && !sq.puffed) {
             sq.puffed = true;
-            puff(sq.x, sq.z, 8);
-            sparkle(sq.x, 0.3, sq.z, 4);
+            puff(sq.x, sq.z, 4);
           }
           const s = gk <= 0 ? 0.01 : 1 + 2.70158 * Math.pow(gk - 1, 3) + 1.70158 * Math.pow(gk - 1, 2);
           sq.shake = Math.max(0, sq.shake - dt * 2);
@@ -402,14 +431,20 @@ export function hopRound(host: RoundHost): Round {
         ring.position.set(sel.x, 0.02, sel.z);
         ring.scale.setScalar(((sel.size + 0.22) / 1.6) * pulse);
       }
-      if (Math.random() < dt * 2.5) sparkle((Math.random() - 0.5) * 3, 0.2, homeZ - 1.2 + (Math.random() - 0.5) * 2, 2);
-
-      // Camera: just behind and above, following the hop with a little lag.
       if (finale && celebrateT > 0) {
         stage.aim({ pos: new THREE.Vector3(ax + 0.9, 2.5, az + 4.6), look: new THREE.Vector3(ax, 1.1, az - 0.8), fov: 46 });
       } else {
-        stage.aim({ pos: new THREE.Vector3(ax * 0.5, 2.85 + ay * 0.3, az + 5.8), look: new THREE.Vector3(ax * 0.6, 0.75, az - 2.5), fov: 42 });
+        stage.aim({ pos: new THREE.Vector3(ax * 0.35, 3.2, az + 6.6), look: new THREE.Vector3(ax * 0.35, 1.1, az - 1.1), fov: 42 });
       }
+      stage.setBlockers(solids);
+      publishMotion({
+        solids,
+        actors: [
+          { x: ax, z: az, r: 0.42 },
+          { x: zoey.root.position.x, z: zoey.root.position.z, r: 0.34 },
+          ...kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.38 })),
+        ],
+      });
     },
     probe(): Probe {
       const row = rows[rowIndex];

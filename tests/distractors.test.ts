@@ -44,17 +44,31 @@ describe("heard letters and the growing pool", () => {
     expect(beep?.assetId).toBe("at_line_alien_beep");
   });
 
-  it("letter s never offers a letter that is heard in the call, and uses the beep", () => {
-    const call = letter("s").game_call;
-    expect(heardLetters(call)).toContain("a");
-    const q = idsOf("s", letter("s").index);
-    expect(q.callText).toBe(call);
-    expect(q.choices.map((c) => c.id)).not.toContain("a");
-    expect(q.choices.map((c) => c.id)).toContain("beep");
-    expect(q.choices.map((c) => c.id)).toContain("s");
+  it("letter s uses the beep until a real distractor exists, then uses that letter", () => {
+    const early = idsOf("s", letter("s").index);
+    expect(early.callText).toBe("sas");
+    expect(heardLetters(early.callText)).toContain("a");
+    expect(early.choices.map((c) => c.id)).not.toContain("a");
+    expect(early.choices.map((c) => c.id)).toContain("beep");
+    expect(early.choices.map((c) => c.id)).toContain("s");
+    const later = idsOf("s", letter("t").index);
+    expect(later.callText).toBe("sas");
+    expect(later.choices.map((c) => c.id)).not.toContain("a");
+    expect(later.choices.map((c) => c.id)).toContain("t");
+    expect(later.choices.map((c) => c.id)).toContain("s");
+    const withUs = idsOf("s", letter("u").index);
+    expect(withUs.callText).toBe("us");
+    expect(withUs.assetId).toBe("at_syl_us");
+    const heard = heardLetters(withUs.callText);
+    expect(withUs.choices.map((c) => c.id)).toContain("s");
+    for (const id of withUs.choices.map((c) => c.id)) {
+      if (id === "beep" || id === "s") continue;
+      expect(heard).not.toContain(id);
+    }
+    expect(withUs.choices.some((c) => c.id !== "s" && c.id !== "beep")).toBe(true);
   });
 
-  it("still excludes a heard letter if the s call changes to sas", () => {
+  it("still excludes every letter heard in the spoken prompt", () => {
     const changed: LetterEntry = { ...letter("s"), game_call: "sas", game_call_asset: "at_sound_s" };
     let n = 3;
     const q = buildSoundQuestion({
@@ -68,19 +82,21 @@ describe("heard letters and the growing pool", () => {
         return (n - 1) / 2147483646;
       },
     });
-    expect(q.callText).toBe("sas");
+    const heard = heardLetters(q.callText);
     expect(q.choices.map((c) => c.id)).not.toContain("a");
-    expect(q.choices.map((c) => c.id)).toContain("beep");
+    expect(q.choices.map((c) => c.id)).toContain("s");
     for (const choice of q.choices) {
       if (choice.id === "s" || choice.id === "beep") continue;
-      expect(heardLetters("sas")).not.toContain(choice.id);
+      expect(heard).not.toContain(choice.id);
       expect(["t", "p", "i", "n"]).toContain(choice.id);
     }
   });
 
-  it("t does not offer a, because a is inside the call", () => {
+  it("t speaks a later prompt and does not offer a letter heard in it", () => {
     const q = idsOf("t", 3);
-    expect(heardLetters(letter("t").game_call)).toContain("a");
+    expect(q.callText).toBe("tat");
+    expect(q.assetId).toBe("at_syl_tat");
+    expect(heardLetters(q.callText)).toContain("a");
     expect(q.choices.map((c) => c.id)).not.toContain("a");
     expect(q.choices.map((c) => c.id)).not.toContain("beep");
     expect(q.choices.map((c) => c.id).sort()).toEqual(["s", "t"]);

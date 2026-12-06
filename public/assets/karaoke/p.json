@@ -1,0 +1,215 @@
+{
+ "id": "chant_p",
+ "kind": "chant",
+ "letter": "p",
+ "title": "Chant P",
+ "audio": "audio/chants/chant6_P.mp3",
+ "duration": 59.64,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   10.38,
+   13.89
+  ],
+  [
+   15.3,
+   19.56
+  ],
+  [
+   28.66,
+   32.25
+  ],
+  [
+   37.77,
+   41.57
+  ],
+  [
+   42.95,
+   48.88
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "pig pig pig pig pig",
+   "start": 10.38,
+   "end": 13.89,
+   "pic": "P_pig",
+   "words": [
+    {
+     "t": "pig",
+     "start": 10.38,
+     "end": 11.08
+    },
+    {
+     "t": "pig",
+     "start": 11.08,
+     "end": 11.78
+    },
+    {
+     "t": "pig",
+     "start": 11.78,
+     "end": 12.49
+    },
+    {
+     "t": "pig",
+     "start": 12.49,
+     "end": 13.19
+    },
+    {
+     "t": "pig",
+     "start": 13.19,
+     "end": 13.89
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "pen pen pen pen pen",
+   "start": 15.3,
+   "end": 19.56,
+   "pic": "P_pen",
+   "words": [
+    {
+     "t": "pen",
+     "start": 15.3,
+     "end": 16.15
+    },
+    {
+     "t": "pen",
+     "start": 16.15,
+     "end": 17.0
+    },
+    {
+     "t": "pen",
+     "start": 17.0,
+     "end": 17.86
+    },
+    {
+     "t": "pen",
+     "start": 17.86,
+     "end": 18.71
+    },
+    {
+     "t": "pen",
+     "start": 18.71,
+     "end": 19.56
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "pan pan pan pan pan",
+   "start": 28.66,
+   "end": 32.25,
+   "pic": "P_pan",
+   "words": [
+    {
+     "t": "pan",
+     "start": 28.66,
+     "end": 29.38
+    },
+    {
+     "t": "pan",
+     "start": 29.38,
+     "end": 30.1
+    },
+    {
+     "t": "pan",
+     "start": 30.1,
+     "end": 30.81
+    },
+    {
+     "t": "pan",
+     "start": 30.81,
+     "end": 31.53
+    },
+    {
+     "t": "pan",
+     "start": 31.53,
+     "end": 32.25
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "pot pot pot pot pot",
+   "start": 37.77,
+   "end": 44.43,
+   "pic": "P_pot",
+   "words": [
+    {
+     "t": "pot",
+     "start": 37.77,
+     "end": 38.83
+    },
+    {
+     "t": "pot",
+     "start": 38.83,
+     "end": 39.88
+    },
+    {
+     "t": "pot",
+     "start": 39.88,
+     "end": 40.94
+    },
+    {
+     "t": "pot",
+     "start": 40.94,
+     "end": 41.57
+    },
+    {
+     "t": "pot",
+     "start": 43.38,
+     "end": 44.43
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "pin pin pin pin pin",
+   "start": 44.43,
+   "end": 48.88,
+   "pic": "P_pin",
+   "words": [
+    {
+     "t": "pin",
+     "start": 44.43,
+     "end": 45.32
+    },
+    {
+     "t": "pin",
+     "start": 45.32,
+     "end": 46.21
+    },
+    {
+     "t": "pin",
+     "start": 46.21,
+     "end": 47.1
+    },
+    {
+     "t": "pin",
+     "start": 47.1,
+     "end": 47.99
+    },
+    {
+     "t": "pin",
+     "start": 47.99,
+     "end": 48.88
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

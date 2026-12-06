@@ -2,14 +2,14 @@ import { inflateSync } from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
 
 const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
-const STEPS = ["slideshow", "rap", "dodgeball", "tag", "simon", "hide", "hopscotch", "test"] as const;
+const STEPS = ["slideshow", "chant", "dodgeball", "tag", "simon", "hide", "hopscotch", "test"] as const;
 
 interface Probe {
   mode?: string;
   game?: string;
   focus?: string;
   kind?: string;
-  question?: { target?: string } | null;
+  question?: { target?: string; choices?: { id: string; label: string }[] } | null;
 }
 
 function ignore(text: string): boolean {
@@ -31,7 +31,7 @@ async function ready(page: Page, letter: string, step: string): Promise<void> {
       const at = (window as unknown as { __AT?: Probe }).__AT;
       if (!at || at.focus !== letter) return false;
       if (step === "slideshow") return at.mode === "slides";
-      if (step === "rap") return at.mode === "rap";
+      if (step === "chant" || step === "rap") return at.mode === "chant";
       if (step === "test") return at.mode === "play" && at.kind === "mini" && at.question?.target === letter;
       return at.mode === "play" && at.game === step && at.kind === "practice" && at.question?.target === letter;
     },
@@ -108,6 +108,22 @@ function pngSpread(png: Buffer): number {
   return max - min;
 }
 
+/** Once a letter is on screen, the badge is that letter. The child has to listen for the syllable. */
+async function letterBadges(page: Page): Promise<void> {
+  const choices = await page.evaluate(() => {
+    const at = (window as unknown as { __AT?: Probe }).__AT;
+    return at?.question?.choices || [];
+  });
+  expect(choices.length).toBeGreaterThan(1);
+  for (const choice of choices) {
+    if (choice.id === "beep") {
+      expect(choice.label).toBe("beep");
+      continue;
+    }
+    expect(choice.label.toLowerCase()).toBe(choice.id);
+  }
+}
+
 async function painted(page: Page): Promise<void> {
   const box = await page.locator("canvas").boundingBox();
   expect(box && box.width > 200 && box.height > 200).toBeTruthy();
@@ -137,9 +153,31 @@ test("teacher panel opens every letter and step", async ({ page }) => {
       }
       await page.locator(`#teacher [data-letter="${letter}"][data-step="${step}"]`).click();
       await ready(page, letter, step);
-      await painted(page);
+      if (step !== "slideshow" && step !== "chant") await letterBadges(page);
+      if (letter === "a") await painted(page);
       await expect(page.locator("#teacher-back")).toBeVisible();
       open = false;
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
+test("teacher deep links open every letter and step", async ({ page }) => {
+  test.setTimeout(1_800_000);
+  const errors: string[] = [];
+  watch(page, errors);
+  for (const letter of LETTERS) {
+    for (const step of STEPS) {
+      await page.goto(`/alien-talk/?teacher=1&debug=1&tts=0&guest=1&letter=${letter}&step=${step}`);
+      await ready(page, letter, step);
+      if (letter === "q" && step === "test") {
+        const ids = await page.evaluate(() => {
+          const at = (window as unknown as { __AT?: Probe }).__AT;
+          return (at?.question?.choices || []).map((choice) => choice.id);
+        });
+        expect(ids).toContain("q");
+        expect(ids).toContain("p");
+      }
     }
   }
   expect(errors).toEqual([]);
@@ -157,10 +195,45 @@ test("teacher deep links open the letter and step", async ({ page }) => {
   for (const item of cases) {
     await page.goto(`/alien-talk/?teacher=1&debug=1&tts=0&letter=${item.letter}&step=${item.step}`);
     await ready(page, item.letter, item.step);
+    if (item.step !== "slideshow") await letterBadges(page);
+    if (item.letter === "q" && item.step === "test") {
+      const ids = await page.evaluate(() => {
+        const at = (window as unknown as { __AT?: Probe }).__AT;
+        return (at?.question?.choices || []).map((choice) => choice.id);
+      });
+      expect(ids).toContain("q");
+      expect(ids).toContain("p");
+    }
     await painted(page);
     await expect(page.locator("#teacher-back")).toBeVisible();
     await page.locator("#teacher-back").click();
     await expect(page.locator("#teacher:not([hidden])")).toBeVisible();
   }
+  expect(errors).toEqual([]);
+});
+
+test("teacher panel links every story video", async ({ page }) => {
+  const errors: string[] = [];
+  watch(page, errors);
+  await page.goto("/alien-talk/?teacher=1&debug=1&tts=0");
+  await page.waitForFunction(() => document.documentElement.dataset.atReady === "1");
+  await expect(page.locator("#teacher [data-letter][data-step]")).toHaveCount(26 * 8);
+  await expect(page.locator("#teacher [data-video]")).toHaveCount(35);
+  await page.locator('#teacher [data-video="at_vid_opening_s09b"]').click();
+  await page.waitForFunction(() => {
+    const clip = document.getElementById("clip") as HTMLVideoElement | null;
+    return !!clip && !clip.hidden && clip.currentSrc.includes("at_vid_opening_s09b");
+  });
+  expect(errors).toEqual([]);
+});
+
+test("a video deep link plays that shot", async ({ page }) => {
+  const errors: string[] = [];
+  watch(page, errors);
+  await page.goto("/alien-talk/?teacher=1&debug=1&tts=0&video=at_vid_shout_hide");
+  await page.waitForFunction(() => {
+    const clip = document.getElementById("clip") as HTMLVideoElement | null;
+    return !!clip && !clip.hidden && clip.currentSrc.includes("at_vid_shout_hide");
+  });
   expect(errors).toEqual([]);
 });

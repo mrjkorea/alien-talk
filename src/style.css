@@ -248,6 +248,110 @@ body {
   white-space: pre-wrap;
 }
 
+#karaoke[hidden] { display: none; }
+#karaoke {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  background: #16303a center / cover no-repeat;
+}
+
+#karaoke .karaoke-stages,
+#karaoke .karaoke-actions {
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+#karaoke .karaoke-stages {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  right: 0;
+  justify-content: center;
+}
+
+#karaoke .karaoke-stage,
+#karaoke .karaoke-actions button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font: 700 16px/1.2 sans-serif;
+  background: rgba(255, 255, 255, 0.88);
+  color: #16303a;
+  cursor: pointer;
+}
+
+#karaoke .karaoke-stage.on {
+  background: #ffd166;
+}
+
+#karaoke .karaoke-stage.done::after {
+  content: " ✓";
+}
+
+#karaoke .karaoke-hint {
+  margin: 0 0 8px;
+  color: #fff;
+  font-weight: 800;
+  text-shadow: 0 2px 0 #16303a;
+}
+
+#karaoke .karaoke-lines {
+  width: min(960px, 94vw);
+  margin-bottom: 8vh;
+  text-align: center;
+  color: #fff;
+  font-weight: 800;
+  text-shadow: 0 2px 0 #16303a;
+}
+
+#karaoke .karaoke-actions {
+  position: absolute;
+  bottom: 18px;
+}
+
+#karaoke .karaoke-line {
+  margin: 8px 0;
+  font-size: 28px;
+  line-height: 1.25;
+  opacity: 0.62;
+}
+
+#karaoke .karaoke-line.on {
+  font-size: 44px;
+  opacity: 1;
+}
+
+#karaoke .karaoke-word.live {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#karaoke .karaoke-word.tapped {
+  text-decoration: underline;
+}
+
+#karaoke .karaoke-word.now {
+  background: #ffd166;
+  color: #16303a;
+  border-radius: 12px;
+  padding: 0 8px;
+  text-shadow: none;
+}
+
+#karaoke .karaoke-word.sung {
+  opacity: 0.85;
+}
+
+#karaoke-audio {
+  display: none;
+}
+
 #clip {
   position: fixed;
   inset: 0;

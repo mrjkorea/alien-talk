@@ -1,0 +1,199 @@
+{
+ "id": "chant_u",
+ "kind": "chant",
+ "letter": "u",
+ "title": "Chant U",
+ "audio": "audio/chants/chant6_U.mp3",
+ "duration": 60.72,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   0.05,
+   57.67
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "umbrella umbrella umbrella umbrella umbrella",
+   "start": 0.05,
+   "end": 14.45,
+   "pic": "U_umbrella",
+   "words": [
+    {
+     "t": "umbrella",
+     "start": 0.05,
+     "end": 2.93
+    },
+    {
+     "t": "umbrella",
+     "start": 2.93,
+     "end": 5.81
+    },
+    {
+     "t": "umbrella",
+     "start": 5.81,
+     "end": 8.69
+    },
+    {
+     "t": "umbrella",
+     "start": 8.69,
+     "end": 11.57
+    },
+    {
+     "t": "umbrella",
+     "start": 11.57,
+     "end": 14.45
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "uncle uncle uncle uncle uncle",
+   "start": 14.46,
+   "end": 19.26,
+   "pic": "U_uncle",
+   "words": [
+    {
+     "t": "uncle",
+     "start": 14.46,
+     "end": 15.42
+    },
+    {
+     "t": "uncle",
+     "start": 15.42,
+     "end": 16.38
+    },
+    {
+     "t": "uncle",
+     "start": 16.38,
+     "end": 17.34
+    },
+    {
+     "t": "uncle",
+     "start": 17.34,
+     "end": 18.3
+    },
+    {
+     "t": "uncle",
+     "start": 18.3,
+     "end": 19.26
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "umpire umpire umpire umpire umpire",
+   "start": 19.26,
+   "end": 28.86,
+   "pic": "U_umpire",
+   "words": [
+    {
+     "t": "umpire",
+     "start": 19.26,
+     "end": 21.18
+    },
+    {
+     "t": "umpire",
+     "start": 21.18,
+     "end": 23.1
+    },
+    {
+     "t": "umpire",
+     "start": 23.1,
+     "end": 25.02
+    },
+    {
+     "t": "umpire",
+     "start": 25.02,
+     "end": 26.94
+    },
+    {
+     "t": "umpire",
+     "start": 26.94,
+     "end": 28.86
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "underwear underwear underwear underwear underwear",
+   "start": 28.86,
+   "end": 43.27,
+   "pic": "U_underwear",
+   "words": [
+    {
+     "t": "underwear",
+     "start": 28.86,
+     "end": 31.74
+    },
+    {
+     "t": "underwear",
+     "start": 31.74,
+     "end": 34.62
+    },
+    {
+     "t": "underwear",
+     "start": 34.62,
+     "end": 37.5
+    },
+    {
+     "t": "underwear",
+     "start": 37.5,
+     "end": 40.38
+    },
+    {
+     "t": "underwear",
+     "start": 40.38,
+     "end": 43.27
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "underpass underpass underpass underpass underpass",
+   "start": 43.27,
+   "end": 57.67,
+   "pic": "U_underpass",
+   "words": [
+    {
+     "t": "underpass",
+     "start": 43.27,
+     "end": 46.15
+    },
+    {
+     "t": "underpass",
+     "start": 46.15,
+     "end": 49.03
+    },
+    {
+     "t": "underpass",
+     "start": 49.03,
+     "end": 51.91
+    },
+    {
+     "t": "underpass",
+     "start": 51.91,
+     "end": 54.79
+    },
+    {
+     "t": "underpass",
+     "start": 54.79,
+     "end": 57.67
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

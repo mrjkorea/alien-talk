@@ -1,0 +1,817 @@
+{
+ "id": "song_04_reggae",
+ "kind": "song",
+ "title": "Alphabet song 4: Reggae",
+ "audio": "audio/songs/04-reggae.mp3",
+ "duration": 162.91,
+ "picBase": "karaoke/img/letter_cards/",
+ "picExt": ".jpg",
+ "lines": [
+  {
+   "section": "Letter A",
+   "n": 1,
+   "text": "A is for attic.",
+   "start": 10.58,
+   "end": 14.48,
+   "pic": "reggae_A",
+   "words": [
+    {
+     "t": "A",
+     "start": 10.58,
+     "end": 11.98
+    },
+    {
+     "t": "is",
+     "start": 11.98,
+     "end": 13.38
+    },
+    {
+     "t": "for",
+     "start": 13.38,
+     "end": 13.94
+    },
+    {
+     "t": "attic",
+     "start": 13.94,
+     "end": 14.48
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter B",
+   "n": 2,
+   "text": "B is for book.",
+   "start": 15.58,
+   "end": 19.64,
+   "pic": "reggae_B",
+   "words": [
+    {
+     "t": "B",
+     "start": 15.58,
+     "end": 16.98
+    },
+    {
+     "t": "is",
+     "start": 16.98,
+     "end": 18.5
+    },
+    {
+     "t": "for",
+     "start": 18.5,
+     "end": 19.0
+    },
+    {
+     "t": "book",
+     "start": 19.0,
+     "end": 19.64
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter C",
+   "n": 3,
+   "text": "C is for corn.",
+   "start": 20.88,
+   "end": 25.1,
+   "pic": "reggae_C",
+   "words": [
+    {
+     "t": "C",
+     "start": 20.88,
+     "end": 22.08
+    },
+    {
+     "t": "is",
+     "start": 22.08,
+     "end": 23.64
+    },
+    {
+     "t": "for",
+     "start": 23.64,
+     "end": 24.16
+    },
+    {
+     "t": "corn",
+     "start": 24.16,
+     "end": 25.1
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter D",
+   "n": 4,
+   "text": "D is for dad.",
+   "start": 26.14,
+   "end": 29.9,
+   "pic": "reggae_D",
+   "words": [
+    {
+     "t": "D",
+     "start": 26.14,
+     "end": 27.26
+    },
+    {
+     "t": "is",
+     "start": 27.26,
+     "end": 28.84
+    },
+    {
+     "t": "for",
+     "start": 28.84,
+     "end": 29.36
+    },
+    {
+     "t": "dad",
+     "start": 29.36,
+     "end": 29.9
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter E",
+   "n": 5,
+   "text": "E is for engine.",
+   "start": 29.9,
+   "end": 35.48,
+   "pic": "reggae_E",
+   "words": [
+    {
+     "t": "E",
+     "start": 29.9,
+     "end": 32.58
+    },
+    {
+     "t": "is",
+     "start": 32.58,
+     "end": 34.0
+    },
+    {
+     "t": "for",
+     "start": 34.0,
+     "end": 34.58
+    },
+    {
+     "t": "engine",
+     "start": 34.58,
+     "end": 35.48
+    }
+   ],
+   "timing": "measured-heard-differently"
+  },
+  {
+   "section": "Letter F",
+   "n": 6,
+   "text": "F is for fox.",
+   "start": 35.48,
+   "end": 40.36,
+   "pic": "reggae_F",
+   "words": [
+    {
+     "t": "F",
+     "start": 35.48,
+     "end": 37.64
+    },
+    {
+     "t": "is",
+     "start": 37.64,
+     "end": 39.12
+    },
+    {
+     "t": "for",
+     "start": 39.12,
+     "end": 39.68
+    },
+    {
+     "t": "fox",
+     "start": 39.68,
+     "end": 40.36
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter G",
+   "n": 7,
+   "text": "G is for gun.",
+   "start": 40.36,
+   "end": 45.34,
+   "pic": "reggae_G",
+   "words": [
+    {
+     "t": "G",
+     "start": 40.36,
+     "end": 42.76
+    },
+    {
+     "t": "is",
+     "start": 42.76,
+     "end": 44.34
+    },
+    {
+     "t": "for",
+     "start": 44.34,
+     "end": 44.82
+    },
+    {
+     "t": "gun",
+     "start": 44.82,
+     "end": 45.34
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter H",
+   "n": 8,
+   "text": "H is for horse.",
+   "start": 45.34,
+   "end": 50.94,
+   "pic": "reggae_H",
+   "words": [
+    {
+     "t": "H",
+     "start": 45.34,
+     "end": 48.0
+    },
+    {
+     "t": "is",
+     "start": 48.0,
+     "end": 49.46
+    },
+    {
+     "t": "for",
+     "start": 49.46,
+     "end": 50.08
+    },
+    {
+     "t": "horse",
+     "start": 50.08,
+     "end": 50.94
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter I",
+   "n": 9,
+   "text": "I is for inch.",
+   "start": 50.94,
+   "end": 56.12,
+   "pic": "reggae_I",
+   "words": [
+    {
+     "t": "I",
+     "start": 50.94,
+     "end": 53.22
+    },
+    {
+     "t": "is",
+     "start": 53.22,
+     "end": 54.68
+    },
+    {
+     "t": "for",
+     "start": 54.68,
+     "end": 55.2
+    },
+    {
+     "t": "inch",
+     "start": 55.2,
+     "end": 56.12
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter J",
+   "n": 10,
+   "text": "J is for jet.",
+   "start": 56.12,
+   "end": 60.92,
+   "pic": "reggae_J",
+   "words": [
+    {
+     "t": "J",
+     "start": 56.12,
+     "end": 58.28
+    },
+    {
+     "t": "is",
+     "start": 58.28,
+     "end": 59.86
+    },
+    {
+     "t": "for",
+     "start": 59.86,
+     "end": 60.34
+    },
+    {
+     "t": "jet",
+     "start": 60.34,
+     "end": 60.92
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter K",
+   "n": 11,
+   "text": "K is for kitten.",
+   "start": 60.92,
+   "end": 66.18,
+   "pic": "reggae_K",
+   "words": [
+    {
+     "t": "K",
+     "start": 60.92,
+     "end": 63.46
+    },
+    {
+     "t": "is",
+     "start": 63.46,
+     "end": 65.04
+    },
+    {
+     "t": "for",
+     "start": 65.04,
+     "end": 65.52
+    },
+    {
+     "t": "kitten",
+     "start": 65.52,
+     "end": 66.18
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter L",
+   "n": 12,
+   "text": "L is for log.",
+   "start": 67.66,
+   "end": 71.46,
+   "pic": "reggae_L",
+   "words": [
+    {
+     "t": "L",
+     "start": 67.66,
+     "end": 69.06
+    },
+    {
+     "t": "is",
+     "start": 69.06,
+     "end": 70.22
+    },
+    {
+     "t": "for",
+     "start": 70.22,
+     "end": 70.7
+    },
+    {
+     "t": "log",
+     "start": 70.7,
+     "end": 71.46
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter M",
+   "n": 13,
+   "text": "M is for mop.",
+   "start": 71.46,
+   "end": 76.24,
+   "pic": "reggae_M",
+   "words": [
+    {
+     "t": "M",
+     "start": 71.46,
+     "end": 74.16
+    },
+    {
+     "t": "is",
+     "start": 74.16,
+     "end": 75.24
+    },
+    {
+     "t": "for",
+     "start": 75.24,
+     "end": 75.64
+    },
+    {
+     "t": "mop",
+     "start": 75.64,
+     "end": 76.24
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter N",
+   "n": 14,
+   "text": "N is for nail.",
+   "start": 77.7,
+   "end": 81.78,
+   "pic": "reggae_N",
+   "words": [
+    {
+     "t": "N",
+     "start": 77.7,
+     "end": 79.1
+    },
+    {
+     "t": "is",
+     "start": 79.1,
+     "end": 80.48
+    },
+    {
+     "t": "for",
+     "start": 80.48,
+     "end": 81.04
+    },
+    {
+     "t": "nail",
+     "start": 81.04,
+     "end": 81.78
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter O",
+   "n": 15,
+   "text": "O is for ox.",
+   "start": 81.78,
+   "end": 87.0,
+   "pic": "reggae_O",
+   "words": [
+    {
+     "t": "O",
+     "start": 81.78,
+     "end": 84.22
+    },
+    {
+     "t": "is",
+     "start": 84.22,
+     "end": 85.68
+    },
+    {
+     "t": "for",
+     "start": 85.68,
+     "end": 86.24
+    },
+    {
+     "t": "ox",
+     "start": 86.24,
+     "end": 87.0
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter P",
+   "n": 16,
+   "text": "P is for pot.",
+   "start": 87.0,
+   "end": 91.96,
+   "pic": "reggae_P",
+   "words": [
+    {
+     "t": "P",
+     "start": 87.0,
+     "end": 89.2
+    },
+    {
+     "t": "is",
+     "start": 89.2,
+     "end": 90.8
+    },
+    {
+     "t": "for",
+     "start": 90.8,
+     "end": 91.36
+    },
+    {
+     "t": "pot",
+     "start": 91.36,
+     "end": 91.96
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Q",
+   "n": 17,
+   "text": "Q is for quail.",
+   "start": 91.96,
+   "end": 97.78,
+   "pic": "reggae_Q",
+   "words": [
+    {
+     "t": "Q",
+     "start": 91.96,
+     "end": 94.4
+    },
+    {
+     "t": "is",
+     "start": 94.4,
+     "end": 96.02
+    },
+    {
+     "t": "for",
+     "start": 96.02,
+     "end": 96.52
+    },
+    {
+     "t": "quail",
+     "start": 96.52,
+     "end": 97.78
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter R",
+   "n": 18,
+   "text": "R is for ring.",
+   "start": 97.78,
+   "end": 102.6,
+   "pic": "reggae_R",
+   "words": [
+    {
+     "t": "R",
+     "start": 97.78,
+     "end": 99.9
+    },
+    {
+     "t": "is",
+     "start": 99.9,
+     "end": 101.22
+    },
+    {
+     "t": "for",
+     "start": 101.22,
+     "end": 101.78
+    },
+    {
+     "t": "ring",
+     "start": 101.78,
+     "end": 102.6
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter S",
+   "n": 19,
+   "text": "S is for soup.",
+   "start": 102.6,
+   "end": 107.26,
+   "pic": "reggae_S",
+   "words": [
+    {
+     "t": "S",
+     "start": 102.6,
+     "end": 105.16
+    },
+    {
+     "t": "is",
+     "start": 105.16,
+     "end": 106.26
+    },
+    {
+     "t": "for",
+     "start": 106.26,
+     "end": 106.7
+    },
+    {
+     "t": "soup",
+     "start": 106.7,
+     "end": 107.26
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter T",
+   "n": 20,
+   "text": "T is for tent.",
+   "start": 108.8,
+   "end": 112.8,
+   "pic": "reggae_T",
+   "words": [
+    {
+     "t": "T",
+     "start": 108.8,
+     "end": 110.2
+    },
+    {
+     "t": "is",
+     "start": 110.2,
+     "end": 111.6
+    },
+    {
+     "t": "for",
+     "start": 111.6,
+     "end": 112.1
+    },
+    {
+     "t": "tent",
+     "start": 112.1,
+     "end": 112.8
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter U",
+   "n": 21,
+   "text": "U is for underwear.",
+   "start": 112.8,
+   "end": 118.58,
+   "pic": "reggae_U",
+   "words": [
+    {
+     "t": "U",
+     "start": 112.8,
+     "end": 115.28
+    },
+    {
+     "t": "is",
+     "start": 115.28,
+     "end": 116.76
+    },
+    {
+     "t": "for",
+     "start": 116.76,
+     "end": 117.38
+    },
+    {
+     "t": "underwear",
+     "start": 117.38,
+     "end": 118.58
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter V",
+   "n": 22,
+   "text": "V is for violin.",
+   "start": 118.58,
+   "end": 123.98,
+   "pic": "reggae_V",
+   "words": [
+    {
+     "t": "V",
+     "start": 118.58,
+     "end": 120.34
+    },
+    {
+     "t": "is",
+     "start": 120.34,
+     "end": 121.92
+    },
+    {
+     "t": "for",
+     "start": 121.92,
+     "end": 122.48
+    },
+    {
+     "t": "violin",
+     "start": 122.48,
+     "end": 123.98
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter W",
+   "n": 23,
+   "text": "W is for water.",
+   "start": 123.98,
+   "end": 128.5,
+   "pic": "reggae_W",
+   "words": [
+    {
+     "t": "W",
+     "start": 123.98,
+     "end": 125.64
+    },
+    {
+     "t": "is",
+     "start": 125.64,
+     "end": 127.1
+    },
+    {
+     "t": "for",
+     "start": 127.1,
+     "end": 127.68
+    },
+    {
+     "t": "water",
+     "start": 127.68,
+     "end": 128.5
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter X",
+   "n": 24,
+   "text": "X is for wax.",
+   "start": 128.5,
+   "end": 133.78,
+   "pic": "reggae_X",
+   "words": [
+    {
+     "t": "X",
+     "start": 128.5,
+     "end": 131.14
+    },
+    {
+     "t": "is",
+     "start": 131.14,
+     "end": 132.16
+    },
+    {
+     "t": "for",
+     "start": 132.16,
+     "end": 133.04
+    },
+    {
+     "t": "wax",
+     "start": 133.04,
+     "end": 133.78
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Y",
+   "n": 25,
+   "text": "Y is for yogurt.",
+   "start": 133.78,
+   "end": 138.84,
+   "pic": "reggae_Y",
+   "words": [
+    {
+     "t": "Y",
+     "start": 133.78,
+     "end": 135.96
+    },
+    {
+     "t": "is",
+     "start": 135.96,
+     "end": 137.44
+    },
+    {
+     "t": "for",
+     "start": 137.44,
+     "end": 137.94
+    },
+    {
+     "t": "yogurt",
+     "start": 137.94,
+     "end": 138.84
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Z",
+   "n": 26,
+   "text": "Z is for zipper.",
+   "start": 138.84,
+   "end": 143.82,
+   "pic": "reggae_Z",
+   "words": [
+    {
+     "t": "Z",
+     "start": 138.84,
+     "end": 140.98
+    },
+    {
+     "t": "is",
+     "start": 140.98,
+     "end": 142.52
+    },
+    {
+     "t": "for",
+     "start": 142.52,
+     "end": 143.06
+    },
+    {
+     "t": "zipper",
+     "start": 143.06,
+     "end": 143.82
+    }
+   ],
+   "timing": "measured"
+  }
+ ]
+}

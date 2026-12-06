@@ -1,0 +1,199 @@
+{
+ "id": "chant_f",
+ "kind": "chant",
+ "letter": "f",
+ "title": "Chant F",
+ "audio": "audio/chants/chant6_F.mp3",
+ "duration": 62.66,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   0.1,
+   59.81
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "fish fish fish fish fish",
+   "start": 0.1,
+   "end": 15.03,
+   "pic": "F_fish",
+   "words": [
+    {
+     "t": "fish",
+     "start": 0.1,
+     "end": 3.09
+    },
+    {
+     "t": "fish",
+     "start": 3.09,
+     "end": 6.07
+    },
+    {
+     "t": "fish",
+     "start": 6.07,
+     "end": 9.06
+    },
+    {
+     "t": "fish",
+     "start": 9.06,
+     "end": 12.04
+    },
+    {
+     "t": "fish",
+     "start": 12.04,
+     "end": 15.03
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "fan fan fan fan fan",
+   "start": 15.03,
+   "end": 20.0,
+   "pic": "F_fan",
+   "words": [
+    {
+     "t": "fan",
+     "start": 15.03,
+     "end": 16.02
+    },
+    {
+     "t": "fan",
+     "start": 16.02,
+     "end": 17.02
+    },
+    {
+     "t": "fan",
+     "start": 17.02,
+     "end": 18.01
+    },
+    {
+     "t": "fan",
+     "start": 18.01,
+     "end": 19.01
+    },
+    {
+     "t": "fan",
+     "start": 19.01,
+     "end": 20.0
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "fork fork fork fork fork",
+   "start": 20.0,
+   "end": 29.96,
+   "pic": "F_fork",
+   "words": [
+    {
+     "t": "fork",
+     "start": 20.0,
+     "end": 21.99
+    },
+    {
+     "t": "fork",
+     "start": 21.99,
+     "end": 23.98
+    },
+    {
+     "t": "fork",
+     "start": 23.98,
+     "end": 25.97
+    },
+    {
+     "t": "fork",
+     "start": 25.97,
+     "end": 27.96
+    },
+    {
+     "t": "fork",
+     "start": 27.96,
+     "end": 29.96
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "fox fox fox fox fox",
+   "start": 29.96,
+   "end": 44.88,
+   "pic": "F_fox",
+   "words": [
+    {
+     "t": "fox",
+     "start": 29.96,
+     "end": 32.94
+    },
+    {
+     "t": "fox",
+     "start": 32.94,
+     "end": 35.93
+    },
+    {
+     "t": "fox",
+     "start": 35.93,
+     "end": 38.91
+    },
+    {
+     "t": "fox",
+     "start": 38.91,
+     "end": 41.9
+    },
+    {
+     "t": "fox",
+     "start": 41.9,
+     "end": 44.88
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "farm farm farm farm farm",
+   "start": 44.88,
+   "end": 59.81,
+   "pic": "F_farm",
+   "words": [
+    {
+     "t": "farm",
+     "start": 44.88,
+     "end": 47.87
+    },
+    {
+     "t": "farm",
+     "start": 47.87,
+     "end": 50.85
+    },
+    {
+     "t": "farm",
+     "start": 50.85,
+     "end": 53.84
+    },
+    {
+     "t": "farm",
+     "start": 53.84,
+     "end": 56.82
+    },
+    {
+     "t": "farm",
+     "start": 56.82,
+     "end": 59.81
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

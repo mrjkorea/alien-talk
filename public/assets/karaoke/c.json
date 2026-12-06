@@ -1,0 +1,207 @@
+{
+ "id": "chant_c",
+ "kind": "chant",
+ "letter": "c",
+ "title": "Chant C",
+ "audio": "audio/chants/chant6_C.mp3",
+ "duration": 62.71,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   4.38,
+   22.67
+  ],
+  [
+   27.26,
+   46.01
+  ],
+  [
+   50.23,
+   59.7
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "cat cat cat cat cat",
+   "start": 4.38,
+   "end": 13.52,
+   "pic": "C_cat",
+   "words": [
+    {
+     "t": "cat",
+     "start": 4.38,
+     "end": 6.21
+    },
+    {
+     "t": "cat",
+     "start": 6.21,
+     "end": 8.04
+    },
+    {
+     "t": "cat",
+     "start": 8.04,
+     "end": 9.87
+    },
+    {
+     "t": "cat",
+     "start": 9.87,
+     "end": 11.7
+    },
+    {
+     "t": "cat",
+     "start": 11.7,
+     "end": 13.52
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "cap cap cap cap cap",
+   "start": 13.53,
+   "end": 22.67,
+   "pic": "C_cap",
+   "words": [
+    {
+     "t": "cap",
+     "start": 13.53,
+     "end": 15.35
+    },
+    {
+     "t": "cap",
+     "start": 15.35,
+     "end": 17.18
+    },
+    {
+     "t": "cap",
+     "start": 17.18,
+     "end": 19.01
+    },
+    {
+     "t": "cap",
+     "start": 19.01,
+     "end": 20.84
+    },
+    {
+     "t": "cap",
+     "start": 20.84,
+     "end": 22.67
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "cup cup cup cup cup",
+   "start": 27.26,
+   "end": 36.63,
+   "pic": "C_cup",
+   "words": [
+    {
+     "t": "cup",
+     "start": 27.26,
+     "end": 29.14
+    },
+    {
+     "t": "cup",
+     "start": 29.14,
+     "end": 31.01
+    },
+    {
+     "t": "cup",
+     "start": 31.01,
+     "end": 32.88
+    },
+    {
+     "t": "cup",
+     "start": 32.89,
+     "end": 34.76
+    },
+    {
+     "t": "cup",
+     "start": 34.76,
+     "end": 36.63
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "corn corn corn corn corn",
+   "start": 36.64,
+   "end": 46.01,
+   "pic": "C_corn",
+   "words": [
+    {
+     "t": "corn",
+     "start": 36.64,
+     "end": 38.51
+    },
+    {
+     "t": "corn",
+     "start": 38.51,
+     "end": 40.38
+    },
+    {
+     "t": "corn",
+     "start": 40.39,
+     "end": 42.26
+    },
+    {
+     "t": "corn",
+     "start": 42.26,
+     "end": 44.13
+    },
+    {
+     "t": "corn",
+     "start": 44.14,
+     "end": 46.01
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "cow cow cow cow cow",
+   "start": 50.23,
+   "end": 59.7,
+   "pic": "C_cow",
+   "words": [
+    {
+     "t": "cow",
+     "start": 50.23,
+     "end": 52.12
+    },
+    {
+     "t": "cow",
+     "start": 52.12,
+     "end": 54.02
+    },
+    {
+     "t": "cow",
+     "start": 54.02,
+     "end": 55.91
+    },
+    {
+     "t": "cow",
+     "start": 55.91,
+     "end": 57.81
+    },
+    {
+     "t": "cow",
+     "start": 57.81,
+     "end": 59.7
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

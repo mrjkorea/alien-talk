@@ -1,0 +1,215 @@
+{
+ "id": "chant_e",
+ "kind": "chant",
+ "letter": "e",
+ "title": "Chant E",
+ "audio": "audio/chants/chant6_E.mp3",
+ "duration": 62.28,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   6.89,
+   23.04
+  ],
+  [
+   25.14,
+   32.02
+  ],
+  [
+   33.15,
+   34.05
+  ],
+  [
+   52.58,
+   55.75
+  ],
+  [
+   57.23,
+   59.17
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "egg egg egg egg egg",
+   "start": 6.89,
+   "end": 12.27,
+   "pic": "E_egg",
+   "words": [
+    {
+     "t": "egg",
+     "start": 6.89,
+     "end": 7.97
+    },
+    {
+     "t": "egg",
+     "start": 7.97,
+     "end": 9.04
+    },
+    {
+     "t": "egg",
+     "start": 9.04,
+     "end": 10.12
+    },
+    {
+     "t": "egg",
+     "start": 10.12,
+     "end": 11.2
+    },
+    {
+     "t": "egg",
+     "start": 11.2,
+     "end": 12.27
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "elephant elephant elephant elephant elephant",
+   "start": 12.27,
+   "end": 19.0,
+   "pic": "E_elephant",
+   "words": [
+    {
+     "t": "elephant",
+     "start": 12.27,
+     "end": 13.62
+    },
+    {
+     "t": "elephant",
+     "start": 13.62,
+     "end": 14.96
+    },
+    {
+     "t": "elephant",
+     "start": 14.96,
+     "end": 16.31
+    },
+    {
+     "t": "elephant",
+     "start": 16.31,
+     "end": 17.66
+    },
+    {
+     "t": "elephant",
+     "start": 17.66,
+     "end": 19.0
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "engine engine engine engine engine",
+   "start": 19.0,
+   "end": 26.86,
+   "pic": "E_engine",
+   "words": [
+    {
+     "t": "engine",
+     "start": 19.0,
+     "end": 20.15
+    },
+    {
+     "t": "engine",
+     "start": 20.15,
+     "end": 21.31
+    },
+    {
+     "t": "engine",
+     "start": 21.31,
+     "end": 22.46
+    },
+    {
+     "t": "engine",
+     "start": 22.46,
+     "end": 23.04
+    },
+    {
+     "t": "engine",
+     "start": 25.71,
+     "end": 26.86
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "elbow elbow elbow elbow elbow",
+   "start": 26.86,
+   "end": 32.02,
+   "pic": "E_elbow",
+   "words": [
+    {
+     "t": "elbow",
+     "start": 26.86,
+     "end": 28.07
+    },
+    {
+     "t": "elbow",
+     "start": 28.07,
+     "end": 29.28
+    },
+    {
+     "t": "elbow",
+     "start": 29.28,
+     "end": 30.5
+    },
+    {
+     "t": "elbow",
+     "start": 30.5,
+     "end": 31.71
+    },
+    {
+     "t": "elbow",
+     "start": 31.71,
+     "end": 32.02
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "envelope envelope envelope envelope envelope",
+   "start": 52.58,
+   "end": 59.17,
+   "pic": "E_envelope",
+   "words": [
+    {
+     "t": "envelope",
+     "start": 52.58,
+     "end": 53.6
+    },
+    {
+     "t": "envelope",
+     "start": 53.6,
+     "end": 54.62
+    },
+    {
+     "t": "envelope",
+     "start": 54.62,
+     "end": 55.65
+    },
+    {
+     "t": "envelope",
+     "start": 55.65,
+     "end": 55.8
+    },
+    {
+     "t": "envelope",
+     "start": 58.15,
+     "end": 59.17
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

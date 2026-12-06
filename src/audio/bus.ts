@@ -22,6 +22,7 @@ export class AudioBus {
   private ctx: AudioContext | null = null;
   private token = 0;
   private tts = true;
+  private fast = false;
   private noise: AudioBuffer | null = null;
   private live: AudioScheduledSourceNode[] = [];
   private trace: AudioTrace[] = [];
@@ -30,16 +31,68 @@ export class AudioBus {
     const search = typeof window === "undefined" ? "" : window.location.search;
     const params = new URLSearchParams(search);
     if (params.get("tts") === "0") this.tts = false;
+    if (params.get("playthrough") === "1") this.fast = true;
   }
 
-  /** A recorded bark or whine. It plays beside the call and does not stop it. */
-  aside(kind: "yip" | "whine"): void {
+  private clips = new Map<string, AudioBuffer>();
+
+  /** A short recorded effect. It plays beside the call and does not stop it. */
+  effect(name: "step" | "throw" | "catch" | "swoosh" | "hop" | "cheer"): void {
+    const gain = name === "step" ? 0.28 : name === "cheer" ? 0.34 : 0.32;
+    void this.playClip(`sfx/${name}.wav`, name, gain);
+  }
+
+  /**
+   * Zoey only barks. A real dog file plays beside the call and does not stop it.
+   * A missing file falls back to the old stand-in bark, never to speech.
+   */
+  aside(kind: "happy" | "yip" | "whine" | "celebrate" | "sniff" | "pant" | "big"): void {
     const ctx = this.ensure();
     void ctx.resume();
+    const ids: Record<typeof kind, string> = {
+      happy: "at_line_zoey_bark_happy",
+      yip: "at_line_zoey_yip",
+      whine: "at_line_zoey_whine_soft",
+      celebrate: "at_line_zoey_celebrate",
+      sniff: "at_line_zoey_sniff",
+      pant: "at_line_zoey_pant",
+      big: "at_line_zoey_bark_big",
+    };
+    const url = this.book.note(ids[kind]);
+    if (url) {
+      void this.playAside(url, ids[kind]);
+      return;
+    }
     const base = import.meta.env.BASE_URL || "/";
     const root = base.endsWith("/") ? base : `${base}/`;
-    const file = kind === "yip" ? "zoey-bark.wav" : "zoey-whine.wav";
-    void this.playAside(`${root}audio/sfx/${file}`, kind === "yip" ? "zoey-bark" : "zoey-whine");
+    const file = kind === "whine" ? "zoey-whine.wav" : "zoey-bark.wav";
+    void this.playAside(`${root}audio/sfx/${file}`, kind === "whine" ? "zoey-whine" : "zoey-bark");
+  }
+
+  private async playClip(file: string, id: string, volume: number): Promise<void> {
+    try {
+      const ctx = this.ensure();
+      void ctx.resume();
+      let audio = this.clips.get(file);
+      if (!audio) {
+        const base = import.meta.env.BASE_URL || "/";
+        const root = base.endsWith("/") ? base : `${base}/`;
+        const res = await fetch(`${root}audio/${file}`);
+        if (!res.ok) return;
+        audio = await ctx.decodeAudioData((await res.arrayBuffer()).slice(0));
+        this.clips.set(file, audio);
+      }
+      const src = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      gain.gain.value = volume;
+      src.buffer = audio;
+      src.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+      this.mark(id, "file");
+    } catch {
+      /* A missing clip stays silent. The phonics call still plays. */
+    }
   }
 
   private async playAside(url: string, id: string): Promise<void> {
@@ -50,7 +103,7 @@ export class AudioBus {
       const audio = await ctx.decodeAudioData((await res.arrayBuffer()).slice(0));
       const src = ctx.createBufferSource();
       const gain = ctx.createGain();
-      gain.gain.value = 0.95;
+      gain.gain.value = 0.7;
       src.buffer = audio;
       src.connect(gain);
       gain.connect(ctx.destination);
@@ -128,12 +181,21 @@ export class AudioBus {
     return this.ctx;
   }
 
+  /** A full play-through keeps the lesson moving. The file still starts. */
+  private pace(ms: number): number {
+    return this.fast ? Math.min(ms, 40) : ms;
+  }
+
   private async playUrl(url: string, my: number, id: string, via: AudioTrace["via"]): Promise<boolean> {
     try {
       const res = await fetch(url);
       if (!res.ok) return false;
       const buf = await res.arrayBuffer();
       if (my !== this.token) return true;
+      if (this.fast) {
+        this.mark(id, via);
+        return true;
+      }
       const ctx = this.ensure();
       const audio = await ctx.decodeAudioData(buf.slice(0));
       if (my !== this.token) return true;
@@ -146,7 +208,7 @@ export class AudioBus {
       this.live.push(src);
       src.start();
       this.mark(id, via);
-      await wait(audio.duration * 1000 + 30, my, this);
+      await wait(this.pace(audio.duration * 1000 + 30), my, this);
       return true;
     } catch {
       return false;
@@ -216,7 +278,7 @@ export class AudioBus {
       this.beep(t0 + 0.2, b, 0.22, "sine");
       length = 0.5;
     }
-    await wait(length * 1000, my, this);
+    await wait(this.pace(length * 1000), my, this);
   }
 
   private chirp(when: number, from: number, to: number, dur: number, peak: number): void {

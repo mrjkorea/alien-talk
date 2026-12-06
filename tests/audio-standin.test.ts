@@ -155,4 +155,20 @@ describe("phonics stand-ins", () => {
     expect(bus.report().trace).toContainEqual({ id: "zoey-whine", via: "file", state: "running" });
     expect(bus.report().trace).toContainEqual({ id: "at_sound_a", via: "standin", state: "running" });
   });
+
+  it("plays Zoey's dog file when the book has it", async () => {
+    const fetches: string[] = [];
+    const audio = installAudio(async (url) => {
+      fetches.push(url);
+      return new Response(new Uint8Array([1, 2, 3]), { status: 200 });
+    });
+    const bus = new AudioBus({
+      note: (id: string) => `/alien-talk/assets/audio/${id}.mp3`,
+      entry: () => undefined,
+    } as never);
+    bus.aside("happy");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(audio.started()).toBe(1);
+    expect(fetches).toEqual(["/alien-talk/assets/audio/at_line_zoey_bark_happy.mp3"]);
+  });
 });

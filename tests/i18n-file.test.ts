@@ -16,6 +16,10 @@ describe("translator file", () => {
       expect(Object.keys(file.strings[key]).sort()).toEqual([...LANGS].sort());
     }
     expect(file.strings.tap_start.ko).toBe("탭해서 시작");
-    expect(file.strings.tap_start["zh-Hans"]).toBe("");
+    expect(file.strings.tap_start["zh-Hans"]).toBe("点击开始");
+    expect(file.strings.teacher_videos.en).toBe("Videos");
+    for (const key of keys) {
+      for (const lang of LANGS) expect(file.strings[key][lang].trim().length).toBeGreaterThan(0);
+    }
   });
 });

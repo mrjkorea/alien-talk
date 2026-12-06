@@ -1,0 +1,219 @@
+{
+ "id": "chant_y",
+ "kind": "chant",
+ "letter": "y",
+ "title": "Chant Y",
+ "audio": "audio/chants/chant6_Y.mp3",
+ "duration": 61.85,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   4.96,
+   7.61
+  ],
+  [
+   9.1,
+   12.03
+  ],
+  [
+   13.85,
+   21.05
+  ],
+  [
+   22.84,
+   34.49
+  ],
+  [
+   36.12,
+   38.94
+  ],
+  [
+   40.3,
+   47.63
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "yak yak yak yak yak",
+   "start": 4.96,
+   "end": 16.25,
+   "pic": "Y_yak",
+   "words": [
+    {
+     "t": "yak",
+     "start": 4.96,
+     "end": 6.56
+    },
+    {
+     "t": "yak",
+     "start": 6.56,
+     "end": 7.61
+    },
+    {
+     "t": "yak",
+     "start": 9.64,
+     "end": 11.24
+    },
+    {
+     "t": "yak",
+     "start": 11.24,
+     "end": 12.03
+    },
+    {
+     "t": "yak",
+     "start": 14.65,
+     "end": 16.25
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "yam yam yam yam yam",
+   "start": 16.25,
+   "end": 26.72,
+   "pic": "Y_yam",
+   "words": [
+    {
+     "t": "yam",
+     "start": 16.25,
+     "end": 17.99
+    },
+    {
+     "t": "yam",
+     "start": 17.99,
+     "end": 19.72
+    },
+    {
+     "t": "yam",
+     "start": 19.72,
+     "end": 21.05
+    },
+    {
+     "t": "yam",
+     "start": 23.25,
+     "end": 24.99
+    },
+    {
+     "t": "yam",
+     "start": 24.99,
+     "end": 26.72
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "yarn yarn yarn yarn yarn",
+   "start": 26.72,
+   "end": 34.49,
+   "pic": "Y_yarn",
+   "words": [
+    {
+     "t": "yarn",
+     "start": 26.72,
+     "end": 28.28
+    },
+    {
+     "t": "yarn",
+     "start": 28.28,
+     "end": 29.83
+    },
+    {
+     "t": "yarn",
+     "start": 29.83,
+     "end": 31.38
+    },
+    {
+     "t": "yarn",
+     "start": 31.38,
+     "end": 32.94
+    },
+    {
+     "t": "yarn",
+     "start": 32.94,
+     "end": 34.49
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "yogurt yogurt yogurt yogurt yogurt",
+   "start": 36.12,
+   "end": 45.8,
+   "pic": "Y_yogurt",
+   "words": [
+    {
+     "t": "yogurt",
+     "start": 36.12,
+     "end": 37.78
+    },
+    {
+     "t": "yogurt",
+     "start": 37.78,
+     "end": 38.94
+    },
+    {
+     "t": "yogurt",
+     "start": 40.81,
+     "end": 42.47
+    },
+    {
+     "t": "yogurt",
+     "start": 42.47,
+     "end": 44.13
+    },
+    {
+     "t": "yogurt",
+     "start": 44.13,
+     "end": 45.8
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "yolk yolk yolk yolk yolk",
+   "start": 45.8,
+   "end": 47.63,
+   "pic": "Y_yolk",
+   "words": [
+    {
+     "t": "yolk",
+     "start": 45.8,
+     "end": 46.16
+    },
+    {
+     "t": "yolk",
+     "start": 46.16,
+     "end": 46.53
+    },
+    {
+     "t": "yolk",
+     "start": 46.53,
+     "end": 46.9
+    },
+    {
+     "t": "yolk",
+     "start": 46.9,
+     "end": 47.26
+    },
+    {
+     "t": "yolk",
+     "start": 47.26,
+     "end": 47.63
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

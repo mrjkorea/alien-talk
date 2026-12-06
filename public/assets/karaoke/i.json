@@ -1,0 +1,207 @@
+{
+ "id": "chant_i",
+ "kind": "chant",
+ "letter": "i",
+ "title": "Chant I",
+ "audio": "audio/chants/chant6_I.mp3",
+ "duration": 115.82,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   20.51,
+   39.25
+  ],
+  [
+   60.05,
+   62.14
+  ],
+  [
+   64.66,
+   94.39
+  ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "igloo igloo igloo igloo igloo",
+   "start": 20.51,
+   "end": 29.88,
+   "pic": "I_igloo",
+   "words": [
+    {
+     "t": "igloo",
+     "start": 20.51,
+     "end": 22.38
+    },
+    {
+     "t": "igloo",
+     "start": 22.38,
+     "end": 24.26
+    },
+    {
+     "t": "igloo",
+     "start": 24.26,
+     "end": 26.13
+    },
+    {
+     "t": "igloo",
+     "start": 26.13,
+     "end": 28.01
+    },
+    {
+     "t": "igloo",
+     "start": 28.01,
+     "end": 29.88
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "insect insect insect insect insect",
+   "start": 29.88,
+   "end": 39.25,
+   "pic": "I_insect",
+   "words": [
+    {
+     "t": "insect",
+     "start": 29.88,
+     "end": 31.75
+    },
+    {
+     "t": "insect",
+     "start": 31.75,
+     "end": 33.63
+    },
+    {
+     "t": "insect",
+     "start": 33.63,
+     "end": 35.5
+    },
+    {
+     "t": "insect",
+     "start": 35.5,
+     "end": 37.38
+    },
+    {
+     "t": "insect",
+     "start": 37.38,
+     "end": 39.25
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "ink ink ink ink ink",
+   "start": 60.05,
+   "end": 74.57,
+   "pic": "I_ink",
+   "words": [
+    {
+     "t": "ink",
+     "start": 60.05,
+     "end": 62.14
+    },
+    {
+     "t": "ink",
+     "start": 64.97,
+     "end": 67.37
+    },
+    {
+     "t": "ink",
+     "start": 67.37,
+     "end": 69.77
+    },
+    {
+     "t": "ink",
+     "start": 69.77,
+     "end": 72.17
+    },
+    {
+     "t": "ink",
+     "start": 72.17,
+     "end": 74.57
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "inch inch inch inch inch",
+   "start": 74.57,
+   "end": 84.48,
+   "pic": "I_inch",
+   "words": [
+    {
+     "t": "inch",
+     "start": 74.57,
+     "end": 76.55
+    },
+    {
+     "t": "inch",
+     "start": 76.55,
+     "end": 78.53
+    },
+    {
+     "t": "inch",
+     "start": 78.53,
+     "end": 80.52
+    },
+    {
+     "t": "inch",
+     "start": 80.52,
+     "end": 82.5
+    },
+    {
+     "t": "inch",
+     "start": 82.5,
+     "end": 84.48
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "infant infant infant infant infant",
+   "start": 84.48,
+   "end": 94.39,
+   "pic": "I_infant",
+   "words": [
+    {
+     "t": "infant",
+     "start": 84.48,
+     "end": 86.46
+    },
+    {
+     "t": "infant",
+     "start": 86.46,
+     "end": 88.44
+    },
+    {
+     "t": "infant",
+     "start": 88.44,
+     "end": 90.43
+    },
+    {
+     "t": "infant",
+     "start": 90.43,
+     "end": 92.41
+    },
+    {
+     "t": "infant",
+     "start": 92.41,
+     "end": 94.39
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
+}

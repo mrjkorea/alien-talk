@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { slide } from "../src/game/feel";
+import { overlap, parkCamera, slide } from "../src/game/feel";
 
 const bounds = { minX: -10, maxX: 10, minZ: -10, maxZ: 10 };
 
@@ -17,5 +17,19 @@ describe("slide", () => {
     const held = slide(40, -40, 0.5, [], bounds);
     expect(held.x).toBeLessThanOrEqual(9.5);
     expect(held.z).toBeGreaterThanOrEqual(-9.5);
+  });
+});
+
+describe("overlap and parkCamera", () => {
+  const wall = { x: 2, z: 0, hx: 1, hz: 2 };
+
+  it("measures how far a circle sits inside a box", () => {
+    expect(overlap(2, 0, 0.4, wall)).toBeGreaterThan(0.3);
+    expect(overlap(4, 0, 0.4, wall)).toBeLessThan(0);
+  });
+
+  it("slides a camera back out of a wall", () => {
+    const parked = parkCamera(2, 0, [wall], 0.6);
+    expect(overlap(parked.x, parked.z, 0.6, wall)).toBeLessThanOrEqual(0.02);
   });
 });
