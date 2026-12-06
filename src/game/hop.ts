@@ -130,7 +130,12 @@ export function hopRound(host: RoundHost): Round {
 
   function buildRow(): void {
     const q = host.question();
-    const n = q.choices.length;
+    // Squares carry one letter. The alien-beep distractor is a word, so it stays off the court.
+    const letters = q.choices.filter((choice) => choice.id !== "beep" && choice.label.length === 1);
+    const shown = letters.length ? letters : q.choices.filter((choice) => choice.id !== "beep" && !choice.label.includes(" "));
+    const choices = shown.length ? shown : q.choices.filter((choice) => choice.label.length === 1);
+    const use = choices.length ? choices : q.choices;
+    const n = use.length;
     let row = rows[rowIndex];
     if (row) dropRow(row);
     else {
@@ -138,7 +143,7 @@ export function hopRound(host: RoundHost): Round {
       rows[rowIndex] = row;
     }
     const size = n > 3 ? 1.2 : 1.42;
-    q.choices.forEach((choice, i) => {
+    use.forEach((choice, i) => {
       const group = new THREE.Group();
       const color = CHALK[(rowIndex + i) % CHALK.length];
       const plane = decal(chalkSquareTex(choice.label, color, "fresh"), size, size);
@@ -147,13 +152,13 @@ export function hopRound(host: RoundHost): Round {
       group.add(plane);
       const sx = laneX(i, n);
       group.position.set(sx, 0, row.z);
-      group.scale.setScalar(0.01);
+      group.scale.setScalar(1);
       const tag = `hop:${rowIndex}:${i}`;
       group.traverse((obj) => {
         obj.userData.pick = tag;
       });
       stage.world.add(group);
-      row.squares.push({ id: choice.id, label: choice.label, lane: i, x: sx, z: row.z, size, group, plane, state: "fresh", grow: -0.12 * i - 0.05, shake: 0, puffed: false });
+      row.squares.push({ id: choice.id, label: choice.label, lane: i, x: sx, z: row.z, size, group, plane, state: "fresh", grow: 1, shake: 0, puffed: true });
     });
     lane = Math.max(0, Math.min(n - 1, row.squares.reduce((best, sq, i) => (Math.abs(sq.x - base.x) < Math.abs(row.squares[best].x - base.x) ? i : best), 0)));
     buildGhosts(n);

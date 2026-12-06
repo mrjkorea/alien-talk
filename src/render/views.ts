@@ -207,8 +207,11 @@ async function loadAll(): Promise<void> {
       for (const frame of frames.values()) {
         if (frame.pose === "crouch_hide" || frame.pose === "sit") continue;
         // A gallop is wider than it is tall. Stretching it up to standing height
-        // turns the dog into a different size. Only portrait frames share the stand.
-        if (frame.worldW > frame.worldH) continue;
+        // turns the dog into a different size. Throw frames are full of the pose,
+        // including a wide one, and still share the standing height.
+        const gallop = who === "zoey" && frame.worldW > frame.worldH;
+        if (gallop) continue;
+        if (frame.worldW > frame.worldH && !frame.pose.startsWith("throw_")) continue;
         const aspect = frame.worldW / Math.max(frame.worldH, 1e-4);
         frame.worldH = stature;
         frame.worldW = stature * aspect;
@@ -284,17 +287,19 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
   const shadow = new THREE.Mesh(
     new THREE.CircleGeometry(1, 20),
     new THREE.MeshBasicMaterial({
-      color: 0x142028,
+      color: 0x0a1016,
       transparent: true,
-      opacity: 0.5,
+      opacity: 0.82,
       depthWrite: false,
+      depthTest: true,
       polygonOffset: true,
-      polygonOffsetFactor: -4,
-      polygonOffsetUnits: -4,
+      polygonOffsetFactor: -6,
+      polygonOffsetUnits: -6,
     }),
   );
   shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = 0.03;
+  shadow.position.y = 0.04;
+  shadow.renderOrder = 3;
   shadow.userData.sprite = true;
   root.add(shadow, body);
 
@@ -393,7 +398,7 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
       else if (who === "zoey" && action === "worry") single = "whine";
       else if (who === "zoey" && action === "talk") single = "sniff";
       else if (who === "zoey" && action === "hide") single = "sit";
-      else if (action === "jump") single = ch.frames.has("hop_two") ? "hop_two" : "hop_one";
+      else if (action === "jump") single = ch.frames.has("hop_two") ? "hop_two" : "idle";
       else if (action === "throw") {
         throwSeq = (ch.anims.throw?.frames || []).filter((name) => ch.frames.has(name));
         names = throwSeq;
@@ -467,8 +472,10 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
       lastFlip = flip;
 
       const cx = (0.5 - frame.origin[0]) * frame.worldW;
-      // The lowest painted paw sits on the root. A gallop frame no longer floats above it.
-      body.position.set(flip ? -cx : cx, (frame.sole - 0.5) * frame.worldH, 0);
+      // The lowest painted paw sits on the root. A small sink keeps the paw in the ground
+      // plane so a side-on walk does not read as floating. A jump keeps the painted pose.
+      const sink = action === "jump" ? 0 : 0.035;
+      body.position.set(flip ? -cx : cx, (frame.sole - 0.5) * frame.worldH - sink, 0);
       body.scale.set(flip ? -frame.worldW : frame.worldW, frame.worldH, 1);
       const dxCam = camera.position.x - root.position.x;
       const dzCam = camera.position.z - root.position.z;
@@ -486,18 +493,26 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
       }
       handAnchor.getWorldPosition(handWorld);
 
-      const fade = Math.min(1, age / 0.35);
+      // Everyone is painted on the first frame. A fade-in reads as popping into the scene.
+      const fade = 1;
       const distCam = Math.hypot(dxCam, dzCam) || 1;
       const mat = body.material as THREE.MeshBasicMaterial;
       mat.opacity = fade;
-      mat.depthWrite = fade > 0.92;
-      // Shadow size follows the standing height, so it does not pulse with the frame.
-      const nudge = who === "zoey" ? ch.stature * 0.12 : ch.stature * 0.08;
-      shadow.position.set((dxCam / distCam) * nudge, 0.08 - root.position.y, (dzCam / distCam) * nudge);
-      const wide = who === "zoey" ? ch.stature * 0.85 : ch.stature * 0.3;
-      const deep = who === "zoey" ? ch.stature * 0.42 : ch.stature * 0.24;
+      mat.depthWrite = !actor.hiding;
+      // A hider is pushed back in depth so the bush, tree or ship wins the silhouette.
+      mat.polygonOffset = actor.hiding;
+      mat.polygonOffsetFactor = actor.hiding ? 3 : 0;
+      mat.polygonOffsetUnits = actor.hiding ? 3 : 0;
+      body.renderOrder = actor.hiding ? 0 : 2;
+      // One contact shadow for every character, in every game. It sits just above the
+      // ground and in front of the paws so it still reads on asphalt and grass.
+      const nudge = who === "zoey" ? ch.stature * 0.22 : ch.stature * 0.14;
+      shadow.position.set((dxCam / distCam) * nudge, 0.045 - root.position.y, (dzCam / distCam) * nudge);
+      const wide = who === "zoey" ? ch.stature * 1.15 : ch.stature * 0.55;
+      const deep = who === "zoey" ? ch.stature * 0.62 : ch.stature * 0.36;
       shadow.scale.set(wide, deep, 1);
-      (shadow.material as THREE.MeshBasicMaterial).opacity = 0.5 * fade;
+      (shadow.material as THREE.MeshBasicMaterial).opacity = 0.82;
+      if (who === "zoey") root.position.y = 0;
 
       // lift_px is the run and jump art. The ground anchor is the root.
       const footY = root.position.y;

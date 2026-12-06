@@ -343,6 +343,9 @@ export function hideBush(seed: number): HideSpot {
     [0.36, 1.15, 0.12, 0.56],
     [0.15, 0.7, 0.62, 0.72],
     [0.48, 0.95, 0.4, 0.62],
+    [-0.2, 0.85, -0.45, 0.74],
+    [0.35, 0.7, -0.38, 0.66],
+    [-0.55, 1.05, -0.2, 0.52],
   ];
   const tints = [0x2d8a4e, 0x3aa35a, 0x2a7a44, 0x4cb563];
   for (const [x, y, z, s] of balls) {
@@ -420,7 +423,7 @@ export function landedShip(): HideSpot {
   band.position.y = 1.0;
   const dome = new THREE.Mesh(
     new THREE.SphereGeometry(0.72, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2),
-    lit(0x9ee7ff, { metalness: 0.1, roughness: 0.12, transparent: true, opacity: 0.85, emissive: 0x2a7fa8, emissiveIntensity: 0.25 }),
+    lit(0x9ee7ff, { metalness: 0.1, roughness: 0.12, transparent: true, opacity: 0.85, depthWrite: true, emissive: 0x2a7fa8, emissiveIntensity: 0.25 }),
   );
   dome.position.y = 1.3;
   const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.55, 5), lit(0xbfcbd4, { metalness: 0.5 }));

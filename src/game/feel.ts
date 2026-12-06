@@ -369,6 +369,33 @@ export function easeFromCamera(
   return { x: nx, z: nz };
 }
 
+/**
+ * Apparent size is the camera's perspective and nothing else.
+ * A person closer than the anchor is walked back along the same view ray
+ * until they share that depth, so a kid at the edge of the picture is not a giant.
+ */
+export function holdDepth(
+  x: number,
+  z: number,
+  anchorX: number,
+  anchorZ: number,
+  camera: THREE.Camera,
+  slack = 0.45,
+): { x: number; z: number } {
+  const ax = anchorX - camera.position.x;
+  const az = anchorZ - camera.position.z;
+  const ad = Math.hypot(ax, az) || 1;
+  const dx = x - camera.position.x;
+  const dz = z - camera.position.z;
+  const d = Math.hypot(dx, dz) || 1;
+  const minD = Math.max(1.4, ad - slack);
+  if (d >= minD) return { x, z };
+  return {
+    x: camera.position.x + (dx / d) * minD,
+    z: camera.position.z + (dz / d) * minD,
+  };
+}
+
 /** A camera that eases in behind and above the mover, looking further into the scene. */
 export function createChase(x: number, z: number, dist = 7.6, height = 3.55) {
   let cx = x;

@@ -7,7 +7,7 @@ import type { Juice } from "../render/juice";
 import { buildGym, buildPlayground, buildStreet } from "../render/places";
 import type { Stage } from "../render/stage";
 import type { GameId } from "./world";
-import { collectBlocks, createChase, createMover, easeFromCamera, publishMotion, separate, slide, steer, type Bounds, type Solid } from "./feel";
+import { collectBlocks, createChase, createMover, easeFromCamera, holdDepth, publishMotion, separate, slide, steer, type Bounds, type Solid } from "./feel";
 import { hideRound } from "./hide";
 import { hopRound } from "./hop";
 
@@ -755,7 +755,6 @@ function simon(host: RoundHost): Round {
     caller.setPose("idle");
     if (match && stepped) {
       stage.punch();
-      confetti(stage.fx, x, 1.4, z, 18);
       host.correct();
     } else if (!match && !stepped) {
       juice.tap();
@@ -805,7 +804,8 @@ function simon(host: RoundHost): Round {
         radius: 0.4,
         others: [{ x, z, r: 0.62 }, ...posts.map((post) => ({ x: post.kid.root.position.x, z: post.kid.root.position.z, r: 0.5 }))],
       });
-      zoey.root.position.set(dogOff.x, 0, dogOff.z);
+      const dogDepth = holdDepth(dogOff.x, dogOff.z, x, z, stage.camera, 0.35);
+      zoey.root.position.set(dogDepth.x, 0, dogDepth.z);
       zoey.update(dt, stage.camera);
       for (const post of posts) {
         const tx = Math.max(-2.7, Math.min(2.7, x + post.ox));
@@ -814,13 +814,20 @@ function simon(host: RoundHost): Round {
         const dz = tz - post.kid.root.position.z;
         const dist = Math.hypot(dx, dz);
         if (dist > 0.08) {
-          const pace = dist > 1.4 ? 6.2 : 2.6;
-          const step = Math.min(dist, pace * dt, 1.05);
+          const pace = dist > 1.4 ? 3.4 : 2.2;
+          // A step bigger than a shoulder used to swap two kids in a single frame.
+          const step = Math.min(dist, pace * dt, 0.22);
           post.kid.root.position.x += (dx / dist) * step;
           post.kid.root.position.z += (dz / dist) * step;
           post.kid.setPose("run");
         } else post.kid.setPose(post.kid === caller && called ? "talk" : "idle");
-        const heldOff = easeFromCamera(post.kid.root.position.x, post.kid.root.position.z, stage.camera, 3.4, 0.7, {
+        const apart = separate(
+          post.kid.root.position.x,
+          post.kid.root.position.z,
+          0.46,
+          posts.filter((other) => other !== post).map((other) => ({ x: other.kid.root.position.x, z: other.kid.root.position.z, r: 0.5 })),
+        );
+        const heldOff = easeFromCamera(apart.x, apart.z, stage.camera, 3.4, 0.7, {
           solids,
           radius: 0.4,
           others: [
@@ -829,7 +836,9 @@ function simon(host: RoundHost): Round {
             ...posts.filter((other) => other !== post).map((other) => ({ x: other.kid.root.position.x, z: other.kid.root.position.z, r: 0.5 })),
           ],
         });
-        post.kid.root.position.set(heldOff.x, 0, heldOff.z);
+        const depth = holdDepth(heldOff.x, heldOff.z, x, z, stage.camera, 0.35);
+        const parked = slide(depth.x, depth.z, 0.4, solids, street);
+        post.kid.root.position.set(parked.x, 0, parked.z);
         post.kid.update(dt, stage.camera);
       }
       chase.follow(stage, body, dt, 42, solids, camLane);

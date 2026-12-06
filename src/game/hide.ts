@@ -619,25 +619,44 @@ export function hideRound(host: RoundHost): Round {
           if (spot.cheerT > 0) who.setPose("cheer");
           else if (!busy) who.setPose("idle");
         } else {
-          // Far side of this cover, just clear of its solid, so the prop draws in front of the body.
-          // A long search used to drop the child in the open beside a tree. Stay on this bush.
+          // Further from the camera than the cover, every frame. A fixed −z put kids on the
+          // near side once the lens moved, so they drew in front of the bush, the tree and the ship.
           const own = spotSolids[spots.indexOf(spot)];
           const peeking = spot.state === "peek";
-          const body = 0.38;
-          // Just past the leaves' far edge, so the foliage covers the body and a shoulder still shows.
-          const back = own.hz + (peeking ? 0.4 : body + 0.08);
-          const lean = peeking ? spot.side * (spot.featured ? 0.92 : 0.28) : spot.side * 0.1;
-          let placed = { x: spot.x + lean, z: spot.z - back };
+          const body = 0.42;
+          const cam = stage.camera.position;
+          const dx = spot.x - cam.x;
+          const dz = spot.z - cam.z;
+          const len = Math.hypot(dx, dz) || 1;
+          const ax = dx / len;
+          const az = dz / len;
+          const along = Math.abs(ax) * own.hx + Math.abs(az) * own.hz;
+          const back = along + (peeking ? 0.55 : 0.62);
+          const lean = peeking ? (spot.featured ? 0.72 : 0.34) : 0.1;
+          const side = spot.side || 1;
+          const coverD = Math.hypot(spot.x - cam.x, spot.z - cam.z);
           const blockers = [...solids, ...spotSolids];
           const clear = (px: number, pz: number) =>
-            !blockers.some((solid) => solid !== own && overlap(px, pz, body, solid) > 0.02) && overlap(px, pz, body, own) <= 0.02;
+            Math.hypot(px - cam.x, pz - cam.z) > coverD + 0.22 && blockers.every((solid) => overlap(px, pz, body, solid) <= 0);
+          let placed = {
+            x: spot.x + ax * back - az * lean * side,
+            z: spot.z + az * back + ax * lean * side,
+          };
           if (!clear(placed.x, placed.z)) {
-            for (const ox of [0, 0.35, -0.35, 0.7, -0.7]) {
-              const cand = { x: spot.x + ox, z: spot.z - back };
-              if (clear(cand.x, cand.z)) {
-                placed = cand;
-                break;
+            let found = false;
+            for (const extra of [0.2, 0.45, 0.75, 1.1, 1.5]) {
+              for (const shift of [0, 0.4, -0.4, 0.8, -0.8]) {
+                const cand = {
+                  x: spot.x + ax * (back + extra) - az * (lean * side + shift),
+                  z: spot.z + az * (back + extra) + ax * (lean * side + shift),
+                };
+                if (clear(cand.x, cand.z)) {
+                  placed = cand;
+                  found = true;
+                  break;
+                }
               }
+              if (found) break;
             }
           }
           spot.kx = placed.x;
