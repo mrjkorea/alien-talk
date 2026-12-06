@@ -27,181 +27,211 @@
    "section": "Chant",
    "n": 1,
    "text": "igloo igloo igloo igloo igloo",
-   "start": 20.51,
+   "start": 20.83,
    "end": 29.88,
    "pic": "I_igloo",
    "words": [
     {
      "t": "igloo",
-     "start": 20.51,
-     "end": 22.38
+     "start": 20.83,
+     "end": 22.38,
+     "pic": "I_igloo"
     },
     {
      "t": "igloo",
      "start": 22.38,
-     "end": 24.26
+     "end": 23.98,
+     "pic": "I_igloo"
     },
     {
      "t": "igloo",
-     "start": 24.26,
-     "end": 26.13
+     "start": 24.31,
+     "end": 25.91,
+     "pic": "I_igloo"
     },
     {
      "t": "igloo",
-     "start": 26.13,
-     "end": 28.01
+     "start": 26.11,
+     "end": 27.71,
+     "pic": "I_igloo"
     },
     {
      "t": "igloo",
-     "start": 28.01,
-     "end": 29.88
+     "start": 28.06,
+     "end": 29.66,
+     "pic": "I_igloo"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 2,
    "text": "insect insect insect insect insect",
-   "start": 29.88,
+   "start": 30.06,
    "end": 39.25,
    "pic": "I_insect",
    "words": [
     {
      "t": "insect",
-     "start": 29.88,
-     "end": 31.75
+     "start": 30.06,
+     "end": 31.66,
+     "pic": "I_insect"
     },
     {
      "t": "insect",
-     "start": 31.75,
-     "end": 33.63
+     "start": 31.79,
+     "end": 33.39,
+     "pic": "I_insect"
     },
     {
      "t": "insect",
-     "start": 33.63,
-     "end": 35.5
+     "start": 33.59,
+     "end": 35.19,
+     "pic": "I_insect"
     },
     {
      "t": "insect",
-     "start": 35.5,
-     "end": 37.38
+     "start": 35.3,
+     "end": 36.9,
+     "pic": "I_insect"
     },
     {
      "t": "insect",
-     "start": 37.38,
-     "end": 39.25
+     "start": 37.28,
+     "end": 38.88,
+     "pic": "I_insect"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 3,
    "text": "ink ink ink ink ink",
-   "start": 60.05,
+   "start": 60.07,
    "end": 74.57,
    "pic": "I_ink",
    "words": [
     {
      "t": "ink",
-     "start": 60.05,
-     "end": 62.14
+     "start": 60.07,
+     "end": 61.67,
+     "pic": "I_ink"
     },
     {
      "t": "ink",
-     "start": 64.97,
-     "end": 67.37
+     "start": 64.84,
+     "end": 66.44,
+     "pic": "I_ink"
     },
     {
      "t": "ink",
-     "start": 67.37,
-     "end": 69.77
+     "start": 67.32,
+     "end": 68.92,
+     "pic": "I_ink"
     },
     {
      "t": "ink",
-     "start": 69.77,
-     "end": 72.17
+     "start": 69.9,
+     "end": 71.5,
+     "pic": "I_ink"
     },
     {
      "t": "ink",
-     "start": 72.17,
-     "end": 74.57
+     "start": 72.22,
+     "end": 73.82,
+     "pic": "I_ink"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 4,
    "text": "inch inch inch inch inch",
-   "start": 74.57,
+   "start": 74.46,
    "end": 84.48,
    "pic": "I_inch",
    "words": [
     {
      "t": "inch",
-     "start": 74.57,
-     "end": 76.55
+     "start": 74.46,
+     "end": 76.06,
+     "pic": "I_inch"
     },
     {
      "t": "inch",
-     "start": 76.55,
-     "end": 78.53
+     "start": 76.7,
+     "end": 78.3,
+     "pic": "I_inch"
     },
     {
      "t": "inch",
-     "start": 78.53,
-     "end": 80.52
+     "start": 78.52,
+     "end": 80.12,
+     "pic": "I_inch"
     },
     {
      "t": "inch",
-     "start": 80.52,
-     "end": 82.5
+     "start": 80.47,
+     "end": 82.07,
+     "pic": "I_inch"
     },
     {
      "t": "inch",
-     "start": 82.5,
-     "end": 84.48
+     "start": 82.57,
+     "end": 84.17,
+     "pic": "I_inch"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 5,
    "text": "infant infant infant infant infant",
-   "start": 84.48,
+   "start": 84.34,
    "end": 94.39,
    "pic": "I_infant",
    "words": [
     {
      "t": "infant",
-     "start": 84.48,
-     "end": 86.46
+     "start": 84.34,
+     "end": 85.94,
+     "pic": "I_infant"
     },
     {
      "t": "infant",
-     "start": 86.46,
-     "end": 88.44
+     "start": 86.58,
+     "end": 88.18,
+     "pic": "I_infant"
     },
     {
      "t": "infant",
-     "start": 88.44,
-     "end": 90.43
+     "start": 88.39,
+     "end": 89.99,
+     "pic": "I_infant"
     },
     {
      "t": "infant",
-     "start": 90.43,
-     "end": 92.41
+     "start": 90.48,
+     "end": 92.08,
+     "pic": "I_infant"
     },
     {
      "t": "infant",
-     "start": 92.41,
-     "end": 94.39
+     "start": 92.3,
+     "end": 93.9,
+     "pic": "I_infant"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   }
  ]
 }

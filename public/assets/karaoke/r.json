@@ -39,181 +39,211 @@
    "section": "Chant",
    "n": 1,
    "text": "rabbit rabbit rabbit rabbit rabbit",
-   "start": 4.59,
+   "start": 4.58,
    "end": 17.71,
    "pic": "R_rabbit",
    "words": [
     {
      "t": "rabbit",
-     "start": 4.59,
-     "end": 6.53
+     "start": 4.58,
+     "end": 6.18,
+     "pic": "R_rabbit"
     },
     {
      "t": "rabbit",
-     "start": 6.53,
-     "end": 7.52
+     "start": 6.65,
+     "end": 8.25,
+     "pic": "R_rabbit"
     },
     {
      "t": "rabbit",
-     "start": 10.07,
-     "end": 11.84
+     "start": 10.02,
+     "end": 11.62,
+     "pic": "R_rabbit"
     },
     {
      "t": "rabbit",
-     "start": 13.84,
-     "end": 15.77
+     "start": 13.74,
+     "end": 15.34,
+     "pic": "R_rabbit"
     },
     {
      "t": "rabbit",
-     "start": 15.77,
-     "end": 17.71
+     "start": 15.88,
+     "end": 17.48,
+     "pic": "R_rabbit"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 2,
    "text": "rat rat rat rat rat",
-   "start": 20.78,
+   "start": 21.01,
    "end": 33.19,
    "pic": "R_rat",
    "words": [
     {
      "t": "rat",
-     "start": 20.78,
-     "end": 22.52
+     "start": 21.01,
+     "end": 22.58,
+     "pic": "R_rat"
     },
     {
      "t": "rat",
-     "start": 22.52,
-     "end": 24.25
+     "start": 22.58,
+     "end": 24.15,
+     "pic": "R_rat"
     },
     {
      "t": "rat",
-     "start": 24.25,
-     "end": 24.4
+     "start": 24.15,
+     "end": 25.75,
+     "pic": "R_rat"
     },
     {
      "t": "rat",
-     "start": 29.72,
-     "end": 31.45
+     "start": 29.79,
+     "end": 31.39,
+     "pic": "R_rat"
     },
     {
      "t": "rat",
-     "start": 31.45,
-     "end": 33.19
+     "start": 31.5,
+     "end": 33.1,
+     "pic": "R_rat"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 3,
    "text": "rug rug rug rug rug",
-   "start": 36.64,
+   "start": 36.6,
    "end": 43.09,
    "pic": "R_rug",
    "words": [
     {
      "t": "rug",
-     "start": 36.64,
-     "end": 37.93
+     "start": 36.6,
+     "end": 37.86,
+     "pic": "R_rug"
     },
     {
      "t": "rug",
-     "start": 37.93,
-     "end": 39.22
+     "start": 37.86,
+     "end": 39.28,
+     "pic": "R_rug"
     },
     {
      "t": "rug",
-     "start": 39.22,
-     "end": 40.51
+     "start": 39.28,
+     "end": 40.42,
+     "pic": "R_rug"
     },
     {
      "t": "rug",
-     "start": 40.51,
-     "end": 41.8
+     "start": 40.42,
+     "end": 41.86,
+     "pic": "R_rug"
     },
     {
      "t": "rug",
-     "start": 41.8,
-     "end": 43.09
+     "start": 41.86,
+     "end": 43.09,
+     "pic": "R_rug"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 4,
    "text": "ring ring ring ring ring",
-   "start": 43.09,
+   "start": 43.14,
    "end": 49.53,
    "pic": "R_ring",
    "words": [
     {
      "t": "ring",
-     "start": 43.09,
-     "end": 44.38
+     "start": 43.14,
+     "end": 44.43,
+     "pic": "R_ring"
     },
     {
      "t": "ring",
-     "start": 44.38,
-     "end": 45.67
+     "start": 44.43,
+     "end": 45.75,
+     "pic": "R_ring"
     },
     {
      "t": "ring",
-     "start": 45.67,
-     "end": 46.95
+     "start": 45.75,
+     "end": 46.93,
+     "pic": "R_ring"
     },
     {
      "t": "ring",
-     "start": 46.95,
-     "end": 48.24
+     "start": 46.93,
+     "end": 48.07,
+     "pic": "R_ring"
     },
     {
      "t": "ring",
-     "start": 48.24,
-     "end": 49.53
+     "start": 48.07,
+     "end": 49.53,
+     "pic": "R_ring"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 5,
    "text": "roof roof roof roof roof",
-   "start": 49.53,
+   "start": 49.57,
    "end": 55.98,
    "pic": "R_roof",
    "words": [
     {
      "t": "roof",
-     "start": 49.53,
-     "end": 50.82
+     "start": 49.57,
+     "end": 50.94,
+     "pic": "R_roof"
     },
     {
      "t": "roof",
-     "start": 50.82,
-     "end": 52.11
+     "start": 50.94,
+     "end": 52.05,
+     "pic": "R_roof"
     },
     {
      "t": "roof",
-     "start": 52.11,
-     "end": 53.4
+     "start": 52.05,
+     "end": 53.14,
+     "pic": "R_roof"
     },
     {
      "t": "roof",
-     "start": 53.4,
-     "end": 54.69
+     "start": 53.14,
+     "end": 54.45,
+     "pic": "R_roof"
     },
     {
      "t": "roof",
-     "start": 54.69,
-     "end": 55.98
+     "start": 54.45,
+     "end": 55.98,
+     "pic": "R_roof"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   }
  ]
 }

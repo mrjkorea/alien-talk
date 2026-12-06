@@ -103,9 +103,27 @@ export function backdropFor(track: KaraokeTrack, line: KaraokeLine | undefined, 
   const linePic = line?.pic ? picturePath(track, line.pic) : "";
   const base = track.picBase || "";
   if (linePic && !isLetterCard(linePic) && !isLetterCard(base)) return linePic;
-  const letter = line ? letterOf(line, track) : track.letter || "a";
-  if (letter) return `assets/img/at_img_sl_${letter}_01.jpg`;
-  return GAME_BACKGROUNDS[0];
+  // Jay 2026-12-06: never a wrong object. No matching object picture means a neutral scene.
+  return NEUTRAL_BACKGROUND;
+}
+
+/** Plain scene (no object, no letter) for any word without a matching picture. */
+export const NEUTRAL_BACKGROUND = "assets/img/at_img_bg_clearing.png";
+
+/** The picture of the most recent word (by start time) that carries one, up to `time`. */
+function lastPicture(track: KaraokeTrack, time: number): string {
+  let best = "";
+  let bestT = -1;
+  for (const line of track.lines) {
+    if (line.t0 > time) break;
+    for (const word of line.words) {
+      if (word.pic && word.t0 <= time && word.t0 >= bestT) {
+        best = word.pic;
+        bestT = word.t0;
+      }
+    }
+  }
+  return best ? picturePath(track, best) : "";
 }
 
 /** Lines that repeat the same words are one tap target. */
@@ -221,8 +239,11 @@ export function frameAt(track: KaraokeTrack, time: number): KaraokeFrame {
   }
   const row = track.lines[line];
   const inside = !!row && time >= row.t0 && time < row.t1;
-  if (!row || !inside) return { line, word: -2, background: backdropFor(track, row) };
-  if (!wordLevel(row)) return { line, word: -1, background: backdropFor(track, row) };
+  const shown = lastPicture(track, time);
+  const usesWordPics = track.lines.some((item) => item.words.some((word) => !!word.pic));
+  const bg = shown && !isLetterCard(shown) ? shown : usesWordPics ? NEUTRAL_BACKGROUND : backdropFor(track, row);
+  if (!row || !inside) return { line, word: -2, background: bg };
+  if (!wordLevel(row)) return { line, word: -1, background: bg };
   let word = -2;
   for (let i = 0; i < row.words.length; i++) {
     if (time >= row.words[i].t0 && time < row.words[i].t1) {
@@ -230,7 +251,7 @@ export function frameAt(track: KaraokeTrack, time: number): KaraokeFrame {
       break;
     }
   }
-  return { line, word, background: backdropFor(track, row, word >= 0 ? row.words[word] : undefined) };
+  return { line, word, background: bg };
 }
 
 export function trackEnd(track: KaraokeTrack): number {
@@ -480,6 +501,10 @@ function createKaraokeScreen(): KaraokeScreen {
       if (time >= end + 0.05 || (heard && song.ended)) {
         writeMark(track.id || track.audio, "listen");
         paintStages();
+        // Listen flows straight into Tap (and Tap into Practice), so a child is never left waiting.
+        window.setTimeout(() => {
+          if (alive(mine)) begin("tap");
+        }, 900);
         return;
       }
       frame = requestAnimationFrame(paint);

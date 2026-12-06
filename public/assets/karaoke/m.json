@@ -23,181 +23,211 @@
    "section": "Chant",
    "n": 1,
    "text": "moon moon moon moon moon",
-   "start": 10.14,
+   "start": 10.29,
    "end": 16.68,
    "pic": "M_moon",
    "words": [
     {
      "t": "moon",
-     "start": 10.14,
-     "end": 11.45
+     "start": 10.29,
+     "end": 11.3,
+     "pic": "M_moon"
     },
     {
      "t": "moon",
-     "start": 11.45,
-     "end": 12.75
+     "start": 11.3,
+     "end": 12.72,
+     "pic": "M_moon"
     },
     {
      "t": "moon",
-     "start": 12.75,
-     "end": 14.06
+     "start": 12.72,
+     "end": 14.08,
+     "pic": "M_moon"
     },
     {
      "t": "moon",
-     "start": 14.06,
-     "end": 15.37
+     "start": 14.08,
+     "end": 15.27,
+     "pic": "M_moon"
     },
     {
      "t": "moon",
-     "start": 15.37,
-     "end": 16.68
+     "start": 15.27,
+     "end": 16.68,
+     "pic": "M_moon"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 2,
    "text": "map map map map map",
-   "start": 16.68,
+   "start": 16.73,
    "end": 23.21,
    "pic": "M_map",
    "words": [
     {
      "t": "map",
-     "start": 16.68,
-     "end": 17.98
+     "start": 16.73,
+     "end": 18.0,
+     "pic": "M_map"
     },
     {
      "t": "map",
-     "start": 17.98,
-     "end": 19.29
+     "start": 18.0,
+     "end": 19.36,
+     "pic": "M_map"
     },
     {
      "t": "map",
-     "start": 19.29,
-     "end": 20.6
+     "start": 19.36,
+     "end": 20.6,
+     "pic": "M_map"
     },
     {
      "t": "map",
      "start": 20.6,
-     "end": 21.91
+     "end": 21.71,
+     "pic": "M_map"
     },
     {
      "t": "map",
-     "start": 21.91,
-     "end": 23.21
+     "start": 21.71,
+     "end": 23.21,
+     "pic": "M_map"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 3,
    "text": "milk milk milk milk milk",
-   "start": 23.21,
+   "start": 23.1,
    "end": 29.75,
    "pic": "M_milk",
    "words": [
     {
      "t": "milk",
-     "start": 23.21,
-     "end": 24.52
+     "start": 23.1,
+     "end": 24.55,
+     "pic": "M_milk"
     },
     {
      "t": "milk",
-     "start": 24.52,
-     "end": 25.83
+     "start": 24.55,
+     "end": 25.83,
+     "pic": "M_milk"
     },
     {
      "t": "milk",
      "start": 25.83,
-     "end": 27.14
+     "end": 27.02,
+     "pic": "M_milk"
     },
     {
      "t": "milk",
-     "start": 27.14,
-     "end": 28.44
+     "start": 27.02,
+     "end": 28.5,
+     "pic": "M_milk"
     },
     {
      "t": "milk",
-     "start": 28.44,
-     "end": 29.75
+     "start": 28.5,
+     "end": 29.75,
+     "pic": "M_milk"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 4,
    "text": "mop mop mop mop mop",
-   "start": 38.72,
+   "start": 38.73,
    "end": 48.46,
    "pic": "M_mop",
    "words": [
     {
      "t": "mop",
-     "start": 38.72,
-     "end": 40.67
+     "start": 38.73,
+     "end": 40.33,
+     "pic": "M_mop"
     },
     {
      "t": "mop",
-     "start": 40.67,
-     "end": 42.62
+     "start": 40.55,
+     "end": 42.15,
+     "pic": "M_mop"
     },
     {
      "t": "mop",
-     "start": 42.62,
-     "end": 44.56
+     "start": 42.51,
+     "end": 44.11,
+     "pic": "M_mop"
     },
     {
      "t": "mop",
-     "start": 44.56,
-     "end": 46.51
+     "start": 44.62,
+     "end": 46.22,
+     "pic": "M_mop"
     },
     {
      "t": "mop",
-     "start": 46.51,
-     "end": 48.46
+     "start": 46.73,
+     "end": 48.33,
+     "pic": "M_mop"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 5,
    "text": "mouse mouse mouse mouse mouse",
-   "start": 48.46,
+   "start": 48.41,
    "end": 58.2,
    "pic": "M_mouse",
    "words": [
     {
      "t": "mouse",
-     "start": 48.46,
-     "end": 50.41
+     "start": 48.41,
+     "end": 50.01,
+     "pic": "M_mouse"
     },
     {
      "t": "mouse",
-     "start": 50.41,
-     "end": 52.36
+     "start": 50.33,
+     "end": 51.93,
+     "pic": "M_mouse"
     },
     {
      "t": "mouse",
-     "start": 52.36,
-     "end": 54.3
+     "start": 52.35,
+     "end": 53.95,
+     "pic": "M_mouse"
     },
     {
      "t": "mouse",
-     "start": 54.3,
-     "end": 56.25
+     "start": 54.4,
+     "end": 56.0,
+     "pic": "M_mouse"
     },
     {
      "t": "mouse",
-     "start": 56.25,
-     "end": 58.2
+     "start": 56.13,
+     "end": 57.73,
+     "pic": "M_mouse"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   }
  ]
 }

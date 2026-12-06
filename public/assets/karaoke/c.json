@@ -27,181 +27,211 @@
    "section": "Chant",
    "n": 1,
    "text": "cat cat cat cat cat",
-   "start": 4.38,
+   "start": 4.37,
    "end": 13.52,
    "pic": "C_cat",
    "words": [
     {
      "t": "cat",
-     "start": 4.38,
-     "end": 6.21
+     "start": 4.37,
+     "end": 5.97,
+     "pic": "C_cat"
     },
     {
      "t": "cat",
-     "start": 6.21,
-     "end": 8.04
+     "start": 6.62,
+     "end": 7.78,
+     "pic": "C_cat"
     },
     {
      "t": "cat",
-     "start": 8.04,
-     "end": 9.87
+     "start": 7.78,
+     "end": 9.38,
+     "pic": "C_cat"
     },
     {
      "t": "cat",
-     "start": 9.87,
-     "end": 11.7
+     "start": 10.05,
+     "end": 11.65,
+     "pic": "C_cat"
     },
     {
      "t": "cat",
-     "start": 11.7,
-     "end": 13.52
+     "start": 11.78,
+     "end": 13.38,
+     "pic": "C_cat"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 2,
    "text": "cap cap cap cap cap",
-   "start": 13.53,
+   "start": 13.48,
    "end": 22.67,
    "pic": "C_cap",
    "words": [
     {
      "t": "cap",
-     "start": 13.53,
-     "end": 15.35
+     "start": 13.48,
+     "end": 14.9,
+     "pic": "C_cap"
     },
     {
      "t": "cap",
-     "start": 15.35,
-     "end": 17.18
+     "start": 14.9,
+     "end": 16.5,
+     "pic": "C_cap"
     },
     {
      "t": "cap",
-     "start": 17.18,
-     "end": 19.01
+     "start": 16.91,
+     "end": 18.51,
+     "pic": "C_cap"
     },
     {
      "t": "cap",
-     "start": 19.01,
-     "end": 20.84
+     "start": 18.95,
+     "end": 20.55,
+     "pic": "C_cap"
     },
     {
      "t": "cap",
-     "start": 20.84,
-     "end": 22.67
+     "start": 20.98,
+     "end": 22.58,
+     "pic": "C_cap"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 3,
    "text": "cup cup cup cup cup",
-   "start": 27.26,
+   "start": 27.24,
    "end": 36.63,
    "pic": "C_cup",
    "words": [
     {
      "t": "cup",
-     "start": 27.26,
-     "end": 29.14
+     "start": 27.24,
+     "end": 28.84,
+     "pic": "C_cup"
     },
     {
      "t": "cup",
-     "start": 29.14,
-     "end": 31.01
+     "start": 29.51,
+     "end": 30.64,
+     "pic": "C_cup"
     },
     {
      "t": "cup",
-     "start": 31.01,
-     "end": 32.88
+     "start": 30.64,
+     "end": 32.24,
+     "pic": "C_cup"
     },
     {
      "t": "cup",
-     "start": 32.89,
-     "end": 34.76
+     "start": 32.94,
+     "end": 34.54,
+     "pic": "C_cup"
     },
     {
      "t": "cup",
-     "start": 34.76,
-     "end": 36.63
+     "start": 34.66,
+     "end": 36.26,
+     "pic": "C_cup"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 4,
    "text": "corn corn corn corn corn",
-   "start": 36.64,
+   "start": 36.33,
    "end": 46.01,
    "pic": "C_corn",
    "words": [
     {
      "t": "corn",
-     "start": 36.64,
-     "end": 38.51
+     "start": 36.33,
+     "end": 37.93,
+     "pic": "C_corn"
     },
     {
      "t": "corn",
-     "start": 38.51,
-     "end": 40.38
+     "start": 38.63,
+     "end": 40.18,
+     "pic": "C_corn"
     },
     {
      "t": "corn",
-     "start": 40.39,
-     "end": 42.26
+     "start": 40.18,
+     "end": 41.78,
+     "pic": "C_corn"
     },
     {
      "t": "corn",
-     "start": 42.26,
-     "end": 44.13
+     "start": 42.14,
+     "end": 43.74,
+     "pic": "C_corn"
     },
     {
      "t": "corn",
-     "start": 44.14,
-     "end": 46.01
+     "start": 44.37,
+     "end": 45.97,
+     "pic": "C_corn"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 5,
    "text": "cow cow cow cow cow",
-   "start": 50.23,
+   "start": 50.22,
    "end": 59.7,
    "pic": "C_cow",
    "words": [
     {
      "t": "cow",
-     "start": 50.23,
-     "end": 52.12
+     "start": 50.22,
+     "end": 51.82,
+     "pic": "C_cow"
     },
     {
      "t": "cow",
-     "start": 52.12,
-     "end": 54.02
+     "start": 52.49,
+     "end": 53.64,
+     "pic": "C_cow"
     },
     {
      "t": "cow",
-     "start": 54.02,
-     "end": 55.91
+     "start": 53.64,
+     "end": 55.24,
+     "pic": "C_cow"
     },
     {
      "t": "cow",
-     "start": 55.91,
-     "end": 57.81
+     "start": 55.93,
+     "end": 57.53,
+     "pic": "C_cow"
     },
     {
      "t": "cow",
-     "start": 57.81,
-     "end": 59.7
+     "start": 57.69,
+     "end": 59.29,
+     "pic": "C_cow"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   }
  ]
 }

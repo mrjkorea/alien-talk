@@ -35,145 +35,169 @@
    "section": "Chant",
    "n": 1,
    "text": "egg egg egg egg egg",
-   "start": 6.89,
+   "start": 6.86,
    "end": 12.27,
    "pic": "E_egg",
    "words": [
     {
      "t": "egg",
-     "start": 6.89,
-     "end": 7.97
+     "start": 6.86,
+     "end": 8.02,
+     "pic": "E_egg"
     },
     {
      "t": "egg",
-     "start": 7.97,
-     "end": 9.04
+     "start": 8.02,
+     "end": 9.16,
+     "pic": "E_egg"
     },
     {
      "t": "egg",
-     "start": 9.04,
-     "end": 10.12
+     "start": 9.16,
+     "end": 10.29,
+     "pic": "E_egg"
     },
     {
      "t": "egg",
-     "start": 10.12,
-     "end": 11.2
+     "start": 10.29,
+     "end": 11.38,
+     "pic": "E_egg"
     },
     {
      "t": "egg",
-     "start": 11.2,
-     "end": 12.27
+     "start": 11.38,
+     "end": 12.27,
+     "pic": "E_egg"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 2,
    "text": "elephant elephant elephant elephant elephant",
-   "start": 12.27,
+   "start": 12.26,
    "end": 19.0,
    "pic": "E_elephant",
    "words": [
     {
      "t": "elephant",
-     "start": 12.27,
-     "end": 13.62
+     "start": 12.26,
+     "end": 13.74,
+     "pic": "E_elephant"
     },
     {
      "t": "elephant",
-     "start": 13.62,
-     "end": 14.96
+     "start": 13.74,
+     "end": 14.87,
+     "pic": "E_elephant"
     },
     {
      "t": "elephant",
-     "start": 14.96,
-     "end": 16.31
+     "start": 14.87,
+     "end": 16.28,
+     "pic": "E_elephant"
     },
     {
      "t": "elephant",
-     "start": 16.31,
-     "end": 17.66
+     "start": 16.28,
+     "end": 17.68,
+     "pic": "E_elephant"
     },
     {
      "t": "elephant",
-     "start": 17.66,
-     "end": 19.0
+     "start": 17.68,
+     "end": 19.0,
+     "pic": "E_elephant"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 3,
    "text": "engine engine engine engine engine",
-   "start": 19.0,
+   "start": 18.87,
    "end": 26.86,
    "pic": "E_engine",
    "words": [
     {
      "t": "engine",
-     "start": 19.0,
-     "end": 20.15
+     "start": 18.87,
+     "end": 19.98,
+     "pic": "E_engine"
     },
     {
      "t": "engine",
-     "start": 20.15,
-     "end": 21.31
+     "start": 19.98,
+     "end": 21.45,
+     "pic": "E_engine"
     },
     {
      "t": "engine",
-     "start": 21.31,
-     "end": 22.46
+     "start": 21.45,
+     "end": 22.26,
+     "pic": "E_engine"
     },
     {
      "t": "engine",
-     "start": 22.46,
-     "end": 23.04
+     "start": 22.26,
+     "end": 23.86,
+     "pic": "E_engine"
     },
     {
      "t": "engine",
-     "start": 25.71,
-     "end": 26.86
+     "start": 25.65,
+     "end": 26.86,
+     "pic": "E_engine"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 4,
    "text": "elbow elbow elbow elbow elbow",
-   "start": 26.86,
+   "start": 26.84,
    "end": 32.02,
    "pic": "E_elbow",
    "words": [
     {
      "t": "elbow",
-     "start": 26.86,
-     "end": 28.07
+     "start": 26.84,
+     "end": 28.0,
+     "pic": "E_elbow"
     },
     {
      "t": "elbow",
-     "start": 28.07,
-     "end": 29.28
+     "start": 28.0,
+     "end": 29.14,
+     "pic": "E_elbow"
     },
     {
      "t": "elbow",
-     "start": 29.28,
-     "end": 30.5
+     "start": 29.14,
+     "end": 30.54,
+     "pic": "E_elbow"
     },
     {
      "t": "elbow",
-     "start": 30.5,
-     "end": 31.71
+     "start": 30.54,
+     "end": 31.43,
+     "pic": "E_elbow"
     },
     {
      "t": "elbow",
-     "start": 31.71,
-     "end": 32.02
+     "start": 31.43,
+     "end": 32.02,
+     "pic": "E_elbow"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
@@ -186,30 +210,36 @@
     {
      "t": "envelope",
      "start": 52.58,
-     "end": 53.6
+     "end": 53.73,
+     "pic": "E_envelope"
     },
     {
      "t": "envelope",
-     "start": 53.6,
-     "end": 54.62
+     "start": 53.73,
+     "end": 54.81,
+     "pic": "E_envelope"
     },
     {
      "t": "envelope",
-     "start": 54.62,
-     "end": 55.65
+     "start": 54.81,
+     "end": 55.4,
+     "pic": "E_envelope"
     },
     {
      "t": "envelope",
-     "start": 55.65,
-     "end": 55.8
+     "start": 55.4,
+     "end": 57.0,
+     "pic": "E_envelope"
     },
     {
      "t": "envelope",
-     "start": 58.15,
-     "end": 59.17
+     "start": 58.25,
+     "end": 59.17,
+     "pic": "E_envelope"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   }
  ]
 }

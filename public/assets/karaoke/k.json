@@ -47,181 +47,211 @@
    "section": "Chant",
    "n": 1,
    "text": "kid kid kid kid kid",
-   "start": 4.62,
+   "start": 4.61,
    "end": 31.09,
    "pic": "K_kid",
    "words": [
     {
      "t": "kid",
-     "start": 4.62,
-     "end": 8.39
+     "start": 4.61,
+     "end": 6.21,
+     "pic": "K_kid"
     },
     {
      "t": "kid",
-     "start": 8.39,
-     "end": 11.39
+     "start": 8.12,
+     "end": 9.72,
+     "pic": "K_kid"
     },
     {
      "t": "kid",
-     "start": 14.83,
-     "end": 18.61
+     "start": 14.6,
+     "end": 16.2,
+     "pic": "K_kid"
     },
     {
      "t": "kid",
-     "start": 18.61,
-     "end": 20.93
+     "start": 18.76,
+     "end": 20.36,
+     "pic": "K_kid"
     },
     {
      "t": "kid",
-     "start": 27.32,
-     "end": 31.09
+     "start": 27.27,
+     "end": 28.87,
+     "pic": "K_kid"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 2,
    "text": "king king king king king",
-   "start": 31.09,
+   "start": 31.16,
    "end": 46.75,
    "pic": "K_king",
    "words": [
     {
      "t": "king",
-     "start": 31.09,
-     "end": 34.22
+     "start": 31.16,
+     "end": 32.76,
+     "pic": "K_king"
     },
     {
      "t": "king",
-     "start": 34.22,
-     "end": 37.35
+     "start": 34.37,
+     "end": 35.97,
+     "pic": "K_king"
     },
     {
      "t": "king",
-     "start": 37.35,
-     "end": 40.49
+     "start": 37.47,
+     "end": 39.07,
+     "pic": "K_king"
     },
     {
      "t": "king",
-     "start": 40.49,
-     "end": 43.62
+     "start": 40.51,
+     "end": 42.11,
+     "pic": "K_king"
     },
     {
      "t": "king",
-     "start": 43.62,
-     "end": 46.75
+     "start": 43.63,
+     "end": 45.23,
+     "pic": "K_king"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 3,
    "text": "kite kite kite kite kite",
-   "start": 56.38,
+   "start": 56.36,
    "end": 72.61,
    "pic": "K_kite",
    "words": [
     {
      "t": "kite",
-     "start": 56.38,
-     "end": 59.13
+     "start": 56.36,
+     "end": 57.96,
+     "pic": "K_kite"
     },
     {
      "t": "kite",
-     "start": 59.13,
-     "end": 61.89
+     "start": 59.3,
+     "end": 60.9,
+     "pic": "K_kite"
     },
     {
      "t": "kite",
-     "start": 61.89,
-     "end": 63.2
+     "start": 61.93,
+     "end": 63.53,
+     "pic": "K_kite"
     },
     {
      "t": "kite",
-     "start": 67.1,
-     "end": 69.86
+     "start": 67.02,
+     "end": 68.62,
+     "pic": "K_kite"
     },
     {
      "t": "kite",
-     "start": 69.86,
-     "end": 72.61
+     "start": 69.9,
+     "end": 71.5,
+     "pic": "K_kite"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 4,
    "text": "kitten kitten kitten kitten kitten",
-   "start": 79.83,
+   "start": 79.82,
    "end": 96.31,
    "pic": "K_kitten",
    "words": [
     {
      "t": "kitten",
-     "start": 79.83,
-     "end": 82.6
+     "start": 79.82,
+     "end": 81.42,
+     "pic": "K_kitten"
     },
     {
      "t": "kitten",
-     "start": 82.6,
-     "end": 85.37
+     "start": 82.89,
+     "end": 84.49,
+     "pic": "K_kitten"
     },
     {
      "t": "kitten",
-     "start": 85.37,
-     "end": 86.74
+     "start": 85.22,
+     "end": 86.82,
+     "pic": "K_kitten"
     },
     {
      "t": "kitten",
-     "start": 90.77,
-     "end": 93.54
+     "start": 90.87,
+     "end": 92.47,
+     "pic": "K_kitten"
     },
     {
      "t": "kitten",
-     "start": 93.54,
-     "end": 96.31
+     "start": 93.47,
+     "end": 95.07,
+     "pic": "K_kitten"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 5,
    "text": "kitchen kitchen kitchen kitchen kitchen",
-   "start": 98.11,
+   "start": 98.74,
    "end": 117.33,
    "pic": "K_kitchen",
    "words": [
     {
      "t": "kitchen",
-     "start": 98.11,
-     "end": 101.95
+     "start": 98.74,
+     "end": 100.34,
+     "pic": "K_kitchen"
     },
     {
      "t": "kitchen",
-     "start": 101.95,
-     "end": 105.8
+     "start": 101.84,
+     "end": 103.44,
+     "pic": "K_kitchen"
     },
     {
      "t": "kitchen",
      "start": 105.8,
-     "end": 109.64
+     "end": 107.4,
+     "pic": "K_kitchen"
     },
     {
      "t": "kitchen",
      "start": 109.64,
-     "end": 113.49
+     "end": 111.24,
+     "pic": "K_kitchen"
     },
     {
      "t": "kitchen",
-     "start": 113.49,
-     "end": 117.33
+     "start": 113.46,
+     "end": 115.06,
+     "pic": "K_kitchen"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   }
  ]
 }

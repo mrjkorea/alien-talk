@@ -27,181 +27,211 @@
    "section": "Chant",
    "n": 1,
    "text": "ball ball ball ball ball",
-   "start": 18.27,
+   "start": 18.54,
    "end": 22.51,
    "pic": "B_ball",
    "words": [
     {
      "t": "ball",
-     "start": 18.27,
-     "end": 19.12
+     "start": 18.54,
+     "end": 19.14,
+     "pic": "B_ball"
     },
     {
      "t": "ball",
-     "start": 19.12,
-     "end": 19.97
+     "start": 19.14,
+     "end": 20.1,
+     "pic": "B_ball"
     },
     {
      "t": "ball",
-     "start": 19.97,
-     "end": 20.81
+     "start": 20.1,
+     "end": 20.85,
+     "pic": "B_ball"
     },
     {
      "t": "ball",
-     "start": 20.81,
-     "end": 21.66
+     "start": 20.85,
+     "end": 21.75,
+     "pic": "B_ball"
     },
     {
      "t": "ball",
-     "start": 21.66,
-     "end": 22.51
+     "start": 21.75,
+     "end": 22.51,
+     "pic": "B_ball"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 2,
    "text": "bed bed bed bed bed",
-   "start": 22.51,
+   "start": 22.96,
    "end": 26.75,
    "pic": "B_bed",
    "words": [
     {
      "t": "bed",
-     "start": 22.51,
-     "end": 23.36
+     "start": 22.96,
+     "end": 23.54,
+     "pic": "B_bed"
     },
     {
      "t": "bed",
-     "start": 23.36,
-     "end": 24.21
+     "start": 23.54,
+     "end": 24.3,
+     "pic": "B_bed"
     },
     {
      "t": "bed",
-     "start": 24.21,
-     "end": 25.05
+     "start": 24.3,
+     "end": 25.14,
+     "pic": "B_bed"
     },
     {
      "t": "bed",
-     "start": 25.05,
-     "end": 25.9
+     "start": 25.14,
+     "end": 25.42,
+     "pic": "B_bed"
     },
     {
      "t": "bed",
-     "start": 25.9,
-     "end": 26.75
+     "start": 25.42,
+     "end": 26.75,
+     "pic": "B_bed"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 3,
    "text": "book book book book book",
-   "start": 27.69,
+   "start": 27.68,
    "end": 32.24,
    "pic": "B_book",
    "words": [
     {
      "t": "book",
-     "start": 27.69,
-     "end": 28.6
+     "start": 27.68,
+     "end": 28.82,
+     "pic": "B_book"
     },
     {
      "t": "book",
-     "start": 28.6,
-     "end": 29.51
+     "start": 28.82,
+     "end": 29.41,
+     "pic": "B_book"
     },
     {
      "t": "book",
-     "start": 29.51,
-     "end": 30.42
+     "start": 29.41,
+     "end": 30.29,
+     "pic": "B_book"
     },
     {
      "t": "book",
-     "start": 30.42,
-     "end": 31.33
+     "start": 30.29,
+     "end": 31.39,
+     "pic": "B_book"
     },
     {
      "t": "book",
-     "start": 31.33,
-     "end": 32.24
+     "start": 31.39,
+     "end": 32.24,
+     "pic": "B_book"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 4,
    "text": "box box box box box",
-   "start": 32.24,
+   "start": 32.23,
    "end": 36.79,
    "pic": "B_box",
    "words": [
     {
      "t": "box",
-     "start": 32.24,
-     "end": 33.15
+     "start": 32.23,
+     "end": 33.07,
+     "pic": "B_box"
     },
     {
      "t": "box",
-     "start": 33.15,
-     "end": 34.06
+     "start": 33.07,
+     "end": 33.95,
+     "pic": "B_box"
     },
     {
      "t": "box",
-     "start": 34.06,
-     "end": 34.97
+     "start": 33.95,
+     "end": 34.88,
+     "pic": "B_box"
     },
     {
      "t": "box",
-     "start": 34.97,
-     "end": 35.88
+     "start": 34.88,
+     "end": 35.67,
+     "pic": "B_box"
     },
     {
      "t": "box",
-     "start": 35.88,
-     "end": 36.79
+     "start": 35.67,
+     "end": 36.79,
+     "pic": "B_box"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 5,
    "text": "bus bus bus bus bus",
-   "start": 55.08,
+   "start": 55.04,
    "end": 59.1,
    "pic": "B_bus",
    "words": [
     {
      "t": "bus",
-     "start": 55.08,
-     "end": 55.88
+     "start": 55.04,
+     "end": 56.1,
+     "pic": "B_bus"
     },
     {
      "t": "bus",
-     "start": 55.88,
-     "end": 56.69
+     "start": 56.1,
+     "end": 56.51,
+     "pic": "B_bus"
     },
     {
      "t": "bus",
-     "start": 56.69,
-     "end": 57.49
+     "start": 56.51,
+     "end": 57.38,
+     "pic": "B_bus"
     },
     {
      "t": "bus",
-     "start": 57.49,
-     "end": 58.3
+     "start": 57.38,
+     "end": 58.3,
+     "pic": "B_bus"
     },
     {
      "t": "bus",
      "start": 58.3,
-     "end": 59.1
+     "end": 59.1,
+     "pic": "B_bus"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   }
  ]
 }

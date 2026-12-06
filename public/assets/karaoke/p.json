@@ -35,181 +35,211 @@
    "section": "Chant",
    "n": 1,
    "text": "pig pig pig pig pig",
-   "start": 10.38,
+   "start": 10.35,
    "end": 13.89,
    "pic": "P_pig",
    "words": [
     {
      "t": "pig",
-     "start": 10.38,
-     "end": 11.08
+     "start": 10.35,
+     "end": 10.94,
+     "pic": "P_pig"
     },
     {
      "t": "pig",
-     "start": 11.08,
-     "end": 11.78
+     "start": 10.94,
+     "end": 11.94,
+     "pic": "P_pig"
     },
     {
      "t": "pig",
-     "start": 11.78,
-     "end": 12.49
+     "start": 11.94,
+     "end": 12.65,
+     "pic": "P_pig"
     },
     {
      "t": "pig",
-     "start": 12.49,
-     "end": 13.19
+     "start": 12.65,
+     "end": 13.19,
+     "pic": "P_pig"
     },
     {
      "t": "pig",
      "start": 13.19,
-     "end": 13.89
+     "end": 13.89,
+     "pic": "P_pig"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 2,
    "text": "pen pen pen pen pen",
-   "start": 15.3,
+   "start": 15.5,
    "end": 19.56,
    "pic": "P_pen",
    "words": [
     {
      "t": "pen",
-     "start": 15.3,
-     "end": 16.15
+     "start": 15.5,
+     "end": 15.82,
+     "pic": "P_pen"
     },
     {
      "t": "pen",
-     "start": 16.15,
-     "end": 17.0
+     "start": 15.82,
+     "end": 16.97,
+     "pic": "P_pen"
     },
     {
      "t": "pen",
-     "start": 17.0,
-     "end": 17.86
+     "start": 16.97,
+     "end": 18.04,
+     "pic": "P_pen"
     },
     {
      "t": "pen",
-     "start": 17.86,
-     "end": 18.71
+     "start": 18.04,
+     "end": 18.38,
+     "pic": "P_pen"
     },
     {
      "t": "pen",
-     "start": 18.71,
-     "end": 19.56
+     "start": 18.38,
+     "end": 19.56,
+     "pic": "P_pen"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 3,
    "text": "pan pan pan pan pan",
-   "start": 28.66,
+   "start": 28.6,
    "end": 32.25,
    "pic": "P_pan",
    "words": [
     {
      "t": "pan",
-     "start": 28.66,
-     "end": 29.38
+     "start": 28.6,
+     "end": 29.23,
+     "pic": "P_pan"
     },
     {
      "t": "pan",
-     "start": 29.38,
-     "end": 30.1
+     "start": 29.23,
+     "end": 30.37,
+     "pic": "P_pan"
     },
     {
      "t": "pan",
-     "start": 30.1,
-     "end": 30.81
+     "start": 30.37,
+     "end": 30.93,
+     "pic": "P_pan"
     },
     {
      "t": "pan",
-     "start": 30.81,
-     "end": 31.53
+     "start": 30.93,
+     "end": 31.53,
+     "pic": "P_pan"
     },
     {
      "t": "pan",
      "start": 31.53,
-     "end": 32.25
+     "end": 32.25,
+     "pic": "P_pan"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 4,
    "text": "pot pot pot pot pot",
-   "start": 37.77,
+   "start": 37.67,
    "end": 44.43,
    "pic": "P_pot",
    "words": [
     {
      "t": "pot",
-     "start": 37.77,
-     "end": 38.83
+     "start": 37.67,
+     "end": 38.93,
+     "pic": "P_pot"
     },
     {
      "t": "pot",
-     "start": 38.83,
-     "end": 39.88
+     "start": 38.93,
+     "end": 40.02,
+     "pic": "P_pot"
     },
     {
      "t": "pot",
-     "start": 39.88,
-     "end": 40.94
+     "start": 40.02,
+     "end": 40.94,
+     "pic": "P_pot"
     },
     {
      "t": "pot",
      "start": 40.94,
-     "end": 41.57
+     "end": 42.54,
+     "pic": "P_pot"
     },
     {
      "t": "pot",
-     "start": 43.38,
-     "end": 44.43
+     "start": 43.22,
+     "end": 44.43,
+     "pic": "P_pot"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 5,
    "text": "pin pin pin pin pin",
-   "start": 44.43,
+   "start": 44.06,
    "end": 48.88,
    "pic": "P_pin",
    "words": [
     {
      "t": "pin",
-     "start": 44.43,
-     "end": 45.32
+     "start": 44.06,
+     "end": 45.43,
+     "pic": "P_pin"
     },
     {
      "t": "pin",
-     "start": 45.32,
-     "end": 46.21
+     "start": 45.43,
+     "end": 45.81,
+     "pic": "P_pin"
     },
     {
      "t": "pin",
-     "start": 46.21,
-     "end": 47.1
+     "start": 45.81,
+     "end": 46.99,
+     "pic": "P_pin"
     },
     {
      "t": "pin",
-     "start": 47.1,
-     "end": 47.99
+     "start": 46.99,
+     "end": 47.99,
+     "pic": "P_pin"
     },
     {
      "t": "pin",
      "start": 47.99,
-     "end": 48.88
+     "end": 48.88,
+     "pic": "P_pin"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   }
  ]
 }

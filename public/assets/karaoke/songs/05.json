@@ -4,7 +4,7 @@
  "title": "Alphabet song 5: Hip-hop",
  "audio": "audio/songs/05-hip-hop.mp3",
  "duration": 130.39,
- "picBase": "karaoke/img/letter_cards/",
+ "picBase": "assets/karaoke/img/chant_words/",
  "picExt": ".jpg",
  "lines": [
   {
@@ -13,7 +13,7 @@
    "text": "A is for animal.",
    "start": 15.04,
    "end": 17.7,
-   "pic": "hiphop_A",
+   "pic": "A_animal",
    "words": [
     {
      "t": "A",
@@ -33,7 +33,8 @@
     {
      "t": "animal",
      "start": 17.16,
-     "end": 17.7
+     "end": 17.7,
+     "pic": "A_animal"
     }
    ],
    "timing": "measured"
@@ -44,7 +45,7 @@
    "text": "B is for box.",
    "start": 18.12,
    "end": 20.4,
-   "pic": "hiphop_B",
+   "pic": "B_box",
    "words": [
     {
      "t": "B",
@@ -64,7 +65,8 @@
     {
      "t": "box",
      "start": 19.78,
-     "end": 20.4
+     "end": 20.4,
+     "pic": "B_box"
     }
    ],
    "timing": "measured"
@@ -75,7 +77,7 @@
    "text": "C is for cow.",
    "start": 20.7,
    "end": 23.0,
-   "pic": "hiphop_C",
+   "pic": "C_cow",
    "words": [
     {
      "t": "C",
@@ -95,7 +97,8 @@
     {
      "t": "cow",
      "start": 22.44,
-     "end": 23.0
+     "end": 23.0,
+     "pic": "C_cow"
     }
    ],
    "timing": "measured"
@@ -106,7 +109,7 @@
    "text": "D is for doll.",
    "start": 23.56,
    "end": 25.52,
-   "pic": "hiphop_D",
+   "pic": "D_doll",
    "words": [
     {
      "t": "D",
@@ -126,7 +129,8 @@
     {
      "t": "doll",
      "start": 25.32,
-     "end": 25.52
+     "end": 25.52,
+     "pic": "D_doll"
     }
    ],
    "timing": "measured"
@@ -137,7 +141,7 @@
    "text": "E is for envelope.",
    "start": 25.98,
    "end": 28.58,
-   "pic": "hiphop_E",
+   "pic": "E_envelope",
    "words": [
     {
      "t": "E",
@@ -157,7 +161,8 @@
     {
      "t": "envelope",
      "start": 27.84,
-     "end": 28.58
+     "end": 28.58,
+     "pic": "E_envelope"
     }
    ],
    "timing": "measured"
@@ -168,7 +173,7 @@
    "text": "F is for farm.",
    "start": 28.58,
    "end": 31.2,
-   "pic": "hiphop_F",
+   "pic": "F_farm",
    "words": [
     {
      "t": "F",
@@ -188,7 +193,8 @@
     {
      "t": "farm",
      "start": 30.44,
-     "end": 31.2
+     "end": 31.2,
+     "pic": "F_farm"
     }
    ],
    "timing": "measured"
@@ -199,7 +205,7 @@
    "text": "G is for game.",
    "start": 31.48,
    "end": 33.66,
-   "pic": "hiphop_G",
+   "pic": "G_game",
    "words": [
     {
      "t": "G",
@@ -219,7 +225,8 @@
     {
      "t": "game",
      "start": 33.12,
-     "end": 33.66
+     "end": 33.66,
+     "pic": "G_game"
     }
    ],
    "timing": "measured"
@@ -230,7 +237,7 @@
    "text": "H is for hand.",
    "start": 34.34,
    "end": 36.34,
-   "pic": "hiphop_H",
+   "pic": "H_hand",
    "words": [
     {
      "t": "H",
@@ -250,7 +257,8 @@
     {
      "t": "hand",
      "start": 35.8,
-     "end": 36.34
+     "end": 36.34,
+     "pic": "H_hand"
     }
    ],
    "timing": "measured"
@@ -261,7 +269,7 @@
    "text": "I is for infant.",
    "start": 37.14,
    "end": 39.04,
-   "pic": "hiphop_I",
+   "pic": "I_infant",
    "words": [
     {
      "t": "I",
@@ -281,7 +289,8 @@
     {
      "t": "infant",
      "start": 38.48,
-     "end": 39.04
+     "end": 39.04,
+     "pic": "I_infant"
     }
    ],
    "timing": "measured"
@@ -292,7 +301,7 @@
    "text": "J is for jeep.",
    "start": 40.32,
    "end": 41.7,
-   "pic": "hiphop_J",
+   "pic": "J_jeep",
    "words": [
     {
      "t": "J",
@@ -312,7 +321,8 @@
     {
      "t": "jeep",
      "start": 41.12,
-     "end": 41.7
+     "end": 41.7,
+     "pic": "J_jeep"
     }
    ],
    "timing": "measured"
@@ -323,7 +333,7 @@
    "text": "K is for kitchen.",
    "start": 42.46,
    "end": 44.34,
-   "pic": "hiphop_K",
+   "pic": "K_kitchen",
    "words": [
     {
      "t": "K",
@@ -343,7 +353,8 @@
     {
      "t": "kitchen",
      "start": 43.82,
-     "end": 44.34
+     "end": 44.34,
+     "pic": "K_kitchen"
     }
    ],
    "timing": "measured"
@@ -354,7 +365,7 @@
    "text": "L is for lamp.",
    "start": 45.18,
    "end": 46.96,
-   "pic": "hiphop_L",
+   "pic": "L_lamp",
    "words": [
     {
      "t": "L",
@@ -374,7 +385,8 @@
     {
      "t": "lamp",
      "start": 46.44,
-     "end": 46.96
+     "end": 46.96,
+     "pic": "L_lamp"
     }
    ],
    "timing": "measured"
@@ -385,7 +397,7 @@
    "text": "M is for mouse.",
    "start": 47.84,
    "end": 49.76,
-   "pic": "hiphop_M",
+   "pic": "M_mouse",
    "words": [
     {
      "t": "M",
@@ -405,7 +417,8 @@
     {
      "t": "mouse",
      "start": 49.14,
-     "end": 49.76
+     "end": 49.76,
+     "pic": "M_mouse"
     }
    ],
    "timing": "measured"
@@ -416,7 +429,7 @@
    "text": "N is for nut.",
    "start": 50.54,
    "end": 52.42,
-   "pic": "hiphop_N",
+   "pic": "N_nut",
    "words": [
     {
      "t": "N",
@@ -436,7 +449,8 @@
     {
      "t": "nut",
      "start": 51.88,
-     "end": 52.42
+     "end": 52.42,
+     "pic": "N_nut"
     }
    ],
    "timing": "measured-heard-differently"
@@ -447,7 +461,7 @@
    "text": "O is for office.",
    "start": 53.06,
    "end": 55.08,
-   "pic": "hiphop_O",
+   "pic": "O_office",
    "words": [
     {
      "t": "O",
@@ -467,7 +481,8 @@
     {
      "t": "office",
      "start": 54.48,
-     "end": 55.08
+     "end": 55.08,
+     "pic": "O_office"
     }
    ],
    "timing": "measured"
@@ -478,7 +493,7 @@
    "text": "P is for pin.",
    "start": 55.86,
    "end": 57.62,
-   "pic": "hiphop_P",
+   "pic": "P_pin",
    "words": [
     {
      "t": "P",
@@ -498,7 +513,8 @@
     {
      "t": "pin",
      "start": 57.16,
-     "end": 57.62
+     "end": 57.62,
+     "pic": "P_pin"
     }
    ],
    "timing": "measured"
@@ -509,7 +525,7 @@
    "text": "Q is for question.",
    "start": 58.4,
    "end": 60.4,
-   "pic": "hiphop_Q",
+   "pic": "Q_question",
    "words": [
     {
      "t": "Q",
@@ -529,7 +545,8 @@
     {
      "t": "question",
      "start": 59.8,
-     "end": 60.4
+     "end": 60.4,
+     "pic": "Q_question"
     }
    ],
    "timing": "measured"
@@ -540,7 +557,7 @@
    "text": "R is for roof.",
    "start": 60.46,
    "end": 63.1,
-   "pic": "hiphop_R",
+   "pic": "R_roof",
    "words": [
     {
      "t": "R",
@@ -560,7 +577,8 @@
     {
      "t": "roof",
      "start": 62.48,
-     "end": 63.1
+     "end": 63.1,
+     "pic": "R_roof"
     }
    ],
    "timing": "measured"
@@ -571,7 +589,7 @@
    "text": "S is for seal.",
    "start": 90.0,
    "end": 92.4,
-   "pic": "hiphop_S",
+   "pic": "S_seal",
    "words": [
     {
      "t": "S",
@@ -591,7 +609,8 @@
     {
      "t": "seal",
      "start": 91.8,
-     "end": 92.4
+     "end": 92.4,
+     "pic": "S_seal"
     }
    ],
    "timing": "measured"
@@ -602,7 +621,7 @@
    "text": "T is for toy.",
    "start": 92.68,
    "end": 95.1,
-   "pic": "hiphop_T",
+   "pic": "T_toy",
    "words": [
     {
      "t": "T",
@@ -622,7 +641,8 @@
     {
      "t": "toy",
      "start": 94.48,
-     "end": 95.1
+     "end": 95.1,
+     "pic": "T_toy"
     }
    ],
    "timing": "measured"
@@ -633,7 +653,7 @@
    "text": "U is for underpass.",
    "start": 95.71,
    "end": 98.16,
-   "pic": "hiphop_U",
+   "pic": "U_underpass",
    "words": [
     {
      "t": "U",
@@ -653,7 +673,8 @@
     {
      "t": "underpass",
      "start": 97.24,
-     "end": 98.16
+     "end": 98.16,
+     "pic": "U_underpass"
     }
    ],
    "timing": "measured"
@@ -664,7 +685,7 @@
    "text": "V is for video.",
    "start": 98.62,
    "end": 100.4,
-   "pic": "hiphop_V",
+   "pic": "V_video",
    "words": [
     {
      "t": "V",
@@ -684,7 +705,8 @@
     {
      "t": "video",
      "start": 99.82,
-     "end": 100.4
+     "end": 100.4,
+     "pic": "V_video"
     }
    ],
    "timing": "measured"
@@ -695,7 +717,7 @@
    "text": "W is for window.",
    "start": 101.34,
    "end": 103.08,
-   "pic": "hiphop_W",
+   "pic": "W_window",
    "words": [
     {
      "t": "W",
@@ -715,7 +737,8 @@
     {
      "t": "window",
      "start": 102.62,
-     "end": 103.08
+     "end": 103.08,
+     "pic": "W_window"
     }
    ],
    "timing": "measured"
@@ -726,7 +749,7 @@
    "text": "X is for ox.",
    "start": 103.78,
    "end": 105.74,
-   "pic": "hiphop_X",
+   "pic": "O_ox",
    "words": [
     {
      "t": "X",
@@ -746,7 +769,8 @@
     {
      "t": "ox",
      "start": 105.2,
-     "end": 105.74
+     "end": 105.74,
+     "pic": "O_ox"
     }
    ],
    "timing": "measured"
@@ -757,7 +781,7 @@
    "text": "Y is for yolk.",
    "start": 106.33,
    "end": 108.46,
-   "pic": "hiphop_Y",
+   "pic": "Y_yolk",
    "words": [
     {
      "t": "Y",
@@ -777,7 +801,8 @@
     {
      "t": "yolk",
      "start": 107.86,
-     "end": 108.46
+     "end": 108.46,
+     "pic": "Y_yolk"
     }
    ],
    "timing": "measured"
@@ -788,7 +813,7 @@
    "text": "Z is for zero.",
    "start": 109.14,
    "end": 111.02,
-   "pic": "hiphop_Z",
+   "pic": "Z_zero",
    "words": [
     {
      "t": "Z",
@@ -808,7 +833,8 @@
     {
      "t": "zero",
      "start": 110.5,
-     "end": 111.02
+     "end": 111.02,
+     "pic": "Z_zero"
     }
    ],
    "timing": "measured"

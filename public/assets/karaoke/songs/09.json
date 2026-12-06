@@ -4,7 +4,7 @@
  "title": "Alphabet song 9: Heavy metal",
  "audio": "audio/songs/09-heavy-metal.mp3",
  "duration": 155.74,
- "picBase": "karaoke/img/letter_cards/",
+ "picBase": "assets/karaoke/img/chant_words/",
  "picExt": ".jpg",
  "lines": [
   {
@@ -13,7 +13,6 @@
    "text": "A is for ambulance.",
    "start": 22.84,
    "end": 26.5,
-   "pic": "metal_A",
    "words": [
     {
      "t": "A",
@@ -33,7 +32,8 @@
     {
      "t": "ambulance",
      "start": 25.66,
-     "end": 26.5
+     "end": 26.5,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -44,7 +44,6 @@
    "text": "B is for bottle.",
    "start": 27.68,
    "end": 30.46,
-   "pic": "metal_B",
    "words": [
     {
      "t": "B",
@@ -64,7 +63,8 @@
     {
      "t": "bottle",
      "start": 29.9,
-     "end": 30.46
+     "end": 30.46,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -75,7 +75,6 @@
    "text": "C is for cookie.",
    "start": 30.46,
    "end": 33.1,
-   "pic": "metal_C",
    "words": [
     {
      "t": "C",
@@ -95,7 +94,8 @@
     {
      "t": "cookie",
      "start": 32.48,
-     "end": 33.1
+     "end": 33.1,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -106,7 +106,6 @@
    "text": "D is for dentist.",
    "start": 33.58,
    "end": 37.0,
-   "pic": "metal_D",
    "words": [
     {
      "t": "D",
@@ -126,7 +125,8 @@
     {
      "t": "dentist",
      "start": 36.44,
-     "end": 37.0
+     "end": 37.0,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -137,7 +137,6 @@
    "text": "E is for echo.",
    "start": 38.52,
    "end": 41.02,
-   "pic": "metal_E",
    "words": [
     {
      "t": "E",
@@ -157,7 +156,8 @@
     {
      "t": "echo",
      "start": 40.52,
-     "end": 41.02
+     "end": 41.02,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -168,7 +168,6 @@
    "text": "F is for finger.",
    "start": 41.74,
    "end": 43.62,
-   "pic": "metal_F",
    "words": [
     {
      "t": "F",
@@ -188,7 +187,8 @@
     {
      "t": "finger",
      "start": 43.02,
-     "end": 43.62
+     "end": 43.62,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -199,7 +199,6 @@
    "text": "G is for gorilla.",
    "start": 46.68,
    "end": 48.8,
-   "pic": "metal_G",
    "words": [
     {
      "t": "G",
@@ -219,7 +218,8 @@
     {
      "t": "gorilla",
      "start": 48.06,
-     "end": 48.8
+     "end": 48.8,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -230,7 +230,6 @@
    "text": "H is for hippo.",
    "start": 49.62,
    "end": 51.74,
-   "pic": "metal_H",
    "words": [
     {
      "t": "H",
@@ -250,7 +249,8 @@
     {
      "t": "hippo",
      "start": 51.02,
-     "end": 51.74
+     "end": 51.74,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -261,7 +261,6 @@
    "text": "I is for inbox.",
    "start": 54.14,
    "end": 56.9,
-   "pic": "metal_I",
    "words": [
     {
      "t": "I",
@@ -281,7 +280,8 @@
     {
      "t": "inbox",
      "start": 56.32,
-     "end": 56.9
+     "end": 56.9,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -292,7 +292,6 @@
    "text": "J is for jungle.",
    "start": 57.54,
    "end": 59.34,
-   "pic": "metal_J",
    "words": [
     {
      "t": "J",
@@ -312,7 +311,8 @@
     {
      "t": "jungle",
      "start": 58.88,
-     "end": 59.34
+     "end": 59.34,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -323,7 +323,6 @@
    "text": "K is for koala.",
    "start": 59.98,
    "end": 62.46,
-   "pic": "metal_K",
    "words": [
     {
      "t": "K",
@@ -343,7 +342,8 @@
     {
      "t": "koala",
      "start": 61.54,
-     "end": 62.46
+     "end": 62.46,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -354,7 +354,6 @@
    "text": "L is for lizard.",
    "start": 62.76,
    "end": 64.98,
-   "pic": "metal_L",
    "words": [
     {
      "t": "L",
@@ -374,7 +373,8 @@
     {
      "t": "lizard",
      "start": 64.18,
-     "end": 64.98
+     "end": 64.98,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -385,7 +385,6 @@
    "text": "M is for mirror.",
    "start": 65.56,
    "end": 68.7,
-   "pic": "metal_M",
    "words": [
     {
      "t": "M",
@@ -405,7 +404,8 @@
     {
      "t": "mirror",
      "start": 68.22,
-     "end": 68.7
+     "end": 68.7,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -416,7 +416,6 @@
    "text": "N is for needle.",
    "start": 73.28,
    "end": 75.54,
-   "pic": "metal_N",
    "words": [
     {
      "t": "N",
@@ -436,7 +435,8 @@
     {
      "t": "needle",
      "start": 74.84,
-     "end": 75.54
+     "end": 75.54,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -447,7 +447,6 @@
    "text": "O is for object.",
    "start": 76.12,
    "end": 79.28,
-   "pic": "metal_O",
    "words": [
     {
      "t": "O",
@@ -467,7 +466,8 @@
     {
      "t": "object",
      "start": 78.72,
-     "end": 79.28
+     "end": 79.28,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -478,7 +478,6 @@
    "text": "P is for pillow.",
    "start": 80.88,
    "end": 83.48,
-   "pic": "metal_P",
    "words": [
     {
      "t": "P",
@@ -498,7 +497,8 @@
     {
      "t": "pillow",
      "start": 82.68,
-     "end": 83.48
+     "end": 83.48,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -509,7 +509,6 @@
    "text": "Q is for quiche.",
    "start": 83.88,
    "end": 86.0,
-   "pic": "metal_Q",
    "words": [
     {
      "t": "Q",
@@ -529,7 +528,8 @@
     {
      "t": "quiche",
      "start": 85.28,
-     "end": 86.0
+     "end": 86.0,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured-heard-differently"
@@ -540,7 +540,6 @@
    "text": "R is for river.",
    "start": 88.38,
    "end": 90.78,
-   "pic": "metal_R",
    "words": [
     {
      "t": "R",
@@ -560,7 +559,8 @@
     {
      "t": "river",
      "start": 90.22,
-     "end": 90.78
+     "end": 90.78,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -571,7 +571,6 @@
    "text": "S is for sail.",
    "start": 90.78,
    "end": 93.48,
-   "pic": "metal_S",
    "words": [
     {
      "t": "S",
@@ -591,7 +590,8 @@
     {
      "t": "sail",
      "start": 92.82,
-     "end": 93.48
+     "end": 93.48,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -602,7 +602,6 @@
    "text": "T is for toe.",
    "start": 93.48,
    "end": 98.56,
-   "pic": "metal_T",
    "words": [
     {
      "t": "T",
@@ -622,7 +621,8 @@
     {
      "t": "toe",
      "start": 98.12,
-     "end": 98.56
+     "end": 98.56,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -633,7 +633,6 @@
    "text": "U is for upkeep.",
    "start": 98.56,
    "end": 101.4,
-   "pic": "metal_U",
    "words": [
     {
      "t": "U",
@@ -653,7 +652,8 @@
     {
      "t": "upkeep",
      "start": 100.54,
-     "end": 101.4
+     "end": 101.4,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -664,7 +664,6 @@
    "text": "V is for vacuum.",
    "start": 101.4,
    "end": 104.12,
-   "pic": "metal_V",
    "words": [
     {
      "t": "V",
@@ -684,7 +683,8 @@
     {
      "t": "vacuum",
      "start": 103.42,
-     "end": 104.12
+     "end": 104.12,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -695,7 +695,6 @@
    "text": "W is for wig.",
    "start": 131.42,
    "end": 132.44,
-   "pic": "metal_W",
    "words": [
     {
      "t": "W",
@@ -715,7 +714,8 @@
     {
      "t": "wig",
      "start": 132.4,
-     "end": 132.44
+     "end": 132.44,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured-heard-differently"
@@ -726,7 +726,6 @@
    "text": "X is for suffix.",
    "start": 132.44,
    "end": 136.02,
-   "pic": "metal_X",
    "words": [
     {
      "t": "X",
@@ -746,7 +745,8 @@
     {
      "t": "suffix",
      "start": 134.98,
-     "end": 136.02
+     "end": 136.02,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -757,7 +757,6 @@
    "text": "Y is for youth.",
    "start": 136.02,
    "end": 138.28,
-   "pic": "metal_Y",
    "words": [
     {
      "t": "Y",
@@ -777,7 +776,8 @@
     {
      "t": "youth",
      "start": 137.68,
-     "end": 138.28
+     "end": 138.28,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -788,7 +788,6 @@
    "text": "Z is for zest.",
    "start": 138.28,
    "end": 141.94,
-   "pic": "metal_Z",
    "words": [
     {
      "t": "Z",
@@ -808,7 +807,8 @@
     {
      "t": "zest",
      "start": 141.4,
-     "end": 141.94
+     "end": 141.94,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"

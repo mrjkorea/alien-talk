@@ -178,7 +178,10 @@ export function hideRound(host: RoundHost): Round {
         obj.userData.pick = tag;
       });
       const bush = spot.kind === "bush";
-      spotSolids.push({ x: sx, z: sz, hx: bush ? 0.58 : Math.min(spot.radius, 1.05), hz: bush ? 0.46 : Math.min(spot.radius, 0.9) });
+      // Jay 2026-12-06: you could walk into the bush. The collider now covers most of the drawn prop.
+      const oldHx = bush ? 0.58 : Math.min(spot.radius, 1.05);
+      const oldHz = bush ? 0.46 : Math.min(spot.radius, 0.9);
+      spotSolids.push({ x: sx, z: sz, hx: Math.max(oldHx, spot.half * 0.85), hz: Math.max(oldHz, spot.half * 0.75) });
       spots.push(item);
     });
     const sparePosts = [

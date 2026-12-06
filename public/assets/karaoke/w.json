@@ -35,181 +35,211 @@
    "section": "Chant",
    "n": 1,
    "text": "wolf wolf wolf wolf wolf",
-   "start": 2.27,
+   "start": 2.21,
    "end": 23.59,
    "pic": "W_wolf",
    "words": [
     {
      "t": "wolf",
-     "start": 2.27,
-     "end": 3.29
+     "start": 2.21,
+     "end": 3.81,
+     "pic": "W_wolf"
     },
     {
      "t": "wolf",
-     "start": 7.28,
-     "end": 7.87
+     "start": 7.43,
+     "end": 9.03,
+     "pic": "W_wolf"
     },
     {
      "t": "wolf",
-     "start": 12.33,
-     "end": 16.08
+     "start": 12.37,
+     "end": 13.97,
+     "pic": "W_wolf"
     },
     {
      "t": "wolf",
-     "start": 16.08,
-     "end": 19.84
+     "start": 16.02,
+     "end": 17.62,
+     "pic": "W_wolf"
     },
     {
      "t": "wolf",
-     "start": 19.84,
-     "end": 23.59
+     "start": 19.57,
+     "end": 21.17,
+     "pic": "W_wolf"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 2,
    "text": "web web web web web",
-   "start": 23.59,
+   "start": 23.61,
    "end": 46.48,
    "pic": "W_web",
    "words": [
     {
      "t": "web",
-     "start": 23.59,
-     "end": 27.96
+     "start": 23.61,
+     "end": 25.21,
+     "pic": "W_web"
     },
     {
      "t": "web",
-     "start": 27.96,
-     "end": 28.4
+     "start": 27.92,
+     "end": 29.52,
+     "pic": "W_web"
     },
     {
      "t": "web",
-     "start": 33.37,
-     "end": 37.74
+     "start": 33.29,
+     "end": 34.89,
+     "pic": "W_web"
     },
     {
      "t": "web",
-     "start": 37.74,
-     "end": 42.11
+     "start": 37.66,
+     "end": 39.26,
+     "pic": "W_web"
     },
     {
      "t": "web",
-     "start": 42.11,
-     "end": 46.48
+     "start": 42.07,
+     "end": 43.67,
+     "pic": "W_web"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 3,
    "text": "wall wall wall wall wall",
-   "start": 46.48,
+   "start": 46.4,
    "end": 63.54,
    "pic": "W_wall",
    "words": [
     {
      "t": "wall",
-     "start": 46.48,
-     "end": 49.89
+     "start": 46.4,
+     "end": 48.0,
+     "pic": "W_wall"
     },
     {
      "t": "wall",
-     "start": 49.89,
-     "end": 53.3
+     "start": 49.9,
+     "end": 51.5,
+     "pic": "W_wall"
     },
     {
      "t": "wall",
-     "start": 53.3,
-     "end": 56.71
+     "start": 53.37,
+     "end": 54.97,
+     "pic": "W_wall"
     },
     {
      "t": "wall",
-     "start": 56.71,
-     "end": 60.12
+     "start": 56.82,
+     "end": 58.42,
+     "pic": "W_wall"
     },
     {
      "t": "wall",
-     "start": 60.12,
-     "end": 63.54
+     "start": 60.28,
+     "end": 61.88,
+     "pic": "W_wall"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 4,
    "text": "water water water water water",
-   "start": 63.54,
+   "start": 63.47,
    "end": 97.64,
    "pic": "W_water",
    "words": [
     {
      "t": "water",
-     "start": 63.54,
-     "end": 70.36
+     "start": 63.47,
+     "end": 65.07,
+     "pic": "W_water"
     },
     {
      "t": "water",
-     "start": 70.36,
-     "end": 77.18
+     "start": 70.89,
+     "end": 72.49,
+     "pic": "W_water"
     },
     {
      "t": "water",
-     "start": 77.18,
-     "end": 84.0
+     "start": 77.26,
+     "end": 78.86,
+     "pic": "W_water"
     },
     {
      "t": "water",
-     "start": 84.0,
-     "end": 90.82
+     "start": 83.85,
+     "end": 85.45,
+     "pic": "W_water"
     },
     {
      "t": "water",
-     "start": 90.82,
-     "end": 97.64
+     "start": 90.84,
+     "end": 92.44,
+     "pic": "W_water"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 5,
    "text": "window window window window window",
-   "start": 98.63,
+   "start": 98.58,
    "end": 106.96,
    "pic": "W_window",
    "words": [
     {
      "t": "window",
-     "start": 98.63,
-     "end": 100.3
+     "start": 98.58,
+     "end": 100.18,
+     "pic": "W_window"
     },
     {
      "t": "window",
-     "start": 100.3,
-     "end": 101.96
+     "start": 100.32,
+     "end": 101.92,
+     "pic": "W_window"
     },
     {
      "t": "window",
-     "start": 101.96,
-     "end": 103.63
+     "start": 101.98,
+     "end": 103.58,
+     "pic": "W_window"
     },
     {
      "t": "window",
-     "start": 103.63,
-     "end": 105.29
+     "start": 103.58,
+     "end": 105.18,
+     "pic": "W_window"
     },
     {
      "t": "window",
      "start": 105.29,
-     "end": 106.96
+     "end": 106.89,
+     "pic": "W_window"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   }
  ]
 }

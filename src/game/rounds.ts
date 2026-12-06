@@ -58,6 +58,8 @@ export interface Round {
    * or a reveal can finish. Omit it and the director waits 0.62s, as before.
    */
   celebrateHold?(): number;
+  /** True once the course is finished (hopscotch reached home). The director then ends the game. */
+  done?(): boolean;
   probe(): Probe;
   destroy(): void;
 }
@@ -131,8 +133,10 @@ function dodgeball(host: RoundHost): Round {
     for (const kid of throwers) kid.who.root.removeFromParent();
     throwers.length = 0;
     const q = host.question();
-    const n = q.choices.length;
-    q.choices.forEach((choice, i) => {
+    // Always four throwers (Amy, Ben, Mia, Sam). With fewer choices, the letters repeat.
+    const n = Math.max(4, q.choices.length);
+    const lineup = Array.from({ length: n }, (_, i) => q.choices[i % q.choices.length]);
+    lineup.forEach((choice, i) => {
       const who = createActor(KIDS[i % KIDS.length]);
       // Keep a gap at x=0 so the chase camera does not stack the middle thrower on the alien.
       const kx = n <= 1 ? 1.35 : -3.3 + (i * 4.7) / (n - 1);
@@ -621,8 +625,13 @@ function tag(host: RoundHost): Round {
             ...kids.filter((other) => other !== kid).map((other) => ({ x: other.x, z: other.z, r: 0.52 })),
           ],
         });
-        kid.x = heldOff.x;
-        kid.z = heldOff.z;
+        const kidSpot = clearSpot(heldOff.x, heldOff.z, 0.38, solids, [
+          { x, z, r: 0.44 },
+          { x: zoey.root.position.x, z: zoey.root.position.z, r: 0.38 },
+          ...kids.filter((other) => other !== kid).map((other) => ({ x: other.x, z: other.z, r: 0.4 })),
+        ], yard);
+        kid.x = kidSpot.x;
+        kid.z = kidSpot.z;
         kid.dodge = Math.max(0, kid.dodge - dt);
         kid.hop = Math.max(0, kid.hop - dt);
         kid.who.root.position.set(kid.x, 0, kid.z);
@@ -756,6 +765,7 @@ function simon(host: RoundHost): Round {
     windowLeft = 0;
     wait = Math.max(0.7, 1.15 - host.heat() * 0.08);
     caller.setPose("idle");
+    caller.setBadge(null);
     if (match && stepped) {
       stage.punch();
       host.correct();
@@ -771,8 +781,8 @@ function simon(host: RoundHost): Round {
       wait = 0.55;
       windowLeft = 0;
       called = null;
-      const choices = host.question().choices;
-      shirts.forEach((kid, i) => kid.setBadge(choices[i]?.label ?? null));
+      // Simon: only the caller shows a letter, and only the one just called.
+      shirts.forEach((kid) => kid.setBadge(null));
     },
     celebrate() {
       alien.setPose("cheer");
@@ -870,6 +880,8 @@ function simon(host: RoundHost): Round {
           const choice = roll < 0.62 ? q.choices.find((item) => isCorrectChoice(q, item.id)) || q.choices[0] : q.choices[Math.floor(Math.random() * q.choices.length)];
           called = choice.id;
           caller.setPose("talk");
+          // The caller holds up the letter just called, so the child can see what was said.
+          caller.setBadge(choice.label);
           moved = false;
           ox = x;
           oz = z;

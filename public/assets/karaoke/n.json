@@ -35,37 +35,43 @@
    "section": "Chant",
    "n": 1,
    "text": "nest nest nest nest nest",
-   "start": 8.35,
+   "start": 9.11,
    "end": 16.47,
    "pic": "N_nest",
    "words": [
     {
      "t": "nest",
-     "start": 8.35,
-     "end": 9.61
+     "start": 9.11,
+     "end": 9.63,
+     "pic": "N_nest"
     },
     {
      "t": "nest",
-     "start": 9.61,
-     "end": 10.88
+     "start": 9.63,
+     "end": 10.94,
+     "pic": "N_nest"
     },
     {
      "t": "nest",
-     "start": 10.88,
-     "end": 11.92
+     "start": 10.94,
+     "end": 12.54,
+     "pic": "N_nest"
     },
     {
      "t": "nest",
-     "start": 13.94,
-     "end": 15.21
+     "start": 13.83,
+     "end": 15.24,
+     "pic": "N_nest"
     },
     {
      "t": "nest",
-     "start": 15.21,
-     "end": 16.47
+     "start": 15.24,
+     "end": 16.47,
+     "pic": "N_nest"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
@@ -78,138 +84,162 @@
     {
      "t": "nose",
      "start": 18.38,
-     "end": 19.85
+     "end": 19.87,
+     "pic": "N_nose"
     },
     {
      "t": "nose",
-     "start": 19.85,
-     "end": 21.32
+     "start": 19.87,
+     "end": 21.35,
+     "pic": "N_nose"
     },
     {
      "t": "nose",
-     "start": 21.32,
-     "end": 22.8
+     "start": 21.35,
+     "end": 22.88,
+     "pic": "N_nose"
     },
     {
      "t": "nose",
-     "start": 22.8,
-     "end": 24.27
+     "start": 22.88,
+     "end": 24.18,
+     "pic": "N_nose"
     },
     {
      "t": "nose",
-     "start": 24.27,
-     "end": 25.74
+     "start": 24.18,
+     "end": 25.74,
+     "pic": "N_nose"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 3,
    "text": "net net net net net",
-   "start": 39.01,
+   "start": 39.07,
    "end": 44.28,
    "pic": "N_net",
    "words": [
     {
      "t": "net",
-     "start": 39.01,
-     "end": 40.06
+     "start": 39.07,
+     "end": 40.1,
+     "pic": "N_net"
     },
     {
      "t": "net",
-     "start": 40.06,
-     "end": 41.12
+     "start": 40.1,
+     "end": 40.92,
+     "pic": "N_net"
     },
     {
      "t": "net",
-     "start": 41.12,
-     "end": 42.17
+     "start": 40.92,
+     "end": 42.12,
+     "pic": "N_net"
     },
     {
      "t": "net",
-     "start": 42.17,
-     "end": 43.23
+     "start": 42.12,
+     "end": 43.29,
+     "pic": "N_net"
     },
     {
      "t": "net",
-     "start": 43.23,
-     "end": 44.28
+     "start": 43.29,
+     "end": 44.28,
+     "pic": "N_net"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 4,
    "text": "nail nail nail nail nail",
-   "start": 44.28,
+   "start": 44.39,
    "end": 51.09,
    "pic": "N_nail",
    "words": [
     {
      "t": "nail",
-     "start": 44.28,
-     "end": 45.36
+     "start": 44.39,
+     "end": 45.52,
+     "pic": "N_nail"
     },
     {
      "t": "nail",
-     "start": 45.36,
-     "end": 46.43
+     "start": 45.52,
+     "end": 46.43,
+     "pic": "N_nail"
     },
     {
      "t": "nail",
      "start": 46.43,
-     "end": 46.92
+     "end": 48.03,
+     "pic": "N_nail"
     },
     {
      "t": "nail",
-     "start": 48.95,
-     "end": 50.02
+     "start": 49.02,
+     "end": 49.99,
+     "pic": "N_nail"
     },
     {
      "t": "nail",
-     "start": 50.02,
-     "end": 51.09
+     "start": 49.99,
+     "end": 51.09,
+     "pic": "N_nail"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 5,
    "text": "nut nut nut nut nut",
-   "start": 51.09,
+   "start": 51.04,
    "end": 56.56,
    "pic": "N_nut",
    "words": [
     {
      "t": "nut",
-     "start": 51.09,
-     "end": 52.19
+     "start": 51.04,
+     "end": 52.29,
+     "pic": "N_nut"
     },
     {
      "t": "nut",
-     "start": 52.19,
-     "end": 53.28
+     "start": 52.29,
+     "end": 53.36,
+     "pic": "N_nut"
     },
     {
      "t": "nut",
-     "start": 53.28,
-     "end": 54.37
+     "start": 53.36,
+     "end": 54.49,
+     "pic": "N_nut"
     },
     {
      "t": "nut",
-     "start": 54.37,
-     "end": 55.47
+     "start": 54.49,
+     "end": 55.52,
+     "pic": "N_nut"
     },
     {
      "t": "nut",
-     "start": 55.47,
-     "end": 56.56
+     "start": 55.52,
+     "end": 56.56,
+     "pic": "N_nut"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   }
  ]
 }

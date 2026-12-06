@@ -604,7 +604,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       question = {
         mode: "sound",
         target: letter,
-        choices: round.choices.map((c) => ({ id: c.id, label: c.picture, assetId: sound })),
+        choices: round.choices.map((c) => ({ id: c.id, label: c.letter, assetId: sound })),
         assetId: sound,
         correct: [letter],
         callText: letter,
@@ -722,7 +722,6 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     confetti(stage.fx, 0, 1.4, 0, 8);
     const praise = corrects >= 4 ? "at_line_good_08" : corrects >= 3 ? "at_line_good_07" : PRAISE[(corrects - 1) % PRAISE.length];
     void say(praise);
-    if (outcome.event === "widened") void say("at_line_more_choices");
     hitStop = 0.09;
     const hold = round?.celebrateHold?.() ?? 0.62;
     await wait(fast ? 20 : Math.round(Math.max(0.3, hold) * 1000));
@@ -737,6 +736,10 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       }
       world.route = { scene: "celebrate", passed, correct: corrects };
       go("celebrate");
+      return;
+    }
+    if (world.kind === "practice" && round?.done?.()) {
+      await finishCourse();
       return;
     }
     if (world.kind === "practice" && practiceComplete(group, earlier, world.tally.focus, world.tally.review)) {
@@ -760,6 +763,38 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (mode === "play") busy = false;
   }
 
+  /**
+   * A course that has an end (hopscotch home): celebrate (Zoey's happy bark, the kids cheer),
+   * play the game's shout-out video, then move on to the next step.
+   */
+  async function finishCourse(): Promise<void> {
+    const mineToken = token;
+    if (world.pass === "sound") markGameCleared(world.focus, world.game);
+    world.audio?.aside("happy");
+    cueZoey("happy");
+    round?.celebrate();
+    confetti(stage.fx, 0, 1.6, 0, 30);
+    await wait(fast ? 20 : 2200);
+    if (!live(mineToken) || mode !== "play") return;
+    const shoutId = `at_vid_shout_${world.game}`;
+    const video = world.book?.note(shoutId);
+    if (video && !fast) await playClip(video, mineToken, false, shoutId);
+    if (!live(mineToken)) return;
+    if (world.session.teacher) {
+      const next = GAME_IDS[GAME_IDS.indexOf(world.game) + 1];
+      if (next) {
+        world.kind = "practice";
+        world.game = next;
+        go("play");
+      } else {
+        world.kind = "mini";
+        go("minitest");
+      }
+      return;
+    }
+    continueLesson();
+  }
+
   async function onWrong(choiceId: string): Promise<void> {
     if (busy || !question) return;
     busy = true;
@@ -769,10 +804,10 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     juice.wrong();
     world.audio?.aside("whine");
     cueZoey("sad");
-    const choice = question.choices.find((item) => item.id === choiceId);
-    if (choice) await say(choice.assetId);
+    // Only Zoey's whine marks a miss; then the target sound repeats. No other voice lines.
+    void choiceId;
+    await wait(fast ? 20 : 700);
     if (mode !== "play") return;
-    if (outcome.event === "narrowed") await say("at_line_two_choices");
     if (world.kind === "mini" && answers >= miniLength(lessonEarlier())) {
       const passed = finishMini(world.focus, corrects, answers);
       if (world.session.teacher) {
@@ -1159,6 +1194,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
         },
       };
     }
+    if (fast && (mode === "chant" || mode === "song") && karaokeScreen().open) karaokeScreen().skip();
     if (fast && !autoLock) {
       if (mode === "tap" && !busy) {
         autoLock = true;

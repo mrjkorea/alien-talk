@@ -19,37 +19,43 @@
    "section": "Chant",
    "n": 1,
    "text": "fish fish fish fish fish",
-   "start": 0.1,
+   "start": 0.13,
    "end": 15.03,
    "pic": "F_fish",
    "words": [
     {
      "t": "fish",
-     "start": 0.1,
-     "end": 3.09
+     "start": 0.13,
+     "end": 1.73,
+     "pic": "F_fish"
     },
     {
      "t": "fish",
-     "start": 3.09,
-     "end": 6.07
+     "start": 3.01,
+     "end": 4.61,
+     "pic": "F_fish"
     },
     {
      "t": "fish",
-     "start": 6.07,
-     "end": 9.06
+     "start": 6.15,
+     "end": 7.75,
+     "pic": "F_fish"
     },
     {
      "t": "fish",
-     "start": 9.06,
-     "end": 12.04
+     "start": 9.31,
+     "end": 10.91,
+     "pic": "F_fish"
     },
     {
      "t": "fish",
-     "start": 12.04,
-     "end": 15.03
+     "start": 11.98,
+     "end": 13.58,
+     "pic": "F_fish"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
@@ -62,138 +68,162 @@
     {
      "t": "fan",
      "start": 15.03,
-     "end": 16.02
+     "end": 16.17,
+     "pic": "F_fan"
     },
     {
      "t": "fan",
-     "start": 16.02,
-     "end": 17.02
+     "start": 16.17,
+     "end": 16.99,
+     "pic": "F_fan"
     },
     {
      "t": "fan",
-     "start": 17.02,
-     "end": 18.01
+     "start": 16.99,
+     "end": 17.88,
+     "pic": "F_fan"
     },
     {
      "t": "fan",
-     "start": 18.01,
-     "end": 19.01
+     "start": 17.88,
+     "end": 19.08,
+     "pic": "F_fan"
     },
     {
      "t": "fan",
-     "start": 19.01,
-     "end": 20.0
+     "start": 19.08,
+     "end": 20.0,
+     "pic": "F_fan"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 3,
    "text": "fork fork fork fork fork",
-   "start": 20.0,
+   "start": 19.88,
    "end": 29.96,
    "pic": "F_fork",
    "words": [
     {
      "t": "fork",
-     "start": 20.0,
-     "end": 21.99
+     "start": 19.88,
+     "end": 21.48,
+     "pic": "F_fork"
     },
     {
      "t": "fork",
-     "start": 21.99,
-     "end": 23.98
+     "start": 21.95,
+     "end": 23.55,
+     "pic": "F_fork"
     },
     {
      "t": "fork",
-     "start": 23.98,
-     "end": 25.97
+     "start": 23.87,
+     "end": 25.47,
+     "pic": "F_fork"
     },
     {
      "t": "fork",
-     "start": 25.97,
-     "end": 27.96
+     "start": 26.01,
+     "end": 27.61,
+     "pic": "F_fork"
     },
     {
      "t": "fork",
-     "start": 27.96,
-     "end": 29.96
+     "start": 27.81,
+     "end": 29.41,
+     "pic": "F_fork"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 4,
    "text": "fox fox fox fox fox",
-   "start": 29.96,
+   "start": 30.06,
    "end": 44.88,
    "pic": "F_fox",
    "words": [
     {
      "t": "fox",
-     "start": 29.96,
-     "end": 32.94
+     "start": 30.06,
+     "end": 31.66,
+     "pic": "F_fox"
     },
     {
      "t": "fox",
-     "start": 32.94,
-     "end": 35.93
+     "start": 32.97,
+     "end": 34.57,
+     "pic": "F_fox"
     },
     {
      "t": "fox",
-     "start": 35.93,
-     "end": 38.91
+     "start": 35.87,
+     "end": 37.47,
+     "pic": "F_fox"
     },
     {
      "t": "fox",
-     "start": 38.91,
-     "end": 41.9
+     "start": 38.95,
+     "end": 40.55,
+     "pic": "F_fox"
     },
     {
      "t": "fox",
-     "start": 41.9,
-     "end": 44.88
+     "start": 42.0,
+     "end": 43.6,
+     "pic": "F_fox"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 5,
    "text": "farm farm farm farm farm",
-   "start": 44.88,
+   "start": 44.74,
    "end": 59.81,
    "pic": "F_farm",
    "words": [
     {
      "t": "farm",
-     "start": 44.88,
-     "end": 47.87
+     "start": 44.74,
+     "end": 46.34,
+     "pic": "F_farm"
     },
     {
      "t": "farm",
-     "start": 47.87,
-     "end": 50.85
+     "start": 47.84,
+     "end": 49.44,
+     "pic": "F_farm"
     },
     {
      "t": "farm",
-     "start": 50.85,
-     "end": 53.84
+     "start": 50.76,
+     "end": 52.36,
+     "pic": "F_farm"
     },
     {
      "t": "farm",
-     "start": 53.84,
-     "end": 56.82
+     "start": 53.92,
+     "end": 55.52,
+     "pic": "F_farm"
     },
     {
      "t": "farm",
-     "start": 56.82,
-     "end": 59.81
+     "start": 56.7,
+     "end": 58.3,
+     "pic": "F_farm"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   }
  ]
 }

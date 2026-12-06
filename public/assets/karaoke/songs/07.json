@@ -4,7 +4,7 @@
  "title": "Alphabet song 7: Jazz",
  "audio": "audio/songs/07-jazz.mp3",
  "duration": 178.94,
- "picBase": "karaoke/img/letter_cards/",
+ "picBase": "assets/karaoke/img/chant_words/",
  "picExt": ".jpg",
  "lines": [
   {
@@ -13,7 +13,6 @@
    "text": "A is for alley.",
    "start": 15.44,
    "end": 19.3,
-   "pic": "jazz_A",
    "words": [
     {
      "t": "A",
@@ -33,7 +32,8 @@
     {
      "t": "alley",
      "start": 18.76,
-     "end": 19.3
+     "end": 19.3,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured-heard-differently"
@@ -44,7 +44,6 @@
    "text": "B is for bell.",
    "start": 19.3,
    "end": 25.4,
-   "pic": "jazz_B",
    "words": [
     {
      "t": "B",
@@ -64,7 +63,8 @@
     {
      "t": "bell",
      "start": 24.28,
-     "end": 25.4
+     "end": 25.4,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -75,7 +75,6 @@
    "text": "C is for car.",
    "start": 25.4,
    "end": 29.98,
-   "pic": "jazz_C",
    "words": [
     {
      "t": "C",
@@ -95,7 +94,8 @@
     {
      "t": "car",
      "start": 29.24,
-     "end": 29.98
+     "end": 29.98,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -106,7 +106,6 @@
    "text": "D is for drum.",
    "start": 30.62,
    "end": 34.92,
-   "pic": "jazz_D",
    "words": [
     {
      "t": "D",
@@ -126,7 +125,8 @@
     {
      "t": "drum",
      "start": 34.36,
-     "end": 34.92
+     "end": 34.92,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -137,7 +137,6 @@
    "text": "E is for elf.",
    "start": 35.86,
    "end": 40.12,
-   "pic": "jazz_E",
    "words": [
     {
      "t": "E",
@@ -157,7 +156,8 @@
     {
      "t": "elf",
      "start": 39.54,
-     "end": 40.12
+     "end": 40.12,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -168,7 +168,6 @@
    "text": "F is for fence.",
    "start": 41.62,
    "end": 45.1,
-   "pic": "jazz_F",
    "words": [
     {
      "t": "F",
@@ -188,7 +187,8 @@
     {
      "t": "fence",
      "start": 44.34,
-     "end": 45.1
+     "end": 45.1,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -199,7 +199,6 @@
    "text": "G is for gold.",
    "start": 45.1,
    "end": 48.24,
-   "pic": "jazz_G",
    "words": [
     {
      "t": "G",
@@ -219,7 +218,8 @@
     {
      "t": "gold",
      "start": 47.42,
-     "end": 48.24
+     "end": 48.24,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -230,7 +230,6 @@
    "text": "H is for hamburger.",
    "start": 51.72,
    "end": 56.4,
-   "pic": "jazz_H",
    "words": [
     {
      "t": "H",
@@ -250,7 +249,8 @@
     {
      "t": "hamburger",
      "start": 54.8,
-     "end": 56.4
+     "end": 56.4,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -261,7 +261,6 @@
    "text": "I is for instrument.",
    "start": 56.4,
    "end": 61.52,
-   "pic": "jazz_I",
    "words": [
     {
      "t": "I",
@@ -281,7 +280,8 @@
     {
      "t": "instrument",
      "start": 60.74,
-     "end": 61.52
+     "end": 61.52,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -292,7 +292,6 @@
    "text": "J is for jacket.",
    "start": 61.52,
    "end": 65.86,
-   "pic": "jazz_J",
    "words": [
     {
      "t": "J",
@@ -312,7 +311,8 @@
     {
      "t": "jacket",
      "start": 65.2,
-     "end": 65.86
+     "end": 65.86,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -323,7 +323,6 @@
    "text": "K is for kettle.",
    "start": 65.86,
    "end": 71.0,
-   "pic": "jazz_K",
    "words": [
     {
      "t": "K",
@@ -343,7 +342,8 @@
     {
      "t": "kettle",
      "start": 70.5,
-     "end": 71.0
+     "end": 71.0,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -354,7 +354,6 @@
    "text": "L is for lemon.",
    "start": 71.0,
    "end": 74.46,
-   "pic": "jazz_L",
    "words": [
     {
      "t": "L",
@@ -374,7 +373,8 @@
     {
      "t": "lemon",
      "start": 73.88,
-     "end": 74.46
+     "end": 74.46,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -385,7 +385,6 @@
    "text": "M is for monkey.",
    "start": 74.46,
    "end": 79.0,
-   "pic": "jazz_M",
    "words": [
     {
      "t": "M",
@@ -405,7 +404,8 @@
     {
      "t": "monkey",
      "start": 78.22,
-     "end": 79.0
+     "end": 79.0,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -416,7 +416,6 @@
    "text": "N is for neck.",
    "start": 79.98,
    "end": 84.12,
-   "pic": "jazz_N",
    "words": [
     {
      "t": "N",
@@ -436,7 +435,8 @@
     {
      "t": "neck",
      "start": 83.6,
-     "end": 84.12
+     "end": 84.12,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -447,7 +447,6 @@
    "text": "O is for octagon.",
    "start": 116.94,
    "end": 121.52,
-   "pic": "jazz_O",
    "words": [
     {
      "t": "O",
@@ -467,7 +466,8 @@
     {
      "t": "octagon",
      "start": 120.14,
-     "end": 121.52
+     "end": 121.52,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -478,7 +478,6 @@
    "text": "P is for pencil.",
    "start": 121.52,
    "end": 126.36,
-   "pic": "jazz_P",
    "words": [
     {
      "t": "P",
@@ -498,7 +497,8 @@
     {
      "t": "pencil",
      "start": 125.5,
-     "end": 126.36
+     "end": 126.36,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -509,7 +509,6 @@
    "text": "Q is for quill.",
    "start": 126.36,
    "end": 131.54,
-   "pic": "jazz_Q",
    "words": [
     {
      "t": "Q",
@@ -529,7 +528,8 @@
     {
      "t": "quill",
      "start": 130.46,
-     "end": 131.54
+     "end": 131.54,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -540,7 +540,6 @@
    "text": "R is for rain.",
    "start": 131.54,
    "end": 136.3,
-   "pic": "jazz_R",
    "words": [
     {
      "t": "R",
@@ -560,7 +559,8 @@
     {
      "t": "rain",
      "start": 135.44,
-     "end": 136.3
+     "end": 136.3,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -571,7 +571,6 @@
    "text": "S is for sofa.",
    "start": 137.9,
    "end": 141.48,
-   "pic": "jazz_S",
    "words": [
     {
      "t": "S",
@@ -591,7 +590,8 @@
     {
      "t": "sofa",
      "start": 140.62,
-     "end": 141.48
+     "end": 141.48,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -602,7 +602,6 @@
    "text": "T is for tiger.",
    "start": 142.96,
    "end": 146.1,
-   "pic": "jazz_T",
    "words": [
     {
      "t": "T",
@@ -622,7 +621,8 @@
     {
      "t": "tiger",
      "start": 145.46,
-     "end": 146.1
+     "end": 146.1,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -633,7 +633,6 @@
    "text": "U is for usher.",
    "start": 147.26,
    "end": 150.22,
-   "pic": "jazz_U",
    "words": [
     {
      "t": "U",
@@ -653,7 +652,8 @@
     {
      "t": "usher",
      "start": 149.42,
-     "end": 150.22
+     "end": 150.22,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -664,7 +664,6 @@
    "text": "V is for velvet.",
    "start": 150.76,
    "end": 154.16,
-   "pic": "jazz_V",
    "words": [
     {
      "t": "V",
@@ -684,7 +683,8 @@
     {
      "t": "velvet",
      "start": 153.3,
-     "end": 154.16
+     "end": 154.16,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -695,7 +695,6 @@
    "text": "W is for wagon.",
    "start": 155.0,
    "end": 157.58,
-   "pic": "jazz_W",
    "words": [
     {
      "t": "W",
@@ -715,7 +714,8 @@
     {
      "t": "wagon",
      "start": 156.74,
-     "end": 157.58
+     "end": 157.58,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -726,7 +726,6 @@
    "text": "X is for tux.",
    "start": 159.06,
    "end": 162.36,
-   "pic": "jazz_X",
    "words": [
     {
      "t": "X",
@@ -746,7 +745,8 @@
     {
      "t": "tux",
      "start": 161.18,
-     "end": 162.36
+     "end": 162.36,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured-heard-differently"
@@ -757,7 +757,6 @@
    "text": "Y is for yacht.",
    "start": 162.88,
    "end": 165.54,
-   "pic": "jazz_Y",
    "words": [
     {
      "t": "Y",
@@ -777,7 +776,8 @@
     {
      "t": "yacht",
      "start": 164.92,
-     "end": 165.54
+     "end": 165.54,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -788,7 +788,6 @@
    "text": "Z is for zigzag.",
    "start": 166.1,
    "end": 171.2,
-   "pic": "jazz_Z",
    "words": [
     {
      "t": "Z",
@@ -808,7 +807,8 @@
     {
      "t": "zigzag",
      "start": 168.98,
-     "end": 171.2
+     "end": 171.2,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"

@@ -19,181 +19,211 @@
    "section": "Chant",
    "n": 1,
    "text": "axe axe axe axe axe",
-   "start": 4.41,
+   "start": 4.44,
    "end": 18.22,
    "pic": "X_axe",
    "words": [
     {
      "t": "axe",
-     "start": 4.41,
-     "end": 7.17
+     "start": 4.44,
+     "end": 6.04,
+     "pic": "X_axe"
     },
     {
      "t": "axe",
-     "start": 7.17,
-     "end": 9.93
+     "start": 7.21,
+     "end": 8.81,
+     "pic": "X_axe"
     },
     {
      "t": "axe",
-     "start": 9.93,
-     "end": 12.7
+     "start": 10.0,
+     "end": 11.6,
+     "pic": "X_axe"
     },
     {
      "t": "axe",
-     "start": 12.7,
-     "end": 15.46
+     "start": 12.74,
+     "end": 14.34,
+     "pic": "X_axe"
     },
     {
      "t": "axe",
-     "start": 15.46,
-     "end": 18.22
+     "start": 15.53,
+     "end": 17.13,
+     "pic": "X_axe"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 2,
    "text": "box box box box box",
-   "start": 18.22,
+   "start": 18.38,
    "end": 22.83,
    "pic": "X_box",
    "words": [
     {
      "t": "box",
-     "start": 18.22,
-     "end": 19.14
+     "start": 18.38,
+     "end": 19.16,
+     "pic": "X_box"
     },
     {
      "t": "box",
-     "start": 19.14,
-     "end": 20.06
+     "start": 19.16,
+     "end": 20.12,
+     "pic": "X_box"
     },
     {
      "t": "box",
-     "start": 20.06,
-     "end": 20.98
+     "start": 20.12,
+     "end": 20.88,
+     "pic": "X_box"
     },
     {
      "t": "box",
-     "start": 20.99,
-     "end": 21.91
+     "start": 20.88,
+     "end": 22.05,
+     "pic": "X_box"
     },
     {
      "t": "box",
-     "start": 21.91,
-     "end": 22.83
+     "start": 22.05,
+     "end": 22.83,
+     "pic": "X_box"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 3,
    "text": "fox fox fox fox fox",
-   "start": 22.83,
+   "start": 22.48,
    "end": 32.03,
    "pic": "X_fox",
    "words": [
     {
      "t": "fox",
-     "start": 22.83,
-     "end": 24.67
+     "start": 22.48,
+     "end": 24.08,
+     "pic": "X_fox"
     },
     {
      "t": "fox",
-     "start": 24.67,
-     "end": 26.51
+     "start": 24.89,
+     "end": 26.46,
+     "pic": "X_fox"
     },
     {
      "t": "fox",
-     "start": 26.51,
-     "end": 28.35
+     "start": 26.46,
+     "end": 28.06,
+     "pic": "X_fox"
     },
     {
      "t": "fox",
-     "start": 28.35,
-     "end": 30.19
+     "start": 28.31,
+     "end": 29.91,
+     "pic": "X_fox"
     },
     {
      "t": "fox",
-     "start": 30.19,
-     "end": 32.03
+     "start": 30.26,
+     "end": 31.86,
+     "pic": "X_fox"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 4,
    "text": "six six six six six",
-   "start": 32.04,
+   "start": 31.86,
    "end": 45.85,
    "pic": "X_six",
    "words": [
     {
      "t": "six",
-     "start": 32.04,
-     "end": 34.8
+     "start": 31.86,
+     "end": 33.46,
+     "pic": "X_six"
     },
     {
      "t": "six",
-     "start": 34.8,
-     "end": 37.56
+     "start": 34.9,
+     "end": 36.5,
+     "pic": "X_six"
     },
     {
      "t": "six",
-     "start": 37.56,
-     "end": 40.32
+     "start": 37.62,
+     "end": 39.22,
+     "pic": "X_six"
     },
     {
      "t": "six",
-     "start": 40.32,
-     "end": 43.09
+     "start": 40.14,
+     "end": 41.74,
+     "pic": "X_six"
     },
     {
      "t": "six",
-     "start": 43.09,
-     "end": 45.85
+     "start": 43.06,
+     "end": 44.66,
+     "pic": "X_six"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 5,
    "text": "mix mix mix mix mix",
-   "start": 45.85,
+   "start": 45.82,
    "end": 59.66,
    "pic": "X_mix",
    "words": [
     {
      "t": "mix",
-     "start": 45.85,
-     "end": 48.61
+     "start": 45.82,
+     "end": 47.42,
+     "pic": "X_mix"
     },
     {
      "t": "mix",
-     "start": 48.61,
-     "end": 51.37
+     "start": 48.73,
+     "end": 50.33,
+     "pic": "X_mix"
     },
     {
      "t": "mix",
-     "start": 51.37,
-     "end": 54.14
+     "start": 51.2,
+     "end": 52.8,
+     "pic": "X_mix"
     },
     {
      "t": "mix",
-     "start": 54.14,
-     "end": 56.9
+     "start": 54.13,
+     "end": 55.73,
+     "pic": "X_mix"
     },
     {
      "t": "mix",
-     "start": 56.9,
-     "end": 59.66
+     "start": 56.95,
+     "end": 58.55,
+     "pic": "X_mix"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   }
  ]
 }

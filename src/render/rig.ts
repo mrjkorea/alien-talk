@@ -271,7 +271,49 @@ function kneeForward(model: THREE.Object3D, root: THREE.Group, pairs: [string, s
   return worst;
 }
 
+const floatCache = new Map<string, THREE.CanvasTexture>();
+
+/** A big letter glyph with a white outline and no backing card, billboarded above a kid. */
+function floatingLetter(label: string): THREE.Sprite {
+  const text = String(label || "?");
+  let map = floatCache.get(text);
+  if (!map) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 256;
+    const g = canvas.getContext("2d");
+    if (g) {
+      let size = text.length > 2 ? 150 : 210;
+      g.font = `700 ${size}px Fredoka, 'Trebuchet MS', Verdana, sans-serif`;
+      const w = g.measureText(text).width;
+      if (w > 470) {
+        size = Math.floor(size * (470 / w));
+        g.font = `700 ${size}px Fredoka, 'Trebuchet MS', Verdana, sans-serif`;
+      }
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.lineJoin = "round";
+      g.lineWidth = 26;
+      g.strokeStyle = "#ffffff";
+      g.strokeText(text, 256, 136);
+      g.fillStyle = "#e63946";
+      g.fillText(text, 256, 136);
+    }
+    map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    floatCache.set(text, map);
+  }
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthTest: false, depthWrite: false }));
+  sprite.scale.set(0.9, 0.45, 1);
+  sprite.renderOrder = 90;
+  // Never a raycast target (occlusion and picking rays have no camera set for sprites).
+  sprite.raycast = () => {};
+  sprite.name = "badge";
+  return sprite;
+}
+
 export function createRig(who: Who, makePatch: (label: string) => THREE.Mesh): Actor {
+  const tags = new Map<THREE.Object3D, THREE.Object3D>();
   const found = fits.get(who);
   if (!found) throw new Error(`3D rig for ${who} is not loaded`);
   const fit: Fit = found;
@@ -408,6 +450,10 @@ export function createRig(who: Who, makePatch: (label: string) => THREE.Mesh): A
       /* The landing is the clip. A scale punch used to squash the sprite. */
     },
     setBadge(label) {
+      if (badge) {
+        tags.get(badge)?.removeFromParent();
+        tags.delete(badge);
+      }
       badge?.removeFromParent();
       badge = null;
       if (!label) return;
@@ -417,6 +463,16 @@ export function createRig(who: Who, makePatch: (label: string) => THREE.Mesh): A
       badge.rotation.set(0, 0, 0);
       badge.scale.setScalar(who === "zoey" ? 0.45 : 0.62);
       model.add(badge);
+      // Jay 2026-12-06: the letter must read from anywhere. A big floating letter (no card) above the head.
+      if (who !== "zoey") {
+        const tag = floatingLetter(label);
+        tag.position.set(0, fit.height + 0.32, 0);
+        root.add(tag);
+        const prev = badge;
+        const shirt = badge;
+        badge = shirt;
+        tags.set(prev, tag);
+      }
     },
     face(x, z) {
       const dx = x - root.position.x;

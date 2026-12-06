@@ -4,7 +4,7 @@
  "title": "Alphabet song 3: Rock",
  "audio": "audio/songs/03-rock.mp3",
  "duration": 174.05,
- "picBase": "karaoke/img/letter_cards/",
+ "picBase": "assets/karaoke/img/chant_words/",
  "picExt": ".jpg",
  "lines": [
   {
@@ -13,7 +13,7 @@
    "text": "A is for ax.",
    "start": 12.46,
    "end": 14.64,
-   "pic": "rock_A",
+   "pic": "A_ax",
    "words": [
     {
      "t": "A",
@@ -33,7 +33,8 @@
     {
      "t": "ax",
      "start": 14.0,
-     "end": 14.64
+     "end": 14.64,
+     "pic": "A_ax"
     }
    ],
    "timing": "measured"
@@ -44,7 +45,7 @@
    "text": "B is for bed.",
    "start": 15.04,
    "end": 17.24,
-   "pic": "rock_B",
+   "pic": "B_bed",
    "words": [
     {
      "t": "B",
@@ -64,7 +65,8 @@
     {
      "t": "bed",
      "start": 16.62,
-     "end": 17.24
+     "end": 17.24,
+     "pic": "B_bed"
     }
    ],
    "timing": "measured"
@@ -75,7 +77,7 @@
    "text": "C is for cup.",
    "start": 18.06,
    "end": 19.78,
-   "pic": "rock_C",
+   "pic": "C_cup",
    "words": [
     {
      "t": "C",
@@ -95,7 +97,8 @@
     {
      "t": "cup",
      "start": 19.2,
-     "end": 19.78
+     "end": 19.78,
+     "pic": "C_cup"
     }
    ],
    "timing": "measured"
@@ -106,7 +109,7 @@
    "text": "D is for door.",
    "start": 20.64,
    "end": 22.32,
-   "pic": "rock_D",
+   "pic": "D_door",
    "words": [
     {
      "t": "D",
@@ -126,7 +129,8 @@
     {
      "t": "door",
      "start": 21.9,
-     "end": 22.32
+     "end": 22.32,
+     "pic": "D_door"
     }
    ],
    "timing": "measured"
@@ -137,7 +141,7 @@
    "text": "E is for elbow.",
    "start": 23.28,
    "end": 25.04,
-   "pic": "rock_E",
+   "pic": "E_elbow",
    "words": [
     {
      "t": "E",
@@ -157,7 +161,8 @@
     {
      "t": "elbow",
      "start": 24.46,
-     "end": 25.04
+     "end": 25.04,
+     "pic": "E_elbow"
     }
    ],
    "timing": "measured"
@@ -168,7 +173,7 @@
    "text": "F is for fork.",
    "start": 25.7,
    "end": 27.8,
-   "pic": "rock_F",
+   "pic": "F_fork",
    "words": [
     {
      "t": "F",
@@ -188,7 +193,8 @@
     {
      "t": "fork",
      "start": 27.02,
-     "end": 27.8
+     "end": 27.8,
+     "pic": "F_fork"
     }
    ],
    "timing": "measured"
@@ -199,7 +205,7 @@
    "text": "G is for gum.",
    "start": 28.28,
    "end": 29.98,
-   "pic": "rock_G",
+   "pic": "G_gum",
    "words": [
     {
      "t": "G",
@@ -219,7 +225,8 @@
     {
      "t": "gum",
      "start": 29.64,
-     "end": 29.98
+     "end": 29.98,
+     "pic": "G_gum"
     }
    ],
    "timing": "measured"
@@ -230,7 +237,7 @@
    "text": "H is for house.",
    "start": 29.98,
    "end": 33.16,
-   "pic": "rock_H",
+   "pic": "H_house",
    "words": [
     {
      "t": "H",
@@ -250,7 +257,8 @@
     {
      "t": "house",
      "start": 32.28,
-     "end": 33.16
+     "end": 33.16,
+     "pic": "H_house"
     }
    ],
    "timing": "measured"
@@ -261,7 +269,7 @@
    "text": "I is for ink.",
    "start": 45.18,
    "end": 48.52,
-   "pic": "rock_I",
+   "pic": "I_ink",
    "words": [
     {
      "t": "I",
@@ -281,7 +289,8 @@
     {
      "t": "ink",
      "start": 47.92,
-     "end": 48.52
+     "end": 48.52,
+     "pic": "I_ink"
     }
    ],
    "timing": "measured"
@@ -292,7 +301,7 @@
    "text": "J is for jug.",
    "start": 48.52,
    "end": 51.24,
-   "pic": "rock_J",
+   "pic": "J_jug",
    "words": [
     {
      "t": "J",
@@ -312,7 +321,8 @@
     {
      "t": "jug",
      "start": 50.54,
-     "end": 51.24
+     "end": 51.24,
+     "pic": "J_jug"
     }
    ],
    "timing": "measured"
@@ -323,7 +333,7 @@
    "text": "K is for king.",
    "start": 51.24,
    "end": 53.82,
-   "pic": "rock_K",
+   "pic": "K_king",
    "words": [
     {
      "t": "K",
@@ -343,7 +353,8 @@
     {
      "t": "king",
      "start": 53.12,
-     "end": 53.82
+     "end": 53.82,
+     "pic": "K_king"
     }
    ],
    "timing": "measured"
@@ -354,7 +365,7 @@
    "text": "L is for leg.",
    "start": 53.82,
    "end": 56.44,
-   "pic": "rock_L",
+   "pic": "L_leg",
    "words": [
     {
      "t": "L",
@@ -374,7 +385,8 @@
     {
      "t": "leg",
      "start": 55.74,
-     "end": 56.44
+     "end": 56.44,
+     "pic": "L_leg"
     }
    ],
    "timing": "measured"
@@ -385,7 +397,7 @@
    "text": "M is for milk.",
    "start": 56.44,
    "end": 58.94,
-   "pic": "rock_M",
+   "pic": "M_milk",
    "words": [
     {
      "t": "M",
@@ -405,7 +417,8 @@
     {
      "t": "milk",
      "start": 58.32,
-     "end": 58.94
+     "end": 58.94,
+     "pic": "M_milk"
     }
    ],
    "timing": "measured"
@@ -416,7 +429,7 @@
    "text": "N is for net.",
    "start": 58.94,
    "end": 61.58,
-   "pic": "rock_N",
+   "pic": "N_net",
    "words": [
     {
      "t": "N",
@@ -436,7 +449,8 @@
     {
      "t": "net",
      "start": 61.0,
-     "end": 61.58
+     "end": 61.58,
+     "pic": "N_net"
     }
    ],
    "timing": "measured"
@@ -447,7 +461,7 @@
    "text": "O is for otter.",
    "start": 61.58,
    "end": 64.4,
-   "pic": "rock_O",
+   "pic": "O_otter",
    "words": [
     {
      "t": "O",
@@ -467,7 +481,8 @@
     {
      "t": "otter",
      "start": 63.56,
-     "end": 64.4
+     "end": 64.4,
+     "pic": "O_otter"
     }
    ],
    "timing": "measured"
@@ -478,7 +493,7 @@
    "text": "P is for pan.",
    "start": 64.4,
    "end": 66.86,
-   "pic": "rock_P",
+   "pic": "P_pan",
    "words": [
     {
      "t": "P",
@@ -498,7 +513,8 @@
     {
      "t": "pan",
      "start": 66.18,
-     "end": 66.86
+     "end": 66.86,
+     "pic": "P_pan"
     }
    ],
    "timing": "measured"
@@ -509,7 +525,7 @@
    "text": "Q is for quiz.",
    "start": 66.86,
    "end": 69.44,
-   "pic": "rock_Q",
+   "pic": "Q_quiz",
    "words": [
     {
      "t": "Q",
@@ -529,7 +545,8 @@
     {
      "t": "quiz",
      "start": 68.74,
-     "end": 69.44
+     "end": 69.44,
+     "pic": "Q_quiz"
     }
    ],
    "timing": "measured"
@@ -540,7 +557,7 @@
    "text": "R is for rug.",
    "start": 69.44,
    "end": 72.16,
-   "pic": "rock_R",
+   "pic": "R_rug",
    "words": [
     {
      "t": "R",
@@ -560,7 +577,8 @@
     {
      "t": "rug",
      "start": 71.4,
-     "end": 72.16
+     "end": 72.16,
+     "pic": "R_rug"
     }
    ],
    "timing": "measured"
@@ -571,7 +589,7 @@
    "text": "S is for sand.",
    "start": 72.16,
    "end": 74.76,
-   "pic": "rock_S",
+   "pic": "S_sand",
    "words": [
     {
      "t": "S",
@@ -591,7 +609,8 @@
     {
      "t": "sand",
      "start": 73.98,
-     "end": 74.76
+     "end": 74.76,
+     "pic": "S_sand"
     }
    ],
    "timing": "measured"
@@ -602,7 +621,7 @@
    "text": "T is for tub.",
    "start": 74.76,
    "end": 77.6,
-   "pic": "rock_T",
+   "pic": "T_tub",
    "words": [
     {
      "t": "T",
@@ -622,7 +641,8 @@
     {
      "t": "tub",
      "start": 76.62,
-     "end": 77.6
+     "end": 77.6,
+     "pic": "T_tub"
     }
    ],
    "timing": "measured"
@@ -633,7 +653,7 @@
    "text": "U is for umpire.",
    "start": 90.5,
    "end": 93.26,
-   "pic": "rock_U",
+   "pic": "U_umpire",
    "words": [
     {
      "t": "U",
@@ -653,7 +673,8 @@
     {
      "t": "umpire",
      "start": 92.24,
-     "end": 93.26
+     "end": 93.26,
+     "pic": "U_umpire"
     }
    ],
    "timing": "measured"
@@ -664,7 +685,7 @@
    "text": "V is for vest.",
    "start": 93.26,
    "end": 95.48,
-   "pic": "rock_V",
+   "pic": "V_vest",
    "words": [
     {
      "t": "V",
@@ -684,7 +705,8 @@
     {
      "t": "vest",
      "start": 94.84,
-     "end": 95.48
+     "end": 95.48,
+     "pic": "V_vest"
     }
    ],
    "timing": "measured"
@@ -695,7 +717,7 @@
    "text": "W is for wall.",
    "start": 95.48,
    "end": 98.12,
-   "pic": "rock_W",
+   "pic": "W_wall",
    "words": [
     {
      "t": "W",
@@ -715,7 +737,8 @@
     {
      "t": "wall",
      "start": 97.48,
-     "end": 98.12
+     "end": 98.12,
+     "pic": "W_wall"
     }
    ],
    "timing": "measured"
@@ -726,7 +749,7 @@
    "text": "X is for fox.",
    "start": 98.12,
    "end": 100.7,
-   "pic": "rock_X",
+   "pic": "F_fox",
    "words": [
     {
      "t": "X",
@@ -746,7 +769,8 @@
     {
      "t": "fox",
      "start": 100.04,
-     "end": 100.7
+     "end": 100.7,
+     "pic": "F_fox"
     }
    ],
    "timing": "measured"
@@ -757,7 +781,7 @@
    "text": "Y is for yarn.",
    "start": 100.7,
    "end": 103.36,
-   "pic": "rock_Y",
+   "pic": "Y_yarn",
    "words": [
     {
      "t": "Y",
@@ -777,7 +801,8 @@
     {
      "t": "yarn",
      "start": 102.68,
-     "end": 103.36
+     "end": 103.36,
+     "pic": "Y_yarn"
     }
    ],
    "timing": "measured"
@@ -788,7 +813,7 @@
    "text": "Z is for zip.",
    "start": 103.36,
    "end": 106.12,
-   "pic": "rock_Z",
+   "pic": "Z_zip",
    "words": [
     {
      "t": "Z",
@@ -808,7 +833,8 @@
     {
      "t": "zip",
      "start": 105.3,
-     "end": 106.12
+     "end": 106.12,
+     "pic": "Z_zip"
     }
    ],
    "timing": "measured"

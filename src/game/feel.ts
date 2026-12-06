@@ -118,7 +118,7 @@ export function clearSpot(
     const clean = (px: number, pz: number) =>
       !solids.some((s) => overlap(px, pz, radius, s) > 0.01) && !near.some((o) => Math.hypot(px - o.x, pz - o.z) < radius + o.r - 0.02);
     if (clean(first.x, first.z)) return first;
-    for (const ring of [0.15, 0.3, 0.45, 0.6, 0.8, 1.0, 1.2]) {
+    for (const ring of [0.15, 0.3, 0.45, 0.6, 0.75, 0.9]) {
       for (let k = 0; k < 24; k++) {
         const a = (k / 24) * Math.PI * 2;
         const px = clamp(x + Math.cos(a) * ring, bounds.minX + radius, bounds.maxX - radius);

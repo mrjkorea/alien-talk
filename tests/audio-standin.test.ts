@@ -131,7 +131,7 @@ describe("phonics stand-ins", () => {
     expect(fetches).toEqual(["/alien-talk/assets/audio/at_sound_a.wav"]);
   });
 
-  it("plays a recorded bark and whine without dropping the call", async () => {
+  it("plays only the approved bark and whine beside the call (yip is silent)", async () => {
     const fetches: string[] = [];
     const audio = installAudio(async (url) => {
       fetches.push(url);
@@ -142,8 +142,9 @@ describe("phonics stand-ins", () => {
     });
     const bus = new AudioBus({ note: () => null, entry: () => undefined } as never);
     const playing = bus.play("at_sound_a");
-    bus.aside("yip");
+    bus.aside("happy");
     bus.aside("whine");
+    bus.aside("yip");
     await playing;
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(audio.state()).toBe("running");

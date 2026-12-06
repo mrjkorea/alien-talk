@@ -255,6 +255,9 @@ export function hopRound(host: RoundHost): Round {
     celebrateHold() {
       return finale ? 2.6 : 1.15;
     },
+    done() {
+      return finale;
+    },
     update(rawDt, input) {
       clock += rawDt;
       const dt = rawDt;

@@ -38,8 +38,8 @@ export class AudioBus {
 
   /** A short recorded effect. It plays beside the call and does not stop it. */
   effect(name: "step" | "throw" | "catch" | "swoosh" | "hop" | "cheer"): void {
-    const gain = name === "step" ? 0.28 : name === "cheer" ? 0.34 : 0.32;
-    void this.playClip(`sfx/${name}.wav`, name, gain);
+    /* Jay 2026-12-06: no SFX at all. Feedback is only Zoey's happy bark (right) and whine (wrong). */
+    void name;
   }
 
   /**
@@ -47,9 +47,13 @@ export class AudioBus {
    * A missing file falls back to the old stand-in bark, never to speech.
    */
   aside(kind: "happy" | "yip" | "whine" | "celebrate" | "sniff" | "pant" | "big"): void {
+    // Only the two approved dog sounds: a happy bark and a soft whine. Everything else is silent
+    // (sniff, pant, yip) or the happy bark (celebrate, big).
+    if (kind === "sniff" || kind === "pant" || kind === "yip") return;
+    if (kind === "celebrate" || kind === "big") kind = "happy";
     const ctx = this.ensure();
     void ctx.resume();
-    const ids: Record<typeof kind, string> = {
+    const ids: Record<string, string> = {
       happy: "at_line_zoey_bark_happy",
       yip: "at_line_zoey_yip",
       whine: "at_line_zoey_whine_soft",
@@ -142,6 +146,8 @@ export class AudioBus {
   }
 
   async play(id: string): Promise<void> {
+    // One voice at a time: whatever was speaking stops before the next line starts.
+    this.stop();
     const my = ++this.token;
     await this.resume();
     const url = this.book.note(id);
@@ -244,6 +250,11 @@ export class AudioBus {
   }
 
   private async pattern(id: string, my: number): Promise<void> {
+    // A missing clip stays silent (no beeps or buzzer tones).
+    if (!this.fast || this.fast) {
+      await wait(this.pace(250), my, this);
+      return;
+    }
     const ctx = this.ensure();
     const t0 = ctx.currentTime + 0.02;
     let length = 0.45;

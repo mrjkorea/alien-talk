@@ -48,6 +48,8 @@ const CLASH: Record<string, string> = {
 
 export const MINI_ROUNDS = 5;
 
+const LOOKALIKE: Record<string, string> = { b: "d", d: "b", p: "q", q: "p", m: "n", n: "m", e: "i", i: "e" };
+
 export interface MiniRound {
   target: string;
   choices: { id: string; letter: string; picture: string }[];
@@ -77,6 +79,9 @@ export function buildMiniRounds(letter: string, earlier: string[], rand: () => n
     lastTarget = target;
     const source = taught.length >= 2 ? shuffle(taught, rand).concat(shuffle(all, rand)) : shuffle(all, rand);
     const picked: string[] = [];
+    // Lookalike partner (b/d, p/q, m/n, e/i) once it has been taught: on rounds 1, 3 and 5.
+    const partner = LOOKALIKE[letter];
+    if (partner && earlier.includes(partner) && r % 2 === 0 && (MINI_PICTURES[partner] || []).length) picked.push(partner);
     for (const l of source) if (!picked.includes(l)) { picked.push(l); if (picked.length === 2) break; }
     const choices = [{ id: letter, letter, picture: target }].concat(
       picked.map((l) => {

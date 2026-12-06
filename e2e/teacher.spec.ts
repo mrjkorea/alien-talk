@@ -195,7 +195,7 @@ test("teacher deep links open the letter and step", async ({ page }) => {
   for (const item of cases) {
     await page.goto(`/alien-talk/?teacher=1&debug=1&tts=0&letter=${item.letter}&step=${item.step}`);
     await ready(page, item.letter, item.step);
-    if (item.step !== "slideshow") await letterBadges(page);
+    if (item.step !== "slideshow" && item.step !== "test") await letterBadges(page);
     if (item.letter === "q" && item.step === "test") {
       const ids = await page.evaluate(() => {
         const at = (window as unknown as { __AT?: Probe }).__AT;

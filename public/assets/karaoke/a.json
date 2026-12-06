@@ -19,181 +19,211 @@
    "section": "Chant",
    "n": 1,
    "text": "apple apple apple apple apple",
-   "start": 0.14,
+   "start": 0.11,
    "end": 13.79,
    "pic": "A_apple",
    "words": [
     {
      "t": "apple",
-     "start": 0.14,
-     "end": 2.87
+     "start": 0.11,
+     "end": 1.71,
+     "pic": "A_apple"
     },
     {
      "t": "apple",
-     "start": 2.87,
-     "end": 5.6
+     "start": 2.89,
+     "end": 4.49,
+     "pic": "A_apple"
     },
     {
      "t": "apple",
-     "start": 5.6,
-     "end": 8.33
+     "start": 5.54,
+     "end": 7.14,
+     "pic": "A_apple"
     },
     {
      "t": "apple",
-     "start": 8.33,
-     "end": 11.06
+     "start": 8.49,
+     "end": 10.09,
+     "pic": "A_apple"
     },
     {
      "t": "apple",
-     "start": 11.06,
-     "end": 13.79
+     "start": 11.08,
+     "end": 12.68,
+     "pic": "A_apple"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 2,
    "text": "animal animal animal animal animal",
-   "start": 13.8,
+   "start": 13.56,
    "end": 27.45,
    "pic": "A_animal",
    "words": [
     {
      "t": "animal",
-     "start": 13.8,
-     "end": 16.53
+     "start": 13.56,
+     "end": 15.16,
+     "pic": "A_animal"
     },
     {
      "t": "animal",
-     "start": 16.53,
-     "end": 19.26
+     "start": 16.52,
+     "end": 18.12,
+     "pic": "A_animal"
     },
     {
      "t": "animal",
-     "start": 19.26,
-     "end": 21.99
+     "start": 19.27,
+     "end": 20.87,
+     "pic": "A_animal"
     },
     {
      "t": "animal",
-     "start": 21.99,
-     "end": 24.72
+     "start": 22.22,
+     "end": 23.82,
+     "pic": "A_animal"
     },
     {
      "t": "animal",
-     "start": 24.72,
-     "end": 27.45
+     "start": 24.87,
+     "end": 26.47,
+     "pic": "A_animal"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 3,
    "text": "attic attic attic attic attic",
-   "start": 27.45,
+   "start": 27.14,
    "end": 36.55,
    "pic": "A_attic",
    "words": [
     {
      "t": "attic",
-     "start": 27.45,
-     "end": 29.27
+     "start": 27.14,
+     "end": 28.74,
+     "pic": "A_attic"
     },
     {
      "t": "attic",
-     "start": 29.27,
-     "end": 31.09
+     "start": 29.34,
+     "end": 30.94,
+     "pic": "A_attic"
     },
     {
      "t": "attic",
-     "start": 31.09,
-     "end": 32.91
+     "start": 31.21,
+     "end": 32.81,
+     "pic": "A_attic"
     },
     {
      "t": "attic",
-     "start": 32.91,
-     "end": 34.73
+     "start": 32.84,
+     "end": 34.44,
+     "pic": "A_attic"
     },
     {
      "t": "attic",
-     "start": 34.73,
-     "end": 36.55
+     "start": 34.8,
+     "end": 36.4,
+     "pic": "A_attic"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 4,
    "text": "ant ant ant ant ant",
-   "start": 36.55,
+   "start": 36.53,
    "end": 41.11,
    "pic": "A_ant",
    "words": [
     {
      "t": "ant",
-     "start": 36.55,
-     "end": 37.46
+     "start": 36.53,
+     "end": 37.66,
+     "pic": "A_ant"
     },
     {
      "t": "ant",
-     "start": 37.46,
-     "end": 38.37
+     "start": 37.66,
+     "end": 38.23,
+     "pic": "A_ant"
     },
     {
      "t": "ant",
-     "start": 38.37,
-     "end": 39.28
+     "start": 38.23,
+     "end": 39.37,
+     "pic": "A_ant"
     },
     {
      "t": "ant",
-     "start": 39.28,
-     "end": 40.19
+     "start": 39.37,
+     "end": 39.97,
+     "pic": "A_ant"
     },
     {
      "t": "ant",
-     "start": 40.19,
-     "end": 41.11
+     "start": 39.97,
+     "end": 41.11,
+     "pic": "A_ant"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 5,
    "text": "ax ax ax ax ax",
-   "start": 41.11,
+   "start": 40.75,
    "end": 54.76,
    "pic": "A_ax",
    "words": [
     {
      "t": "ax",
-     "start": 41.11,
-     "end": 43.84
+     "start": 40.75,
+     "end": 42.35,
+     "pic": "A_ax"
     },
     {
      "t": "ax",
-     "start": 43.84,
-     "end": 46.57
+     "start": 43.95,
+     "end": 45.55,
+     "pic": "A_ax"
     },
     {
      "t": "ax",
-     "start": 46.57,
-     "end": 49.3
+     "start": 46.83,
+     "end": 48.43,
+     "pic": "A_ax"
     },
     {
      "t": "ax",
-     "start": 49.3,
-     "end": 52.03
+     "start": 49.09,
+     "end": 50.69,
+     "pic": "A_ax"
     },
     {
      "t": "ax",
-     "start": 52.03,
-     "end": 54.76
+     "start": 51.98,
+     "end": 53.58,
+     "pic": "A_ax"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   }
  ]
 }

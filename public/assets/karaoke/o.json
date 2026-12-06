@@ -27,181 +27,211 @@
    "section": "Chant",
    "n": 1,
    "text": "octopus octopus octopus octopus octopus",
-   "start": 0.11,
+   "start": 0.1,
    "end": 24.18,
    "pic": "O_octopus",
    "words": [
     {
      "t": "octopus",
-     "start": 0.11,
-     "end": 0.87
+     "start": 0.1,
+     "end": 1.7,
+     "pic": "O_octopus"
     },
     {
      "t": "octopus",
-     "start": 6.17,
-     "end": 10.68
+     "start": 6.13,
+     "end": 7.73,
+     "pic": "O_octopus"
     },
     {
      "t": "octopus",
-     "start": 10.68,
-     "end": 15.18
+     "start": 10.75,
+     "end": 12.35,
+     "pic": "O_octopus"
     },
     {
      "t": "octopus",
-     "start": 15.18,
-     "end": 19.68
+     "start": 15.1,
+     "end": 16.7,
+     "pic": "O_octopus"
     },
     {
      "t": "octopus",
-     "start": 19.68,
-     "end": 24.18
+     "start": 19.72,
+     "end": 21.32,
+     "pic": "O_octopus"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 2,
    "text": "olive olive olive olive olive",
-   "start": 24.19,
+   "start": 24.35,
    "end": 45.94,
    "pic": "O_olive",
    "words": [
     {
      "t": "olive",
-     "start": 24.19,
-     "end": 28.54
+     "start": 24.35,
+     "end": 25.95,
+     "pic": "O_olive"
     },
     {
      "t": "olive",
-     "start": 28.54,
-     "end": 32.89
+     "start": 28.43,
+     "end": 30.03,
+     "pic": "O_olive"
     },
     {
      "t": "olive",
-     "start": 32.89,
-     "end": 37.24
+     "start": 32.85,
+     "end": 34.45,
+     "pic": "O_olive"
     },
     {
      "t": "olive",
-     "start": 37.24,
-     "end": 41.59
+     "start": 37.44,
+     "end": 39.04,
+     "pic": "O_olive"
     },
     {
      "t": "olive",
-     "start": 41.59,
-     "end": 45.94
+     "start": 41.69,
+     "end": 43.29,
+     "pic": "O_olive"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 3,
    "text": "otter otter otter otter otter",
-   "start": 48.58,
+   "start": 48.55,
    "end": 71.57,
    "pic": "O_otter",
    "words": [
     {
      "t": "otter",
-     "start": 48.58,
-     "end": 53.18
+     "start": 48.55,
+     "end": 50.15,
+     "pic": "O_otter"
     },
     {
      "t": "otter",
-     "start": 53.18,
-     "end": 57.78
+     "start": 53.2,
+     "end": 54.8,
+     "pic": "O_otter"
     },
     {
      "t": "otter",
-     "start": 57.78,
-     "end": 62.37
+     "start": 57.73,
+     "end": 59.33,
+     "pic": "O_otter"
     },
     {
      "t": "otter",
-     "start": 62.37,
-     "end": 66.97
+     "start": 62.43,
+     "end": 64.03,
+     "pic": "O_otter"
     },
     {
      "t": "otter",
-     "start": 66.97,
-     "end": 71.57
+     "start": 67.03,
+     "end": 68.63,
+     "pic": "O_otter"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 4,
    "text": "ox ox ox ox ox",
-   "start": 71.57,
+   "start": 71.53,
    "end": 94.56,
    "pic": "O_ox",
    "words": [
     {
      "t": "ox",
-     "start": 71.57,
-     "end": 76.17
+     "start": 71.53,
+     "end": 73.13,
+     "pic": "O_ox"
     },
     {
      "t": "ox",
-     "start": 76.17,
-     "end": 80.77
+     "start": 76.26,
+     "end": 77.86,
+     "pic": "O_ox"
     },
     {
      "t": "ox",
-     "start": 80.77,
-     "end": 85.36
+     "start": 80.86,
+     "end": 82.46,
+     "pic": "O_ox"
     },
     {
      "t": "ox",
-     "start": 85.36,
-     "end": 89.96
+     "start": 85.43,
+     "end": 87.03,
+     "pic": "O_ox"
     },
     {
      "t": "ox",
-     "start": 89.96,
-     "end": 94.56
+     "start": 90.12,
+     "end": 91.72,
+     "pic": "O_ox"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 5,
    "text": "office office office office office",
-   "start": 94.56,
+   "start": 94.69,
    "end": 117.55,
    "pic": "O_office",
    "words": [
     {
      "t": "office",
-     "start": 94.56,
-     "end": 99.16
+     "start": 94.69,
+     "end": 96.29,
+     "pic": "O_office"
     },
     {
      "t": "office",
-     "start": 99.16,
-     "end": 103.76
+     "start": 99.35,
+     "end": 100.95,
+     "pic": "O_office"
     },
     {
      "t": "office",
-     "start": 103.76,
-     "end": 108.35
+     "start": 103.7,
+     "end": 105.3,
+     "pic": "O_office"
     },
     {
      "t": "office",
-     "start": 108.35,
-     "end": 112.95
+     "start": 108.59,
+     "end": 110.19,
+     "pic": "O_office"
     },
     {
      "t": "office",
-     "start": 112.95,
-     "end": 117.55
+     "start": 113.21,
+     "end": 114.81,
+     "pic": "O_office"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   }
  ]
 }

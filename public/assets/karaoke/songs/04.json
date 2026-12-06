@@ -4,7 +4,7 @@
  "title": "Alphabet song 4: Reggae",
  "audio": "audio/songs/04-reggae.mp3",
  "duration": 162.91,
- "picBase": "karaoke/img/letter_cards/",
+ "picBase": "assets/karaoke/img/chant_words/",
  "picExt": ".jpg",
  "lines": [
   {
@@ -13,7 +13,7 @@
    "text": "A is for attic.",
    "start": 10.58,
    "end": 14.48,
-   "pic": "reggae_A",
+   "pic": "A_attic",
    "words": [
     {
      "t": "A",
@@ -33,7 +33,8 @@
     {
      "t": "attic",
      "start": 13.94,
-     "end": 14.48
+     "end": 14.48,
+     "pic": "A_attic"
     }
    ],
    "timing": "measured"
@@ -44,7 +45,7 @@
    "text": "B is for book.",
    "start": 15.58,
    "end": 19.64,
-   "pic": "reggae_B",
+   "pic": "B_book",
    "words": [
     {
      "t": "B",
@@ -64,7 +65,8 @@
     {
      "t": "book",
      "start": 19.0,
-     "end": 19.64
+     "end": 19.64,
+     "pic": "B_book"
     }
    ],
    "timing": "measured"
@@ -75,7 +77,7 @@
    "text": "C is for corn.",
    "start": 20.88,
    "end": 25.1,
-   "pic": "reggae_C",
+   "pic": "C_corn",
    "words": [
     {
      "t": "C",
@@ -95,7 +97,8 @@
     {
      "t": "corn",
      "start": 24.16,
-     "end": 25.1
+     "end": 25.1,
+     "pic": "C_corn"
     }
    ],
    "timing": "measured"
@@ -106,7 +109,7 @@
    "text": "D is for dad.",
    "start": 26.14,
    "end": 29.9,
-   "pic": "reggae_D",
+   "pic": "D_dad",
    "words": [
     {
      "t": "D",
@@ -126,7 +129,8 @@
     {
      "t": "dad",
      "start": 29.36,
-     "end": 29.9
+     "end": 29.9,
+     "pic": "D_dad"
     }
    ],
    "timing": "measured"
@@ -137,7 +141,7 @@
    "text": "E is for engine.",
    "start": 29.9,
    "end": 35.48,
-   "pic": "reggae_E",
+   "pic": "E_engine",
    "words": [
     {
      "t": "E",
@@ -157,7 +161,8 @@
     {
      "t": "engine",
      "start": 34.58,
-     "end": 35.48
+     "end": 35.48,
+     "pic": "E_engine"
     }
    ],
    "timing": "measured-heard-differently"
@@ -168,7 +173,7 @@
    "text": "F is for fox.",
    "start": 35.48,
    "end": 40.36,
-   "pic": "reggae_F",
+   "pic": "F_fox",
    "words": [
     {
      "t": "F",
@@ -188,7 +193,8 @@
     {
      "t": "fox",
      "start": 39.68,
-     "end": 40.36
+     "end": 40.36,
+     "pic": "F_fox"
     }
    ],
    "timing": "measured"
@@ -199,7 +205,7 @@
    "text": "G is for gun.",
    "start": 40.36,
    "end": 45.34,
-   "pic": "reggae_G",
+   "pic": "G_gun",
    "words": [
     {
      "t": "G",
@@ -219,7 +225,8 @@
     {
      "t": "gun",
      "start": 44.82,
-     "end": 45.34
+     "end": 45.34,
+     "pic": "G_gun"
     }
    ],
    "timing": "measured"
@@ -230,7 +237,7 @@
    "text": "H is for horse.",
    "start": 45.34,
    "end": 50.94,
-   "pic": "reggae_H",
+   "pic": "H_horse",
    "words": [
     {
      "t": "H",
@@ -250,7 +257,8 @@
     {
      "t": "horse",
      "start": 50.08,
-     "end": 50.94
+     "end": 50.94,
+     "pic": "H_horse"
     }
    ],
    "timing": "measured"
@@ -261,7 +269,7 @@
    "text": "I is for inch.",
    "start": 50.94,
    "end": 56.12,
-   "pic": "reggae_I",
+   "pic": "I_inch",
    "words": [
     {
      "t": "I",
@@ -281,7 +289,8 @@
     {
      "t": "inch",
      "start": 55.2,
-     "end": 56.12
+     "end": 56.12,
+     "pic": "I_inch"
     }
    ],
    "timing": "measured"
@@ -292,7 +301,7 @@
    "text": "J is for jet.",
    "start": 56.12,
    "end": 60.92,
-   "pic": "reggae_J",
+   "pic": "J_jet",
    "words": [
     {
      "t": "J",
@@ -312,7 +321,8 @@
     {
      "t": "jet",
      "start": 60.34,
-     "end": 60.92
+     "end": 60.92,
+     "pic": "J_jet"
     }
    ],
    "timing": "measured"
@@ -323,7 +333,7 @@
    "text": "K is for kitten.",
    "start": 60.92,
    "end": 66.18,
-   "pic": "reggae_K",
+   "pic": "K_kitten",
    "words": [
     {
      "t": "K",
@@ -343,7 +353,8 @@
     {
      "t": "kitten",
      "start": 65.52,
-     "end": 66.18
+     "end": 66.18,
+     "pic": "K_kitten"
     }
    ],
    "timing": "measured"
@@ -354,7 +365,7 @@
    "text": "L is for log.",
    "start": 67.66,
    "end": 71.46,
-   "pic": "reggae_L",
+   "pic": "L_log",
    "words": [
     {
      "t": "L",
@@ -374,7 +385,8 @@
     {
      "t": "log",
      "start": 70.7,
-     "end": 71.46
+     "end": 71.46,
+     "pic": "L_log"
     }
    ],
    "timing": "measured"
@@ -385,7 +397,7 @@
    "text": "M is for mop.",
    "start": 71.46,
    "end": 76.24,
-   "pic": "reggae_M",
+   "pic": "M_mop",
    "words": [
     {
      "t": "M",
@@ -405,7 +417,8 @@
     {
      "t": "mop",
      "start": 75.64,
-     "end": 76.24
+     "end": 76.24,
+     "pic": "M_mop"
     }
    ],
    "timing": "measured"
@@ -416,7 +429,7 @@
    "text": "N is for nail.",
    "start": 77.7,
    "end": 81.78,
-   "pic": "reggae_N",
+   "pic": "N_nail",
    "words": [
     {
      "t": "N",
@@ -436,7 +449,8 @@
     {
      "t": "nail",
      "start": 81.04,
-     "end": 81.78
+     "end": 81.78,
+     "pic": "N_nail"
     }
    ],
    "timing": "measured"
@@ -447,7 +461,7 @@
    "text": "O is for ox.",
    "start": 81.78,
    "end": 87.0,
-   "pic": "reggae_O",
+   "pic": "O_ox",
    "words": [
     {
      "t": "O",
@@ -467,7 +481,8 @@
     {
      "t": "ox",
      "start": 86.24,
-     "end": 87.0
+     "end": 87.0,
+     "pic": "O_ox"
     }
    ],
    "timing": "measured"
@@ -478,7 +493,7 @@
    "text": "P is for pot.",
    "start": 87.0,
    "end": 91.96,
-   "pic": "reggae_P",
+   "pic": "P_pot",
    "words": [
     {
      "t": "P",
@@ -498,7 +513,8 @@
     {
      "t": "pot",
      "start": 91.36,
-     "end": 91.96
+     "end": 91.96,
+     "pic": "P_pot"
     }
    ],
    "timing": "measured"
@@ -509,7 +525,7 @@
    "text": "Q is for quail.",
    "start": 91.96,
    "end": 97.78,
-   "pic": "reggae_Q",
+   "pic": "Q_quail",
    "words": [
     {
      "t": "Q",
@@ -529,7 +545,8 @@
     {
      "t": "quail",
      "start": 96.52,
-     "end": 97.78
+     "end": 97.78,
+     "pic": "Q_quail"
     }
    ],
    "timing": "measured"
@@ -540,7 +557,7 @@
    "text": "R is for ring.",
    "start": 97.78,
    "end": 102.6,
-   "pic": "reggae_R",
+   "pic": "R_ring",
    "words": [
     {
      "t": "R",
@@ -560,7 +577,8 @@
     {
      "t": "ring",
      "start": 101.78,
-     "end": 102.6
+     "end": 102.6,
+     "pic": "R_ring"
     }
    ],
    "timing": "measured"
@@ -571,7 +589,7 @@
    "text": "S is for soup.",
    "start": 102.6,
    "end": 107.26,
-   "pic": "reggae_S",
+   "pic": "S_soup",
    "words": [
     {
      "t": "S",
@@ -591,7 +609,8 @@
     {
      "t": "soup",
      "start": 106.7,
-     "end": 107.26
+     "end": 107.26,
+     "pic": "S_soup"
     }
    ],
    "timing": "measured"
@@ -602,7 +621,7 @@
    "text": "T is for tent.",
    "start": 108.8,
    "end": 112.8,
-   "pic": "reggae_T",
+   "pic": "T_tent",
    "words": [
     {
      "t": "T",
@@ -622,7 +641,8 @@
     {
      "t": "tent",
      "start": 112.1,
-     "end": 112.8
+     "end": 112.8,
+     "pic": "T_tent"
     }
    ],
    "timing": "measured"
@@ -633,7 +653,7 @@
    "text": "U is for underwear.",
    "start": 112.8,
    "end": 118.58,
-   "pic": "reggae_U",
+   "pic": "U_underwear",
    "words": [
     {
      "t": "U",
@@ -653,7 +673,8 @@
     {
      "t": "underwear",
      "start": 117.38,
-     "end": 118.58
+     "end": 118.58,
+     "pic": "U_underwear"
     }
    ],
    "timing": "measured"
@@ -664,7 +685,7 @@
    "text": "V is for violin.",
    "start": 118.58,
    "end": 123.98,
-   "pic": "reggae_V",
+   "pic": "V_violin",
    "words": [
     {
      "t": "V",
@@ -684,7 +705,8 @@
     {
      "t": "violin",
      "start": 122.48,
-     "end": 123.98
+     "end": 123.98,
+     "pic": "V_violin"
     }
    ],
    "timing": "measured"
@@ -695,7 +717,7 @@
    "text": "W is for water.",
    "start": 123.98,
    "end": 128.5,
-   "pic": "reggae_W",
+   "pic": "W_water",
    "words": [
     {
      "t": "W",
@@ -715,7 +737,8 @@
     {
      "t": "water",
      "start": 127.68,
-     "end": 128.5
+     "end": 128.5,
+     "pic": "W_water"
     }
    ],
    "timing": "measured"
@@ -726,7 +749,6 @@
    "text": "X is for wax.",
    "start": 128.5,
    "end": 133.78,
-   "pic": "reggae_X",
    "words": [
     {
      "t": "X",
@@ -746,7 +768,8 @@
     {
      "t": "wax",
      "start": 133.04,
-     "end": 133.78
+     "end": 133.78,
+     "pic": "assets/img/at_img_bg_clearing.png"
     }
    ],
    "timing": "measured"
@@ -757,7 +780,7 @@
    "text": "Y is for yogurt.",
    "start": 133.78,
    "end": 138.84,
-   "pic": "reggae_Y",
+   "pic": "Y_yogurt",
    "words": [
     {
      "t": "Y",
@@ -777,7 +800,8 @@
     {
      "t": "yogurt",
      "start": 137.94,
-     "end": 138.84
+     "end": 138.84,
+     "pic": "Y_yogurt"
     }
    ],
    "timing": "measured"
@@ -788,7 +812,7 @@
    "text": "Z is for zipper.",
    "start": 138.84,
    "end": 143.82,
-   "pic": "reggae_Z",
+   "pic": "Z_zipper",
    "words": [
     {
      "t": "Z",
@@ -808,7 +832,8 @@
     {
      "t": "zipper",
      "start": 143.06,
-     "end": 143.82
+     "end": 143.82,
+     "pic": "Z_zipper"
     }
    ],
    "timing": "measured"

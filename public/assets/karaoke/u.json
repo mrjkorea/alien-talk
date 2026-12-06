@@ -19,181 +19,211 @@
    "section": "Chant",
    "n": 1,
    "text": "umbrella umbrella umbrella umbrella umbrella",
-   "start": 0.05,
+   "start": 0.06,
    "end": 14.45,
    "pic": "U_umbrella",
    "words": [
     {
      "t": "umbrella",
-     "start": 0.05,
-     "end": 2.93
+     "start": 0.06,
+     "end": 1.66,
+     "pic": "U_umbrella"
     },
     {
      "t": "umbrella",
-     "start": 2.93,
-     "end": 5.81
+     "start": 2.96,
+     "end": 4.56,
+     "pic": "U_umbrella"
     },
     {
      "t": "umbrella",
      "start": 5.81,
-     "end": 8.69
+     "end": 7.41,
+     "pic": "U_umbrella"
     },
     {
      "t": "umbrella",
-     "start": 8.69,
-     "end": 11.57
+     "start": 8.71,
+     "end": 10.31,
+     "pic": "U_umbrella"
     },
     {
      "t": "umbrella",
-     "start": 11.57,
-     "end": 14.45
+     "start": 11.54,
+     "end": 13.14,
+     "pic": "U_umbrella"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 2,
    "text": "uncle uncle uncle uncle uncle",
-   "start": 14.46,
+   "start": 14.43,
    "end": 19.26,
    "pic": "U_uncle",
    "words": [
     {
      "t": "uncle",
-     "start": 14.46,
-     "end": 15.42
+     "start": 14.43,
+     "end": 15.29,
+     "pic": "U_uncle"
     },
     {
      "t": "uncle",
-     "start": 15.42,
-     "end": 16.38
+     "start": 15.29,
+     "end": 16.14,
+     "pic": "U_uncle"
     },
     {
      "t": "uncle",
-     "start": 16.38,
-     "end": 17.34
+     "start": 16.14,
+     "end": 17.31,
+     "pic": "U_uncle"
     },
     {
      "t": "uncle",
-     "start": 17.34,
-     "end": 18.3
+     "start": 17.31,
+     "end": 18.44,
+     "pic": "U_uncle"
     },
     {
      "t": "uncle",
-     "start": 18.3,
-     "end": 19.26
+     "start": 18.44,
+     "end": 19.26,
+     "pic": "U_uncle"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 3,
    "text": "umpire umpire umpire umpire umpire",
-   "start": 19.26,
+   "start": 19.33,
    "end": 28.86,
    "pic": "U_umpire",
    "words": [
     {
      "t": "umpire",
-     "start": 19.26,
-     "end": 21.18
+     "start": 19.33,
+     "end": 20.93,
+     "pic": "U_umpire"
     },
     {
      "t": "umpire",
-     "start": 21.18,
-     "end": 23.1
+     "start": 21.08,
+     "end": 22.68,
+     "pic": "U_umpire"
     },
     {
      "t": "umpire",
-     "start": 23.1,
-     "end": 25.02
+     "start": 23.07,
+     "end": 24.67,
+     "pic": "U_umpire"
     },
     {
      "t": "umpire",
-     "start": 25.02,
-     "end": 26.94
+     "start": 24.79,
+     "end": 26.39,
+     "pic": "U_umpire"
     },
     {
      "t": "umpire",
-     "start": 26.94,
-     "end": 28.86
+     "start": 26.81,
+     "end": 28.41,
+     "pic": "U_umpire"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 4,
    "text": "underwear underwear underwear underwear underwear",
-   "start": 28.86,
+   "start": 28.89,
    "end": 43.27,
    "pic": "U_underwear",
    "words": [
     {
      "t": "underwear",
-     "start": 28.86,
-     "end": 31.74
+     "start": 28.89,
+     "end": 30.49,
+     "pic": "U_underwear"
     },
     {
      "t": "underwear",
-     "start": 31.74,
-     "end": 34.62
+     "start": 31.71,
+     "end": 33.31,
+     "pic": "U_underwear"
     },
     {
      "t": "underwear",
-     "start": 34.62,
-     "end": 37.5
+     "start": 34.63,
+     "end": 36.23,
+     "pic": "U_underwear"
     },
     {
      "t": "underwear",
-     "start": 37.5,
-     "end": 40.38
+     "start": 37.56,
+     "end": 39.16,
+     "pic": "U_underwear"
     },
     {
      "t": "underwear",
-     "start": 40.38,
-     "end": 43.27
+     "start": 40.43,
+     "end": 42.03,
+     "pic": "U_underwear"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   },
   {
    "section": "Chant",
    "n": 5,
    "text": "underpass underpass underpass underpass underpass",
-   "start": 43.27,
+   "start": 43.28,
    "end": 57.67,
    "pic": "U_underpass",
    "words": [
     {
      "t": "underpass",
-     "start": 43.27,
-     "end": 46.15
+     "start": 43.28,
+     "end": 44.88,
+     "pic": "U_underpass"
     },
     {
      "t": "underpass",
-     "start": 46.15,
-     "end": 49.03
+     "start": 46.22,
+     "end": 47.82,
+     "pic": "U_underpass"
     },
     {
      "t": "underpass",
-     "start": 49.03,
-     "end": 51.91
+     "start": 48.89,
+     "end": 50.49,
+     "pic": "U_underpass"
     },
     {
      "t": "underpass",
-     "start": 51.91,
-     "end": 54.79
+     "start": 51.95,
+     "end": 53.55,
+     "pic": "U_underpass"
     },
     {
      "t": "underpass",
-     "start": 54.79,
-     "end": 57.67
+     "start": 54.86,
+     "end": 56.46,
+     "pic": "U_underpass"
     }
    ],
-   "timing": "estimated"
+   "timing": "measured",
+   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
   }
  ]
 }
