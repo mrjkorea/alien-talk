@@ -10,6 +10,8 @@
  * the child picks the letter they heard. 8 correct answers end a game. A wrong answer plays only Zoey's
  * whine and re-says the same syllable once; a second miss moves on to a new syllable (not counted).
  * Zoey twirls and hops with her bark, and droops (head and tail down, crouched) with her whine.
+ * Simon (Jay t127u): the letter to listen for is shown big top-left ("Bb"), no shirt letters, and each call
+ * has a 3-second countdown; no answer by the end counts as STAY.
  */
 import { Curriculum2D, type CurItem } from "./curriculum2d";
 import { spellChoice } from "../curriculum/questions";
@@ -201,6 +203,10 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
   let busy = true;
   let roundsDone = 0;
   let hint = "";
+  /** Simon: the letter to listen for, drawn big in the top-left ("Bb"). */
+  let bigLetter = "";
+  /** Simon: start of the 3-second answer window (0 = none). */
+  let countdownT0 = 0;
   const cur = new Curriculum2D(o.syllables, target, o.miniPassed || {}, o.review || []);
   const history: { call: string; target: string; choices: string[]; review: boolean; picks: string[]; result: "right" | "moved_on" }[] = [];
   const state: Record<string, unknown> = {
@@ -565,6 +571,41 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     }
     drawButtons();
     drawSpeaker();
+    if (bigLetter) {
+      ctx.save();
+      ctx.font = `700 210px Fredoka, "Arial Rounded MT Bold", Arial, sans-serif`;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.lineWidth = 14;
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#1d1d3a";
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeText(bigLetter, 120, 250);
+      ctx.fillText(bigLetter, 120, 250);
+      ctx.restore();
+    }
+    if (countdownT0) {
+      const left = Math.max(0, 3 - (now - countdownT0) / 1000);
+      const cx = 1060;
+      const cy = 160;
+      ctx.save();
+      ctx.fillStyle = "rgba(255,255,255,0.9)";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 70, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = left > 1 ? "#2bb24c" : "#e0752d";
+      ctx.lineWidth = 14;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 62, -Math.PI / 2, -Math.PI / 2 + (left / 3) * Math.PI * 2);
+      ctx.stroke();
+      ctx.font = `700 76px Fredoka, Arial, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#1d1d3a";
+      ctx.fillText(String(Math.max(1, Math.ceil(left))), cx, cy + 4);
+      ctx.restore();
+    }
     for (const c of confetti) {
       ctx.fillStyle = c.c;
       ctx.fillRect(c.x, c.y, c.r, c.r * 0.6);
@@ -963,7 +1004,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     let pos = 0;
     let answer: (id: string) => void = () => undefined;
     hint = "→ or Space = GO   ·   ↓ = STAY";
-    buttons.push({ id: "go", x: 380, y: 112, w: 230, h: 84, label: "GO ➜", color: "#2bb24c" }, { id: "stay", x: 670, y: 112, w: 230, h: 84, label: "STAY ✋", color: "#e0752d" });
+    buttons.push({ id: "go", x: 470, y: 112, w: 230, h: 84, label: "GO ➜", color: "#2bb24c" }, { id: "stay", x: 740, y: 112, w: 230, h: 84, label: "STAY ✋", color: "#e0752d" });
     onKey = (k) => {
       if (busy) return;
       if (k === "go" || k === "ArrowRight" || k === "ArrowUp" || k === " " || k === "Enter" || k === "d" || k === "w") answer("go");
@@ -973,9 +1014,9 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
       if (!busy && x > alien.x + 40) answer("go");
     };
     await say("at_line_hold_still");
-    // The caller wears the letter to listen for, and says its sound first.
-    caller.letter = target;
-    caller.label = labelFor(target);
+    // Jay t127u: no letters on the caller or kids; the letter to listen for is shown big, top-left, all game.
+    bigLetter = target.toUpperCase() + target;
+    state.bigLetter = bigLetter;
     const entry = o.syllables.letters.find((e) => e.letter === target);
     await sound(entry?.game_call_asset || `at_sound_${target}`);
     await wait(400);
@@ -990,7 +1031,20 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
       caller.jump = performance.now();
       await sound();
       while (!closed) {
-        const pick = await waitPick((fin) => (answer = fin));
+        // 3-second answer window after the call; no answer counts as STAY
+        countdownT0 = performance.now();
+        state.countdown = true;
+        const pick = await waitPick((fin) => {
+          answer = fin;
+          const t = setTimeout(() => fin("stay"), 3000);
+          answer = (id: string) => {
+            clearTimeout(t);
+            fin(id);
+          };
+          answerHook = answer;
+        });
+        countdownT0 = 0;
+        state.countdown = false;
         setBusy(true);
         picks.push(pick);
         if (pick === want) {
