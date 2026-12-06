@@ -4,224 +4,242 @@
  "letter": "j",
  "title": "Chant J",
  "audio": "audio/chants/chant6_J.mp3",
- "duration": 62.14,
+ "duration": 60.74,
  "picBase": "karaoke/img/chant_words/",
  "picExt": ".jpg",
  "wordAudioBase": "audio/words/",
  "voiced": [
   [
-   17.83,
-   21.0
+   9.0,
+   12.4
   ],
   [
-   22.77,
-   25.63
+   13.53,
+   18.8
   ],
   [
-   27.34,
-   35.78
+   27.64,
+   30.38
+  ],
+  [
+   31.66,
+   32.59
+  ],
+  [
+   36.84,
+   41.81
+  ],
+  [
+   46.07,
+   48.91
+  ],
+  [
+   53.05,
+   55.85
   ]
  ],
  "lines": [
   {
-   "start": 18.35,
-   "end": 21.52,
+   "start": 9.17,
+   "end": 17.68,
    "pic": "J_jam",
    "words": [
     {
      "t": "jam",
-     "start": 18.35,
-     "end": 18.92,
+     "start": 9.17,
+     "end": 11.02,
      "pic": "J_jam"
     },
     {
      "t": "jam",
-     "start": 18.92,
-     "end": 19.49,
+     "start": 11.02,
+     "end": 13.9,
      "pic": "J_jam"
     },
     {
      "t": "jam",
-     "start": 19.49,
-     "end": 20.04,
+     "start": 13.9,
+     "end": 15.07,
      "pic": "J_jam"
     },
     {
      "t": "jam",
-     "start": 20.04,
-     "end": 20.61,
+     "start": 15.07,
+     "end": 16.75,
      "pic": "J_jam"
     },
     {
      "t": "jam",
-     "start": 20.61,
-     "end": 21.52,
+     "start": 16.75,
+     "end": 17.68,
      "pic": "J_jam"
     }
    ],
    "timing": "measured",
-   "section": 1
+   "section": 1,
+   "onsets": 14
   },
   {
-   "start": 22.88,
-   "end": 26.1,
+   "start": 18.63,
+   "end": 27.28,
    "pic": "J_jar",
    "words": [
     {
      "t": "jar",
-     "start": 22.88,
-     "end": 23.5,
+     "start": 18.63,
+     "end": 20.56,
      "pic": "J_jar"
     },
     {
      "t": "jar",
-     "start": 23.5,
-     "end": 24.03,
+     "start": 20.56,
+     "end": 22.49,
      "pic": "J_jar"
     },
     {
      "t": "jar",
-     "start": 24.03,
-     "end": 24.64,
+     "start": 22.49,
+     "end": 24.42,
      "pic": "J_jar"
     },
     {
      "t": "jar",
-     "start": 24.64,
-     "end": 25.19,
+     "start": 24.42,
+     "end": 26.35,
      "pic": "J_jar"
     },
     {
      "t": "jar",
-     "start": 25.19,
-     "end": 26.1,
+     "start": 26.35,
+     "end": 27.28,
      "pic": "J_jar"
     }
    ],
    "timing": "measured",
-   "section": 2
+   "section": 2,
+   "onsets": 2
   },
   {
-   "start": 27.4,
-   "end": 30.33,
+   "start": 28.29,
+   "end": 37.55,
    "pic": "J_jug",
    "words": [
     {
      "t": "jug",
-     "start": 27.4,
-     "end": 28.11,
+     "start": 28.29,
+     "end": 28.88,
      "pic": "J_jug"
     },
     {
      "t": "jug",
-     "start": 28.11,
-     "end": 28.65,
+     "start": 28.88,
+     "end": 30.02,
      "pic": "J_jug"
     },
     {
      "t": "jug",
-     "start": 28.65,
-     "end": 29.22,
+     "start": 30.02,
+     "end": 31.69,
      "pic": "J_jug"
     },
     {
      "t": "jug",
-     "start": 29.22,
-     "end": 29.77,
+     "start": 31.69,
+     "end": 36.87,
      "pic": "J_jug"
     },
     {
      "t": "jug",
-     "start": 29.77,
-     "end": 30.33,
+     "start": 36.87,
+     "end": 37.55,
      "pic": "J_jug"
     }
    ],
    "timing": "measured",
-   "section": 3
+   "section": 3,
+   "onsets": 7
   },
   {
-   "start": 30.33,
-   "end": 31.81,
-   "pic": "J_jug",
-   "words": [
-    {
-     "t": "jug",
-     "start": 30.33,
-     "end": 30.9,
-     "pic": "J_jug"
-    },
-    {
-     "t": "jug",
-     "start": 30.9,
-     "end": 31.81,
-     "pic": "J_jug"
-    }
-   ],
-   "timing": "measured",
-   "section": 3
-  },
-  {
-   "start": 31.92,
-   "end": 34.33,
+   "start": 37.56,
+   "end": 42.04,
    "pic": "J_jet",
    "words": [
     {
      "t": "jet",
-     "start": 31.92,
-     "end": 32.67,
+     "start": 37.56,
+     "end": 38.77,
      "pic": "J_jet"
     },
     {
      "t": "jet",
-     "start": 32.67,
-     "end": 33.12,
+     "start": 38.77,
+     "end": 39.28,
      "pic": "J_jet"
     },
     {
      "t": "jet",
-     "start": 33.12,
-     "end": 33.79,
+     "start": 39.28,
+     "end": 40.44,
      "pic": "J_jet"
     },
     {
      "t": "jet",
-     "start": 33.79,
-     "end": 34.33,
+     "start": 40.44,
+     "end": 41.11,
+     "pic": "J_jet"
+    },
+    {
+     "t": "jet",
+     "start": 41.11,
+     "end": 42.04,
      "pic": "J_jet"
     }
    ],
    "timing": "measured",
-   "section": 4
+   "section": 4,
+   "onsets": 8
   },
   {
-   "start": 34.33,
-   "end": 36.05,
+   "start": 46.08,
+   "end": 56.11,
    "pic": "J_jeep",
    "words": [
     {
      "t": "jeep",
-     "start": 34.33,
-     "end": 34.9,
+     "start": 46.08,
+     "end": 47.08,
      "pic": "J_jeep"
     },
     {
      "t": "jeep",
-     "start": 34.9,
-     "end": 35.48,
+     "start": 47.08,
+     "end": 48.1,
      "pic": "J_jeep"
     },
     {
      "t": "jeep",
-     "start": 35.48,
-     "end": 36.05,
+     "start": 48.1,
+     "end": 54.02,
+     "pic": "J_jeep"
+    },
+    {
+     "t": "jeep",
+     "start": 54.02,
+     "end": 55.18,
+     "pic": "J_jeep"
+    },
+    {
+     "t": "jeep",
+     "start": 55.18,
+     "end": 56.11,
      "pic": "J_jeep"
     }
    ],
    "timing": "measured",
-   "section": 5
+   "section": 5,
+   "onsets": 11
   }
  ],
  "timing": "measured",
- "timingSource": "vocal-stem beat grid + novelty sections (1 block(s) of 5 words), 2026-12-06"
+ "timingSource": "chant6 Flow Music cut; demucs vocal stem, voiced-beat onsets, burst labels by whisper-large-v3 likelihood + lyric-order DP (45 onsets, 7 bursts), 2026-12-07"
 }

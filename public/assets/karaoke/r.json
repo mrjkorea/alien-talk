@@ -4,566 +4,246 @@
  "letter": "r",
  "title": "Chant R",
  "audio": "audio/chants/chant6_R.mp3",
- "duration": 60.67,
+ "duration": 58.33,
  "picBase": "karaoke/img/chant_words/",
  "picExt": ".jpg",
  "wordAudioBase": "audio/words/",
  "voiced": [
   [
-   4.59,
-   7.52
+   9.35,
+   12.31
   ],
   [
-   9.13,
-   11.84
+   13.63,
+   15.98
   ],
   [
-   13.67,
-   17.71
+   18.57,
+   20.56
   ],
   [
-   20.78,
-   24.35
+   23.12,
+   25.25
   ],
   [
-   28.08,
-   33.19
+   36.88,
+   39.04
   ],
   [
-   36.64,
-   55.98
+   41.59,
+   43.61
+  ],
+  [
+   45.84,
+   52.79
+  ],
+  [
+   53.1,
+   55.19
   ]
  ],
  "lines": [
   {
-   "start": 4.67,
-   "end": 7.64,
+   "start": 9.44,
+   "end": 20.12,
    "pic": "R_rabbit",
    "words": [
     {
      "t": "rabbit",
-     "start": 4.67,
-     "end": 5.26,
+     "start": 9.44,
+     "end": 11.03,
      "pic": "R_rabbit"
     },
     {
      "t": "rabbit",
-     "start": 5.26,
-     "end": 5.83,
+     "start": 11.03,
+     "end": 14.03,
      "pic": "R_rabbit"
     },
     {
      "t": "rabbit",
-     "start": 5.83,
-     "end": 6.41,
+     "start": 14.03,
+     "end": 15.19,
      "pic": "R_rabbit"
     },
     {
      "t": "rabbit",
-     "start": 6.41,
-     "end": 6.97,
+     "start": 15.19,
+     "end": 19.19,
      "pic": "R_rabbit"
     },
     {
      "t": "rabbit",
-     "start": 6.97,
-     "end": 7.64,
+     "start": 19.19,
+     "end": 20.12,
      "pic": "R_rabbit"
     }
    ],
    "timing": "measured",
-   "section": 1
+   "section": 1,
+   "onsets": 14
   },
   {
-   "start": 7.64,
-   "end": 11.5,
-   "pic": "R_rabbit",
-   "words": [
-    {
-     "t": "rabbit",
-     "start": 7.64,
-     "end": 8.55,
-     "pic": "R_rabbit"
-    },
-    {
-     "t": "rabbit",
-     "start": 9.22,
-     "end": 9.82,
-     "pic": "R_rabbit"
-    },
-    {
-     "t": "rabbit",
-     "start": 9.82,
-     "end": 10.38,
-     "pic": "R_rabbit"
-    },
-    {
-     "t": "rabbit",
-     "start": 10.38,
-     "end": 10.94,
-     "pic": "R_rabbit"
-    },
-    {
-     "t": "rabbit",
-     "start": 10.94,
-     "end": 11.5,
-     "pic": "R_rabbit"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 11.5,
-   "end": 12.41,
-   "pic": "R_rabbit",
-   "words": [
-    {
-     "t": "rabbit",
-     "start": 11.5,
-     "end": 12.41,
-     "pic": "R_rabbit"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 13.8,
-   "end": 16.77,
+   "start": 23.22,
+   "end": 25.59,
    "pic": "R_rat",
    "words": [
     {
      "t": "rat",
-     "start": 13.8,
-     "end": 14.4,
+     "start": 23.22,
+     "end": 23.67,
      "pic": "R_rat"
     },
     {
      "t": "rat",
-     "start": 14.4,
-     "end": 14.95,
+     "start": 23.67,
+     "end": 24.13,
      "pic": "R_rat"
     },
     {
      "t": "rat",
-     "start": 14.95,
-     "end": 15.55,
+     "start": 24.13,
+     "end": 24.58,
      "pic": "R_rat"
     },
     {
      "t": "rat",
-     "start": 15.55,
-     "end": 16.11,
+     "start": 24.58,
+     "end": 25.04,
      "pic": "R_rat"
     },
     {
      "t": "rat",
-     "start": 16.11,
-     "end": 16.77,
+     "start": 25.04,
+     "end": 25.59,
      "pic": "R_rat"
     }
    ],
    "timing": "measured",
-   "section": 2
+   "section": 2,
+   "onsets": 4
   },
   {
-   "start": 16.77,
-   "end": 18.26,
-   "pic": "R_rat",
-   "words": [
-    {
-     "t": "rat",
-     "start": 16.77,
-     "end": 17.35,
-     "pic": "R_rat"
-    },
-    {
-     "t": "rat",
-     "start": 17.35,
-     "end": 18.26,
-     "pic": "R_rat"
-    }
-   ],
-   "timing": "measured",
-   "section": 2
-  },
-  {
-   "start": 20.67,
-   "end": 23.54,
+   "start": 37.05,
+   "end": 39.4,
    "pic": "R_rug",
    "words": [
     {
      "t": "rug",
-     "start": 20.67,
-     "end": 21.25,
+     "start": 37.05,
+     "end": 37.5,
      "pic": "R_rug"
     },
     {
      "t": "rug",
-     "start": 21.25,
-     "end": 21.82,
+     "start": 37.5,
+     "end": 37.95,
      "pic": "R_rug"
     },
     {
      "t": "rug",
-     "start": 21.82,
-     "end": 22.46,
+     "start": 37.95,
+     "end": 38.4,
      "pic": "R_rug"
     },
     {
      "t": "rug",
-     "start": 22.46,
-     "end": 22.96,
+     "start": 38.4,
+     "end": 38.85,
      "pic": "R_rug"
     },
     {
      "t": "rug",
-     "start": 22.96,
-     "end": 23.54,
+     "start": 38.85,
+     "end": 39.4,
      "pic": "R_rug"
     }
    ],
    "timing": "measured",
-   "section": 3
+   "section": 3,
+   "onsets": 4
   },
   {
-   "start": 23.54,
-   "end": 25.02,
-   "pic": "R_rug",
-   "words": [
-    {
-     "t": "rug",
-     "start": 23.54,
-     "end": 24.11,
-     "pic": "R_rug"
-    },
-    {
-     "t": "rug",
-     "start": 24.11,
-     "end": 25.02,
-     "pic": "R_rug"
-    }
-   ],
-   "timing": "measured",
-   "section": 3
-  },
-  {
-   "start": 28.12,
-   "end": 31.54,
+   "start": 41.72,
+   "end": 44.01,
    "pic": "R_ring",
    "words": [
     {
      "t": "ring",
-     "start": 28.12,
-     "end": 28.68,
+     "start": 41.72,
+     "end": 42.16,
      "pic": "R_ring"
     },
     {
      "t": "ring",
-     "start": 28.68,
-     "end": 29.59,
+     "start": 42.16,
+     "end": 42.6,
      "pic": "R_ring"
     },
     {
      "t": "ring",
-     "start": 29.82,
-     "end": 30.39,
+     "start": 42.6,
+     "end": 43.03,
      "pic": "R_ring"
     },
     {
      "t": "ring",
-     "start": 30.39,
-     "end": 30.96,
+     "start": 43.03,
+     "end": 43.47,
      "pic": "R_ring"
     },
     {
      "t": "ring",
-     "start": 30.96,
-     "end": 31.54,
+     "start": 43.47,
+     "end": 44.01,
      "pic": "R_ring"
     }
    ],
    "timing": "measured",
-   "section": 4
+   "section": 4,
+   "onsets": 4
   },
   {
-   "start": 31.54,
-   "end": 33.6,
-   "pic": "R_ring",
-   "words": [
-    {
-     "t": "ring",
-     "start": 31.54,
-     "end": 32.45,
-     "pic": "R_ring"
-    },
-    {
-     "t": "ring",
-     "start": 32.69,
-     "end": 33.6,
-     "pic": "R_ring"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 36.7,
-   "end": 39.49,
+   "start": 45.87,
+   "end": 54.73,
    "pic": "R_roof",
    "words": [
     {
      "t": "roof",
-     "start": 36.7,
-     "end": 37.17,
+     "start": 45.87,
+     "end": 47.49,
      "pic": "R_roof"
     },
     {
      "t": "roof",
-     "start": 37.17,
-     "end": 37.82,
+     "start": 47.49,
+     "end": 49.8,
      "pic": "R_roof"
     },
     {
      "t": "roof",
-     "start": 37.82,
-     "end": 38.47,
+     "start": 49.8,
+     "end": 51.56,
      "pic": "R_roof"
     },
     {
      "t": "roof",
-     "start": 38.47,
-     "end": 38.96,
+     "start": 51.56,
+     "end": 53.8,
      "pic": "R_roof"
     },
     {
      "t": "roof",
-     "start": 38.96,
-     "end": 39.49,
+     "start": 53.8,
+     "end": 54.73,
      "pic": "R_roof"
     }
    ],
    "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 39.49,
-   "end": 42.38,
-   "pic": "R_roof",
-   "words": [
-    {
-     "t": "roof",
-     "start": 39.49,
-     "end": 40.22,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 40.22,
-     "end": 40.78,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 40.78,
-     "end": 41.12,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 41.12,
-     "end": 41.92,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 41.92,
-     "end": 42.38,
-     "pic": "R_roof"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 42.38,
-   "end": 45.26,
-   "pic": "R_roof",
-   "words": [
-    {
-     "t": "roof",
-     "start": 42.38,
-     "end": 42.97,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 42.97,
-     "end": 43.53,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 43.53,
-     "end": 44.07,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 44.07,
-     "end": 44.67,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 44.67,
-     "end": 45.26,
-     "pic": "R_roof"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 45.26,
-   "end": 48.12,
-   "pic": "R_roof",
-   "words": [
-    {
-     "t": "roof",
-     "start": 45.26,
-     "end": 45.84,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 45.84,
-     "end": 46.48,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 46.48,
-     "end": 46.98,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 46.98,
-     "end": 47.58,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 47.58,
-     "end": 48.12,
-     "pic": "R_roof"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 48.12,
-   "end": 50.98,
-   "pic": "R_roof",
-   "words": [
-    {
-     "t": "roof",
-     "start": 48.12,
-     "end": 48.76,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 48.76,
-     "end": 49.24,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 49.24,
-     "end": 49.69,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 49.69,
-     "end": 50.4,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 50.4,
-     "end": 50.98,
-     "pic": "R_roof"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 50.98,
-   "end": 54.27,
-   "pic": "R_roof",
-   "words": [
-    {
-     "t": "roof",
-     "start": 50.98,
-     "end": 51.63,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 51.63,
-     "end": 52.11,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 52.11,
-     "end": 52.68,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 52.68,
-     "end": 53.36,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 53.36,
-     "end": 54.27,
-     "pic": "R_roof"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 54.52,
-   "end": 56.09,
-   "pic": "R_roof",
-   "words": [
-    {
-     "t": "roof",
-     "start": 54.52,
-     "end": 55.43,
-     "pic": "R_roof"
-    },
-    {
-     "t": "roof",
-     "start": 55.52,
-     "end": 56.09,
-     "pic": "R_roof"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
+   "section": 5,
+   "onsets": 17
   }
  ],
  "timing": "measured",
- "timingSource": "vocal-stem beat grid + novelty sections (1 block(s) of 5 words), 2026-12-06"
+ "timingSource": "chant6 Flow Music cut; demucs vocal stem, voiced-beat onsets, burst labels by whisper-large-v3 likelihood + lyric-order DP (43 onsets, 8 bursts), 2026-12-07"
 }

@@ -4,338 +4,234 @@
  "letter": "b",
  "title": "Chant B",
  "audio": "audio/chants/chant6_B.mp3",
- "duration": 62.62,
+ "duration": 62.23,
  "picBase": "karaoke/img/chant_words/",
  "picExt": ".jpg",
  "wordAudioBase": "audio/words/",
  "voiced": [
   [
-   18.27,
-   26.75
+   4.58,
+   6.63
   ],
   [
-   27.69,
-   36.79
+   6.94,
+   8.49
   ],
   [
-   55.08,
-   59.1
+   24.27,
+   27.04
+  ],
+  [
+   28.8,
+   31.73
+  ],
+  [
+   56.58,
+   59.37
   ]
  ],
  "lines": [
   {
-   "start": 18.62,
-   "end": 21.5,
+   "start": 4.58,
+   "end": 6.73,
    "pic": "B_ball",
    "words": [
     {
      "t": "ball",
-     "start": 18.62,
-     "end": 19.23,
+     "start": 4.58,
+     "end": 4.99,
      "pic": "B_ball"
     },
     {
      "t": "ball",
-     "start": 19.23,
-     "end": 19.77,
+     "start": 4.99,
+     "end": 5.4,
      "pic": "B_ball"
     },
     {
      "t": "ball",
-     "start": 19.77,
-     "end": 20.35,
+     "start": 5.4,
+     "end": 5.81,
      "pic": "B_ball"
     },
     {
      "t": "ball",
-     "start": 20.35,
-     "end": 20.9,
+     "start": 5.81,
+     "end": 6.22,
      "pic": "B_ball"
     },
     {
      "t": "ball",
-     "start": 20.9,
-     "end": 21.5,
+     "start": 6.22,
+     "end": 6.73,
      "pic": "B_ball"
     }
    ],
    "timing": "measured",
-   "section": 1
+   "section": 1,
+   "onsets": 4
   },
   {
-   "start": 21.5,
-   "end": 22.97,
-   "pic": "B_ball",
-   "words": [
-    {
-     "t": "ball",
-     "start": 21.5,
-     "end": 22.06,
-     "pic": "B_ball"
-    },
-    {
-     "t": "ball",
-     "start": 22.06,
-     "end": 22.97,
-     "pic": "B_ball"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 23.17,
-   "end": 26.01,
+   "start": 6.94,
+   "end": 8.59,
    "pic": "B_bed",
    "words": [
     {
      "t": "bed",
-     "start": 23.17,
-     "end": 23.8,
+     "start": 6.94,
+     "end": 7.25,
      "pic": "B_bed"
     },
     {
      "t": "bed",
-     "start": 23.8,
-     "end": 24.36,
+     "start": 7.25,
+     "end": 7.56,
      "pic": "B_bed"
     },
     {
      "t": "bed",
-     "start": 24.36,
-     "end": 24.92,
+     "start": 7.56,
+     "end": 7.87,
      "pic": "B_bed"
     },
     {
      "t": "bed",
-     "start": 24.92,
-     "end": 25.47,
+     "start": 7.87,
+     "end": 8.18,
      "pic": "B_bed"
     },
     {
      "t": "bed",
-     "start": 25.47,
-     "end": 26.01,
+     "start": 8.18,
+     "end": 8.59,
      "pic": "B_bed"
     }
    ],
    "timing": "measured",
-   "section": 2
+   "section": 2,
+   "onsets": 3
   },
   {
-   "start": 26.01,
-   "end": 27.54,
-   "pic": "B_bed",
-   "words": [
-    {
-     "t": "bed",
-     "start": 26.01,
-     "end": 26.63,
-     "pic": "B_bed"
-    },
-    {
-     "t": "bed",
-     "start": 26.63,
-     "end": 27.54,
-     "pic": "B_bed"
-    }
-   ],
-   "timing": "measured",
-   "section": 2
-  },
-  {
-   "start": 27.74,
-   "end": 30.03,
+   "start": 24.3,
+   "end": 27.14,
    "pic": "B_book",
    "words": [
     {
      "t": "book",
-     "start": 27.74,
-     "end": 28.34,
+     "start": 24.3,
+     "end": 24.9,
      "pic": "B_book"
     },
     {
      "t": "book",
-     "start": 28.34,
-     "end": 28.91,
+     "start": 24.9,
+     "end": 25.46,
      "pic": "B_book"
     },
     {
      "t": "book",
-     "start": 28.91,
-     "end": 29.45,
+     "start": 25.46,
+     "end": 26.03,
      "pic": "B_book"
     },
     {
      "t": "book",
-     "start": 29.45,
-     "end": 30.03,
+     "start": 26.03,
+     "end": 26.58,
+     "pic": "B_book"
+    },
+    {
+     "t": "book",
+     "start": 26.58,
+     "end": 27.14,
      "pic": "B_book"
     }
    ],
    "timing": "measured",
-   "section": 3
+   "section": 3,
+   "onsets": 5
   },
   {
-   "start": 30.03,
-   "end": 32.87,
+   "start": 28.9,
+   "end": 31.83,
    "pic": "B_box",
    "words": [
     {
      "t": "box",
-     "start": 30.03,
+     "start": 28.9,
+     "end": 29.51,
+     "pic": "B_box"
+    },
+    {
+     "t": "box",
+     "start": 29.51,
+     "end": 30.07,
+     "pic": "B_box"
+    },
+    {
+     "t": "box",
+     "start": 30.07,
      "end": 30.64,
      "pic": "B_box"
     },
     {
      "t": "box",
      "start": 30.64,
-     "end": 31.2,
+     "end": 31.18,
      "pic": "B_box"
     },
     {
      "t": "box",
-     "start": 31.2,
-     "end": 31.78,
-     "pic": "B_box"
-    },
-    {
-     "t": "box",
-     "start": 31.78,
-     "end": 32.26,
-     "pic": "B_box"
-    },
-    {
-     "t": "box",
-     "start": 32.26,
-     "end": 32.87,
+     "start": 31.18,
+     "end": 31.83,
      "pic": "B_box"
     }
    ],
    "timing": "measured",
-   "section": 4
+   "section": 4,
+   "onsets": 5
   },
   {
-   "start": 32.87,
-   "end": 35.77,
-   "pic": "B_box",
-   "words": [
-    {
-     "t": "box",
-     "start": 32.87,
-     "end": 33.44,
-     "pic": "B_box"
-    },
-    {
-     "t": "box",
-     "start": 33.44,
-     "end": 34.02,
-     "pic": "B_box"
-    },
-    {
-     "t": "box",
-     "start": 34.02,
-     "end": 34.57,
-     "pic": "B_box"
-    },
-    {
-     "t": "box",
-     "start": 34.57,
-     "end": 35.21,
-     "pic": "B_box"
-    },
-    {
-     "t": "box",
-     "start": 35.21,
-     "end": 35.77,
-     "pic": "B_box"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 35.77,
-   "end": 37.54,
-   "pic": "B_box",
-   "words": [
-    {
-     "t": "box",
-     "start": 35.77,
-     "end": 36.3,
-     "pic": "B_box"
-    },
-    {
-     "t": "box",
-     "start": 36.3,
-     "end": 36.63,
-     "pic": "B_box"
-    },
-    {
-     "t": "box",
-     "start": 36.63,
-     "end": 37.54,
-     "pic": "B_box"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 55.18,
-   "end": 58.58,
+   "start": 56.61,
+   "end": 59.47,
    "pic": "B_bus",
    "words": [
     {
      "t": "bus",
-     "start": 55.18,
-     "end": 55.91,
+     "start": 56.61,
+     "end": 57.21,
      "pic": "B_bus"
     },
     {
      "t": "bus",
-     "start": 55.91,
-     "end": 56.31,
+     "start": 57.21,
+     "end": 57.78,
      "pic": "B_bus"
     },
     {
      "t": "bus",
-     "start": 56.31,
-     "end": 57.22,
+     "start": 57.78,
+     "end": 58.34,
      "pic": "B_bus"
     },
     {
      "t": "bus",
-     "start": 57.44,
-     "end": 58.06,
+     "start": 58.34,
+     "end": 58.89,
      "pic": "B_bus"
     },
     {
      "t": "bus",
-     "start": 58.06,
-     "end": 58.58,
+     "start": 58.89,
+     "end": 59.47,
      "pic": "B_bus"
     }
    ],
    "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 58.58,
-   "end": 59.15,
-   "pic": "B_bus",
-   "words": [
-    {
-     "t": "bus",
-     "start": 58.58,
-     "end": 59.15,
-     "pic": "B_bus"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
+   "section": 5,
+   "onsets": 5
   }
  ],
  "timing": "measured",
- "timingSource": "vocal-stem beat grid + novelty sections (1 block(s) of 5 words), 2026-12-06"
+ "timingSource": "chant6 Flow Music cut; demucs vocal stem, voiced-beat onsets, burst labels by whisper-large-v3 likelihood + lyric-order DP (22 onsets, 5 bursts), 2026-12-07"
 }

@@ -4,1366 +4,258 @@
  "letter": "l",
  "title": "Chant L",
  "audio": "audio/chants/chant6_L.mp3",
- "duration": 122.54,
+ "duration": 62.81,
  "picBase": "karaoke/img/chant_words/",
  "picExt": ".jpg",
  "wordAudioBase": "audio/words/",
  "voiced": [
   [
-   6.91,
-   109.9
+   9.36,
+   13.2
   ],
   [
-   110.9,
-   112.28
+   13.73,
+   17.83
+  ],
+  [
+   18.59,
+   22.46
+  ],
+  [
+   23.31,
+   31.86
+  ],
+  [
+   32.28,
+   36.46
+  ],
+  [
+   37.36,
+   41.17
+  ],
+  [
+   41.69,
+   46.27
+  ],
+  [
+   46.6,
+   50.43
+  ],
+  [
+   51.27,
+   53.9
+  ],
+  [
+   54.2,
+   55.07
+  ],
+  [
+   55.9,
+   59.77
   ]
  ],
  "lines": [
   {
-   "start": 2.05,
-   "end": 9.02,
+   "start": 9.45,
+   "end": 21.4,
    "pic": "L_lion",
    "words": [
     {
      "t": "lion",
-     "start": 2.05,
-     "end": 2.98,
+     "start": 9.45,
+     "end": 11.76,
      "pic": "L_lion"
     },
     {
      "t": "lion",
-     "start": 6.71,
-     "end": 7.42,
+     "start": 11.76,
+     "end": 14.62,
      "pic": "L_lion"
     },
     {
      "t": "lion",
-     "start": 7.42,
-     "end": 7.78,
+     "start": 14.62,
+     "end": 17.51,
      "pic": "L_lion"
     },
     {
      "t": "lion",
-     "start": 7.78,
-     "end": 8.33,
+     "start": 17.51,
+     "end": 20.47,
      "pic": "L_lion"
     },
     {
      "t": "lion",
-     "start": 8.33,
-     "end": 9.02,
+     "start": 20.47,
+     "end": 21.4,
      "pic": "L_lion"
     }
    ],
    "timing": "measured",
-   "section": 1
+   "section": 1,
+   "onsets": 21
   },
   {
-   "start": 9.02,
-   "end": 11.89,
-   "pic": "L_lion",
-   "words": [
-    {
-     "t": "lion",
-     "start": 9.02,
-     "end": 9.55,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 9.55,
-     "end": 10.18,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 10.18,
-     "end": 10.72,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 10.72,
-     "end": 11.35,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 11.35,
-     "end": 11.89,
-     "pic": "L_lion"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 11.89,
-   "end": 14.84,
-   "pic": "L_lion",
-   "words": [
-    {
-     "t": "lion",
-     "start": 11.89,
-     "end": 12.34,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 12.34,
-     "end": 13.04,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 13.04,
-     "end": 13.7,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 13.7,
-     "end": 14.19,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 14.19,
-     "end": 14.84,
-     "pic": "L_lion"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 14.84,
-   "end": 17.65,
-   "pic": "L_lion",
-   "words": [
-    {
-     "t": "lion",
-     "start": 14.84,
-     "end": 15.35,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 15.35,
-     "end": 15.83,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 15.83,
-     "end": 16.5,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 16.5,
-     "end": 16.95,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 16.95,
-     "end": 17.65,
-     "pic": "L_lion"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 17.65,
-   "end": 20.56,
-   "pic": "L_lion",
-   "words": [
-    {
-     "t": "lion",
-     "start": 17.65,
-     "end": 18.13,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 18.13,
-     "end": 18.8,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 18.8,
-     "end": 19.42,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 19.42,
-     "end": 19.93,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 19.93,
-     "end": 20.56,
-     "pic": "L_lion"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 20.56,
-   "end": 23.71,
-   "pic": "L_lion",
-   "words": [
-    {
-     "t": "lion",
-     "start": 20.56,
-     "end": 21.12,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 21.12,
-     "end": 21.69,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 21.69,
-     "end": 22.26,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 22.26,
-     "end": 22.94,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 22.94,
-     "end": 23.71,
-     "pic": "L_lion"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 23.71,
-   "end": 27.17,
-   "pic": "L_lion",
-   "words": [
-    {
-     "t": "lion",
-     "start": 23.71,
-     "end": 24.29,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 24.29,
-     "end": 24.88,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 24.88,
-     "end": 25.81,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 25.93,
-     "end": 26.6,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 26.6,
-     "end": 27.17,
-     "pic": "L_lion"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 27.17,
-   "end": 28.1,
-   "pic": "L_lion",
-   "words": [
-    {
-     "t": "lion",
-     "start": 27.17,
-     "end": 28.1,
-     "pic": "L_lion"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 28.34,
-   "end": 31.11,
+   "start": 23.41,
+   "end": 30.74,
    "pic": "L_leaf",
    "words": [
     {
      "t": "leaf",
-     "start": 28.34,
-     "end": 28.91,
+     "start": 23.41,
+     "end": 25.15,
      "pic": "L_leaf"
     },
     {
      "t": "leaf",
-     "start": 28.91,
-     "end": 29.48,
+     "start": 25.15,
+     "end": 26.9,
      "pic": "L_leaf"
     },
     {
      "t": "leaf",
-     "start": 29.48,
-     "end": 30.04,
+     "start": 26.9,
+     "end": 28.03,
      "pic": "L_leaf"
     },
     {
      "t": "leaf",
-     "start": 30.04,
-     "end": 30.55,
+     "start": 28.03,
+     "end": 29.81,
      "pic": "L_leaf"
     },
     {
      "t": "leaf",
-     "start": 30.55,
-     "end": 31.11,
+     "start": 29.81,
+     "end": 30.74,
      "pic": "L_leaf"
     }
    ],
    "timing": "measured",
-   "section": 2
+   "section": 2,
+   "onsets": 14
   },
   {
-   "start": 31.11,
-   "end": 32.71,
-   "pic": "L_leaf",
-   "words": [
-    {
-     "t": "leaf",
-     "start": 31.11,
-     "end": 31.78,
-     "pic": "L_leaf"
-    },
-    {
-     "t": "leaf",
-     "start": 31.78,
-     "end": 32.71,
-     "pic": "L_leaf"
-    }
-   ],
-   "timing": "measured",
-   "section": 2
-  },
-  {
-   "start": 32.9,
-   "end": 35.83,
+   "start": 31.58,
+   "end": 40.61,
    "pic": "L_leg",
    "words": [
     {
      "t": "leg",
-     "start": 32.9,
-     "end": 33.42,
+     "start": 31.58,
+     "end": 33.31,
      "pic": "L_leg"
     },
     {
      "t": "leg",
-     "start": 33.42,
-     "end": 33.99,
+     "start": 33.31,
+     "end": 35.02,
      "pic": "L_leg"
     },
     {
      "t": "leg",
-     "start": 33.99,
-     "end": 34.69,
+     "start": 35.02,
+     "end": 38.0,
      "pic": "L_leg"
     },
     {
      "t": "leg",
-     "start": 34.69,
-     "end": 35.25,
+     "start": 38.0,
+     "end": 39.68,
      "pic": "L_leg"
     },
     {
      "t": "leg",
-     "start": 35.25,
-     "end": 35.83,
+     "start": 39.68,
+     "end": 40.61,
      "pic": "L_leg"
     }
    ],
    "timing": "measured",
-   "section": 3
+   "section": 3,
+   "onsets": 16
   },
   {
-   "start": 35.83,
-   "end": 38.95,
-   "pic": "L_leg",
-   "words": [
-    {
-     "t": "leg",
-     "start": 35.83,
-     "end": 36.4,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 36.4,
-     "end": 36.95,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 36.95,
-     "end": 37.51,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 37.51,
-     "end": 38.41,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 38.41,
-     "end": 38.95,
-     "pic": "L_leg"
-    }
-   ],
-   "timing": "measured",
-   "section": 3
-  },
-  {
-   "start": 38.95,
-   "end": 42.24,
-   "pic": "L_leg",
-   "words": [
-    {
-     "t": "leg",
-     "start": 38.95,
-     "end": 39.88,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 40.08,
-     "end": 40.63,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 40.63,
-     "end": 41.31,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 41.31,
-     "end": 42.24,
-     "pic": "L_leg"
-    }
-   ],
-   "timing": "measured",
-   "section": 3
-  },
-  {
-   "start": 42.41,
-   "end": 45.32,
+   "start": 41.99,
+   "end": 49.92,
    "pic": "L_log",
    "words": [
     {
      "t": "log",
-     "start": 42.41,
-     "end": 43.03,
+     "start": 41.99,
+     "end": 43.75,
      "pic": "L_log"
     },
     {
      "t": "log",
-     "start": 43.03,
-     "end": 43.61,
+     "start": 43.75,
+     "end": 45.56,
      "pic": "L_log"
     },
     {
      "t": "log",
-     "start": 43.61,
-     "end": 44.17,
+     "start": 45.56,
+     "end": 47.28,
      "pic": "L_log"
     },
     {
      "t": "log",
-     "start": 44.17,
-     "end": 44.77,
+     "start": 47.28,
+     "end": 48.99,
      "pic": "L_log"
     },
     {
      "t": "log",
-     "start": 44.77,
-     "end": 45.32,
+     "start": 48.99,
+     "end": 49.92,
      "pic": "L_log"
     }
    ],
    "timing": "measured",
-   "section": 4
+   "section": 4,
+   "onsets": 15
   },
   {
-   "start": 45.32,
-   "end": 46.85,
-   "pic": "L_log",
-   "words": [
-    {
-     "t": "log",
-     "start": 45.32,
-     "end": 45.92,
-     "pic": "L_log"
-    },
-    {
-     "t": "log",
-     "start": 45.92,
-     "end": 46.85,
-     "pic": "L_log"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 47.03,
-   "end": 49.96,
+   "start": 51.3,
+   "end": 59.23,
    "pic": "L_lamp",
    "words": [
     {
      "t": "lamp",
-     "start": 47.03,
-     "end": 47.55,
+     "start": 51.3,
+     "end": 53.09,
      "pic": "L_lamp"
     },
     {
      "t": "lamp",
-     "start": 47.55,
-     "end": 48.12,
+     "start": 53.09,
+     "end": 54.85,
      "pic": "L_lamp"
     },
     {
      "t": "lamp",
-     "start": 48.12,
-     "end": 48.68,
+     "start": 54.85,
+     "end": 56.61,
      "pic": "L_lamp"
     },
     {
      "t": "lamp",
-     "start": 48.68,
-     "end": 49.38,
+     "start": 56.61,
+     "end": 58.3,
      "pic": "L_lamp"
     },
     {
      "t": "lamp",
-     "start": 49.38,
-     "end": 49.96,
+     "start": 58.3,
+     "end": 59.23,
      "pic": "L_lamp"
     }
    ],
    "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 49.96,
-   "end": 53.08,
-   "pic": "L_lamp",
-   "words": [
-    {
-     "t": "lamp",
-     "start": 49.96,
-     "end": 50.53,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 50.53,
-     "end": 51.07,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 51.07,
-     "end": 51.78,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 51.78,
-     "end": 52.54,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 52.54,
-     "end": 53.08,
-     "pic": "L_lamp"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 53.08,
-   "end": 56.36,
-   "pic": "L_lamp",
-   "words": [
-    {
-     "t": "lamp",
-     "start": 53.08,
-     "end": 54.01,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 54.27,
-     "end": 54.84,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 54.84,
-     "end": 55.43,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 55.43,
-     "end": 56.36,
-     "pic": "L_lamp"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 56.57,
-   "end": 59.46,
-   "pic": "L_lion",
-   "words": [
-    {
-     "t": "lion",
-     "start": 56.57,
-     "end": 57.1,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 57.1,
-     "end": 57.73,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 57.73,
-     "end": 58.31,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 58.31,
-     "end": 58.85,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 58.85,
-     "end": 59.46,
-     "pic": "L_lion"
-    }
-   ],
-   "timing": "measured",
-   "section": 6
-  },
-  {
-   "start": 59.46,
-   "end": 62.06,
-   "pic": "L_lion",
-   "words": [
-    {
-     "t": "lion",
-     "start": 59.46,
-     "end": 60.05,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 60.05,
-     "end": 60.62,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 60.62,
-     "end": 60.77,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 60.77,
-     "end": 61.66,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 61.66,
-     "end": 62.06,
-     "pic": "L_lion"
-    }
-   ],
-   "timing": "measured",
-   "section": 6
-  },
-  {
-   "start": 62.06,
-   "end": 65.05,
-   "pic": "L_lion",
-   "words": [
-    {
-     "t": "lion",
-     "start": 62.06,
-     "end": 62.65,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 62.65,
-     "end": 63.22,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 63.22,
-     "end": 63.76,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 63.76,
-     "end": 64.35,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 64.35,
-     "end": 65.05,
-     "pic": "L_lion"
-    }
-   ],
-   "timing": "measured",
-   "section": 6
-  },
-  {
-   "start": 65.05,
-   "end": 67.81,
-   "pic": "L_lion",
-   "words": [
-    {
-     "t": "lion",
-     "start": 65.05,
-     "end": 65.53,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 65.53,
-     "end": 66.08,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 66.08,
-     "end": 66.65,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 66.65,
-     "end": 67.22,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 67.22,
-     "end": 67.81,
-     "pic": "L_lion"
-    }
-   ],
-   "timing": "measured",
-   "section": 6
-  },
-  {
-   "start": 67.81,
-   "end": 70.46,
-   "pic": "L_lion",
-   "words": [
-    {
-     "t": "lion",
-     "start": 67.81,
-     "end": 68.25,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 68.25,
-     "end": 68.87,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 68.87,
-     "end": 69.53,
-     "pic": "L_lion"
-    },
-    {
-     "t": "lion",
-     "start": 69.53,
-     "end": 70.46,
-     "pic": "L_lion"
-    }
-   ],
-   "timing": "measured",
-   "section": 6
-  },
-  {
-   "start": 70.68,
-   "end": 73.57,
-   "pic": "L_leaf",
-   "words": [
-    {
-     "t": "leaf",
-     "start": 70.68,
-     "end": 71.25,
-     "pic": "L_leaf"
-    },
-    {
-     "t": "leaf",
-     "start": 71.25,
-     "end": 71.85,
-     "pic": "L_leaf"
-    },
-    {
-     "t": "leaf",
-     "start": 71.85,
-     "end": 72.41,
-     "pic": "L_leaf"
-    },
-    {
-     "t": "leaf",
-     "start": 72.41,
-     "end": 72.97,
-     "pic": "L_leaf"
-    },
-    {
-     "t": "leaf",
-     "start": 72.97,
-     "end": 73.57,
-     "pic": "L_leaf"
-    }
-   ],
-   "timing": "measured",
-   "section": 7
-  },
-  {
-   "start": 73.57,
-   "end": 75.08,
-   "pic": "L_leaf",
-   "words": [
-    {
-     "t": "leaf",
-     "start": 73.57,
-     "end": 74.15,
-     "pic": "L_leaf"
-    },
-    {
-     "t": "leaf",
-     "start": 74.15,
-     "end": 75.08,
-     "pic": "L_leaf"
-    }
-   ],
-   "timing": "measured",
-   "section": 7
-  },
-  {
-   "start": 75.3,
-   "end": 77.88,
-   "pic": "L_leg",
-   "words": [
-    {
-     "t": "leg",
-     "start": 75.3,
-     "end": 75.89,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 75.89,
-     "end": 76.48,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 76.48,
-     "end": 77.03,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 77.03,
-     "end": 77.52,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 77.52,
-     "end": 77.88,
-     "pic": "L_leg"
-    }
-   ],
-   "timing": "measured",
-   "section": 8
-  },
-  {
-   "start": 77.88,
-   "end": 80.8,
-   "pic": "L_leg",
-   "words": [
-    {
-     "t": "leg",
-     "start": 77.88,
-     "end": 78.43,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 78.43,
-     "end": 79.24,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 79.24,
-     "end": 79.56,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 79.56,
-     "end": 80.22,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 80.22,
-     "end": 80.8,
-     "pic": "L_leg"
-    }
-   ],
-   "timing": "measured",
-   "section": 8
-  },
-  {
-   "start": 80.8,
-   "end": 84.6,
-   "pic": "L_leg",
-   "words": [
-    {
-     "t": "leg",
-     "start": 80.8,
-     "end": 81.38,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 81.38,
-     "end": 82.31,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 82.52,
-     "end": 83.1,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 83.1,
-     "end": 83.67,
-     "pic": "L_leg"
-    },
-    {
-     "t": "leg",
-     "start": 83.67,
-     "end": 84.6,
-     "pic": "L_leg"
-    }
-   ],
-   "timing": "measured",
-   "section": 8
-  },
-  {
-   "start": 84.82,
-   "end": 87.71,
-   "pic": "L_log",
-   "words": [
-    {
-     "t": "log",
-     "start": 84.82,
-     "end": 85.4,
-     "pic": "L_log"
-    },
-    {
-     "t": "log",
-     "start": 85.4,
-     "end": 85.99,
-     "pic": "L_log"
-    },
-    {
-     "t": "log",
-     "start": 85.99,
-     "end": 86.51,
-     "pic": "L_log"
-    },
-    {
-     "t": "log",
-     "start": 86.51,
-     "end": 87.14,
-     "pic": "L_log"
-    },
-    {
-     "t": "log",
-     "start": 87.14,
-     "end": 87.71,
-     "pic": "L_log"
-    }
-   ],
-   "timing": "measured",
-   "section": 9
-  },
-  {
-   "start": 87.71,
-   "end": 89.22,
-   "pic": "L_log",
-   "words": [
-    {
-     "t": "log",
-     "start": 87.71,
-     "end": 88.29,
-     "pic": "L_log"
-    },
-    {
-     "t": "log",
-     "start": 88.29,
-     "end": 89.22,
-     "pic": "L_log"
-    }
-   ],
-   "timing": "measured",
-   "section": 9
-  },
-  {
-   "start": 89.43,
-   "end": 92.31,
-   "pic": "L_lamp",
-   "words": [
-    {
-     "t": "lamp",
-     "start": 89.43,
-     "end": 90.03,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 90.03,
-     "end": 90.61,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 90.61,
-     "end": 91.17,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 91.17,
-     "end": 91.75,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 91.75,
-     "end": 92.31,
-     "pic": "L_lamp"
-    }
-   ],
-   "timing": "measured",
-   "section": 10
-  },
-  {
-   "start": 92.31,
-   "end": 95.53,
-   "pic": "L_lamp",
-   "words": [
-    {
-     "t": "lamp",
-     "start": 92.31,
-     "end": 92.9,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 92.9,
-     "end": 93.46,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 93.46,
-     "end": 94.15,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 94.15,
-     "end": 94.95,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 94.95,
-     "end": 95.53,
-     "pic": "L_lamp"
-    }
-   ],
-   "timing": "measured",
-   "section": 10
-  },
-  {
-   "start": 95.53,
-   "end": 98.41,
-   "pic": "L_lamp",
-   "words": [
-    {
-     "t": "lamp",
-     "start": 95.53,
-     "end": 96.03,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 96.03,
-     "end": 96.68,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 96.68,
-     "end": 97.11,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 97.11,
-     "end": 97.81,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 97.81,
-     "end": 98.41,
-     "pic": "L_lamp"
-    }
-   ],
-   "timing": "measured",
-   "section": 10
-  },
-  {
-   "start": 98.41,
-   "end": 101.21,
-   "pic": "L_lamp",
-   "words": [
-    {
-     "t": "lamp",
-     "start": 98.41,
-     "end": 99.0,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 99.0,
-     "end": 99.54,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 99.54,
-     "end": 100.13,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 100.13,
-     "end": 100.77,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 100.77,
-     "end": 101.21,
-     "pic": "L_lamp"
-    }
-   ],
-   "timing": "measured",
-   "section": 10
-  },
-  {
-   "start": 101.21,
-   "end": 104.05,
-   "pic": "L_lamp",
-   "words": [
-    {
-     "t": "lamp",
-     "start": 101.21,
-     "end": 101.72,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 101.72,
-     "end": 102.42,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 102.42,
-     "end": 103.0,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 103.0,
-     "end": 103.6,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 103.6,
-     "end": 104.05,
-     "pic": "L_lamp"
-    }
-   ],
-   "timing": "measured",
-   "section": 10
-  },
-  {
-   "start": 104.05,
-   "end": 107.1,
-   "pic": "L_lamp",
-   "words": [
-    {
-     "t": "lamp",
-     "start": 104.05,
-     "end": 104.73,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 104.73,
-     "end": 105.33,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 105.33,
-     "end": 105.9,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 105.9,
-     "end": 106.51,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 106.51,
-     "end": 107.1,
-     "pic": "L_lamp"
-    }
-   ],
-   "timing": "measured",
-   "section": 10
-  },
-  {
-   "start": 107.1,
-   "end": 112.12,
-   "pic": "L_lamp",
-   "words": [
-    {
-     "t": "lamp",
-     "start": 107.1,
-     "end": 107.59,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 107.59,
-     "end": 108.22,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 108.22,
-     "end": 109.15,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 110.94,
-     "end": 111.74,
-     "pic": "L_lamp"
-    },
-    {
-     "t": "lamp",
-     "start": 111.74,
-     "end": 112.12,
-     "pic": "L_lamp"
-    }
-   ],
-   "timing": "measured",
-   "section": 10
-  },
-  {
-   "start": 112.12,
-   "end": 112.7,
-   "pic": "L_lamp",
-   "words": [
-    {
-     "t": "lamp",
-     "start": 112.12,
-     "end": 112.7,
-     "pic": "L_lamp"
-    }
-   ],
-   "timing": "measured",
-   "section": 10
+   "section": 5,
+   "onsets": 14
   }
  ],
  "timing": "measured",
- "timingSource": "vocal-stem beat grid + novelty sections (2 block(s) of 5 words), 2026-12-06"
+ "timingSource": "chant6 Flow Music cut; demucs vocal stem, voiced-beat onsets, burst labels by whisper-large-v3 likelihood + lyric-order DP (82 onsets, 11 bursts), 2026-12-07"
 }

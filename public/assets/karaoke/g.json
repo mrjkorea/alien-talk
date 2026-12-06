@@ -4,649 +4,234 @@
  "letter": "g",
  "title": "Chant G",
  "audio": "audio/chants/chant6_G.mp3",
- "duration": 62.74,
+ "duration": 62.27,
  "picBase": "karaoke/img/chant_words/",
  "picExt": ".jpg",
  "wordAudioBase": "audio/words/",
  "voiced": [
   [
-   8.94,
-   27.48
+   18.41,
+   22.76
   ],
   [
-   36.65,
-   59.43
+   23.08,
+   29.61
+  ],
+  [
+   30.03,
+   32.04
+  ],
+  [
+   32.59,
+   36.23
+  ],
+  [
+   55.38,
+   59.24
   ]
  ],
  "lines": [
   {
-   "start": 9.26,
-   "end": 11.56,
+   "start": 18.94,
+   "end": 22.86,
    "pic": "G_goat",
    "words": [
     {
      "t": "goat",
-     "start": 9.26,
-     "end": 9.83,
+     "start": 18.94,
+     "end": 19.49,
      "pic": "G_goat"
     },
     {
      "t": "goat",
-     "start": 9.83,
-     "end": 10.41,
+     "start": 19.49,
+     "end": 20.44,
      "pic": "G_goat"
     },
     {
      "t": "goat",
-     "start": 10.41,
-     "end": 10.99,
+     "start": 20.44,
+     "end": 21.26,
      "pic": "G_goat"
     },
     {
      "t": "goat",
-     "start": 10.99,
-     "end": 11.56,
+     "start": 21.26,
+     "end": 22.39,
+     "pic": "G_goat"
+    },
+    {
+     "t": "goat",
+     "start": 22.39,
+     "end": 22.86,
      "pic": "G_goat"
     }
    ],
    "timing": "measured",
-   "section": 1
+   "section": 1,
+   "onsets": 7
   },
   {
-   "start": 11.56,
-   "end": 13.58,
+   "start": 22.97,
+   "end": 29.64,
    "pic": "G_gate",
    "words": [
     {
      "t": "gate",
-     "start": 11.56,
-     "end": 12.11,
+     "start": 22.97,
+     "end": 24.1,
      "pic": "G_gate"
     },
     {
      "t": "gate",
-     "start": 12.11,
-     "end": 12.67,
+     "start": 24.1,
+     "end": 25.73,
      "pic": "G_gate"
     },
     {
      "t": "gate",
-     "start": 12.67,
-     "end": 13.58,
+     "start": 25.73,
+     "end": 26.89,
+     "pic": "G_gate"
+    },
+    {
+     "t": "gate",
+     "start": 26.89,
+     "end": 28.71,
+     "pic": "G_gate"
+    },
+    {
+     "t": "gate",
+     "start": 28.71,
+     "end": 29.64,
      "pic": "G_gate"
     }
    ],
    "timing": "measured",
-   "section": 2
+   "section": 2,
+   "onsets": 12
   },
   {
-   "start": 13.82,
-   "end": 16.13,
+   "start": 30.03,
+   "end": 32.14,
    "pic": "G_gum",
    "words": [
     {
      "t": "gum",
-     "start": 13.82,
-     "end": 14.43,
+     "start": 30.03,
+     "end": 30.43,
      "pic": "G_gum"
     },
     {
      "t": "gum",
-     "start": 14.43,
-     "end": 15.0,
+     "start": 30.43,
+     "end": 30.83,
      "pic": "G_gum"
     },
     {
      "t": "gum",
-     "start": 15.0,
-     "end": 15.59,
+     "start": 30.83,
+     "end": 31.24,
      "pic": "G_gum"
     },
     {
      "t": "gum",
-     "start": 15.59,
-     "end": 16.13,
+     "start": 31.24,
+     "end": 31.64,
+     "pic": "G_gum"
+    },
+    {
+     "t": "gum",
+     "start": 31.64,
+     "end": 32.14,
      "pic": "G_gum"
     }
    ],
    "timing": "measured",
-   "section": 3
+   "section": 3,
+   "onsets": 3
   },
   {
-   "start": 16.13,
-   "end": 18.16,
+   "start": 32.64,
+   "end": 36.33,
    "pic": "G_gun",
    "words": [
     {
      "t": "gun",
-     "start": 16.13,
-     "end": 16.7,
+     "start": 32.64,
+     "end": 33.25,
      "pic": "G_gun"
     },
     {
      "t": "gun",
-     "start": 16.7,
-     "end": 17.25,
+     "start": 33.25,
+     "end": 34.28,
      "pic": "G_gun"
     },
     {
      "t": "gun",
-     "start": 17.25,
-     "end": 18.16,
+     "start": 34.28,
+     "end": 35.06,
+     "pic": "G_gun"
+    },
+    {
+     "t": "gun",
+     "start": 35.06,
+     "end": 36.23,
+     "pic": "G_gun"
+    },
+    {
+     "t": "gun",
+     "start": 36.23,
+     "end": 36.33,
      "pic": "G_gun"
     }
    ],
    "timing": "measured",
-   "section": 4
+   "section": 4,
+   "onsets": 7
   },
   {
-   "start": 18.39,
-   "end": 20.0,
+   "start": 55.41,
+   "end": 59.34,
    "pic": "G_game",
    "words": [
     {
      "t": "game",
-     "start": 18.39,
-     "end": 18.86,
+     "start": 55.41,
+     "end": 56.0,
      "pic": "G_game"
     },
     {
      "t": "game",
-     "start": 18.86,
-     "end": 19.57,
+     "start": 56.0,
+     "end": 57.14,
      "pic": "G_game"
     },
     {
      "t": "game",
-     "start": 19.57,
-     "end": 20.0,
-     "pic": "G_game"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 20.0,
-   "end": 21.29,
-   "pic": "G_goat",
-   "words": [
-    {
-     "t": "goat",
-     "start": 20.0,
-     "end": 20.68,
-     "pic": "G_goat"
-    },
-    {
-     "t": "goat",
-     "start": 20.68,
-     "end": 21.29,
-     "pic": "G_goat"
-    }
-   ],
-   "timing": "measured",
-   "section": 6
-  },
-  {
-   "start": 21.29,
-   "end": 22.73,
-   "pic": "G_gate",
-   "words": [
-    {
-     "t": "gate",
-     "start": 21.29,
-     "end": 21.82,
-     "pic": "G_gate"
-    },
-    {
-     "t": "gate",
-     "start": 21.82,
-     "end": 22.73,
-     "pic": "G_gate"
-    }
-   ],
-   "timing": "measured",
-   "section": 7
-  },
-  {
-   "start": 22.98,
-   "end": 24.72,
-   "pic": "G_gum",
-   "words": [
-    {
-     "t": "gum",
-     "start": 22.98,
-     "end": 23.59,
-     "pic": "G_gum"
-    },
-    {
-     "t": "gum",
-     "start": 23.59,
-     "end": 24.16,
-     "pic": "G_gum"
-    },
-    {
-     "t": "gum",
-     "start": 24.16,
-     "end": 24.72,
-     "pic": "G_gum"
-    }
-   ],
-   "timing": "measured",
-   "section": 8
-  },
-  {
-   "start": 24.72,
-   "end": 25.71,
-   "pic": "G_gun",
-   "words": [
-    {
-     "t": "gun",
-     "start": 24.72,
-     "end": 25.42,
-     "pic": "G_gun"
-    },
-    {
-     "t": "gun",
-     "start": 25.42,
-     "end": 25.71,
-     "pic": "G_gun"
-    }
-   ],
-   "timing": "measured",
-   "section": 9
-  },
-  {
-   "start": 25.71,
-   "end": 27.89,
-   "pic": "G_game",
-   "words": [
-    {
-     "t": "game",
-     "start": 25.71,
-     "end": 26.29,
+     "start": 57.14,
+     "end": 57.72,
      "pic": "G_game"
     },
     {
      "t": "game",
-     "start": 26.29,
-     "end": 26.98,
+     "start": 57.72,
+     "end": 58.87,
      "pic": "G_game"
     },
     {
      "t": "game",
-     "start": 26.98,
-     "end": 27.89,
+     "start": 58.87,
+     "end": 59.34,
      "pic": "G_game"
     }
    ],
    "timing": "measured",
-   "section": 10
-  },
-  {
-   "start": 36.68,
-   "end": 38.99,
-   "pic": "G_goat",
-   "words": [
-    {
-     "t": "goat",
-     "start": 36.68,
-     "end": 37.28,
-     "pic": "G_goat"
-    },
-    {
-     "t": "goat",
-     "start": 37.28,
-     "end": 37.88,
-     "pic": "G_goat"
-    },
-    {
-     "t": "goat",
-     "start": 37.88,
-     "end": 38.43,
-     "pic": "G_goat"
-    },
-    {
-     "t": "goat",
-     "start": 38.43,
-     "end": 38.99,
-     "pic": "G_goat"
-    }
-   ],
-   "timing": "measured",
-   "section": 11
-  },
-  {
-   "start": 38.99,
-   "end": 41.05,
-   "pic": "G_gate",
-   "words": [
-    {
-     "t": "gate",
-     "start": 38.99,
-     "end": 39.6,
-     "pic": "G_gate"
-    },
-    {
-     "t": "gate",
-     "start": 39.6,
-     "end": 40.14,
-     "pic": "G_gate"
-    },
-    {
-     "t": "gate",
-     "start": 40.14,
-     "end": 41.05,
-     "pic": "G_gate"
-    }
-   ],
-   "timing": "measured",
-   "section": 12
-  },
-  {
-   "start": 41.29,
-   "end": 43.56,
-   "pic": "G_gum",
-   "words": [
-    {
-     "t": "gum",
-     "start": 41.29,
-     "end": 41.86,
-     "pic": "G_gum"
-    },
-    {
-     "t": "gum",
-     "start": 41.86,
-     "end": 42.43,
-     "pic": "G_gum"
-    },
-    {
-     "t": "gum",
-     "start": 42.43,
-     "end": 43.01,
-     "pic": "G_gum"
-    },
-    {
-     "t": "gum",
-     "start": 43.01,
-     "end": 43.56,
-     "pic": "G_gum"
-    }
-   ],
-   "timing": "measured",
-   "section": 13
-  },
-  {
-   "start": 43.56,
-   "end": 45.63,
-   "pic": "G_gun",
-   "words": [
-    {
-     "t": "gun",
-     "start": 43.56,
-     "end": 44.15,
-     "pic": "G_gun"
-    },
-    {
-     "t": "gun",
-     "start": 44.15,
-     "end": 44.72,
-     "pic": "G_gun"
-    },
-    {
-     "t": "gun",
-     "start": 44.72,
-     "end": 45.63,
-     "pic": "G_gun"
-    }
-   ],
-   "timing": "measured",
-   "section": 14
-  },
-  {
-   "start": 45.87,
-   "end": 47.43,
-   "pic": "G_game",
-   "words": [
-    {
-     "t": "game",
-     "start": 45.87,
-     "end": 46.29,
-     "pic": "G_game"
-    },
-    {
-     "t": "game",
-     "start": 46.29,
-     "end": 47.03,
-     "pic": "G_game"
-    },
-    {
-     "t": "game",
-     "start": 47.03,
-     "end": 47.43,
-     "pic": "G_game"
-    }
-   ],
-   "timing": "measured",
-   "section": 15
-  },
-  {
-   "start": 47.43,
-   "end": 48.7,
-   "pic": "G_goat",
-   "words": [
-    {
-     "t": "goat",
-     "start": 47.43,
-     "end": 48.14,
-     "pic": "G_goat"
-    },
-    {
-     "t": "goat",
-     "start": 48.14,
-     "end": 48.7,
-     "pic": "G_goat"
-    }
-   ],
-   "timing": "measured",
-   "section": 16
-  },
-  {
-   "start": 48.7,
-   "end": 49.99,
-   "pic": "G_gate",
-   "words": [
-    {
-     "t": "gate",
-     "start": 48.7,
-     "end": 49.3,
-     "pic": "G_gate"
-    },
-    {
-     "t": "gate",
-     "start": 49.3,
-     "end": 49.99,
-     "pic": "G_gate"
-    }
-   ],
-   "timing": "measured",
-   "section": 17
-  },
-  {
-   "start": 49.99,
-   "end": 51.01,
-   "pic": "G_gum",
-   "words": [
-    {
-     "t": "gum",
-     "start": 49.99,
-     "end": 50.39,
-     "pic": "G_gum"
-    },
-    {
-     "t": "gum",
-     "start": 50.39,
-     "end": 51.01,
-     "pic": "G_gum"
-    }
-   ],
-   "timing": "measured",
-   "section": 18
-  },
-  {
-   "start": 51.01,
-   "end": 52.0,
-   "pic": "G_gun",
-   "words": [
-    {
-     "t": "gun",
-     "start": 51.01,
-     "end": 51.57,
-     "pic": "G_gun"
-    },
-    {
-     "t": "gun",
-     "start": 51.57,
-     "end": 52.0,
-     "pic": "G_gun"
-    }
-   ],
-   "timing": "measured",
-   "section": 19
-  },
-  {
-   "start": 52.0,
-   "end": 53.27,
-   "pic": "G_game",
-   "words": [
-    {
-     "t": "game",
-     "start": 52.0,
-     "end": 52.7,
-     "pic": "G_game"
-    },
-    {
-     "t": "game",
-     "start": 52.7,
-     "end": 53.27,
-     "pic": "G_game"
-    }
-   ],
-   "timing": "measured",
-   "section": 20
-  },
-  {
-   "start": 53.27,
-   "end": 54.56,
-   "pic": "G_goat",
-   "words": [
-    {
-     "t": "goat",
-     "start": 53.27,
-     "end": 53.85,
-     "pic": "G_goat"
-    },
-    {
-     "t": "goat",
-     "start": 53.85,
-     "end": 54.56,
-     "pic": "G_goat"
-    }
-   ],
-   "timing": "measured",
-   "section": 21
-  },
-  {
-   "start": 54.56,
-   "end": 56.15,
-   "pic": "G_gate",
-   "words": [
-    {
-     "t": "gate",
-     "start": 54.56,
-     "end": 54.99,
-     "pic": "G_gate"
-    },
-    {
-     "t": "gate",
-     "start": 54.99,
-     "end": 55.59,
-     "pic": "G_gate"
-    },
-    {
-     "t": "gate",
-     "start": 55.59,
-     "end": 56.15,
-     "pic": "G_gate"
-    }
-   ],
-   "timing": "measured",
-   "section": 22
-  },
-  {
-   "start": 56.15,
-   "end": 57.27,
-   "pic": "G_gum",
-   "words": [
-    {
-     "t": "gum",
-     "start": 56.15,
-     "end": 56.59,
-     "pic": "G_gum"
-    },
-    {
-     "t": "gum",
-     "start": 56.59,
-     "end": 57.27,
-     "pic": "G_gum"
-    }
-   ],
-   "timing": "measured",
-   "section": 23
-  },
-  {
-   "start": 57.27,
-   "end": 58.42,
-   "pic": "G_gun",
-   "words": [
-    {
-     "t": "gun",
-     "start": 57.27,
-     "end": 57.86,
-     "pic": "G_gun"
-    },
-    {
-     "t": "gun",
-     "start": 57.86,
-     "end": 58.42,
-     "pic": "G_gun"
-    }
-   ],
-   "timing": "measured",
-   "section": 24
-  },
-  {
-   "start": 58.42,
-   "end": 59.51,
-   "pic": "G_game",
-   "words": [
-    {
-     "t": "game",
-     "start": 58.42,
-     "end": 58.94,
-     "pic": "G_game"
-    },
-    {
-     "t": "game",
-     "start": 58.94,
-     "end": 59.51,
-     "pic": "G_game"
-    }
-   ],
-   "timing": "measured",
-   "section": 25
+   "section": 5,
+   "onsets": 7
   }
  ],
  "timing": "measured",
- "timingSource": "vocal-stem beat grid + novelty sections (5 block(s) of 5 words), 2026-12-06"
+ "timingSource": "chant6 Flow Music cut; demucs vocal stem, voiced-beat onsets, burst labels by whisper-large-v3 likelihood + lyric-order DP (39 onsets, 5 bursts), 2026-12-07"
 }

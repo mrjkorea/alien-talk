@@ -4,593 +4,286 @@
  "letter": "d",
  "title": "Chant D",
  "audio": "audio/chants/chant6_D.mp3",
- "duration": 64.61,
+ "duration": 59.18,
  "picBase": "karaoke/img/chant_words/",
  "picExt": ".jpg",
  "wordAudioBase": "audio/words/",
  "voiced": [
   [
-   10.27,
-   13.47
+   4.33,
+   5.34
   ],
   [
-   14.97,
-   17.98
+   5.79,
+   6.49
   ],
   [
-   19.72,
-   28.61
+   6.95,
+   8.77
   ],
   [
-   38.54,
-   41.24
+   9.3,
+   9.94
   ],
   [
-   43.21,
-   46.01
+   10.45,
+   11.09
   ],
   [
-   47.91,
-   57.06
+   11.6,
+   13.86
+  ],
+  [
+   18.63,
+   21.63
+  ],
+  [
+   22.66,
+   23.24
+  ],
+  [
+   27.97,
+   28.82
+  ],
+  [
+   29.12,
+   29.39
+  ],
+  [
+   29.69,
+   29.98
+  ],
+  [
+   31.99,
+   32.28
+  ],
+  [
+   41.93,
+   42.74
+  ],
+  [
+   43.07,
+   43.77
+  ],
+  [
+   44.24,
+   46.13
+  ],
+  [
+   46.57,
+   47.22
+  ],
+  [
+   47.73,
+   48.38
+  ],
+  [
+   48.89,
+   50.63
   ]
  ],
  "lines": [
   {
-   "start": 10.33,
-   "end": 11.48,
+   "start": 4.67,
+   "end": 13.18,
    "pic": "D_dog",
    "words": [
     {
      "t": "dog",
-     "start": 10.33,
-     "end": 10.91,
+     "start": 4.67,
+     "end": 6.36,
      "pic": "D_dog"
     },
     {
      "t": "dog",
-     "start": 10.91,
-     "end": 11.48,
+     "start": 6.36,
+     "end": 7.6,
+     "pic": "D_dog"
+    },
+    {
+     "t": "dog",
+     "start": 7.6,
+     "end": 10.48,
+     "pic": "D_dog"
+    },
+    {
+     "t": "dog",
+     "start": 10.48,
+     "end": 12.25,
+     "pic": "D_dog"
+    },
+    {
+     "t": "dog",
+     "start": 12.25,
+     "end": 13.18,
      "pic": "D_dog"
     }
    ],
    "timing": "measured",
-   "section": 1
+   "section": 1,
+   "onsets": 13
   },
   {
-   "start": 11.48,
-   "end": 12.69,
+   "start": 18.65,
+   "end": 22.27,
    "pic": "D_dad",
    "words": [
     {
      "t": "dad",
-     "start": 11.48,
-     "end": 12.02,
+     "start": 18.65,
+     "end": 19.25,
      "pic": "D_dad"
     },
     {
      "t": "dad",
-     "start": 12.02,
-     "end": 12.69,
+     "start": 19.25,
+     "end": 19.85,
+     "pic": "D_dad"
+    },
+    {
+     "t": "dad",
+     "start": 19.85,
+     "end": 21.0,
+     "pic": "D_dad"
+    },
+    {
+     "t": "dad",
+     "start": 21.0,
+     "end": 21.59,
+     "pic": "D_dad"
+    },
+    {
+     "t": "dad",
+     "start": 21.59,
+     "end": 22.27,
      "pic": "D_dad"
     }
    ],
    "timing": "measured",
-   "section": 2
+   "section": 2,
+   "onsets": 6
   },
   {
-   "start": 12.69,
-   "end": 14.36,
+   "start": 22.67,
+   "end": 30.41,
    "pic": "D_door",
    "words": [
     {
      "t": "door",
-     "start": 12.69,
-     "end": 13.42,
+     "start": 22.67,
+     "end": 28.0,
      "pic": "D_door"
     },
     {
      "t": "door",
-     "start": 13.42,
-     "end": 14.36,
+     "start": 28.0,
+     "end": 28.58,
+     "pic": "D_door"
+    },
+    {
+     "t": "door",
+     "start": 28.58,
+     "end": 29.15,
+     "pic": "D_door"
+    },
+    {
+     "t": "door",
+     "start": 29.15,
+     "end": 29.73,
+     "pic": "D_door"
+    },
+    {
+     "t": "door",
+     "start": 29.73,
+     "end": 30.41,
      "pic": "D_door"
     }
    ],
    "timing": "measured",
-   "section": 3
+   "section": 3,
+   "onsets": 5
   },
   {
-   "start": 15.03,
-   "end": 16.17,
+   "start": 32.02,
+   "end": 41.37,
    "pic": "D_duck",
    "words": [
     {
      "t": "duck",
-     "start": 15.03,
-     "end": 15.62,
+     "start": 32.02,
+     "end": 34.12,
      "pic": "D_duck"
     },
     {
      "t": "duck",
-     "start": 15.62,
-     "end": 16.17,
+     "start": 34.12,
+     "end": 36.23,
+     "pic": "D_duck"
+    },
+    {
+     "t": "duck",
+     "start": 36.23,
+     "end": 38.33,
+     "pic": "D_duck"
+    },
+    {
+     "t": "duck",
+     "start": 38.33,
+     "end": 40.44,
+     "pic": "D_duck"
+    },
+    {
+     "t": "duck",
+     "start": 40.44,
+     "end": 41.37,
      "pic": "D_duck"
     }
    ],
    "timing": "measured",
-   "section": 4
+   "section": 4,
+   "onsets": 2
   },
   {
-   "start": 16.17,
-   "end": 17.39,
+   "start": 42.47,
+   "end": 49.85,
    "pic": "D_doll",
    "words": [
     {
      "t": "doll",
-     "start": 16.17,
-     "end": 16.77,
+     "start": 42.47,
+     "end": 44.27,
      "pic": "D_doll"
     },
     {
      "t": "doll",
-     "start": 16.77,
-     "end": 17.39,
-     "pic": "D_doll"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 17.39,
-   "end": 18.78,
-   "pic": "D_dog",
-   "words": [
-    {
-     "t": "dog",
-     "start": 17.39,
-     "end": 17.84,
-     "pic": "D_dog"
-    },
-    {
-     "t": "dog",
-     "start": 17.84,
-     "end": 18.78,
-     "pic": "D_dog"
-    }
-   ],
-   "timing": "measured",
-   "section": 6
-  },
-  {
-   "start": 19.75,
-   "end": 20.93,
-   "pic": "D_dad",
-   "words": [
-    {
-     "t": "dad",
-     "start": 19.75,
-     "end": 20.37,
-     "pic": "D_dad"
-    },
-    {
-     "t": "dad",
-     "start": 20.37,
-     "end": 20.93,
-     "pic": "D_dad"
-    }
-   ],
-   "timing": "measured",
-   "section": 7
-  },
-  {
-   "start": 20.93,
-   "end": 22.11,
-   "pic": "D_door",
-   "words": [
-    {
-     "t": "door",
-     "start": 20.93,
-     "end": 21.52,
-     "pic": "D_door"
-    },
-    {
-     "t": "door",
-     "start": 21.52,
-     "end": 22.11,
-     "pic": "D_door"
-    }
-   ],
-   "timing": "measured",
-   "section": 8
-  },
-  {
-   "start": 22.11,
-   "end": 23.27,
-   "pic": "D_duck",
-   "words": [
-    {
-     "t": "duck",
-     "start": 22.11,
-     "end": 22.68,
-     "pic": "D_duck"
-    },
-    {
-     "t": "duck",
-     "start": 22.68,
-     "end": 23.27,
-     "pic": "D_duck"
-    }
-   ],
-   "timing": "measured",
-   "section": 9
-  },
-  {
-   "start": 23.27,
-   "end": 24.46,
-   "pic": "D_doll",
-   "words": [
-    {
-     "t": "doll",
-     "start": 23.27,
-     "end": 24.03,
+     "start": 44.27,
+     "end": 45.47,
      "pic": "D_doll"
     },
     {
      "t": "doll",
-     "start": 24.03,
-     "end": 24.46,
-     "pic": "D_doll"
-    }
-   ],
-   "timing": "measured",
-   "section": 10
-  },
-  {
-   "start": 24.46,
-   "end": 25.65,
-   "pic": "D_dog",
-   "words": [
-    {
-     "t": "dog",
-     "start": 24.46,
-     "end": 25.05,
-     "pic": "D_dog"
-    },
-    {
-     "t": "dog",
-     "start": 25.05,
-     "end": 25.65,
-     "pic": "D_dog"
-    }
-   ],
-   "timing": "measured",
-   "section": 11
-  },
-  {
-   "start": 25.65,
-   "end": 26.81,
-   "pic": "D_dad",
-   "words": [
-    {
-     "t": "dad",
-     "start": 25.65,
-     "end": 26.37,
-     "pic": "D_dad"
-    },
-    {
-     "t": "dad",
-     "start": 26.37,
-     "end": 26.81,
-     "pic": "D_dad"
-    }
-   ],
-   "timing": "measured",
-   "section": 12
-  },
-  {
-   "start": 26.81,
-   "end": 27.86,
-   "pic": "D_door",
-   "words": [
-    {
-     "t": "door",
-     "start": 26.81,
-     "end": 27.4,
-     "pic": "D_door"
-    },
-    {
-     "t": "door",
-     "start": 27.4,
-     "end": 27.86,
-     "pic": "D_door"
-    }
-   ],
-   "timing": "measured",
-   "section": 13
-  },
-  {
-   "start": 27.86,
-   "end": 29.6,
-   "pic": "D_duck",
-   "words": [
-    {
-     "t": "duck",
-     "start": 27.86,
-     "end": 28.66,
-     "pic": "D_duck"
-    },
-    {
-     "t": "duck",
-     "start": 28.66,
-     "end": 29.6,
-     "pic": "D_duck"
-    }
-   ],
-   "timing": "measured",
-   "section": 14
-  },
-  {
-   "start": 37.99,
-   "end": 39.87,
-   "pic": "D_doll",
-   "words": [
-    {
-     "t": "doll",
-     "start": 37.99,
-     "end": 38.59,
+     "start": 45.47,
+     "end": 47.77,
      "pic": "D_doll"
     },
     {
      "t": "doll",
-     "start": 38.59,
-     "end": 39.16,
+     "start": 47.77,
+     "end": 48.92,
      "pic": "D_doll"
     },
     {
      "t": "doll",
-     "start": 39.16,
-     "end": 39.87,
+     "start": 48.92,
+     "end": 49.85,
      "pic": "D_doll"
     }
    ],
    "timing": "measured",
-   "section": 15
-  },
-  {
-   "start": 39.87,
-   "end": 41.86,
-   "pic": "D_dog",
-   "words": [
-    {
-     "t": "dog",
-     "start": 39.87,
-     "end": 40.48,
-     "pic": "D_dog"
-    },
-    {
-     "t": "dog",
-     "start": 40.48,
-     "end": 40.92,
-     "pic": "D_dog"
-    },
-    {
-     "t": "dog",
-     "start": 40.92,
-     "end": 41.86,
-     "pic": "D_dog"
-    }
-   ],
-   "timing": "measured",
-   "section": 16
-  },
-  {
-   "start": 43.27,
-   "end": 45.18,
-   "pic": "D_dad",
-   "words": [
-    {
-     "t": "dad",
-     "start": 43.27,
-     "end": 43.85,
-     "pic": "D_dad"
-    },
-    {
-     "t": "dad",
-     "start": 43.85,
-     "end": 44.57,
-     "pic": "D_dad"
-    },
-    {
-     "t": "dad",
-     "start": 44.57,
-     "end": 45.18,
-     "pic": "D_dad"
-    }
-   ],
-   "timing": "measured",
-   "section": 17
-  },
-  {
-   "start": 45.18,
-   "end": 46.58,
-   "pic": "D_door",
-   "words": [
-    {
-     "t": "door",
-     "start": 45.18,
-     "end": 45.64,
-     "pic": "D_door"
-    },
-    {
-     "t": "door",
-     "start": 45.64,
-     "end": 46.58,
-     "pic": "D_door"
-    }
-   ],
-   "timing": "measured",
-   "section": 18
-  },
-  {
-   "start": 47.96,
-   "end": 49.75,
-   "pic": "D_duck",
-   "words": [
-    {
-     "t": "duck",
-     "start": 47.96,
-     "end": 48.57,
-     "pic": "D_duck"
-    },
-    {
-     "t": "duck",
-     "start": 48.57,
-     "end": 49.17,
-     "pic": "D_duck"
-    },
-    {
-     "t": "duck",
-     "start": 49.17,
-     "end": 49.75,
-     "pic": "D_duck"
-    }
-   ],
-   "timing": "measured",
-   "section": 19
-  },
-  {
-   "start": 49.75,
-   "end": 51.47,
-   "pic": "D_doll",
-   "words": [
-    {
-     "t": "doll",
-     "start": 49.75,
-     "end": 50.34,
-     "pic": "D_doll"
-    },
-    {
-     "t": "doll",
-     "start": 50.34,
-     "end": 50.92,
-     "pic": "D_doll"
-    },
-    {
-     "t": "doll",
-     "start": 50.92,
-     "end": 51.47,
-     "pic": "D_doll"
-    }
-   ],
-   "timing": "measured",
-   "section": 20
-  },
-  {
-   "start": 51.47,
-   "end": 52.67,
-   "pic": "D_dog",
-   "words": [
-    {
-     "t": "dog",
-     "start": 51.47,
-     "end": 52.11,
-     "pic": "D_dog"
-    },
-    {
-     "t": "dog",
-     "start": 52.11,
-     "end": 52.67,
-     "pic": "D_dog"
-    }
-   ],
-   "timing": "measured",
-   "section": 21
-  },
-  {
-   "start": 52.67,
-   "end": 53.87,
-   "pic": "D_dad",
-   "words": [
-    {
-     "t": "dad",
-     "start": 52.67,
-     "end": 53.28,
-     "pic": "D_dad"
-    },
-    {
-     "t": "dad",
-     "start": 53.28,
-     "end": 53.87,
-     "pic": "D_dad"
-    }
-   ],
-   "timing": "measured",
-   "section": 22
-  },
-  {
-   "start": 53.87,
-   "end": 55.04,
-   "pic": "D_door",
-   "words": [
-    {
-     "t": "door",
-     "start": 53.87,
-     "end": 54.44,
-     "pic": "D_door"
-    },
-    {
-     "t": "door",
-     "start": 54.44,
-     "end": 55.04,
-     "pic": "D_door"
-    }
-   ],
-   "timing": "measured",
-   "section": 23
-  },
-  {
-   "start": 55.04,
-   "end": 56.1,
-   "pic": "D_duck",
-   "words": [
-    {
-     "t": "duck",
-     "start": 55.04,
-     "end": 55.59,
-     "pic": "D_duck"
-    },
-    {
-     "t": "duck",
-     "start": 55.59,
-     "end": 56.1,
-     "pic": "D_duck"
-    }
-   ],
-   "timing": "measured",
-   "section": 24
-  },
-  {
-   "start": 56.1,
-   "end": 57.5,
-   "pic": "D_doll",
-   "words": [
-    {
-     "t": "doll",
-     "start": 56.1,
-     "end": 56.91,
-     "pic": "D_doll"
-    },
-    {
-     "t": "doll",
-     "start": 56.91,
-     "end": 57.5,
-     "pic": "D_doll"
-    }
-   ],
-   "timing": "measured",
-   "section": 25
+   "section": 5,
+   "onsets": 13
   }
  ],
  "timing": "measured",
- "timingSource": "vocal-stem beat grid + novelty sections (5 block(s) of 5 words), 2026-12-06"
+ "timingSource": "chant6 Flow Music cut; demucs vocal stem, voiced-beat onsets, burst labels by whisper-large-v3 likelihood + lyric-order DP (44 onsets, 18 bursts), 2026-12-07"
 }

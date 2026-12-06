@@ -4,1559 +4,626 @@
  "letter": "o",
  "title": "Chant O",
  "audio": "audio/chants/chant6_O.mp3",
- "duration": 120.72,
+ "duration": 62.93,
  "picBase": "karaoke/img/chant_words/",
  "picExt": ".jpg",
  "wordAudioBase": "audio/words/",
  "voiced": [
   [
-   0.11,
-   0.87
+   4.87,
+   22.65
   ],
   [
-   2.43,
-   45.94
+   25.44,
+   43.24
   ],
   [
-   48.58,
-   117.55
+   46.01,
+   60.13
   ]
  ],
  "lines": [
   {
-   "start": 0.18,
-   "end": 3.93,
+   "start": 4.9,
+   "end": 10.4,
    "pic": "O_octopus",
    "words": [
     {
      "t": "octopus",
-     "start": 0.18,
-     "end": 0.75,
-     "pic": "O_octopus"
-    },
-    {
-     "t": "octopus",
-     "start": 0.75,
-     "end": 1.68,
-     "pic": "O_octopus"
-    },
-    {
-     "t": "octopus",
-     "start": 2.36,
-     "end": 2.76,
-     "pic": "O_octopus"
-    },
-    {
-     "t": "octopus",
-     "start": 2.76,
-     "end": 3.44,
-     "pic": "O_octopus"
-    },
-    {
-     "t": "octopus",
-     "start": 3.44,
-     "end": 3.93,
-     "pic": "O_octopus"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 3.93,
-   "end": 6.89,
-   "pic": "O_octopus",
-   "words": [
-    {
-     "t": "octopus",
-     "start": 3.93,
-     "end": 4.52,
-     "pic": "O_octopus"
-    },
-    {
-     "t": "octopus",
-     "start": 4.52,
-     "end": 5.2,
-     "pic": "O_octopus"
-    },
-    {
-     "t": "octopus",
-     "start": 5.2,
-     "end": 5.66,
-     "pic": "O_octopus"
-    },
-    {
-     "t": "octopus",
-     "start": 5.66,
+     "start": 4.9,
      "end": 6.21,
      "pic": "O_octopus"
     },
     {
      "t": "octopus",
      "start": 6.21,
-     "end": 6.89,
+     "end": 7.35,
+     "pic": "O_octopus"
+    },
+    {
+     "t": "octopus",
+     "start": 7.35,
+     "end": 8.36,
+     "pic": "O_octopus"
+    },
+    {
+     "t": "octopus",
+     "start": 8.36,
+     "end": 9.49,
+     "pic": "O_octopus"
+    },
+    {
+     "t": "octopus",
+     "start": 9.49,
+     "end": 10.4,
      "pic": "O_octopus"
     }
    ],
    "timing": "measured",
-   "section": 1
+   "section": 1,
+   "onsets": 10
   },
   {
-   "start": 6.89,
-   "end": 9.79,
-   "pic": "O_octopus",
-   "words": [
-    {
-     "t": "octopus",
-     "start": 6.89,
-     "end": 7.38,
-     "pic": "O_octopus"
-    },
-    {
-     "t": "octopus",
-     "start": 7.38,
-     "end": 7.94,
-     "pic": "O_octopus"
-    },
-    {
-     "t": "octopus",
-     "start": 7.94,
-     "end": 8.53,
-     "pic": "O_octopus"
-    },
-    {
-     "t": "octopus",
-     "start": 8.53,
-     "end": 9.1,
-     "pic": "O_octopus"
-    },
-    {
-     "t": "octopus",
-     "start": 9.1,
-     "end": 9.79,
-     "pic": "O_octopus"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 9.79,
-   "end": 11.72,
-   "pic": "O_octopus",
-   "words": [
-    {
-     "t": "octopus",
-     "start": 9.79,
-     "end": 10.37,
-     "pic": "O_octopus"
-    },
-    {
-     "t": "octopus",
-     "start": 10.37,
-     "end": 10.81,
-     "pic": "O_octopus"
-    },
-    {
-     "t": "octopus",
-     "start": 10.81,
-     "end": 11.5,
-     "pic": "O_octopus"
-    },
-    {
-     "t": "octopus",
-     "start": 11.5,
-     "end": 11.72,
-     "pic": "O_octopus"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 11.72,
-   "end": 14.62,
+   "start": 10.63,
+   "end": 13.82,
    "pic": "O_olive",
    "words": [
     {
      "t": "olive",
-     "start": 11.72,
-     "end": 12.31,
+     "start": 10.63,
+     "end": 11.19,
      "pic": "O_olive"
     },
     {
      "t": "olive",
-     "start": 12.31,
-     "end": 12.9,
+     "start": 11.19,
+     "end": 11.75,
      "pic": "O_olive"
     },
     {
      "t": "olive",
-     "start": 12.9,
-     "end": 13.44,
+     "start": 11.75,
+     "end": 12.59,
      "pic": "O_olive"
     },
     {
      "t": "olive",
-     "start": 13.44,
-     "end": 14.07,
+     "start": 12.59,
+     "end": 13.15,
      "pic": "O_olive"
     },
     {
      "t": "olive",
-     "start": 14.07,
-     "end": 14.62,
+     "start": 13.15,
+     "end": 13.82,
      "pic": "O_olive"
     }
    ],
    "timing": "measured",
-   "section": 2
+   "section": 2,
+   "onsets": 5
   },
   {
-   "start": 14.62,
-   "end": 17.5,
-   "pic": "O_olive",
+   "start": 13.75,
+   "end": 17.3,
+   "pic": "O_otter",
    "words": [
     {
-     "t": "olive",
-     "start": 14.62,
-     "end": 15.16,
-     "pic": "O_olive"
+     "t": "otter",
+     "start": 13.75,
+     "end": 14.33,
+     "pic": "O_otter"
     },
     {
-     "t": "olive",
-     "start": 15.16,
-     "end": 15.75,
-     "pic": "O_olive"
+     "t": "otter",
+     "start": 14.33,
+     "end": 14.89,
+     "pic": "O_otter"
     },
     {
-     "t": "olive",
-     "start": 15.75,
-     "end": 16.36,
-     "pic": "O_olive"
+     "t": "otter",
+     "start": 14.89,
+     "end": 16.04,
+     "pic": "O_otter"
     },
     {
-     "t": "olive",
-     "start": 16.36,
-     "end": 16.91,
-     "pic": "O_olive"
+     "t": "otter",
+     "start": 16.04,
+     "end": 16.63,
+     "pic": "O_otter"
     },
     {
-     "t": "olive",
-     "start": 16.91,
-     "end": 17.5,
-     "pic": "O_olive"
+     "t": "otter",
+     "start": 16.63,
+     "end": 17.3,
+     "pic": "O_otter"
     }
    ],
    "timing": "measured",
-   "section": 2
+   "section": 3,
+   "onsets": 6
   },
   {
-   "start": 17.5,
-   "end": 20.37,
-   "pic": "O_olive",
+   "start": 17.19,
+   "end": 19.58,
+   "pic": "O_ox",
    "words": [
     {
-     "t": "olive",
-     "start": 17.5,
+     "t": "ox",
+     "start": 17.19,
+     "end": 17.65,
+     "pic": "O_ox"
+    },
+    {
+     "t": "ox",
+     "start": 17.65,
      "end": 18.11,
-     "pic": "O_olive"
+     "pic": "O_ox"
     },
     {
-     "t": "olive",
+     "t": "ox",
      "start": 18.11,
-     "end": 18.67,
-     "pic": "O_olive"
+     "end": 18.56,
+     "pic": "O_ox"
     },
     {
-     "t": "olive",
-     "start": 18.67,
-     "end": 19.25,
-     "pic": "O_olive"
+     "t": "ox",
+     "start": 18.56,
+     "end": 19.02,
+     "pic": "O_ox"
     },
     {
-     "t": "olive",
-     "start": 19.25,
-     "end": 19.82,
-     "pic": "O_olive"
-    },
-    {
-     "t": "olive",
-     "start": 19.82,
-     "end": 20.37,
-     "pic": "O_olive"
+     "t": "ox",
+     "start": 19.02,
+     "end": 19.58,
+     "pic": "O_ox"
     }
    ],
    "timing": "measured",
-   "section": 2
+   "section": 4,
+   "onsets": 4
   },
   {
-   "start": 20.37,
-   "end": 23.83,
+   "start": 19.57,
+   "end": 23.0,
+   "pic": "O_office",
+   "words": [
+    {
+     "t": "office",
+     "start": 19.57,
+     "end": 20.05,
+     "pic": "O_office"
+    },
+    {
+     "t": "office",
+     "start": 20.05,
+     "end": 20.64,
+     "pic": "O_office"
+    },
+    {
+     "t": "office",
+     "start": 20.64,
+     "end": 21.76,
+     "pic": "O_office"
+    },
+    {
+     "t": "office",
+     "start": 21.76,
+     "end": 22.33,
+     "pic": "O_office"
+    },
+    {
+     "t": "office",
+     "start": 22.33,
+     "end": 23.0,
+     "pic": "O_office"
+    }
+   ],
+   "timing": "measured",
+   "section": 5,
+   "onsets": 6
+  },
+  {
+   "start": 25.82,
+   "end": 28.73,
+   "pic": "O_octopus",
+   "words": [
+    {
+     "t": "octopus",
+     "start": 25.82,
+     "end": 26.36,
+     "pic": "O_octopus"
+    },
+    {
+     "t": "octopus",
+     "start": 26.36,
+     "end": 26.93,
+     "pic": "O_octopus"
+    },
+    {
+     "t": "octopus",
+     "start": 26.93,
+     "end": 27.5,
+     "pic": "O_octopus"
+    },
+    {
+     "t": "octopus",
+     "start": 27.5,
+     "end": 28.06,
+     "pic": "O_octopus"
+    },
+    {
+     "t": "octopus",
+     "start": 28.06,
+     "end": 28.73,
+     "pic": "O_octopus"
+    }
+   ],
+   "timing": "measured",
+   "section": 6,
+   "onsets": 5
+  },
+  {
+   "start": 28.62,
+   "end": 32.16,
    "pic": "O_olive",
    "words": [
     {
      "t": "olive",
-     "start": 20.37,
-     "end": 20.92,
+     "start": 28.62,
+     "end": 29.21,
      "pic": "O_olive"
     },
     {
      "t": "olive",
-     "start": 20.92,
-     "end": 21.47,
+     "start": 29.21,
+     "end": 29.63,
      "pic": "O_olive"
     },
     {
      "t": "olive",
-     "start": 21.47,
-     "end": 22.4,
+     "start": 29.63,
+     "end": 30.98,
      "pic": "O_olive"
     },
     {
      "t": "olive",
-     "start": 22.66,
-     "end": 23.25,
+     "start": 30.98,
+     "end": 31.49,
      "pic": "O_olive"
     },
     {
      "t": "olive",
-     "start": 23.25,
-     "end": 23.83,
+     "start": 31.49,
+     "end": 32.16,
      "pic": "O_olive"
     }
    ],
    "timing": "measured",
-   "section": 2
+   "section": 7,
+   "onsets": 6
   },
   {
-   "start": 23.83,
-   "end": 25.34,
+   "start": 32.04,
+   "end": 35.57,
+   "pic": "O_otter",
+   "words": [
+    {
+     "t": "otter",
+     "start": 32.04,
+     "end": 32.67,
+     "pic": "O_otter"
+    },
+    {
+     "t": "otter",
+     "start": 32.67,
+     "end": 33.19,
+     "pic": "O_otter"
+    },
+    {
+     "t": "otter",
+     "start": 33.19,
+     "end": 34.34,
+     "pic": "O_otter"
+    },
+    {
+     "t": "otter",
+     "start": 34.34,
+     "end": 34.9,
+     "pic": "O_otter"
+    },
+    {
+     "t": "otter",
+     "start": 34.9,
+     "end": 35.57,
+     "pic": "O_otter"
+    }
+   ],
+   "timing": "measured",
+   "section": 8,
+   "onsets": 6
+  },
+  {
+   "start": 35.46,
+   "end": 38.44,
+   "pic": "O_ox",
+   "words": [
+    {
+     "t": "ox",
+     "start": 35.46,
+     "end": 36.04,
+     "pic": "O_ox"
+    },
+    {
+     "t": "ox",
+     "start": 36.04,
+     "end": 36.61,
+     "pic": "O_ox"
+    },
+    {
+     "t": "ox",
+     "start": 36.61,
+     "end": 37.2,
+     "pic": "O_ox"
+    },
+    {
+     "t": "ox",
+     "start": 37.2,
+     "end": 37.77,
+     "pic": "O_ox"
+    },
+    {
+     "t": "ox",
+     "start": 37.77,
+     "end": 38.44,
+     "pic": "O_ox"
+    }
+   ],
+   "timing": "measured",
+   "section": 9,
+   "onsets": 5
+  },
+  {
+   "start": 38.36,
+   "end": 41.89,
+   "pic": "O_office",
+   "words": [
+    {
+     "t": "office",
+     "start": 38.36,
+     "end": 38.94,
+     "pic": "O_office"
+    },
+    {
+     "t": "office",
+     "start": 38.94,
+     "end": 39.51,
+     "pic": "O_office"
+    },
+    {
+     "t": "office",
+     "start": 39.51,
+     "end": 40.63,
+     "pic": "O_office"
+    },
+    {
+     "t": "office",
+     "start": 40.63,
+     "end": 41.22,
+     "pic": "O_office"
+    },
+    {
+     "t": "office",
+     "start": 41.22,
+     "end": 41.89,
+     "pic": "O_office"
+    }
+   ],
+   "timing": "measured",
+   "section": 10,
+   "onsets": 6
+  },
+  {
+   "start": 41.79,
+   "end": 43.57,
+   "pic": "O_octopus",
+   "words": [
+    {
+     "t": "octopus",
+     "start": 41.79,
+     "end": 42.13,
+     "pic": "O_octopus"
+    },
+    {
+     "t": "octopus",
+     "start": 42.13,
+     "end": 42.46,
+     "pic": "O_octopus"
+    },
+    {
+     "t": "octopus",
+     "start": 42.46,
+     "end": 42.8,
+     "pic": "O_octopus"
+    },
+    {
+     "t": "octopus",
+     "start": 42.8,
+     "end": 43.13,
+     "pic": "O_octopus"
+    },
+    {
+     "t": "octopus",
+     "start": 43.13,
+     "end": 43.57,
+     "pic": "O_octopus"
+    }
+   ],
+   "timing": "measured",
+   "section": 11,
+   "onsets": 3
+  },
+  {
+   "start": 46.04,
+   "end": 50.16,
    "pic": "O_olive",
    "words": [
     {
      "t": "olive",
-     "start": 23.83,
-     "end": 24.41,
+     "start": 46.04,
+     "end": 46.64,
      "pic": "O_olive"
     },
     {
      "t": "olive",
-     "start": 24.41,
-     "end": 25.34,
+     "start": 46.64,
+     "end": 47.77,
+     "pic": "O_olive"
+    },
+    {
+     "t": "olive",
+     "start": 47.77,
+     "end": 48.35,
+     "pic": "O_olive"
+    },
+    {
+     "t": "olive",
+     "start": 48.35,
+     "end": 49.49,
+     "pic": "O_olive"
+    },
+    {
+     "t": "olive",
+     "start": 49.49,
+     "end": 50.16,
      "pic": "O_olive"
     }
    ],
    "timing": "measured",
-   "section": 2
+   "section": 12,
+   "onsets": 7
   },
   {
-   "start": 25.57,
-   "end": 28.46,
+   "start": 50.06,
+   "end": 53.91,
    "pic": "O_otter",
    "words": [
     {
      "t": "otter",
-     "start": 25.57,
-     "end": 26.01,
+     "start": 50.06,
+     "end": 50.63,
      "pic": "O_otter"
     },
     {
      "t": "otter",
-     "start": 26.01,
-     "end": 26.72,
+     "start": 50.63,
+     "end": 51.76,
      "pic": "O_otter"
     },
     {
      "t": "otter",
-     "start": 26.72,
-     "end": 27.31,
+     "start": 51.76,
+     "end": 52.34,
      "pic": "O_otter"
     },
     {
      "t": "otter",
-     "start": 27.31,
-     "end": 27.91,
+     "start": 52.34,
+     "end": 53.24,
      "pic": "O_otter"
     },
     {
      "t": "otter",
-     "start": 27.91,
-     "end": 28.46,
+     "start": 53.24,
+     "end": 53.91,
      "pic": "O_otter"
     }
    ],
    "timing": "measured",
-   "section": 3
+   "section": 13,
+   "onsets": 7
   },
   {
-   "start": 28.46,
-   "end": 31.31,
-   "pic": "O_otter",
-   "words": [
-    {
-     "t": "otter",
-     "start": 28.46,
-     "end": 29.03,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 29.03,
-     "end": 29.6,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 29.6,
-     "end": 30.18,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 30.18,
-     "end": 30.77,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 30.77,
-     "end": 31.31,
-     "pic": "O_otter"
-    }
-   ],
-   "timing": "measured",
-   "section": 3
-  },
-  {
-   "start": 31.31,
-   "end": 34.19,
-   "pic": "O_otter",
-   "words": [
-    {
-     "t": "otter",
-     "start": 31.31,
-     "end": 31.93,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 31.93,
-     "end": 32.49,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 32.49,
-     "end": 33.06,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 33.06,
-     "end": 33.63,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 33.63,
-     "end": 34.19,
-     "pic": "O_otter"
-    }
-   ],
-   "timing": "measured",
-   "section": 3
-  },
-  {
-   "start": 34.19,
-   "end": 37.14,
-   "pic": "O_otter",
-   "words": [
-    {
-     "t": "otter",
-     "start": 34.19,
-     "end": 34.8,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 34.8,
-     "end": 35.39,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 35.39,
-     "end": 35.96,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 35.96,
-     "end": 36.54,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 36.54,
-     "end": 37.14,
-     "pic": "O_otter"
-    }
-   ],
-   "timing": "measured",
-   "section": 3
-  },
-  {
-   "start": 37.14,
-   "end": 40.01,
-   "pic": "O_otter",
-   "words": [
-    {
-     "t": "otter",
-     "start": 37.14,
-     "end": 37.7,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 37.7,
-     "end": 38.25,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 38.25,
-     "end": 38.83,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 38.83,
-     "end": 39.41,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 39.41,
-     "end": 40.01,
-     "pic": "O_otter"
-    }
-   ],
-   "timing": "measured",
-   "section": 3
-  },
-  {
-   "start": 40.01,
-   "end": 42.87,
-   "pic": "O_otter",
-   "words": [
-    {
-     "t": "otter",
-     "start": 40.01,
-     "end": 40.55,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 40.55,
-     "end": 41.01,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 41.01,
-     "end": 41.75,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 41.75,
-     "end": 42.31,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 42.31,
-     "end": 42.87,
-     "pic": "O_otter"
-    }
-   ],
-   "timing": "measured",
-   "section": 3
-  },
-  {
-   "start": 42.87,
-   "end": 46.68,
-   "pic": "O_otter",
-   "words": [
-    {
-     "t": "otter",
-     "start": 42.87,
-     "end": 43.44,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 43.44,
-     "end": 44.0,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 44.0,
-     "end": 44.56,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 44.56,
-     "end": 45.49,
-     "pic": "O_otter"
-    },
-    {
-     "t": "otter",
-     "start": 45.75,
-     "end": 46.68,
-     "pic": "O_otter"
-    }
-   ],
-   "timing": "measured",
-   "section": 3
-  },
-  {
-   "start": 48.32,
-   "end": 51.22,
+   "start": 53.87,
+   "end": 56.14,
    "pic": "O_ox",
    "words": [
     {
      "t": "ox",
-     "start": 48.32,
-     "end": 48.89,
+     "start": 53.87,
+     "end": 54.3,
      "pic": "O_ox"
     },
     {
      "t": "ox",
-     "start": 48.89,
-     "end": 49.47,
+     "start": 54.3,
+     "end": 54.74,
      "pic": "O_ox"
     },
     {
      "t": "ox",
-     "start": 49.47,
-     "end": 50.07,
+     "start": 54.74,
+     "end": 55.17,
      "pic": "O_ox"
     },
     {
      "t": "ox",
-     "start": 50.07,
-     "end": 50.62,
+     "start": 55.17,
+     "end": 55.61,
      "pic": "O_ox"
     },
     {
      "t": "ox",
-     "start": 50.62,
-     "end": 51.22,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 51.22,
-   "end": 54.09,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 51.22,
-     "end": 51.79,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 51.79,
-     "end": 52.36,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 52.36,
-     "end": 52.94,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 52.94,
-     "end": 53.67,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 53.67,
-     "end": 54.09,
+     "start": 55.61,
+     "end": 56.14,
      "pic": "O_ox"
     }
    ],
    "timing": "measured",
-   "section": 4
+   "section": 14,
+   "onsets": 4
   },
   {
-   "start": 54.09,
-   "end": 57.12,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 54.09,
-     "end": 54.66,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 54.66,
-     "end": 55.23,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 55.23,
-     "end": 55.83,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 55.83,
-     "end": 56.39,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 56.39,
-     "end": 57.12,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 57.12,
-   "end": 59.91,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 57.12,
-     "end": 57.53,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 57.53,
-     "end": 58.22,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 58.22,
-     "end": 58.78,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 58.78,
-     "end": 59.31,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 59.31,
-     "end": 59.91,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 59.91,
-   "end": 62.89,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 59.91,
-     "end": 60.59,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 60.59,
-     "end": 61.01,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 61.01,
-     "end": 61.54,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 61.54,
-     "end": 62.12,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 62.12,
-     "end": 62.89,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 62.89,
-   "end": 65.63,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 62.89,
-     "end": 63.32,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 63.32,
-     "end": 63.9,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 63.9,
-     "end": 64.47,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 64.47,
-     "end": 65.05,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 65.05,
-     "end": 65.63,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 65.63,
-   "end": 68.52,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 65.63,
-     "end": 66.21,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 66.21,
-     "end": 66.77,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 66.77,
-     "end": 67.34,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 67.34,
-     "end": 67.93,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 67.93,
-     "end": 68.52,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 68.52,
-   "end": 71.41,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 68.52,
-     "end": 69.1,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 69.1,
-     "end": 69.68,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 69.68,
-     "end": 70.25,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 70.25,
-     "end": 70.83,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 70.83,
-     "end": 71.41,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 71.41,
-   "end": 74.42,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 71.41,
-     "end": 72.13,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 72.13,
-     "end": 72.54,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 72.54,
-     "end": 73.12,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 73.12,
-     "end": 73.71,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 73.71,
-     "end": 74.42,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 74.42,
-   "end": 77.49,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 74.42,
-     "end": 74.85,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 74.85,
-     "end": 75.6,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 75.6,
-     "end": 76.3,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 76.3,
-     "end": 76.88,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 76.88,
-     "end": 77.49,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 77.49,
-   "end": 80.37,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 77.49,
-     "end": 78.02,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 78.02,
-     "end": 78.62,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 78.62,
-     "end": 79.2,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 79.2,
-     "end": 79.78,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 79.78,
-     "end": 80.37,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 80.37,
-   "end": 83.19,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 80.37,
-     "end": 80.91,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 80.91,
-     "end": 81.5,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 81.5,
-     "end": 82.09,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 82.09,
-     "end": 82.67,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 82.67,
-     "end": 83.19,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 83.19,
-   "end": 86.14,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 83.19,
-     "end": 83.79,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 83.79,
-     "end": 84.37,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 84.37,
-     "end": 84.93,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 84.93,
-     "end": 85.46,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 85.46,
-     "end": 86.14,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 86.14,
-   "end": 89.04,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 86.14,
-     "end": 86.74,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 86.74,
-     "end": 87.29,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 87.29,
-     "end": 87.9,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 87.9,
-     "end": 88.45,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 88.45,
-     "end": 89.04,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 89.04,
-   "end": 91.93,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 89.04,
-     "end": 89.59,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 89.59,
-     "end": 90.18,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 90.18,
-     "end": 90.74,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 90.74,
-     "end": 91.35,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 91.35,
-     "end": 91.93,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 91.93,
-   "end": 94.77,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 91.93,
-     "end": 92.5,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 92.5,
-     "end": 93.09,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 93.09,
-     "end": 93.66,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 93.66,
-     "end": 94.22,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 94.22,
-     "end": 94.77,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 94.77,
-   "end": 98.25,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 94.77,
-     "end": 95.33,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 95.33,
-     "end": 96.26,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 96.49,
-     "end": 97.1,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 97.1,
-     "end": 97.67,
-     "pic": "O_ox"
-    },
-    {
-     "t": "ox",
-     "start": 97.67,
-     "end": 98.25,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 98.25,
-   "end": 99.18,
-   "pic": "O_ox",
-   "words": [
-    {
-     "t": "ox",
-     "start": 98.25,
-     "end": 99.18,
-     "pic": "O_ox"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 99.42,
-   "end": 102.29,
+   "start": 56.04,
+   "end": 60.16,
    "pic": "O_office",
    "words": [
     {
      "t": "office",
-     "start": 99.42,
-     "end": 100.0,
+     "start": 56.04,
+     "end": 56.61,
      "pic": "O_office"
     },
     {
      "t": "office",
-     "start": 100.0,
-     "end": 100.56,
+     "start": 56.61,
+     "end": 57.77,
      "pic": "O_office"
     },
     {
      "t": "office",
-     "start": 100.56,
-     "end": 101.15,
+     "start": 57.77,
+     "end": 58.34,
      "pic": "O_office"
     },
     {
      "t": "office",
-     "start": 101.15,
-     "end": 101.75,
+     "start": 58.34,
+     "end": 59.49,
      "pic": "O_office"
     },
     {
      "t": "office",
-     "start": 101.75,
-     "end": 102.29,
+     "start": 59.49,
+     "end": 60.16,
      "pic": "O_office"
     }
    ],
    "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 102.29,
-   "end": 105.16,
-   "pic": "O_office",
-   "words": [
-    {
-     "t": "office",
-     "start": 102.29,
-     "end": 102.88,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 102.88,
-     "end": 103.45,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 103.45,
-     "end": 104.03,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 104.03,
-     "end": 104.61,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 104.61,
-     "end": 105.16,
-     "pic": "O_office"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 105.16,
-   "end": 108.04,
-   "pic": "O_office",
-   "words": [
-    {
-     "t": "office",
-     "start": 105.16,
-     "end": 105.78,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 105.78,
-     "end": 106.36,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 106.36,
-     "end": 106.9,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 106.9,
-     "end": 107.48,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 107.48,
-     "end": 108.04,
-     "pic": "O_office"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 108.04,
-   "end": 110.99,
-   "pic": "O_office",
-   "words": [
-    {
-     "t": "office",
-     "start": 108.04,
-     "end": 108.65,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 108.65,
-     "end": 109.24,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 109.24,
-     "end": 109.81,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 109.81,
-     "end": 110.41,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 110.41,
-     "end": 110.99,
-     "pic": "O_office"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 110.99,
-   "end": 113.86,
-   "pic": "O_office",
-   "words": [
-    {
-     "t": "office",
-     "start": 110.99,
-     "end": 111.54,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 111.54,
-     "end": 112.1,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 112.1,
-     "end": 112.68,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 112.68,
-     "end": 113.26,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 113.26,
-     "end": 113.86,
-     "pic": "O_office"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 113.86,
-   "end": 116.72,
-   "pic": "O_office",
-   "words": [
-    {
-     "t": "office",
-     "start": 113.86,
-     "end": 114.4,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 114.4,
-     "end": 115.04,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 115.04,
-     "end": 115.6,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 115.6,
-     "end": 116.16,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 116.16,
-     "end": 116.72,
-     "pic": "O_office"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 116.72,
-   "end": 117.86,
-   "pic": "O_office",
-   "words": [
-    {
-     "t": "office",
-     "start": 116.72,
-     "end": 117.28,
-     "pic": "O_office"
-    },
-    {
-     "t": "office",
-     "start": 117.28,
-     "end": 117.86,
-     "pic": "O_office"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
+   "section": 15,
+   "onsets": 7
   }
  ],
  "timing": "measured",
- "timingSource": "vocal-stem beat grid + novelty sections (1 block(s) of 5 words), 2026-12-06"
+ "timingSource": "chant6 Flow Music cut; demucs vocal stem, voiced-beat onsets, burst labels by whisper-large-v3 likelihood + lyric-order DP (88 onsets, 3 bursts), 2026-12-07"
 }

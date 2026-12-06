@@ -4,565 +4,274 @@
  "letter": "m",
  "title": "Chant M",
  "audio": "audio/chants/chant6_M.mp3",
- "duration": 61.08,
+ "duration": 61.01,
  "picBase": "karaoke/img/chant_words/",
  "picExt": ".jpg",
  "wordAudioBase": "audio/words/",
  "voiced": [
   [
-   10.14,
-   29.75
+   4.16,
+   12.68
   ],
   [
-   38.72,
-   58.2
+   22.27,
+   29.49
+  ],
+  [
+   31.34,
+   38.65
+  ],
+  [
+   40.37,
+   40.8
+  ],
+  [
+   41.49,
+   42.11
+  ],
+  [
+   42.66,
+   43.28
+  ],
+  [
+   43.73,
+   44.45
+  ],
+  [
+   44.9,
+   45.54
+  ],
+  [
+   45.99,
+   46.61
+  ],
+  [
+   47.03,
+   47.81
+  ],
+  [
+   49.26,
+   50.04
+  ],
+  [
+   50.64,
+   51.19
+  ],
+  [
+   51.72,
+   52.34
+  ],
+  [
+   52.82,
+   53.39
+  ],
+  [
+   54.05,
+   56.75
   ]
  ],
  "lines": [
   {
-   "start": 10.05,
-   "end": 12.83,
+   "start": 4.22,
+   "end": 12.42,
    "pic": "M_moon",
    "words": [
     {
      "t": "moon",
-     "start": 10.05,
-     "end": 10.61,
+     "start": 4.22,
+     "end": 6.15,
      "pic": "M_moon"
     },
     {
      "t": "moon",
-     "start": 10.61,
-     "end": 11.26,
+     "start": 6.15,
+     "end": 7.69,
      "pic": "M_moon"
     },
     {
      "t": "moon",
-     "start": 11.26,
-     "end": 11.83,
+     "start": 7.69,
+     "end": 9.92,
      "pic": "M_moon"
     },
     {
      "t": "moon",
-     "start": 11.83,
-     "end": 12.39,
+     "start": 9.92,
+     "end": 11.52,
      "pic": "M_moon"
     },
     {
      "t": "moon",
-     "start": 12.39,
-     "end": 12.83,
+     "start": 11.52,
+     "end": 12.42,
      "pic": "M_moon"
     }
    ],
    "timing": "measured",
-   "section": 1
+   "section": 1,
+   "onsets": 16
   },
   {
-   "start": 12.83,
-   "end": 15.92,
-   "pic": "M_moon",
-   "words": [
-    {
-     "t": "moon",
-     "start": 12.83,
-     "end": 13.69,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 13.69,
-     "end": 14.16,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 14.16,
-     "end": 14.77,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 14.77,
-     "end": 15.36,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 15.36,
-     "end": 15.92,
-     "pic": "M_moon"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 15.92,
-   "end": 18.84,
-   "pic": "M_moon",
-   "words": [
-    {
-     "t": "moon",
-     "start": 15.92,
-     "end": 16.51,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 16.51,
-     "end": 17.08,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 17.08,
-     "end": 17.67,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 17.67,
-     "end": 18.37,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 18.37,
-     "end": 18.84,
-     "pic": "M_moon"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 18.84,
-   "end": 21.82,
-   "pic": "M_moon",
-   "words": [
-    {
-     "t": "moon",
-     "start": 18.84,
-     "end": 19.43,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 19.43,
-     "end": 20.07,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 20.07,
-     "end": 20.48,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 20.48,
-     "end": 21.22,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 21.22,
-     "end": 21.82,
-     "pic": "M_moon"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 21.82,
-   "end": 24.79,
-   "pic": "M_moon",
-   "words": [
-    {
-     "t": "moon",
-     "start": 21.82,
-     "end": 22.4,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 22.4,
-     "end": 23.0,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 23.0,
-     "end": 23.56,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 23.56,
-     "end": 24.3,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 24.3,
-     "end": 24.79,
-     "pic": "M_moon"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 24.79,
-   "end": 27.1,
-   "pic": "M_moon",
-   "words": [
-    {
-     "t": "moon",
-     "start": 24.79,
-     "end": 25.38,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 25.38,
-     "end": 25.91,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 25.91,
-     "end": 26.52,
-     "pic": "M_moon"
-    },
-    {
-     "t": "moon",
-     "start": 26.52,
-     "end": 27.1,
-     "pic": "M_moon"
-    }
-   ],
-   "timing": "measured",
-   "section": 1
-  },
-  {
-   "start": 27.1,
-   "end": 30.38,
+   "start": 22.4,
+   "end": 25.32,
    "pic": "M_map",
    "words": [
     {
      "t": "map",
-     "start": 27.1,
-     "end": 27.76,
+     "start": 22.4,
+     "end": 22.96,
      "pic": "M_map"
     },
     {
      "t": "map",
-     "start": 27.76,
-     "end": 28.3,
+     "start": 22.96,
+     "end": 23.54,
      "pic": "M_map"
     },
     {
      "t": "map",
-     "start": 28.3,
-     "end": 28.85,
+     "start": 23.54,
+     "end": 24.09,
      "pic": "M_map"
     },
     {
      "t": "map",
-     "start": 28.85,
-     "end": 29.44,
+     "start": 24.09,
+     "end": 24.66,
      "pic": "M_map"
     },
     {
      "t": "map",
-     "start": 29.44,
-     "end": 30.38,
+     "start": 24.66,
+     "end": 25.32,
      "pic": "M_map"
     }
    ],
    "timing": "measured",
-   "section": 2
+   "section": 2,
+   "onsets": 5
   },
   {
-   "start": 38.71,
-   "end": 41.59,
+   "start": 25.24,
+   "end": 35.19,
    "pic": "M_milk",
    "words": [
     {
      "t": "milk",
-     "start": 38.71,
-     "end": 39.27,
+     "start": 25.24,
+     "end": 26.93,
      "pic": "M_milk"
     },
     {
      "t": "milk",
-     "start": 39.27,
-     "end": 39.75,
+     "start": 26.93,
+     "end": 28.61,
      "pic": "M_milk"
     },
     {
      "t": "milk",
-     "start": 39.75,
-     "end": 40.37,
+     "start": 28.61,
+     "end": 32.61,
      "pic": "M_milk"
     },
     {
      "t": "milk",
-     "start": 40.37,
-     "end": 41.02,
+     "start": 32.61,
+     "end": 34.29,
      "pic": "M_milk"
     },
     {
      "t": "milk",
-     "start": 41.02,
-     "end": 41.59,
+     "start": 34.29,
+     "end": 35.19,
      "pic": "M_milk"
     }
    ],
    "timing": "measured",
-   "section": 3
+   "section": 3,
+   "onsets": 16
   },
   {
-   "start": 41.59,
-   "end": 44.46,
-   "pic": "M_milk",
+   "start": 36.0,
+   "end": 46.79,
+   "pic": "M_mop",
    "words": [
     {
-     "t": "milk",
-     "start": 41.59,
-     "end": 42.17,
-     "pic": "M_milk"
+     "t": "mop",
+     "start": 36.0,
+     "end": 38.23,
+     "pic": "M_mop"
     },
     {
-     "t": "milk",
-     "start": 42.17,
-     "end": 42.55,
-     "pic": "M_milk"
+     "t": "mop",
+     "start": 38.23,
+     "end": 41.83,
+     "pic": "M_mop"
     },
     {
-     "t": "milk",
-     "start": 42.55,
-     "end": 43.14,
-     "pic": "M_milk"
+     "t": "mop",
+     "start": 41.83,
+     "end": 44.08,
+     "pic": "M_mop"
     },
     {
-     "t": "milk",
-     "start": 43.14,
-     "end": 44.02,
-     "pic": "M_milk"
+     "t": "mop",
+     "start": 44.08,
+     "end": 45.89,
+     "pic": "M_mop"
     },
     {
-     "t": "milk",
-     "start": 44.02,
-     "end": 44.46,
-     "pic": "M_milk"
-    }
-   ],
-   "timing": "measured",
-   "section": 3
-  },
-  {
-   "start": 44.46,
-   "end": 47.39,
-   "pic": "M_milk",
-   "words": [
-    {
-     "t": "milk",
-     "start": 44.46,
-     "end": 45.03,
-     "pic": "M_milk"
-    },
-    {
-     "t": "milk",
-     "start": 45.03,
-     "end": 45.73,
-     "pic": "M_milk"
-    },
-    {
-     "t": "milk",
-     "start": 45.73,
-     "end": 46.21,
-     "pic": "M_milk"
-    },
-    {
-     "t": "milk",
-     "start": 46.21,
+     "t": "mop",
+     "start": 45.89,
      "end": 46.79,
-     "pic": "M_milk"
-    },
-    {
-     "t": "milk",
-     "start": 46.79,
-     "end": 47.39,
-     "pic": "M_milk"
-    }
-   ],
-   "timing": "measured",
-   "section": 3
-  },
-  {
-   "start": 47.39,
-   "end": 49.06,
-   "pic": "M_milk",
-   "words": [
-    {
-     "t": "milk",
-     "start": 47.39,
-     "end": 47.95,
-     "pic": "M_milk"
-    },
-    {
-     "t": "milk",
-     "start": 47.95,
-     "end": 48.47,
-     "pic": "M_milk"
-    },
-    {
-     "t": "milk",
-     "start": 48.47,
-     "end": 49.06,
-     "pic": "M_milk"
-    }
-   ],
-   "timing": "measured",
-   "section": 3
-  },
-  {
-   "start": 49.06,
-   "end": 51.98,
-   "pic": "M_mop",
-   "words": [
-    {
-     "t": "mop",
-     "start": 49.06,
-     "end": 49.89,
-     "pic": "M_mop"
-    },
-    {
-     "t": "mop",
-     "start": 49.89,
-     "end": 50.38,
-     "pic": "M_mop"
-    },
-    {
-     "t": "mop",
-     "start": 50.38,
-     "end": 51.0,
-     "pic": "M_mop"
-    },
-    {
-     "t": "mop",
-     "start": 51.0,
-     "end": 51.61,
-     "pic": "M_mop"
-    },
-    {
-     "t": "mop",
-     "start": 51.61,
-     "end": 51.98,
      "pic": "M_mop"
     }
    ],
    "timing": "measured",
-   "section": 4
+   "section": 4,
+   "onsets": 18
   },
   {
-   "start": 51.98,
-   "end": 55.05,
-   "pic": "M_mop",
+   "start": 49.29,
+   "end": 56.85,
+   "pic": "M_mouse",
    "words": [
     {
-     "t": "mop",
-     "start": 51.98,
-     "end": 52.56,
-     "pic": "M_mop"
+     "t": "mouse",
+     "start": 49.29,
+     "end": 50.86,
+     "pic": "M_mouse"
     },
     {
-     "t": "mop",
-     "start": 52.56,
-     "end": 53.4,
-     "pic": "M_mop"
+     "t": "mouse",
+     "start": 50.86,
+     "end": 52.84,
+     "pic": "M_mouse"
     },
     {
-     "t": "mop",
-     "start": 53.4,
-     "end": 53.77,
-     "pic": "M_mop"
-    },
-    {
-     "t": "mop",
-     "start": 53.77,
+     "t": "mouse",
+     "start": 52.84,
      "end": 54.44,
-     "pic": "M_mop"
+     "pic": "M_mouse"
     },
     {
-     "t": "mop",
+     "t": "mouse",
      "start": 54.44,
-     "end": 55.05,
-     "pic": "M_mop"
-    }
-   ],
-   "timing": "measured",
-   "section": 4
-  },
-  {
-   "start": 55.05,
-   "end": 57.88,
-   "pic": "M_mouse",
-   "words": [
-    {
-     "t": "mouse",
-     "start": 55.05,
-     "end": 55.62,
+     "end": 55.95,
      "pic": "M_mouse"
     },
     {
      "t": "mouse",
-     "start": 55.62,
-     "end": 56.2,
-     "pic": "M_mouse"
-    },
-    {
-     "t": "mouse",
-     "start": 56.2,
-     "end": 56.8,
-     "pic": "M_mouse"
-    },
-    {
-     "t": "mouse",
-     "start": 56.8,
-     "end": 57.49,
-     "pic": "M_mouse"
-    },
-    {
-     "t": "mouse",
-     "start": 57.49,
-     "end": 57.88,
+     "start": 55.95,
+     "end": 56.85,
      "pic": "M_mouse"
     }
    ],
    "timing": "measured",
-   "section": 5
-  },
-  {
-   "start": 57.88,
-   "end": 58.47,
-   "pic": "M_mouse",
-   "words": [
-    {
-     "t": "mouse",
-     "start": 57.88,
-     "end": 58.47,
-     "pic": "M_mouse"
-    }
-   ],
-   "timing": "measured",
-   "section": 5
+   "section": 5,
+   "onsets": 12
   }
  ],
  "timing": "measured",
- "timingSource": "vocal-stem beat grid + novelty sections (1 block(s) of 5 words), 2026-12-06"
+ "timingSource": "chant6 Flow Music cut; demucs vocal stem, voiced-beat onsets, burst labels by whisper-large-v3 likelihood + lyric-order DP (71 onsets, 15 bursts), 2026-12-07"
 }
