@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { miniLength, practiceComplete } from "../curriculum/minitest";
-import { letterState } from "../curriculum/progress";
+import { letterState, miniPassedMap, reviewLetters } from "../curriculum/progress";
 import type { Question } from "../curriculum/questions";
 import { caseBoard, createActor, KIDS, loadKidFont, type Actor } from "../render/cast";
 import { cueZoey, setFootfalls } from "../render/companion";
@@ -721,6 +721,9 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       bark: () => world.audio?.aside("happy"),
       whine: () => world.audio?.aside("whine"),
       fast,
+      syllables: world.syllables!,
+      miniPassed: miniPassedMap(world.progress),
+      review: world.syllables ? reviewLetters(world.progress, world.syllables.letters, order().indexOf(world.focus) + 1) : [],
     });
     game2d = handle;
     await handle.done;

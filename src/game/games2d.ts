@@ -4,7 +4,16 @@
  * approved place backgrounds and props. Every kid wears a big letter on the shirt.
  * Movement happens only on input (keys or click), always as a smooth eased tween.
  * Feedback is only Zoey's happy bark (right) and soft whine (wrong). No timer, score, lives or buzzer.
+ *
+ * Jay 2026-12-07 (t120u): the games run on the curriculum (see curriculum2d.ts). Each round Amy says a
+ * closed syllable built from the letters taught so far (about 70% the current letter, 30% review) and
+ * the child picks the letter they heard. 8 correct answers end a game. A wrong answer plays only Zoey's
+ * whine and re-says the same syllable once; a second miss moves on to a new syllable (not counted).
+ * Zoey twirls and hops with her bark, and droops (head and tail down, crouched) with her whine.
  */
+import { Curriculum2D, type CurItem } from "./curriculum2d";
+import { spellChoice } from "../curriculum/questions";
+import { BEEP_ID, type SyllablesFile } from "../curriculum/types";
 export type Game2D = "dodgeball" | "tag" | "simon" | "hide" | "hopscotch";
 
 export interface Game2DOptions {
@@ -17,7 +26,16 @@ export interface Game2DOptions {
   bark(): void;
   whine(): void;
   fast: boolean;
+  /** The curriculum (at_syllables.json). */
+  syllables: SyllablesFile;
+  /** Newer lookalike letter → its mini-test has been passed. */
+  miniPassed: Record<string, boolean>;
+  /** Earlier letters, due-for-review ones first (progress.reviewLetters). */
+  review: string[];
 }
+
+/** Correct answers that end every game. */
+export const GOAL = 8;
 
 type Who = "amy" | "ben" | "mia" | "sam" | "alien" | "zoey";
 
@@ -45,6 +63,8 @@ interface Actor {
   y: number;
   h: number;
   letter: string;
+  /** Printed form of the shirt letter this round ("B" or "b"; "beep" draws the beep icon). */
+  label: string;
   flip: boolean;
   tween: Tween | null;
   hidden: boolean;
@@ -83,6 +103,7 @@ interface Square {
   w: number;
   h: number;
   letter: string;
+  label: string;
   col: number;
   row: number;
   img: string;
@@ -180,12 +201,32 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
   let busy = true;
   let roundsDone = 0;
   let hint = "";
-  const state: Record<string, unknown> = { game: o.game, target, rounds: 0, busy: true, finished: false, moves: 0 };
+  const cur = new Curriculum2D(o.syllables, target, o.miniPassed || {}, o.review || []);
+  const history: { call: string; target: string; choices: string[]; review: boolean; picks: string[]; result: "right" | "moved_on" }[] = [];
+  const state: Record<string, unknown> = {
+    game: o.game,
+    target,
+    focus: target,
+    goal: GOAL,
+    rounds: 0,
+    busy: true,
+    finished: false,
+    moves: 0,
+    call: "",
+    choices: [] as string[],
+    correct: [] as string[],
+    review: false,
+    history,
+    taught: cur.taught,
+    reviewLetters: cur.review,
+    inventory: cur.inventory(),
+    zoeyMood: "idle",
+  };
   (window as unknown as { __g2d: unknown }).__g2d = state;
   (window as unknown as { __g2dKids: unknown }).__g2dKids = () => actors.filter((a) => a.who !== "alien" && a.who !== "zoey").map((a) => ({ who: a.who, x: Math.round(a.x), y: Math.round(a.y), letter: a.letter }));
 
   function actor(who: Who, x: number, y: number, letter = ""): Actor {
-    const a: Actor = { who, x, y, h: who === "zoey" ? ZOEY_H : KID_H, letter, flip: false, tween: null, hidden: false, clipBottom: 1, jump: 0, wag: 0 };
+    const a: Actor = { who, x, y, h: who === "zoey" ? ZOEY_H : KID_H, letter, label: letter, flip: false, tween: null, hidden: false, clipBottom: 1, jump: 0, wag: 0 };
     actors.push(a);
     return a;
   }
@@ -200,28 +241,173 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     });
   }
 
-  const zoey = { a: null as Actor | null };
+  const zoey = { a: null as Actor | null, mood: "idle" as "idle" | "happy" | "sad", t0: 0 };
+  function zoeyMood(m: "happy" | "sad"): void {
+    zoey.mood = m;
+    zoey.t0 = performance.now();
+    state.zoeyMood = m;
+    state.zoeyMoodAt = Date.now();
+  }
   // One clip at a time: the bark (or whine) plays to its end before the next line starts.
   async function bark(): Promise<void> {
-    if (zoey.a) zoey.a.wag = performance.now();
-    await say("at_line_zoey_bark_happy");
+    zoeyMood("happy");
+    await Promise.all([say("at_line_zoey_bark_happy"), wait(1300)]);
   }
   async function whine(): Promise<void> {
     state.wrongs = ((state.wrongs as number) || 0) + 1;
-    await say("at_line_zoey_whine_soft");
+    zoeyMood("sad");
+    // the sad pose holds about a second (and as long as the whine)
+    await Promise.all([say("at_line_zoey_whine_soft"), wait(1600)]);
   }
 
   async function say(id: string): Promise<void> {
     if (closed) return;
     await o.play(id);
   }
-  async function sound(letter = target): Promise<void> {
-    await say(`at_sound_${letter}`);
+  /** The syllable now being asked (re-said by the speaker button and the R key). */
+  let currentAsset = "";
+  async function sound(asset = currentAsset): Promise<void> {
+    if (asset) await say(asset);
+  }
+  function labelFor(id: string): string {
+    if (id === BEEP_ID) return BEEP_ID;
+    return spellChoice(id, Math.random);
+  }
+  /** Publish the round for the test hook. */
+  function showItem(item: CurItem | { call: string; asset: string; target: string; choices: string[]; correct: string[]; review: boolean }): void {
+    currentAsset = item.asset;
+    state.call = item.call;
+    state.callAsset = item.asset;
+    state.target = item.target;
+    state.choices = item.choices;
+    state.correct = item.correct;
+    state.review = item.review;
+  }
+  function logRound(item: { call: string; target: string; choices: string[]; review: boolean }, picks: string[], result: "right" | "moved_on"): void {
+    history.push({ call: item.call, target: item.target, choices: item.choices.slice(), review: item.review, picks, result });
   }
 
   // ---------- drawing ----------
+  /** Zoey (approved mini-test art: body + tail layers, no collar). She stands on the ground; she only hops briefly when happy. */
+  function drawZoey(a: Actor, now: number): void {
+    const body = img("at_img_zoey_mini_body.png");
+    const tail = img("at_img_zoey_mini_tail.png");
+    if (!body.complete || !body.naturalWidth) return;
+    const h = a.h * 1.05;
+    const w = (body.naturalWidth / body.naturalHeight) * h;
+    let lift = 0;
+    let spin = 1;
+    let sx = 1;
+    let sy = 1;
+    let tilt = 0;
+    let tailAngle = Math.sin(now / 75) * 0.16;
+    let droop = 0;
+    let dim = 0;
+    const t = (now - zoey.t0) / 1000;
+    if (zoey.mood === "happy") {
+      const p = t / 1.3;
+      if (p >= 1) zoey.mood = "idle";
+      else {
+        // twirl: a full turn (seen from the front, so she narrows, flips and comes back), with a hop
+        spin = Math.cos(Math.min(1, p / 0.62) * Math.PI * 2);
+        if (p < 0.15) { sx = 1.04; sy = 0.94; }
+        else if (p < 0.62) lift = Math.sin(((p - 0.15) / 0.47) * Math.PI) * 46;
+        else if (p < 0.9) lift = Math.sin(((p - 0.62) / 0.28) * Math.PI) * 20;
+        tailAngle = Math.sin(now / 35) * 0.3;
+      }
+    } else if (zoey.mood === "sad") {
+      const p = t / 1.6;
+      if (p >= 1) zoey.mood = "idle";
+      else {
+        const k = p < 0.15 ? p / 0.15 : p > 0.85 ? (1 - p) / 0.15 : 1;
+        sx = 1 + 0.03 * k;
+        sy = 1 - 0.1 * k; // crouch
+        tilt = 0.05 * k;
+        tailAngle = 0.55 * k; // tail hangs down
+        droop = k; // head and ears drop
+        dim = k;
+      }
+    } else {
+      // idle breathing
+      sy = 1 + Math.sin(now / 290) * 0.012;
+    }
+    if (Math.abs(spin) < 0.08) spin = spin < 0 ? -0.08 : 0.08;
+    ctx.save();
+    ctx.globalAlpha = 0.22;
+    ctx.fillStyle = "#000";
+    ctx.beginPath();
+    ctx.ellipse(a.x, a.y, w * 0.34 * Math.max(0.6, 1 - lift / 120), 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.translate(a.x, a.y - lift);
+    ctx.rotate(tilt);
+    const flip = a.flip ? -1 : 1;
+    ctx.scale(flip * spin * sx, sy);
+    if (dim) ctx.filter = `saturate(${1 - 0.3 * dim}) brightness(${1 - 0.06 * dim})`;
+    const x0 = -w / 2;
+    const y0 = -h;
+    const bw = body.naturalWidth;
+    const bh = body.naturalHeight;
+    // tail first (behind), rotating from its root
+    if (tail.complete && tail.naturalWidth) {
+      ctx.save();
+      const px = x0 + w * 0.8;
+      const py = y0 + h * 0.46;
+      ctx.translate(px, py);
+      ctx.rotate(tailAngle);
+      ctx.translate(-px, -py);
+      ctx.drawImage(tail, x0, y0, w, h);
+      ctx.restore();
+    }
+    if (!droop) ctx.drawImage(body, x0, y0, w, h);
+    else {
+      // body without the head, then the head lowered and squashed so the ears hang
+      const hx = 0.66;
+      const hy = 0.47;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x0 - 2, y0 - 2, w + 4, h + 4);
+      ctx.rect(x0 - 2, y0 - 2, w * hx + 2, h * hy + 2);
+      ctx.clip("evenodd");
+      ctx.drawImage(body, x0, y0, w, h);
+      ctx.restore();
+      ctx.save();
+      const cx = x0 + w * 0.33;
+      const cy = y0 + h * hy;
+      ctx.translate(cx, cy + h * 0.07 * droop);
+      ctx.rotate(0.1 * droop);
+      ctx.scale(1 + 0.04 * droop, 1 - 0.1 * droop);
+      ctx.translate(-cx, -cy);
+      ctx.drawImage(body, 0, 0, bw * hx, bh * hy, x0, y0, w * hx, h * hy);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawLabel(label: string, cx: number, cy: number, size: number): void {
+    if (label === BEEP_ID) {
+      const icon = img("at_img_prop_beep_icon.png");
+      if (icon.complete && icon.naturalWidth) ctx.drawImage(icon, cx - size * 0.6, cy - size * 0.6, size * 1.2, size * 1.2);
+      return;
+    }
+    ctx.font = `700 ${size}px Fredoka, "Arial Rounded MT Bold", Arial, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineWidth = 9;
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#1d1d3a";
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeText(label, cx, cy);
+    ctx.fillText(label, cx, cy);
+  }
+
   function drawActor(a: Actor, now: number): void {
     if (a.hidden) return;
+    if (a.who === "zoey") {
+      drawZoey(a, now);
+      return;
+    }
     const im = sprite(a.who);
     if (!im.complete || !im.naturalWidth) return;
     const h = a.h;
@@ -254,22 +440,9 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     ctx.save();
     ctx.translate(a.x, a.y - lift);
     ctx.rotate(tilt);
-    if (a.flip && a.who === "zoey") ctx.scale(-1, 1);
     const visH = h * a.clipBottom;
     ctx.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight * a.clipBottom, -w / 2, -h, w, visH);
-    if (a.letter) {
-      const size = Math.round(h * 0.25);
-      ctx.font = `700 ${size}px Fredoka, "Arial Rounded MT Bold", Arial, sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.lineWidth = 9;
-      ctx.lineJoin = "round";
-      ctx.strokeStyle = "#1d1d3a";
-      ctx.fillStyle = "#ffffff";
-      const cy = -h * 0.555;
-      ctx.strokeText(a.letter.toUpperCase(), 0, cy);
-      ctx.fillText(a.letter.toUpperCase(), 0, cy);
-    }
+    if (a.letter) drawLabel(a.label || a.letter, 0, -h * 0.555, Math.round(h * 0.25));
     ctx.restore();
   }
 
@@ -288,11 +461,14 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
       ctx.fillRect(s.x - s.w / 2 + 8, s.y - s.h / 2 + 8, s.w - 16, s.h - 16);
       ctx.globalAlpha = 1;
     }
-    ctx.font = `700 ${Math.round(s.h * 0.62)}px Fredoka, "Arial Rounded MT Bold", Arial, sans-serif`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = "#1d1d3a";
-    ctx.fillText(s.letter.toUpperCase(), s.x, s.y + 3);
+    if (s.label === BEEP_ID) drawLabel(BEEP_ID, s.x, s.y, Math.round(s.h * 0.55));
+    else if (s.label) {
+      ctx.font = `700 ${Math.round(s.h * 0.62)}px Fredoka, "Arial Rounded MT Bold", Arial, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#1d1d3a";
+      ctx.fillText(s.label, s.x, s.y + 3);
+    }
     ctx.restore();
   }
 
@@ -428,7 +604,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
       ev.stopPropagation();
     } else return;
     if (k === "r" || k === "R") {
-      if (!busy) void sound(currentSound());
+      if (!busy) void sound();
       return;
     }
     onKey(k);
@@ -440,7 +616,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     const y = ((ev.clientY - r.top) / r.height) * H;
     ev.stopPropagation();
     if (x < 110 && y < 100) {
-      if (!busy) void sound(currentSound());
+      if (!busy) void sound();
       return;
     }
     for (const b of buttons) {
@@ -453,7 +629,6 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
   };
   window.addEventListener("keydown", keyHandler, true);
   canvas.addEventListener("pointerdown", pointerHandler);
-  let currentSound = () => target;
 
   function setBusy(v: boolean): void {
     busy = v;
@@ -477,11 +652,78 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
   }
 
   async function praise(): Promise<void> {
-    await bark();
     roundsDone += 1;
     state.rounds = roundsDone;
-    const lines = ["at_line_good_01", "at_line_good_02", "at_line_good_03", "at_line_good_04", "at_line_good_05", "at_line_good_06"];
-    await say(lines[(roundsDone - 1) % lines.length]);
+    await bark();
+  }
+
+  /** Test hook: answer the current round with a letter id (or "go" / "stay" in Simon). */
+  let answerHook: ((id: string) => void) | null = null;
+  (window as unknown as { __g2dAnswer: unknown }).__g2dAnswer = (id: string) => {
+    if (busy || !answerHook) return false;
+    const h = answerHook;
+    answerHook = null;
+    h(id);
+    return true;
+  };
+  function waitPick(arm?: (resolve: (id: string) => void) => void): Promise<string> {
+    return new Promise<string>((resolve) => {
+      let done = false;
+      const fin = (id: string) => {
+        if (done) return;
+        done = true;
+        answerHook = null;
+        resolve(id);
+      };
+      answerHook = fin;
+      arm?.(fin);
+      setBusy(false);
+    });
+  }
+
+  /**
+   * The curriculum round loop shared by the pick-a-letter games.
+   * present(item): put the choices on the shirts / squares.  ask(item): wait for the pick ("" = no pick, a miss).
+   */
+  async function playRounds(
+    present: (item: CurItem) => void | Promise<void>,
+    ask: (item: CurItem) => Promise<string>,
+    onRight: (item: CurItem, pick: string) => Promise<void>,
+    onWrong: (item: CurItem, pick: string) => void | Promise<void> = () => undefined,
+  ): Promise<void> {
+    while (roundsDone < GOAL && !closed) {
+      const item = cur.next();
+      showItem(item);
+      setBusy(true);
+      await present(item);
+      await wait(250);
+      await sound();
+      const picks: string[] = [];
+      let misses = 0;
+      let right = false;
+      while (!closed) {
+        const pick = await ask(item);
+        setBusy(true);
+        picks.push(pick);
+        if (pick && item.correct.includes(pick)) {
+          right = true;
+          await onRight(item, pick);
+          await praise();
+          break;
+        }
+        await onWrong(item, pick);
+        await whine();
+        misses += 1;
+        if (misses >= 2) {
+          cur.narrowed = true;
+          break;
+        }
+        await wait(250);
+        await sound();
+      }
+      logRound(item, picks, right ? "right" : "moved_on");
+      await wait(300);
+    }
   }
 
   function close(): void {
@@ -495,6 +737,16 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
 
   // ---------- games ----------
   zoey.a = actor("zoey", 1190, 712);
+
+  /** Put this round's choices on the kids' shirts (kids without a choice wear no letter). */
+  function dress(kids: Actor[], ids: string[]): void {
+    kids.forEach((k, i) => {
+      const id = ids[i] || "";
+      k.letter = id;
+      k.label = id ? labelFor(id) : "";
+    });
+    state.letters = kids.map((k) => k.letter);
+  }
 
   async function dodgeball(): Promise<void> {
     bg = "at_img_bg_gym_nohoops.jpg";
@@ -523,8 +775,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
       });
       goLane(best);
     };
-    const others = otherLetters(target, o.order, 3);
-    let resolveRound: (ok: boolean) => void = () => undefined;
+    let resolveBall: (id: string) => void = () => undefined;
     gameTick = (now) => {
       for (const b of balls) {
         if (b.state !== "fly") continue;
@@ -537,54 +788,58 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
               b.state = "caught";
               b.x = alien.x;
               b.y = alien.y - KID_H * 0.55;
-              resolveRound(true);
+              resolveBall(kids[b.lane].letter);
             } else {
               b.state = "gone";
-              resolveRound(false);
+              resolveBall("");
             }
           } else {
             b.state = "gone";
-            if (inLane || near) resolveRound(false);
+            if (inLane || near) resolveBall(kids[b.lane].letter);
           }
         }
       }
     };
     await say("at_line_intro_dodgeball");
-    while (roundsDone < 5 && !closed) {
-      let letters = shuffle([target, ...shuffle(others).slice(0, 3)]);
-      while (letters.indexOf(target) === lane) letters = shuffle(letters);
-      kids.forEach((k, i) => (k.letter = letters[i]));
-      const goodLane = letters.indexOf(target);
-      const badLanes = [0, 1, 2, 3].filter((i) => i !== goodLane);
-      const badLane = badLanes[Math.floor(Math.random() * badLanes.length)];
-      state.goodLane = goodLane;
-      state.letters = letters;
-      let ok = false;
-      for (let tries = 0; tries < 6 && !ok && !closed; tries++) {
+    let goodLane = 0;
+    await playRounds(
+      (item) => {
+        // the target kid is never in the alien's lane, so the alien has to move
+        let slots = shuffle([0, 1, 2, 3]).slice(0, item.choices.length);
+        while (lanes.length > 1 && slots[item.choices.indexOf(item.target)] === lane) slots = shuffle([0, 1, 2, 3]).slice(0, item.choices.length);
+        const ids = ["", "", "", ""];
+        item.choices.forEach((id, i) => (ids[slots[i]] = id));
+        dress(kids, ids);
+        goodLane = ids.indexOf(item.target);
+        state.goodLane = goodLane;
+      },
+      async () => {
         balls.length = 0;
-        setBusy(true);
-        await wait(300);
-        await sound();
-        setBusy(false);
-        await wait(700);
-        const ballP = new Promise<boolean>((r) => (resolveRound = r));
+        const bad = kids.map((k, i) => (k.letter && i !== goodLane ? i : -1)).filter((i) => i >= 0);
+        const badLane = bad[Math.floor(Math.random() * bad.length)];
+        const pick = waitPick((fin) => (resolveBall = fin));
+        await wait(500);
         const now = performance.now();
         const throwBall = (from: number, good: boolean) =>
           balls.push({ x: lanes[from] + 50, y: 430, fx: lanes[from] + 50, fy: 430, tx: lanes[from], ty: 705 - KID_H * 0.55, t0: now, dur: 1850, img: good ? "at_img_prop_ball_red.png" : "at_img_prop_ball_blue.png", good, lane: from, state: "fly" });
         throwBall(goodLane, true);
-        throwBall(badLane, false);
         kids[goodLane].jump = now;
-        kids[badLane].jump = now;
-        ok = await ballP;
-        if (ok) await praise();
-        else {
-          await whine();
-          await wait(900);
+        if (badLane !== undefined) {
+          throwBall(badLane, false);
+          kids[badLane].jump = now;
         }
-        await wait(400);
-      }
-      balls.length = 0;
-    }
+        const id = await pick;
+        resolveBall = () => undefined;
+        return id;
+      },
+      async () => {
+        await wait(200);
+      },
+      () => {
+        balls.length = 0;
+      },
+    );
+    balls.length = 0;
     await finish();
   }
 
@@ -600,7 +855,6 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     ];
     const kids = KIDS.map((who, i) => actor(who, (zones[i].x0 + zones[i].x1) / 2, (zones[i].y0 + zones[i].y1) / 2));
     const alien = actor("alien", 640, 600);
-    const others = otherLetters(target, o.order, 3);
     hint = "arrows move   ·   click where to go";
     const held = new Set<string>();
     const keyDown = (ev: KeyboardEvent) => {
@@ -626,8 +880,9 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
       const d = Math.hypot(tx - k.x, ty - k.y);
       void moveTo(k, tx, ty, Math.max(1500, d * 14)).then(() => setTimeout(() => wander(k, i), 900 + Math.random() * 900));
     };
-    let resolveTag: (who: Actor) => void = () => undefined;
+    let resolveTag: (id: string) => void = () => undefined;
     let lastWrong: Actor | null = null;
+    let tagged: Actor | null = null;
     gameTick = (now) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
@@ -646,7 +901,6 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
       }
       const speed = 300;
       const n = Math.hypot(ix, iy) || 1;
-      // smooth: velocity eases toward the wanted speed, and stops dead when there is no input
       const wantX = (ix / n) * speed;
       const wantY = (iy / n) * speed * 0.7;
       const k = 1 - Math.exp(-dt * 14);
@@ -665,41 +919,34 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
       state.alien = { x: Math.round(alien.x), y: Math.round(alien.y) };
       if (busy) return;
       for (const kid of kids) {
-        const close = Math.abs(kid.x - alien.x) < 85 && Math.abs(kid.y - alien.y) < 55;
-        if (close && kid !== lastWrong) {
-          resolveTag(kid);
+        const near = Math.abs(kid.x - alien.x) < 85 && Math.abs(kid.y - alien.y) < 55;
+        if (near && kid !== lastWrong && kid.letter) {
+          tagged = kid;
+          resolveTag(kid.letter);
           return;
         }
-        if (!close && kid === lastWrong) lastWrong = null;
+        if (!near && kid === lastWrong) lastWrong = null;
       }
     };
     kids.forEach((k, i) => setTimeout(() => wander(k, i), 400 + i * 300));
     await say("at_line_intro_tag");
-    while (roundsDone < 5 && !closed) {
-      const letters = shuffle([target, ...shuffle(others).slice(0, 3)]);
-      kids.forEach((k, i) => (k.letter = letters[i]));
-      state.letters = letters;
-      let ok = false;
-      setBusy(true);
-      await sound();
-      while (!ok && !closed) {
-        const who = await new Promise<Actor>((r) => {
-          resolveTag = r;
-          setBusy(false);
-        });
-        setBusy(true);
-        if (who.letter === target) {
-          ok = true;
-          who.jump = performance.now();
-          await praise();
-        } else {
-          lastWrong = who;
-          await whine();
-          await wait(700);
-          await sound();
-        }
-      }
-    }
+    await playRounds(
+      (item) => {
+        const ids = ["", "", "", ""];
+        const slots = shuffle([0, 1, 2, 3]).slice(0, item.choices.length);
+        item.choices.forEach((id, i) => (ids[slots[i]] = id));
+        dress(kids, ids);
+        tagged = null;
+      },
+      () => waitPick((fin) => (resolveTag = fin)),
+      async () => {
+        if (tagged) tagged.jump = performance.now();
+        lastWrong = tagged;
+      },
+      () => {
+        lastWrong = tagged;
+      },
+    );
     window.removeEventListener("keydown", keyDown, true);
     window.removeEventListener("keyup", keyUp, true);
     await finish();
@@ -711,62 +958,60 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     caller.flip = true;
     zoey.a!.x = 1230;
     zoey.a!.y = 715;
-    const stepsX = [130, 290, 450, 610, 770, 930];
-    const alien = actor("alien", stepsX[0], 700, target);
-    alien.letter = "";
-    const others = otherLetters(target, o.order, 3);
-    const calls = shuffle([target, target, target, target, others[0], others[1] || others[0]]);
-    if (calls[0] !== target) {
-      const i = calls.indexOf(target);
-      [calls[0], calls[i]] = [calls[i], calls[0]];
-    }
+    const stepsX = [130, 230, 330, 430, 530, 630, 730, 830, 930];
+    const alien = actor("alien", stepsX[0], 700);
     let pos = 0;
-    let answer: (go: boolean) => void = () => undefined;
+    let answer: (id: string) => void = () => undefined;
     hint = "→ or Space = GO   ·   ↓ = STAY";
     buttons.push({ id: "go", x: 380, y: 112, w: 230, h: 84, label: "GO ➜", color: "#2bb24c" }, { id: "stay", x: 670, y: 112, w: 230, h: 84, label: "STAY ✋", color: "#e0752d" });
     onKey = (k) => {
       if (busy) return;
-      if (k === "go" || k === "ArrowRight" || k === "ArrowUp" || k === " " || k === "Enter" || k === "d" || k === "w") answer(true);
-      else if (k === "stay" || k === "ArrowDown" || k === "ArrowLeft" || k === "s" || k === "a") answer(false);
+      if (k === "go" || k === "ArrowRight" || k === "ArrowUp" || k === " " || k === "Enter" || k === "d" || k === "w") answer("go");
+      else if (k === "stay" || k === "ArrowDown" || k === "ArrowLeft" || k === "s" || k === "a") answer("stay");
     };
     onClick = (x) => {
-      if (!busy && x > alien.x + 40) answer(true);
+      if (!busy && x > alien.x + 40) answer("go");
     };
     await say("at_line_hold_still");
-    // The alien's own letter: the caller shows it first.
+    // The caller wears the letter to listen for, and says its sound first.
     caller.letter = target;
-    await sound();
+    caller.label = labelFor(target);
+    const entry = o.syllables.letters.find((e) => e.letter === target);
+    await sound(entry?.game_call_asset || `at_sound_${target}`);
     await wait(400);
-    for (let c = 0; c < calls.length && !closed; c++) {
-      const call = calls[c];
-      let ok = false;
-      while (!ok && !closed) {
-        caller.letter = call;
-        state.call = call;
-        caller.jump = performance.now();
-        currentSound = () => call;
+    while (roundsDone < GOAL && !closed) {
+      const it = cur.nextSimon();
+      const want = it.go ? "go" : "stay";
+      showItem({ call: it.call, asset: it.asset, target: it.from, choices: ["go", "stay"], correct: [want], review: it.review });
+      const picks: string[] = [];
+      let misses = 0;
+      let right = false;
+      setBusy(true);
+      caller.jump = performance.now();
+      await sound();
+      while (!closed) {
+        const pick = await waitPick((fin) => (answer = fin));
         setBusy(true);
-        await sound(call);
-        const go = await new Promise<boolean>((r) => {
-          answer = r;
-          setBusy(false);
-        });
-        setBusy(true);
-        const right = go === (call === target);
-        if (right) {
-          ok = true;
-          if (go) {
+        picks.push(pick);
+        if (pick === want) {
+          right = true;
+          if (it.go) {
             pos = Math.min(stepsX.length - 1, pos + 1);
             await moveTo(alien, stepsX[pos], 700, 520, 34);
           }
           await praise();
-        } else {
-          await whine();
-          await wait(900);
+          break;
         }
+        await whine();
+        misses += 1;
+        if (misses >= 2) break;
+        await wait(250);
+        caller.jump = performance.now();
+        await sound();
       }
+      logRound({ call: it.call, target: it.from, choices: ["go", "stay"], review: it.review }, picks, right ? "right" : "moved_on");
+      await wait(300);
     }
-    currentSound = () => target;
     await moveTo(alien, 1000, 700, 600, 30);
     await finish();
   }
@@ -781,14 +1026,12 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     const alien = actor("alien", 640, 712);
     zoey.a!.x = 70;
     zoey.a!.y = 715;
-    const others = otherLetters(target, o.order, 3);
     hint = "← → walk   ·   Space = look   ·   click a hiding place";
     let at = -1;
     let pick: (i: number) => void = () => undefined;
     const walkTo = async (i: number) => {
       at = i;
       state.at = i;
-      // the path runs in front of the props, so the alien can never walk through them
       await moveTo(alien, spots[i], 712, 420 + Math.abs(spots[i] - alien.x) * 0.5);
     };
     onKey = (k) => {
@@ -806,40 +1049,42 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
       if (y < 740) void walkTo(best).then(() => pick(best));
     };
     await say("at_line_intro_hide");
-    while (roundsDone < 5 && !closed) {
-      const letters = shuffle([target, ...shuffle(others).slice(0, 3)]);
-      kids.forEach((k, i) => {
-        k.letter = letters[i];
-        k.x = spots[i];
-        k.y = groundY - 2;
-        k.tween = null;
-      });
-      state.letters = letters;
-      // peek: head and shirt show above the prop
-      kids.forEach((k) => (k.clipBottom = 1));
-      setBusy(true);
-      await sound();
-      let ok = false;
-      while (!ok && !closed) {
-        const i = await new Promise<number>((r) => {
-          pick = r;
-          setBusy(false);
+    let found = -1;
+    await playRounds(
+      (item) => {
+        const ids = ["", "", "", ""];
+        const slots = shuffle([0, 1, 2, 3]).slice(0, item.choices.length);
+        item.choices.forEach((id, i) => (ids[slots[i]] = id));
+        dress(kids, ids);
+        kids.forEach((k, i) => {
+          k.x = spots[i];
+          k.y = groundY - 2;
+          k.tween = null;
+          // only kids holding a choice peek out; the others stay hidden
+          k.hidden = !ids[i];
+          k.clipBottom = 1;
         });
-        setBusy(true);
-        const kid = kids[i];
-        if (kid.letter === target) {
-          ok = true;
-          await moveTo(kid, spots[i] + (i < 3 ? 110 : -110), groundY + 40, 500, 30);
-          await praise();
-          await moveTo(kid, spots[i], groundY - 2, 400, 20);
-        } else {
-          kid.jump = performance.now();
-          await whine();
-          await wait(700);
-          await sound();
-        }
-      }
-    }
+      },
+      () =>
+        waitPick((fin) => {
+          pick = (i: number) => {
+            const kid = kids[i];
+            if (!kid.letter || kid.hidden) return;
+            found = i;
+            fin(kid.letter);
+          };
+        }),
+      async () => {
+        const kid = kids[found];
+        if (!kid) return;
+        await moveTo(kid, spots[found] + (found < 3 ? 110 : -110), groundY + 40, 500, 30);
+        await moveTo(kid, spots[found], groundY - 2, 400, 20);
+      },
+      () => {
+        const kid = kids[found];
+        if (kid) kid.jump = performance.now();
+      },
+    );
     await finish();
   }
 
@@ -848,20 +1093,16 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     const cols = [330, 520, 710, 900, 1090];
     const rowsY = [540, 660];
     const chalk = ["at_img_prop_chalk_square_white.png", "at_img_prop_chalk_square_yellow.png", "at_img_prop_chalk_square_pink.png", "at_img_prop_chalk_square_blue.png"];
-    const others = otherLetters(target, o.order, 3);
-    const goodRow = cols.map(() => (Math.random() < 0.5 ? 0 : 1));
     cols.forEach((x, c) => {
       rowsY.forEach((y, r) => {
-        const letter = r === goodRow[c] ? target : others[(c + r) % others.length];
-        squares.push({ x, y, w: 160, h: 104, letter, col: c, row: r, img: chalk[(c + r) % chalk.length], lit: 0 });
+        squares.push({ x, y, w: 160, h: 104, letter: "", label: "", col: c, row: r, img: chalk[(c + r) % chalk.length], lit: 0 });
       });
     });
-    state.goodRow = goodRow;
-    const alien = actor("alien", 140, 640);
+    const startX = 140;
+    const alien = actor("alien", startX, 640);
     zoey.a!.x = 70;
     zoey.a!.y = 715;
     zoey.a!.flip = false;
-    const homeX = 1210;
     let col = -1;
     hint = "↑ / ↓ hop to the top or bottom square   ·   click a square";
     let hopTo: (row: number) => void = () => undefined;
@@ -876,32 +1117,50 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
       if (s) hopTo(s.row);
     };
     await say("at_line_intro_hopscotch");
-    while (col < cols.length - 1 && !closed) {
-      setBusy(true);
-      await sound();
-      const row = await new Promise<number>((r) => {
-        hopTo = r;
-        setBusy(false);
-      });
-      setBusy(true);
-      const sq = squares.find((q) => q.col === col + 1 && q.row === row)!;
-      if (sq.letter === target) {
+    let landed: Square | null = null;
+    await playRounds(
+      async (item) => {
+        // end of the course: hop home and start a new lap
+        if (col >= cols.length - 1) {
+          await moveTo(alien, 1210, 650, 560, 60);
+          for (const q of squares) {
+            q.lit = 0;
+            q.letter = "";
+            q.label = "";
+          }
+          alien.x = startX;
+          alien.y = 640;
+          col = -1;
+        }
+        // two squares in the next column: the letter heard and one other
+        const wrong = item.choices.find((id) => !item.correct.includes(id)) || BEEP_ID;
+        const goodRow = Math.random() < 0.5 ? 0 : 1;
+        for (const q of squares) {
+          if (q.col !== col + 1) continue;
+          q.letter = q.row === goodRow ? item.target : wrong;
+          q.label = labelFor(q.letter);
+        }
+        state.goodRow = goodRow;
+        state.col = col;
+      },
+      () =>
+        waitPick((fin) => {
+          hopTo = (row: number) => {
+            const sq = squares.find((q) => q.col === col + 1 && q.row === row);
+            if (!sq) return;
+            landed = sq;
+            fin(sq.letter);
+          };
+        }),
+      async () => {
+        const sq = landed!;
         col += 1;
         state.col = col;
         sq.lit = 1;
         await moveTo(alien, sq.x, sq.y + 34, 520, 60);
-        await bark();
-        roundsDone += 1;
-        state.rounds = roundsDone;
-        await wait(250);
-      } else {
-        await whine();
-        await wait(800);
-      }
-    }
-    // home: hop off the end of the course, then the celebration
-    await moveTo(alien, homeX, 650, 560, 60);
-    await say("at_line_good_08");
+      },
+    );
+    await moveTo(alien, 1210, 650, 560, 60);
     await finish();
   }
 
