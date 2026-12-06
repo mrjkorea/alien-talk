@@ -504,6 +504,14 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
   function drawSquare(s: Square): void {
     const im = img(s.img);
     ctx.save();
+    if (s.row === 0) {
+      // chalk step number beside the course
+      ctx.font = `700 46px Fredoka, "Arial Rounded MT Bold", Arial, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.fillText(String(s.col + 1), s.x - s.w / 2 - 40, s.y + 2);
+    }
     if (im.complete && im.naturalWidth) ctx.drawImage(im, s.x - s.w / 2, s.y - s.h / 2, s.w, s.h);
     if (s.lit) {
       ctx.globalAlpha = 0.35;
@@ -1217,50 +1225,72 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
   }
 
   async function hopscotch(): Promise<void> {
+    // Jay t131u: a VERTICAL course. The alien starts at the bottom and hops up; two squares per step (left / right).
     bg = "at_img_bg_chalkpath_nohoop.png";
-    const cols = [330, 520, 710, 900, 1090];
-    const rowsY = [540, 660];
+    const stepY = [640, 540, 440, 340, 240];
+    const sideX = [565, 715];
     const chalk = ["at_img_prop_chalk_square_white.png", "at_img_prop_chalk_square_yellow.png", "at_img_prop_chalk_square_pink.png", "at_img_prop_chalk_square_blue.png"];
-    cols.forEach((x, c) => {
-      rowsY.forEach((y, r) => {
-        squares.push({ x, y, w: 160, h: 104, letter: "", label: "", col: c, row: r, img: chalk[(c + r) % chalk.length], lit: 0 });
+    stepY.forEach((y, c) => {
+      sideX.forEach((x, r) => {
+        squares.push({ x, y, w: 140, h: 88, letter: "", label: "", col: c, row: r, img: chalk[(c + r) % chalk.length], lit: 0 });
       });
     });
-    const startX = 140;
-    const alien = actor("alien", startX, 640);
+    // playground around the course (approved props only)
+    props.push(
+      { img: "at_img_prop_bush_1.png", x: 90, y: 330, w: 170, h: 170 },
+      { img: "at_img_prop_bush_3.png", x: 1190, y: 330, w: 170, h: 170 },
+      { img: "at_img_prop_crate_1.png", x: 160, y: 720, w: 150, h: 150 },
+      { img: "at_img_prop_bush_2.png", x: 1120, y: 725, w: 190, h: 190 },
+      { img: "at_img_prop_crate_2.png", x: 1230, y: 560, w: 120, h: 120 },
+    );
+    const balls2 = [
+      { img: "at_img_prop_ball_red.png", x: 300, y: 690 },
+      { img: "at_img_prop_ball_yellow.png", x: 985, y: 300 },
+      { img: "at_img_prop_ball_blue.png", x: 1010, y: 700 },
+    ];
+    balls2.forEach((b) => props.push({ img: b.img, x: b.x, y: b.y, w: 56, h: 56 }));
+    // the other kids watch and cheer from both sides
+    const fans = [actor("amy", 300, 470), actor("ben", 420, 620), actor("mia", 860, 620), actor("sam", 980, 470)];
+    fans.forEach((k) => (k.h = 190));
+    fans[0].flip = false;
+    fans[2].flip = true;
+    fans[3].flip = true;
+    const startY = 712;
+    const alien = actor("alien", 640, startY);
+    alien.h = 150;
     zoey.a!.x = 70;
-    zoey.a!.y = 715;
+    zoey.a!.y = 600;
     zoey.a!.flip = false;
     let col = -1;
-    hint = "↑ / ↓ hop to the top or bottom square   ·   click a square";
+    hint = "← / → hop to the left or right square   ·   click a square";
     let hopTo: (row: number) => void = () => undefined;
     onKey = (k) => {
       if (busy) return;
-      if (k === "ArrowUp" || k === "w") hopTo(0);
-      else if (k === "ArrowDown" || k === "s") hopTo(1);
+      if (k === "ArrowLeft" || k === "a") hopTo(0);
+      else if (k === "ArrowRight" || k === "d") hopTo(1);
     };
     onClick = (x, y) => {
       if (busy) return;
-      const s = squares.find((q) => q.col === col + 1 && Math.abs(q.x - x) < q.w / 2 + 10 && Math.abs(q.y - y) < q.h / 2 + 70);
+      const s = squares.find((q) => q.col === col + 1 && Math.abs(q.x - x) < q.w / 2 + 10 && Math.abs(q.y - y) < q.h / 2 + 60);
       if (s) hopTo(s.row);
+      else if (Math.abs(y - (stepY[col + 1] ?? 0)) < 120) hopTo(x < 640 ? 0 : 1);
     };
     await say("at_line_intro_hopscotch");
     let landed: Square | null = null;
     await playRounds(
       async (item) => {
-        // end of the course: hop home and start a new lap
-        if (col >= cols.length - 1) {
-          await moveTo(alien, 1210, 650, 560, 60);
+        // top of the course: hop off the top, and a new lap starts at the bottom
+        if (col >= stepY.length - 1) {
+          await moveTo(alien, 640, 150, 520, 50);
           for (const q of squares) {
             q.lit = 0;
             q.letter = "";
             q.label = "";
           }
-          alien.x = startX;
-          alien.y = 640;
+          alien.x = 640;
+          alien.y = startY;
           col = -1;
         }
-        // two squares in the next column: the letter heard and one other
         const wrong = item.choices.find((id) => !item.correct.includes(id)) || BEEP_ID;
         const goodRow = Math.random() < 0.5 ? 0 : 1;
         for (const q of squares) {
@@ -1285,10 +1315,13 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
         col += 1;
         state.col = col;
         sq.lit = 1;
-        await moveTo(alien, sq.x, sq.y + 34, 520, 60);
+        const now = performance.now();
+        fans.forEach((k, i) => (k.jump = now + i * 90));
+        await moveTo(alien, sq.x, sq.y + 30, 520, 60);
       },
     );
-    await moveTo(alien, 1210, 650, 560, 60);
+    await moveTo(alien, 640, 150, 520, 50);
+    fans.forEach((k) => (k.jump = performance.now()));
     await finish();
   }
 
