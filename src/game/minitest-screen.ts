@@ -1,6 +1,6 @@
 /**
  * Mini-test screen: its own short check, not a game skin.
- * Five rounds. Each plays the letter's sound; the child picks the matching picture out of three.
+ * Four rounds (the intro line says "Four sounds"). Each plays the letter's sound; the child picks the matching picture out of three.
  * No score, timer, buzzer or lives. A wrong pick gets a gentle "listen again" and the same round.
  */
 
@@ -46,7 +46,7 @@ const CLASH: Record<string, string> = {
   m: "x",
 };
 
-export const MINI_ROUNDS = 5;
+export const MINI_ROUNDS = 4;
 
 const LOOKALIKE: Record<string, string> = { b: "d", d: "b", p: "q", q: "p", m: "n", n: "m", e: "i", i: "e" };
 
@@ -122,19 +122,36 @@ export function openMiniScreen(base: string, onReplay: () => void): MiniScreen {
   const dots = document.createElement("div");
   dots.className = "minitest-dots";
   for (let i = 0; i < MINI_ROUNDS; i++) dots.appendChild(document.createElement("span"));
-  // Jay 2026-12-06: Zoey (approved 2D art, no collar) stands beside the choices, on the ground line.
+  // Jay 2026-12-06: Zoey (approved 2D art, no collar, nothing in her mouth) stands on the floor beside the choices.
+  // Two layers of the same cut-out: her body breathes, her tail wags from its root.
   const dog = document.createElement("div");
   dog.className = "minitest-zoey";
-  const dogImg = document.createElement("img");
-  dogImg.src = `${base}assets/img/at_img_zoey_mini.png`;
-  dogImg.alt = "";
-  dogImg.draggable = false;
-  dog.appendChild(dogImg);
+  dog.dataset.mood = "idle";
+  const dogBody = document.createElement("div");
+  dogBody.className = "minitest-zoey-body";
+  const body = document.createElement("img");
+  body.className = "zoey-body";
+  body.src = `${base}assets/img/at_img_zoey_mini_body.png`;
+  body.alt = "Zoey";
+  body.draggable = false;
+  const tail = document.createElement("img");
+  tail.className = "zoey-tail";
+  tail.src = `${base}assets/img/at_img_zoey_mini_tail.png`;
+  tail.alt = "";
+  tail.draggable = false;
+  dogBody.append(body, tail);
+  dog.appendChild(dogBody);
   const stagebox = document.createElement("div");
   stagebox.className = "minitest-stage";
   stagebox.append(dog, row);
+  // Its own room, not a game field: a calm backdrop under the chrome and caption.
+  document.getElementById("minitest-bg")?.remove();
+  const bg = document.createElement("div");
+  bg.id = "minitest-bg";
+  bg.appendChild(document.createElement("div")).className = "minitest-floor";
   root.append(replay, stagebox, dots);
-  document.body.appendChild(root);
+  document.body.append(bg, root);
+  let moodTimer = 0;
   return {
     show(round, onPick) {
       row.textContent = "";
@@ -168,17 +185,25 @@ export function openMiniScreen(base: string, onReplay: () => void): MiniScreen {
       dots.querySelectorAll("span").forEach((dot, i) => dot.classList.toggle("on", i < done));
     },
     zoey(mood) {
+      window.clearTimeout(moodTimer);
       dog.classList.remove("happy", "sad");
       void dog.offsetWidth;
       dog.classList.add(mood);
-      window.setTimeout(() => dog.classList.remove(mood), mood === "happy" ? 1300 : 1600);
+      dog.dataset.mood = mood;
+      moodTimer = window.setTimeout(() => {
+        dog.classList.remove(mood);
+        dog.dataset.mood = "idle";
+      }, mood === "happy" ? 1400 : 1700);
     },
     close() {
+      window.clearTimeout(moodTimer);
       root.remove();
+      bg.remove();
     },
   };
 }
 
 export function closeMiniScreen(): void {
   document.getElementById("minitest")?.remove();
+  document.getElementById("minitest-bg")?.remove();
 }

@@ -565,7 +565,12 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     return entryOf(world.focus).index > 1;
   }
 
-  /** Mini-test: five picture picks on the letter's sound. No score, timer, buzzer or lives. */
+  /**
+   * Mini-test (Jay 2026-12-06): its own calm screen, not a game. Four rounds: hear the letter's sound,
+   * pick the matching picture out of three (each with its word underneath). Zoey sits beside the choices:
+   * right = her happy bark + a twirl and hop, wrong = her whine + a sad droop, then a gentle retry.
+   * Only those two dog sounds as feedback, one clip at a time. No score, timer, buzzer or lives.
+   */
   async function enterMinitest(mineToken: number): Promise<void> {
     world.kind = "mini";
     corrects = 0;
@@ -573,8 +578,6 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     stage.setSky(0x3aa0ff, 0xc7ecff, 0xfff6d0);
     stage.setFog(0xd8f3dc, 14, 30);
     usePlace(buildPark());
-    const alien = spawn("alien", 2.7, 0, 0.6, "idle");
-    // Zoey is the 2D cut-out on the mini-test screen (one Zoey only).
     stage.aim({ pos: new THREE.Vector3(0, 1.3, 6.2), look: new THREE.Vector3(0, 0.9, 0), fov: 40 });
     caption("listen");
     const letter = world.focus;
@@ -601,26 +604,31 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       const picked = new Promise<void>((resolve) => {
         screen.show(round, (id, el) => {
           if (busy) return;
+          busy = true;
           if (id === letter) {
             screen.mark(el, true);
             screen.zoey("happy");
-            world.audio?.aside("happy");
-            busy = true;
-            resolve();
+            // Happy bark, then let the twirl finish before the next round.
+            void say("at_line_zoey_bark_happy")
+              .then(() => wait(fast ? 20 : 900))
+              .then(() => resolve());
           } else {
             missed = true;
             screen.mark(el, false);
             screen.zoey("sad");
-            busy = true;
-            world.audio?.aside("whine");
-            void say("at_line_listen_again").then(() => say(sound)).then(() => {
-              busy = false;
-            });
+            // Whine, a breath, then the gentle retry: "Listen again!" and the sound.
+            void say("at_line_zoey_whine_soft")
+              .then(() => wait(fast ? 20 : 700))
+              .then(() => (live(mineToken) ? say("at_line_listen_again") : undefined))
+              .then(() => (live(mineToken) ? say(sound) : undefined))
+              .then(() => {
+                busy = false;
+              });
           }
         });
       });
       busy = true;
-      await say(r === 0 ? "at_line_mini_intro" : r === rounds.length - 1 ? "at_line_mini_last" : "at_line_mini_next");
+      await say(r === 0 ? "at_line_mini_intro" : "at_line_mini_next");
       if (!live(mineToken)) return;
       await say(sound);
       if (!live(mineToken)) return;
@@ -635,28 +643,23 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       corrects += 1;
       answers += 1;
       screen.progress(r + 1);
-      world.audio?.effect("cheer");
-      alien.setPose("hop");
-      void say(PRAISE[r % PRAISE.length]);
-      await wait(fast ? 20 : 900);
-      alien.setPose("idle");
     }
     if (!live(mineToken)) return;
-    screen.close();
-    const passed = finishMini(letter, firstTry, MINI_ROUNDS);
-    alien.setPose("cheer");
-    juice.cheer();
-    confetti(stage.fx, 0, 1.6, 0, 40);
-    stage.punch();
-    cueZoey("happy");
+    // The end: Zoey's happy bark and twirl, then the alien's cheer line, still on the mini-test screen.
+    screen.zoey("happy");
+    await say("at_line_zoey_bark_happy");
+    if (!live(mineToken)) return;
     await say("at_line_alien_cheer");
     if (!live(mineToken)) return;
+    const passed = finishMini(letter, firstTry, MINI_ROUNDS);
     if (world.session.teacher) {
       await say("at_line_mini_pass");
       if (!live(mineToken)) return;
+      screen.close();
       showTeacher();
       return;
     }
+    screen.close();
     world.route = { scene: "celebrate", passed, correct: firstTry };
     go("celebrate");
   }

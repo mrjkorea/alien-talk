@@ -434,42 +434,77 @@ html[dir="rtl"] #lang-wrap {
   align-items: flex-end;
   gap: 3vw;
 }
+/* Jay 2026-12-06: the mini-test is its own calm room (not a game field). Under the chrome and caption. */
+#minitest-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(180deg, #ffe9f3 0%, #fff4dc 58%, #ffe7b8 100%);
+}
+#minitest-bg .minitest-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30vh;
+  background: linear-gradient(180deg, #f6c98b 0%, #e9b06a 100%);
+  border-top: 6px solid #d9984f;
+}
+/* Zoey stands on the floor; she only hops briefly when happy, she never floats. */
 #minitest .minitest-zoey {
-  width: 15vw;
-  max-width: 200px;
+  width: 16vw;
+  max-width: 220px;
   transform-origin: 50% 100%;
-  animation: zoey-breathe 1.6s ease-in-out infinite;
+  margin-bottom: -4vh;
+}
+#minitest .minitest-zoey-body {
+  position: relative;
+  transform-origin: 50% 100%;
+  animation: zoey-breathe 1.8s ease-in-out infinite;
 }
 #minitest .minitest-zoey img {
   width: 100%;
   display: block;
-  transform-origin: 70% 100%;
-  animation: zoey-sway 0.9s ease-in-out infinite alternate;
+}
+#minitest .minitest-zoey img.zoey-tail {
+  position: absolute;
+  inset: 0;
+  transform-origin: 80% 46%;
+  animation: zoey-wag 0.45s ease-in-out infinite alternate;
 }
 @keyframes zoey-breathe {
-  0%, 100% { transform: scale(1, 1); }
-  50% { transform: scale(1.015, 1.03); }
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-1.5px) scale(1.012, 1.028); }
 }
-@keyframes zoey-sway {
-  from { transform: rotate(-1.5deg); }
-  to { transform: rotate(1.5deg); }
+@keyframes zoey-wag {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(9deg); }
 }
 #minitest .minitest-zoey.happy {
-  animation: zoey-happy 1.2s ease-in-out;
+  animation: zoey-happy 1.3s ease-in-out;
+}
+#minitest .minitest-zoey.happy img.zoey-tail {
+  animation-duration: 0.18s;
 }
 @keyframes zoey-happy {
-  0% { transform: translateY(0) rotateY(0); }
-  25% { transform: translateY(-6vh) rotateY(180deg); }
-  50% { transform: translateY(0) rotateY(360deg); }
-  70% { transform: translateY(-3vh) rotateY(360deg); }
-  100% { transform: translateY(0) rotateY(360deg); }
+  0% { transform: translateY(0) rotateY(0) scale(1); }
+  15% { transform: translateY(0) rotateY(0) scale(1.04, 0.94); }
+  40% { transform: translateY(-5vh) rotateY(180deg) scale(1); }
+  62% { transform: translateY(0) rotateY(360deg) scale(1.03, 0.96); }
+  78% { transform: translateY(-2.5vh) rotateY(360deg) scale(1); }
+  100% { transform: translateY(0) rotateY(360deg) scale(1); }
 }
 #minitest .minitest-zoey.sad {
-  animation: zoey-sad 1.5s ease-in-out;
+  animation: zoey-sad 1.6s ease-in-out;
+}
+#minitest .minitest-zoey.sad img.zoey-tail {
+  animation: none;
+  transform: rotate(14deg);
 }
 @keyframes zoey-sad {
   0% { transform: scale(1) rotate(0); }
-  25%, 75% { transform: scale(0.9, 0.86) rotate(6deg); filter: saturate(0.7); }
+  20%, 80% { transform: scale(0.9, 0.86) rotate(5deg) translateX(-1vw); filter: saturate(0.75) brightness(0.95); }
   100% { transform: scale(1) rotate(0); }
 }
 #minitest .minitest-pick.good {
@@ -497,6 +532,7 @@ html[dir="rtl"] #lang-wrap {
   height: 14px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.6);
+  border: 2px solid #e2a84f;
 }
 #minitest .minitest-dots span.on {
   background: #ffd166;
