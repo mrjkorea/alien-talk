@@ -16,6 +16,7 @@ import { reel } from "./story-reels";
 import { buildMiniRounds, closeMiniScreen, MINI_ROUNDS, openMiniScreen } from "./minitest-screen";
 import { closeLetterSlide, openLetterSlide, setSlideTalking } from "./letter-slide";
 import { readMotion } from "./feel";
+import { runGame2D, type Game2DHandle } from "./games2d";
 import { createRound, type FeelInput, type Probe, type Round } from "./rounds";
 import {
   bonusOpen,
@@ -59,6 +60,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   const pointer = new THREE.Vector2();
   const keys = new Set<string>();
   let mode: Mode = "tap";
+  let game2d: Game2DHandle | null = null;
   let round: Round | null = null;
   let place: THREE.Object3D | null = null;
   const pickCards: THREE.Group[] = [];
@@ -146,6 +148,8 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     const mineToken = mine();
     autoLock = false;
     releaseClip();
+    game2d?.close();
+    game2d = null;
     closeKaraoke();
     closeMiniScreen();
     closeLetterSlide();
@@ -658,6 +662,10 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   }
 
   async function enterPlay(mineToken: number): Promise<void> {
+    if (world.kind === "practice" && world.pass === "sound") {
+      await enterPlay2D(mineToken);
+      return;
+    }
     corrects = 0;
     answers = 0;
     streak = 0;
@@ -690,6 +698,44 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     await say(question.assetId);
     if (!live(mineToken)) return;
     busy = false;
+  }
+
+  /** Jay 2026-12-06: the five games are 2D (the 3D movement jittered). */
+  async function enterPlay2D(mineToken: number): Promise<void> {
+    pads.hidden = true;
+    busy = true;
+    game2d?.close();
+    const handle = runGame2D({
+      base: import.meta.env.BASE_URL || "/",
+      game: world.game,
+      target: world.focus,
+      order: order(),
+      play: (id) => say(id),
+      bark: () => world.audio?.aside("happy"),
+      whine: () => world.audio?.aside("whine"),
+      fast,
+    });
+    game2d = handle;
+    await handle.done;
+    if (game2d === handle) game2d = null;
+    if (!live(mineToken) || mode !== "play") return;
+    if (world.pass === "sound") markGameCleared(world.focus, world.game);
+    const shoutId = `at_vid_shout_${world.game}`;
+    const video = world.book?.note(shoutId);
+    if (video && !fast) await playClip(video, mineToken, false, shoutId);
+    if (!live(mineToken)) return;
+    if (world.session.teacher) {
+      const next = GAME_IDS[GAME_IDS.indexOf(world.game) + 1];
+      if (next) {
+        world.kind = "practice";
+        world.game = next;
+        go("play");
+      } else {
+        go("chant");
+      }
+      return;
+    }
+    continueLesson();
   }
 
   async function onCorrect(): Promise<void> {
