@@ -13,7 +13,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 function blocked(rel) {
   const base = rel.split("/").pop() || "";
-  return /at_song_|at_rap_|at_chant_|at_voice_|openbot/i.test(base);
+  if (/at_song_|at_rap_|at_chant_|at_voice_|openbot/i.test(base)) return true;
+  // Only the first letter group is approved. Later slideshow stills stay placeholders.
+  const slide = base.match(/^at_img_sl_([a-z])_/i);
+  if (slide && !"astpin".includes(slide[1].toLowerCase())) return true;
+  return false;
 }
 
 const res = await fetch(INDEX);

@@ -2,7 +2,25 @@ import * as THREE from "three";
 import { createRig } from "./rig";
 
 export type Who = "amy" | "ben" | "mia" | "sam" | "alien" | "zoey";
-export type Pose = "idle" | "run" | "jump" | "hop" | "catch" | "cheer" | "worry" | "talk" | "hide" | "peek" | "dodge" | "throw" | "sit" | "bark";
+export type Pose =
+  | "idle"
+  | "run"
+  | "jump"
+  | "hop"
+  | "catch"
+  | "cheer"
+  | "worry"
+  | "talk"
+  | "hide"
+  | "peek"
+  | "dodge"
+  | "throw"
+  | "sit"
+  | "bark"
+  | "wave"
+  | "hands_up"
+  | "touch_head"
+  | "clap";
 
 const INK = "#1b2830";
 

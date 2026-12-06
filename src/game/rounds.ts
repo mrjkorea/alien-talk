@@ -278,7 +278,8 @@ function dodgeball(host: RoundHost): Round {
         vy = 0;
       }
       if (y > 0.04) alien.setPose("jump");
-      else if (!host.busy()) alien.setPose(stepped.moving ? "run" : "idle");
+      else if (stepped.moving) alien.setPose("run");
+      else if (!host.busy()) alien.setPose("idle");
       alien.root.position.set(x, y, z);
       alien.update(dt, stage.camera);
       trotZoey(zoey, x, z, dt, performance.now() / 1000, -1, -0.55);
@@ -662,7 +663,11 @@ function tag(host: RoundHost): Round {
         radius: 0.4,
         others: [{ x, z, r: 0.72 }, ...kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.5 }))],
       });
-      zoey.root.position.set(dogOff.x, 0, dogOff.z);
+      const dogClear = separate(dogOff.x, dogOff.z, 0.42, [
+        { x, z, r: 0.72 },
+        ...kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.48 })),
+      ]);
+      zoey.root.position.set(dogClear.x, 0, dogClear.z);
       zoey.update(dt, stage.camera);
       if (!host.busy()) {
         for (const kid of kids) {
@@ -813,7 +818,10 @@ function simon(host: RoundHost): Round {
           post.kid.root.position.x += (dx / dist) * step;
           post.kid.root.position.z += (dz / dist) * step;
           post.kid.setPose("run");
-        } else post.kid.setPose(post.kid === caller && called ? "talk" : "idle");
+        } else {
+          const shown = (["hands_up", "touch_head", "clap", "wave"] as const)[Math.floor(performance.now() / 1100) % 4];
+          post.kid.setPose(post.kid === caller && called ? shown : "idle");
+        }
         const apart = separate(
           post.kid.root.position.x,
           post.kid.root.position.z,

@@ -176,7 +176,7 @@ function noteFaults(actors: BodyMark[], solids: Solid[]): void {
     else clearStreak("slide", i);
     if ((actor.footY || 0) > 0.08 && !actor.jumping) latch("air", i);
     else clearStreak("air", i);
-    if (actor.hiding && !actor.occluded) latch("exposed", i);
+    if (actor.hiding && !actor.occluded) latch("exposed", i, 3);
     else clearStreak("exposed", i);
     const inProp = solids.some((solid) => overlap(actor.x, actor.z, actor.r, solid) > 0.04);
     if (inProp) latch("prop", i, 4);

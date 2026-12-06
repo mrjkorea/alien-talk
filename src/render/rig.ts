@@ -15,8 +15,8 @@ const TARGET: Record<Who, number> = {
 };
 
 /**
- * A requested clip plays when the file has it. Otherwise the closest pose,
- * so a v1 file still hops, peeks and sits until the v2 clips arrive.
+ * A requested clip plays when the file has it. Otherwise the closest pose.
+ * Zoey's sit is intentionally not in this chain: that clip is too rough to show.
  */
 const CHAIN: Record<string, string[]> = {
   idle: ["idle"],
@@ -26,16 +26,19 @@ const CHAIN: Record<string, string[]> = {
   hop: ["hop", "jump", "idle"],
   throw: ["throw", "idle"],
   hide: ["hide", "peek", "idle"],
-  peek: ["peek", "idle", "hide"],
-  cheer: ["cheer", "wave", "idle"],
+  peek: ["peek", "hide", "idle"],
+  cheer: ["cheer", "wave", "clap", "idle"],
   wave: ["wave", "cheer", "idle"],
   catch: ["catch", "cheer", "idle"],
   dodge: ["dodge", "run", "walk"],
   worry: ["worry", "idle"],
   talk: ["wave", "talk", "cheer", "idle"],
-  sit: ["sit", "idle"],
+  sit: ["idle"],
   bark: ["bark", "cheer", "idle"],
   dig: ["dig", "bark", "idle"],
+  hands_up: ["hands_up", "wave", "cheer", "idle"],
+  touch_head: ["touch_head", "wave", "idle"],
+  clap: ["clap", "cheer", "wave", "idle"],
 };
 
 export function resolveClip(have: ReadonlySet<string>, want: string): string {
@@ -51,6 +54,11 @@ interface Fit {
   drop: number;
   restFoot: number;
   height: number;
+  /** Metres the in-place cycle travels, so playback can match the root. */
+  walkStride: number;
+  runStride: number;
+  chestY: number;
+  chestZ: number;
 }
 
 const fits = new Map<Who, Fit>();
@@ -69,24 +77,50 @@ function bodyBox(scene: THREE.Object3D, who: Who): THREE.Box3 {
   return box;
 }
 
+/** How far one foot swings along +Z in a cycle. That is the distance the root should cover. */
+function gaitStride(scene: THREE.Group, clip: THREE.AnimationClip | undefined, foot: string): number {
+  if (!clip) return 0.45;
+  const mixer = new THREE.AnimationMixer(scene);
+  const action = mixer.clipAction(clip);
+  action.play();
+  const point = new THREE.Vector3();
+  let minZ = Number.POSITIVE_INFINITY;
+  let maxZ = Number.NEGATIVE_INFINITY;
+  const steps = 18;
+  const dt = clip.duration / steps;
+  for (let i = 0; i <= steps; i++) {
+    mixer.update(i === 0 ? 0 : dt);
+    scene.updateMatrixWorld(true);
+    const bone = scene.getObjectByName(foot);
+    if (!bone) continue;
+    bone.getWorldPosition(point);
+    minZ = Math.min(minZ, point.z);
+    maxZ = Math.max(maxZ, point.z);
+  }
+  mixer.stopAllAction();
+  mixer.uncacheRoot(scene);
+  const span = maxZ - minZ;
+  return span > 0.08 ? span : 0.45;
+}
+
+/** Jump and hop lift the game root. Leave that height out of the clip so it is not added twice. */
+function groundedClip(clip: THREE.AnimationClip): THREE.AnimationClip {
+  if (clip.name !== "jump" && clip.name !== "hop") return clip;
+  const tracks = clip.tracks.filter((track) => track.name !== "root.position");
+  return tracks.length === clip.tracks.length ? clip : new THREE.AnimationClip(clip.name, clip.duration, tracks);
+}
+
 function fitOf(who: Who, scene: THREE.Group, clips: THREE.AnimationClip[]): Fit {
+  const foot = who === "zoey" ? "fP_L" : "foot_L";
+  const walkStride = gaitStride(scene, clips.find((clip) => clip.name === "walk"), foot);
+  const runStride = gaitStride(scene, clips.find((clip) => clip.name === "run"), foot);
   const mixer = new THREE.AnimationMixer(scene);
   const idle = clips.find((clip) => clip.name === "idle");
   if (idle) mixer.clipAction(idle).play();
   mixer.update(0.05);
   scene.updateMatrixWorld(true);
   const box = bodyBox(scene, who);
-  const span = Math.max(0.2, box.max.y - box.min.y);
-  let scale = TARGET[who] / span;
-  if (who === "zoey") {
-    const shoulder = scene.getObjectByName("chest") || scene.getObjectByName("spine");
-    const shoulderY = shoulder ? shoulder.getWorldPosition(new THREE.Vector3()).y - Math.min(0, box.min.y) : span * 0.55;
-    scale = TARGET.zoey / Math.max(0.15, shoulderY);
-  }
-  const drop = -Math.min(0, box.min.y) * scale;
-  scene.scale.setScalar(scale);
-  scene.position.y = drop;
-  scene.updateMatrixWorld(true);
+  const height = Math.max(0.2, box.max.y - Math.min(0, box.min.y));
   const feet = who === "zoey" ? ["fP_L", "fP_R", "hP_L", "hP_R"] : ["foot_L", "foot_R"];
   let restFoot = Number.POSITIVE_INFINITY;
   for (const name of feet) {
@@ -94,27 +128,43 @@ function fitOf(who: Who, scene: THREE.Group, clips: THREE.AnimationClip[]): Fit 
     if (!bone) continue;
     restFoot = Math.min(restFoot, bone.getWorldPosition(new THREE.Vector3()).y);
   }
-  if (!Number.isFinite(restFoot)) restFoot = 0.05;
-  const names = new Set(clips.map((clip) => clip.name));
-  const map = new Map(clips.map((clip) => [clip.name, clip]));
-  // The template stays detached. Actors clone it.
+  if (!Number.isFinite(restFoot)) restFoot = 0.02;
+  const chest = scene.getObjectByName("chest");
+  const chestPos = new THREE.Vector3();
+  chest?.getWorldPosition(chestPos);
+  mixer.stopAllAction();
   scene.scale.setScalar(1);
-  scene.position.y = 0;
-  return { scene, clips: map, names, scale, drop, restFoot: Math.max(0.02, restFoot), height: TARGET[who] };
+  scene.position.set(0, 0, 0);
+  const names = new Set(clips.map((clip) => clip.name));
+  const map = new Map(clips.map((clip) => [clip.name, groundedClip(clip)]));
+  // Approved v2 files are already metres, Y-up, feet on y=0. Do not rescale them.
+  return {
+    scene,
+    clips: map,
+    names,
+    scale: 1,
+    drop: 0,
+    restFoot: Math.max(0, restFoot),
+    height,
+    walkStride,
+    runStride,
+    chestY: chestPos.y || height * 0.55,
+    chestZ: chestPos.z,
+  };
 }
 
 /** Fetch the vendored manifest, preferring a v2 file when one was copied in. */
 export async function loadRigs(): Promise<void> {
   if (ready) return;
   const base = import.meta.env.BASE_URL;
-  const res = await fetch(`${base}assets/models/manifest.json`);
+  const res = await fetch(`${base}assets/3d/manifest.json`);
   if (!res.ok) throw new Error("character manifest missing");
   const manifest = (await res.json()) as { characters: Record<string, { file: string }> };
   const loader = new GLTFLoader();
   await Promise.all(
     (Object.keys(TARGET) as Who[]).map(async (who) => {
       const file = manifest.characters[who]?.file || `${who}.glb`;
-      const gltf = await loader.loadAsync(`${base}assets/models/${file}`);
+      const gltf = await loader.loadAsync(`${base}assets/3d/${file}`);
       fits.set(who, fitOf(who, gltf.scene, gltf.animations));
     }),
   );
@@ -137,7 +187,7 @@ function bonePos(root: THREE.Object3D, name: string, out: THREE.Vector3): boolea
 
 /** How far the knee sits in front of the thigh-foot line. Negative is a backward bend. */
 function kneeForward(model: THREE.Object3D, root: THREE.Group, pairs: [string, string, string][]): number {
-  _forward.set(1, 0, 0).applyQuaternion(root.getWorldQuaternion(_quat));
+  _forward.set(0, 0, 1).applyQuaternion(root.getWorldQuaternion(_quat));
   _forward.y = 0;
   if (_forward.lengthSq() < 1e-6) return 0;
   _forward.normalize();
@@ -190,6 +240,9 @@ export function createRig(who: Who, makePatch: (label: string) => THREE.Mesh): A
   let frameStep = 0;
   let lastSpeed = 0;
   let knee = 0;
+  let crouch = 0;
+  let stoodUp = false;
+  let aimed = false;
   const handWorld = new THREE.Vector3(0, 1, 0);
   const footNames = who === "zoey" ? ["fP_L", "fP_R", "hP_L", "hP_R"] : ["foot_L", "foot_R"];
   const knees: [string, string, string][] =
@@ -230,11 +283,23 @@ export function createRig(who: Who, makePatch: (label: string) => THREE.Mesh): A
 
   function clipFor(next: Pose): string {
     if (who === "zoey" && (next === "cheer" || next === "bark")) return resolveClip(fit.names, "bark");
-    if (who === "zoey" && (next === "idle" || next === "sit")) return resolveClip(fit.names, "sit");
-    if (who === "zoey" && (next === "worry" || next === "talk")) return resolveClip(fit.names, "idle");
+    // Sit is in the file and it is rough. Idle stands in for it.
+    if (who === "zoey" && (next === "idle" || next === "sit" || next === "worry" || next === "talk")) return "idle";
     if (next === "run") return resolveClip(fit.names, lastSpeed < 2.6 ? "walk" : "run");
     if (next === "talk") return resolveClip(fit.names, "wave");
+    if (next === "sit") return "idle";
     return resolveClip(fit.names, next);
+  }
+
+  function matchGait(speed: number): void {
+    const gait = speed < 2.6 ? "walk" : "run";
+    const clip = resolveClip(fit.names, gait);
+    if (!current || current.getClip().name !== clip) fadeTo(clip);
+    actor.anim = clip;
+    if (!current) return;
+    const stride = gait === "run" ? fit.runStride : fit.walkStride;
+    const authored = stride / Math.max(0.2, current.getClip().duration);
+    current.timeScale = Math.min(5, Math.max(0.75, speed / Math.max(0.2, authored)));
   }
 
   const actor: Actor = {
@@ -249,12 +314,21 @@ export function createRig(who: Who, makePatch: (label: string) => THREE.Mesh): A
     step: 0,
     planted: false,
     setPose(next) {
+      const changed = next !== pose;
       pose = next;
+      if (changed) {
+        crouch = 0;
+        stoodUp = false;
+      }
       throwing = false;
+      actor.jumping = next === "jump" || next === "hop";
+      if ((next === "hide" || next === "peek") && stoodUp) {
+        actor.anim = "idle";
+        return;
+      }
       const clip = clipFor(next);
       fadeTo(clip);
       actor.anim = clip;
-      actor.jumping = next === "jump" || next === "hop";
     },
     setThrow(phase) {
       pose = "throw";
@@ -275,18 +349,19 @@ export function createRig(who: Who, makePatch: (label: string) => THREE.Mesh): A
       badge = null;
       if (!label) return;
       badge = makePatch(label);
-      // Models face +X. The letter sits on the chest, in front of the suit.
-      badge.position.set(0.2, who === "zoey" ? 0.42 : 0.92, 0);
-      badge.rotation.y = Math.PI / 2;
-      badge.scale.setScalar(who === "zoey" ? 0.45 : 0.72);
+      // Models face +Z. The letter sits on the chest, in front of the suit.
+      badge.position.set(0, fit.chestY, fit.chestZ + (who === "zoey" ? 0.16 : 0.14));
+      badge.rotation.set(0, 0, 0);
+      badge.scale.setScalar(who === "zoey" ? 0.45 : 0.62);
       model.add(badge);
     },
     face(x, z) {
       const dx = x - root.position.x;
       const dz = z - root.position.z;
       if (dx * dx + dz * dz < 1e-4) return;
-      // Local +X is the nose.
-      root.rotation.y = Math.atan2(-dz, dx);
+      aimed = true;
+      // Local +Z is the nose.
+      root.rotation.y = Math.atan2(dx, dz);
     },
     hand(out) {
       return out.copy(handWorld);
@@ -294,17 +369,36 @@ export function createRig(who: Who, makePatch: (label: string) => THREE.Mesh): A
     update(dt, camera) {
       const stepDt = Math.max(dt, 1e-4);
       age += dt;
-      const moved = havePrev ? Math.hypot(root.position.x - prevX, root.position.z - prevZ) : 0;
+      const moveX = havePrev ? root.position.x - prevX : 0;
+      const moveZ = havePrev ? root.position.z - prevZ : 0;
+      const moved = havePrev ? Math.hypot(moveX, moveZ) : 0;
       frameStep = moved;
       lastSpeed = havePrev ? moved / stepDt : 0;
       if (havePrev && age > 0.45) maxStep = Math.max(maxStep, moved);
       prevX = root.position.x;
       prevZ = root.position.z;
       havePrev = true;
-      if (!throwing && pose === "run") {
-        const clip = clipFor("run");
-        if (!current || current.getClip().name !== clip) fadeTo(clip);
-        actor.anim = clip;
+      if (moved > 0.02) root.rotation.y = Math.atan2(moveX, moveZ);
+      else if (!aimed) {
+        const ax = root.position.x - camera.position.x;
+        const az = root.position.z - camera.position.z;
+        if (ax * ax + az * az > 0.25) root.rotation.y = Math.atan2(ax, az);
+      }
+      aimed = false;
+      const traveling = !throwing && !actor.jumping && lastSpeed > 0.45;
+      if (pose === "hide" || pose === "peek") crouch += dt;
+      else {
+        crouch = 0;
+        stoodUp = false;
+      }
+      if ((pose === "hide" || pose === "peek") && crouch > 0.5) stoodUp = true;
+      if (traveling) matchGait(lastSpeed);
+      else if (!throwing) {
+        if (stoodUp) {
+          if (!current || current.getClip().name !== "idle") fadeTo("idle");
+          actor.anim = "idle";
+        }
+        if (current) current.timeScale = 1;
       }
       mixer.update(throwing ? 0 : dt);
       model.updateMatrixWorld(true);
@@ -313,9 +407,10 @@ export function createRig(who: Who, makePatch: (label: string) => THREE.Mesh): A
         if (!bonePos(model, name, _a)) continue;
         lowest = Math.min(lowest, _a.y);
       }
-      const above = Number.isFinite(lowest) ? lowest - root.position.y : fit.restFoot;
-      if (!actor.jumping) model.position.y += fit.restFoot - above;
-      const footY = actor.jumping ? Math.max(0, above - fit.restFoot) : 0;
+      if (!actor.jumping && Number.isFinite(lowest) && lowest < root.position.y - 0.02) {
+        model.position.y += root.position.y - 0.02 - lowest;
+      }
+      const footY = actor.jumping ? Math.max(0, root.position.y) : 0;
       if (bonePos(model, who === "zoey" ? "chest" : "hand_R", handWorld) && who !== "zoey") {
         /* hand_R is the throw hand */
       } else if (who === "zoey") {
@@ -323,18 +418,21 @@ export function createRig(who: Who, makePatch: (label: string) => THREE.Mesh): A
       }
       knee = kneeForward(model, root, knees);
       let occluded = false;
-      if (actor.hiding && root.parent) {
+      const world = root.parent;
+      if (actor.hiding && world) {
         const chest = model.getObjectByName("chest") || model.getObjectByName("spine") || model;
         chest.getWorldPosition(_b);
         const origin = camera.position;
-        _c.copy(_b).sub(origin);
-        const dist = _c.length();
-        if (dist > 0.4) {
+        const targets = [_b.clone(), _b.clone().add(new THREE.Vector3(0, -0.35, 0))];
+        occluded = targets.some((target) => {
+          _c.copy(target).sub(origin);
+          const dist = _c.length();
+          if (dist < 0.4) return false;
           _c.multiplyScalar(1 / dist);
           _ray.set(origin, _c);
-          _ray.far = dist - 0.12;
-          const hits = _ray.intersectObjects(root.parent.children, true);
-          occluded = hits.some((hit) => {
+          _ray.far = dist - 0.15;
+          const hits = _ray.intersectObjects(world.children, true);
+          return hits.some((hit) => {
             if (!hit.object.visible || hit.point.y < 0.22) return false;
             let node: THREE.Object3D | null = hit.object;
             while (node) {
@@ -343,12 +441,12 @@ export function createRig(who: Who, makePatch: (label: string) => THREE.Mesh): A
             }
             return true;
           });
-        }
+        });
       }
       actor.speed = lastSpeed;
       actor.footY = footY;
       actor.occluded = occluded;
-      actor.step = maxStep;
+      actor.step = frameStep;
       actor.planted = !actor.jumping && footY < 0.04;
       root.userData.height = fit.height;
       root.userData.knee = knee;
@@ -364,7 +462,7 @@ export function createRig(who: Who, makePatch: (label: string) => THREE.Mesh): A
         jumping: actor.jumping,
         hiding: actor.hiding,
         occluded,
-        step: maxStep,
+        step: frameStep,
         who,
         height: fit.height,
         knee,

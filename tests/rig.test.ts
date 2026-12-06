@@ -7,7 +7,7 @@ describe("3d clip fallback", () => {
 
   it("uses a v1 stand-in until the extra clip exists", () => {
     expect(resolveClip(v1, "hop")).toBe("jump");
-    expect(resolveClip(v1, "peek")).toBe("idle");
+    expect(resolveClip(v1, "peek")).toBe("hide");
     expect(resolveClip(v1, "catch")).toBe("cheer");
     expect(resolveClip(v1, "throw")).toBe("throw");
     expect(resolveClip(zoey, "sit")).toBe("idle");
@@ -19,6 +19,6 @@ describe("3d clip fallback", () => {
     const v2 = new Set([...v1, "hop", "peek", "catch", "sit"]);
     expect(resolveClip(v2, "hop")).toBe("hop");
     expect(resolveClip(v2, "peek")).toBe("peek");
-    expect(resolveClip(v2, "sit")).toBe("sit");
+    expect(resolveClip(v2, "sit")).toBe("idle");
   });
 });

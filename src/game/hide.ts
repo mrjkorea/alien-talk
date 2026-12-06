@@ -600,6 +600,7 @@ export function hideRound(host: RoundHost): Round {
             if (spot.peekT <= 0) spot.state = "hidden";
           }
         }
+        let arrived = false;
         if (spot.arc) {
           const a = spot.arc;
           a.t += dt;
@@ -625,7 +626,6 @@ export function hideRound(host: RoundHost): Round {
           // Further from the camera than the cover, every frame. A fixed −z put kids on the
           // near side once the lens moved, so they drew in front of the bush, the tree and the ship.
           const own = spotSolids[spots.indexOf(spot)];
-          const peeking = spot.state === "peek";
           const body = 0.42;
           const cam = stage.camera.position;
           const dx = spot.x - cam.x;
@@ -634,32 +634,19 @@ export function hideRound(host: RoundHost): Round {
           const ax = dx / len;
           const az = dz / len;
           const along = Math.abs(ax) * own.hx + Math.abs(az) * own.hz;
-          const back = along + (peeking ? 0.55 : 0.62);
-          const lean = peeking ? (spot.featured ? 0.72 : 0.34) : 0.1;
-          const side = spot.side || 1;
-          const coverD = Math.hypot(spot.x - cam.x, spot.z - cam.z);
-          const blockers = [...solids, ...spotSolids];
-          const clear = (px: number, pz: number) =>
-            Math.hypot(px - cam.x, pz - cam.z) > coverD + 0.22 && blockers.every((solid) => overlap(px, pz, body, solid) <= 0);
-          let placed = {
-            x: spot.x + ax * back - az * lean * side,
-            z: spot.z + az * back + ax * lean * side,
-          };
-          if (!clear(placed.x, placed.z)) {
-            let found = false;
-            for (const extra of [0.2, 0.45, 0.75, 1.1, 1.5]) {
-              for (const shift of [0, 0.4, -0.4, 0.8, -0.8]) {
-                const cand = {
-                  x: spot.x + ax * (back + extra) - az * (lean * side + shift),
-                  z: spot.z + az * (back + extra) + ax * (lean * side + shift),
-                };
-                if (clear(cand.x, cand.z)) {
-                  placed = cand;
-                  found = true;
-                  break;
-                }
+          // Stay on the camera ray, just past the cover, so the mesh hides the chest.
+          // A sideways search put kids beside the bush, where the ray missed the leaves.
+          const back = along + 0.72;
+          const others = [...solids, ...spotSolids.filter((solid) => solid !== own)];
+          const blocked = (px: number, pz: number) => others.some((solid) => overlap(px, pz, body, solid) > 0);
+          let placed = { x: spot.x + ax * back, z: spot.z + az * back };
+          if (blocked(placed.x, placed.z)) {
+            for (const extra of [0.45, 0.9, 1.4, 2]) {
+              const cand = { x: spot.x + ax * (back + extra), z: spot.z + az * (back + extra) };
+              if (!blocked(cand.x, cand.z)) {
+                placed = cand;
+                break;
               }
-              if (found) break;
             }
           }
           if (!spot.parked) {
@@ -672,11 +659,11 @@ export function hideRound(host: RoundHost): Round {
             spot.kz = walked.z;
           }
           spot.ky = 0;
-          const arrived = Math.hypot(placed.x - spot.kx, placed.z - spot.kz) < 0.2;
+          arrived = Math.hypot(placed.x - spot.kx, placed.z - spot.kz) < 0.2;
           who.setPose(arrived ? (spot.state === "peek" ? "peek" : "hide") : "run");
         }
         who.root.userData.cover = { x: spot.x, z: spot.z };
-        who.hiding = (spot.state === "hidden" || spot.state === "peek") && !spot.arc && stage.camera.position.y > 1.2;
+        who.hiding = arrived && (spot.state === "hidden" || spot.state === "peek") && !spot.arc && stage.camera.position.y > 1.2;
         const showShirt = spot.state === "peek" || spot.state === "out";
         for (const badge of badgesOf(who)) badge.visible = showShirt;
         who.root.position.set(spot.kx, spot.ky, spot.kz);
