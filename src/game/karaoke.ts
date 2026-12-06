@@ -109,6 +109,7 @@ export function backdropFor(track: KaraokeTrack, line: KaraokeLine | undefined, 
 
 /** Plain scene (no object, no letter) for any word without a matching picture. */
 export const NEUTRAL_BACKGROUND = "assets/img/at_img_bg_clearing.png";
+const PICTURE_LEAD = 0.15;
 
 /** The picture of the most recent word (by start time) that carries one, up to `time`. */
 function lastPicture(track: KaraokeTrack, time: number): string {
@@ -241,18 +242,19 @@ export function frameAt(track: KaraokeTrack, time: number): KaraokeFrame {
     if (time >= track.lines[i].t0) line = i;
   }
   const row = track.lines[line];
-  const inside = !!row && time >= row.t0 && time < row.t1;
-  const shown = lastPicture(track, time);
+  // A line stays lit until the next line starts (short rests never blank the words), at most 1.2 s past its end.
+  const nextT0 = track.lines[line + 1]?.t0 ?? Infinity;
+  const inside = !!row && time >= row.t0 && time < Math.min(nextT0, row.t1 + 1.2);
+  // The picture switches on the object word's onset (a 0.15 s lead hides the image swap) and holds until the next one.
+  const shown = lastPicture(track, time + PICTURE_LEAD);
   const usesWordPics = track.lines.some((item) => item.words.some((word) => !!word.pic));
   const bg = shown && !isLetterCard(shown) ? shown : usesWordPics ? NEUTRAL_BACKGROUND : backdropFor(track, row);
   if (!row || !inside) return { line, word: -2, background: bg };
   if (!wordLevel(row)) return { line, word: -1, background: bg };
+  // The last word that has started stays lit until the next word's onset.
   let word = -2;
   for (let i = 0; i < row.words.length; i++) {
-    if (time >= row.words[i].t0 && time < row.words[i].t1) {
-      word = i;
-      break;
-    }
+    if (time >= row.words[i].t0) word = i;
   }
   return { line, word, background: bg };
 }
