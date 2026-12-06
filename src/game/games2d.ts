@@ -408,6 +408,51 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     ctx.fillText(label, cx, cy);
   }
 
+  function drawHeadTag(a: Actor, now: number): void {
+    let lift = 0;
+    if (a.tween && a.tween.hop) lift = Math.sin(Math.min(1, (now - a.tween.t0) / a.tween.dur) * Math.PI) * a.tween.hop;
+    if (a.jump) {
+      const p = (now - a.jump) / 700;
+      if (p >= 0 && p < 1) lift = Math.max(lift, Math.sin(p * Math.PI) * 40);
+    }
+    const headTop = a.y - lift - a.h * (a.clipBottom < 1 ? a.clipBottom : 1) - 14;
+    const label = a.label || a.letter;
+    ctx.save();
+    if (label === BEEP_ID) {
+      ctx.fillStyle = "rgba(255,255,255,0.95)";
+      ctx.beginPath();
+      ctx.roundRect(a.x - 42, headTop - 84, 84, 78, 18);
+      ctx.fill();
+      drawLabel(BEEP_ID, a.x, headTop - 45, 56);
+      ctx.restore();
+      return;
+    }
+    const size = label.length <= 1 ? 64 : 50;
+    ctx.font = `700 ${size}px Fredoka, "Arial Rounded MT Bold", Arial, sans-serif`;
+    const tw = ctx.measureText(label).width;
+    const bw = Math.max(80, tw + 36);
+    const bh = size + 26;
+    const bx = a.x - bw / 2;
+    const by = headTop - bh - 12;
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#1d1d3a";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, bw, bh, 20);
+    ctx.moveTo(a.x - 12, by + bh);
+    ctx.lineTo(a.x, by + bh + 14);
+    ctx.lineTo(a.x + 12, by + bh);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(a.x - 10, by + bh - 4, 20, 6);
+    ctx.fillStyle = "#1d1d3a";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(label, a.x, by + bh / 2 + 3);
+    ctx.restore();
+  }
+
   function drawActor(a: Actor, now: number): void {
     if (a.hidden) return;
     if (a.who === "zoey") {
@@ -448,7 +493,6 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     ctx.rotate(tilt);
     const visH = h * a.clipBottom;
     ctx.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight * a.clipBottom, -w / 2, -h, w, visH);
-    if (a.letter) drawLabel(a.label || a.letter, 0, -h * 0.555, Math.round(h * 0.25));
     ctx.restore();
   }
 
@@ -564,6 +608,8 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     for (const p of props) items.push({ y: p.y + 1, draw: () => drawProp(p) });
     items.sort((p, q) => p.y - q.y);
     for (const it of items) it.draw();
+    // Jay t128u: labels float in a tag ABOVE each kid's head, never on the body
+    for (const a of actors) if (a.letter && !a.hidden && a.who !== "zoey") drawHeadTag(a, now);
     for (const ball of balls) {
       if (ball.state === "gone") continue;
       const im = img(ball.img);
@@ -731,9 +777,10 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     ask: (item: CurItem) => Promise<string>,
     onRight: (item: CurItem, pick: string) => Promise<void>,
     onWrong: (item: CurItem, pick: string) => void | Promise<void> = () => undefined,
+    nextItem: () => CurItem = () => cur.next(),
   ): Promise<void> {
     while (roundsDone < GOAL && !closed) {
-      const item = cur.next();
+      const item = nextItem();
       showItem(item);
       setBusy(true);
       await present(item);
@@ -784,7 +831,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     kids.forEach((k, i) => {
       const id = ids[i] || "";
       k.letter = id;
-      k.label = id ? labelFor(id) : "";
+      k.label = id ? (id.length > 1 && id !== BEEP_ID ? id : labelFor(id)) : "";
     });
     state.letters = kids.map((k) => k.letter);
   }
@@ -896,7 +943,8 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     ];
     const kids = KIDS.map((who, i) => actor(who, (zones[i].x0 + zones[i].x1) / 2, (zones[i].y0 + zones[i].y1) / 2));
     const alien = actor("alien", 640, 600);
-    hint = "arrows move   ·   click where to go";
+    const ko = (document.documentElement.lang || "").startsWith("ko");
+    hint = ko ? "맞는 단어를 가진 친구를 찾아요." : "Find the kid with the matching word.";
     const held = new Set<string>();
     const keyDown = (ev: KeyboardEvent) => {
       if (ev.key.startsWith("Arrow")) held.add(ev.key);
@@ -987,6 +1035,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
       () => {
         lastWrong = tagged;
       },
+      () => cur.nextWords(),
     );
     window.removeEventListener("keydown", keyDown, true);
     window.removeEventListener("keyup", keyUp, true);
@@ -1071,74 +1120,99 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
   }
 
   async function hide(): Promise<void> {
+    // Jay t129u: a memory game. Kids show their words in the open, the sound plays, ~1 s later they run
+    // behind the objects (fully hidden), then the child taps the object hiding the kid with the matching word.
     bg = "at_img_bg_street.png";
     const spots = [200, 490, 790, 1080];
     const propImgs = ["at_img_prop_bush_1.png", "at_img_prop_crate_1.png", "at_img_prop_bush_2.png", "at_img_prop_crate_2.png"];
     const groundY = 600;
-    spots.forEach((x, i) => props.push({ img: propImgs[i], x, y: groundY + 4, w: 230, h: 150 }));
-    const kids = KIDS.map((who, i) => actor(who, spots[i], groundY - 2));
-    const alien = actor("alien", 640, 712);
+    const openY = 706;
+    spots.forEach((x, i) => props.push({ img: propImgs[i], x, y: groundY + 30, w: 250, h: 250 }));
+    const kids = KIDS.map((who, i) => actor(who, spots[i], openY));
+    kids.forEach((k) => (k.h = 175));
+    const alien = actor("alien", 640, 716);
+    alien.h = 190;
     zoey.a!.x = 70;
     zoey.a!.y = 715;
-    hint = "← → walk   ·   Space = look   ·   click a hiding place";
-    let at = -1;
+    hint = "click the hiding place";
     let pick: (i: number) => void = () => undefined;
-    const walkTo = async (i: number) => {
-      at = i;
-      state.at = i;
-      await moveTo(alien, spots[i], 712, 420 + Math.abs(spots[i] - alien.x) * 0.5);
-    };
-    onKey = (k) => {
-      if (busy) return;
-      if (k === "ArrowLeft" || k === "a") void walkTo(at <= 0 ? 0 : at - 1);
-      else if (k === "ArrowRight" || k === "d") void walkTo(at < 0 ? 2 : Math.min(3, at + 1));
-      else if ((k === " " || k === "Enter" || k === "ArrowUp") && at >= 0 && !alien.tween) pick(at);
-    };
+    onKey = () => undefined;
     onClick = (x, y) => {
-      if (busy) return;
+      if (busy || y > 700) return;
       let best = 0;
       spots.forEach((sx, i) => {
         if (Math.abs(sx - x) < Math.abs(spots[best] - x)) best = i;
       });
-      if (y < 740) void walkTo(best).then(() => pick(best));
+      if (Math.abs(spots[best] - x) < 140) pick(best);
+    };
+    const hidden = () => kids.every((k) => !k.letter || k.hidden);
+    /** Kids stand in the open with their words, the sound plays, then they run behind the objects. */
+    const showThenHide = async () => {
+      state.phase = "show";
+      kids.forEach((k, i) => {
+        k.tween = null;
+        k.x = spots[i];
+        k.y = openY;
+        k.hidden = !k.letter;
+      });
+      const said = sound();
+      await wait(1000);
+      state.phase = "run";
+      await Promise.all(kids.map((k, i) => (k.letter ? moveTo(k, spots[i], groundY - 10, 800) : Promise.resolve())));
+      // behind the object: fully covered (no head, label or limbs)
+      kids.forEach((k) => (k.hidden = true));
+      state.phase = "hidden";
+      state.allHidden = hidden();
+      await said;
     };
     await say("at_line_intro_hide");
-    let found = -1;
-    await playRounds(
-      (item) => {
-        const ids = ["", "", "", ""];
-        const slots = shuffle([0, 1, 2, 3]).slice(0, item.choices.length);
-        item.choices.forEach((id, i) => (ids[slots[i]] = id));
-        dress(kids, ids);
-        kids.forEach((k, i) => {
-          k.x = spots[i];
-          k.y = groundY - 2;
-          k.tween = null;
-          // only kids holding a choice peek out; the others stay hidden
-          k.hidden = !ids[i];
-          k.clipBottom = 1;
-        });
-      },
-      () =>
-        waitPick((fin) => {
-          pick = (i: number) => {
-            const kid = kids[i];
-            if (!kid.letter || kid.hidden) return;
-            found = i;
-            fin(kid.letter);
+    while (roundsDone < GOAL && !closed) {
+      const item = cur.nextWords();
+      showItem(item);
+      setBusy(true);
+      const ids = ["", "", "", ""];
+      const slots = shuffle([0, 1, 2, 3]).slice(0, item.choices.length);
+      item.choices.forEach((id, i) => (ids[slots[i]] = id));
+      dress(kids, ids);
+      const picks: string[] = [];
+      let misses = 0;
+      let right = false;
+      await showThenHide();
+      while (!closed) {
+        const i = await waitPick((fin) => {
+          pick = (n: number) => {
+            if (!kids[n].letter) return;
+            fin(String(n));
           };
-        }),
-      async () => {
-        const kid = kids[found];
-        if (!kid) return;
-        await moveTo(kid, spots[found] + (found < 3 ? 110 : -110), groundY + 40, 500, 30);
-        await moveTo(kid, spots[found], groundY - 2, 400, 20);
-      },
-      () => {
-        const kid = kids[found];
-        if (kid) kid.jump = performance.now();
-      },
-    );
+          answerHook = (id: string) => {
+            const n = kids.findIndex((k) => k.letter === id);
+            if (n >= 0) fin(String(n));
+          };
+        }).then(Number);
+        setBusy(true);
+        const kid = kids[i];
+        picks.push(kid.letter);
+        // the tapped object shows who was behind it
+        kid.hidden = false;
+        await moveTo(kid, spots[i] + (i < 3 ? 120 : -120), openY, 380, 34);
+        if (item.correct.includes(kid.letter)) {
+          right = true;
+          await praise();
+          break;
+        }
+        await whine();
+        misses += 1;
+        if (misses >= 2) {
+          cur.narrowed = true;
+          break;
+        }
+        await wait(200);
+        await showThenHide();
+      }
+      logRound(item, picks, right ? "right" : "moved_on");
+      await wait(300);
+    }
+    kids.forEach((k) => (k.hidden = false));
     await finish();
   }
 

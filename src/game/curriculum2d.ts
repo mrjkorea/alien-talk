@@ -19,6 +19,8 @@ export interface CurItem {
   /** Letter ids (or "beep") shown on the shirts / squares, target included, shuffled. */
   choices: string[];
   review: boolean;
+  /** Tag word rounds: the letter the call belongs to. */
+  letter?: string;
 }
 
 export interface SimonItem {
@@ -232,6 +234,27 @@ export class Curriculum2D {
     if (!this.simonGo.length) this.simonGo = shuffle(this.poolFor(this.focus), this.rng);
     const call = this.simonGo.shift() || this.entries.get(this.focus)!.game_call;
     return { call, asset: this.assetOf(call), from: this.focus, go: true, review: false };
+  }
+
+  /**
+   * Tag (Jay t128u): the kids hold WORDS. The call is a curriculum syllable (same 70/30 mix as next());
+   * the other kids hold different taught syllables that never sound the same (c/k spellings merged).
+   */
+  nextWords(): CurItem {
+    const base = this.next();
+    const sound = (t: string) => t.replace(/c/g, "k");
+    const n = Math.max(2, Math.min(4, base.choices.length + (this.index >= 3 ? 1 : 0)));
+    const same = this.usable().filter((x) => x.text !== base.call && sound(x.text) !== sound(base.call) && x.text.length > 1);
+    const shape = (t: string) => (t.length === 2 ? "vc" : "cvc");
+    const alike = shuffle(same.filter((x) => shape(x.text) === shape(base.call)), this.rng);
+    const rest = shuffle(same.filter((x) => shape(x.text) !== shape(base.call)), this.rng);
+    const words: string[] = [];
+    for (const x of alike.concat(rest)) {
+      if (words.length >= n - 1) break;
+      if (!words.some((w) => sound(w) === sound(x.text))) words.push(x.text);
+    }
+    if (!words.length) words.push(BEEP_ID);
+    return { call: base.call, asset: base.asset, target: base.call, correct: [base.call], choices: shuffle([base.call, ...words], this.rng), review: base.review, letter: base.target } as CurItem;
   }
 
   /** Every syllable this game could say right now (for the test hook). */
