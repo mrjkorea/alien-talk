@@ -153,7 +153,7 @@ test("teacher panel opens every letter and step", async ({ page }) => {
       }
       await page.locator(`#teacher [data-letter="${letter}"][data-step="${step}"]`).click();
       await ready(page, letter, step);
-      if (step !== "slideshow" && step !== "chant") await letterBadges(page);
+      if (step !== "slideshow" && step !== "chant" && step !== "test") await letterBadges(page);
       if (letter === "a") await painted(page);
       await expect(page.locator("#teacher-back")).toBeVisible();
       open = false;

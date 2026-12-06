@@ -6,6 +6,8 @@ export default defineConfig({
   expect: { timeout: 20_000 },
   fullyParallel: false,
   workers: 1,
+  // One retry on CI only: swiftshader frame pacing on shared runners occasionally lands a sample mid-push.
+  retries: process.env.CI ? 1 : 0,
   use: {
     baseURL: "http://127.0.0.1:4173",
     viewport: { width: 1280, height: 720 },

@@ -668,7 +668,7 @@ function tag(host: RoundHost): Round {
         ...kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.48 })),
       ]);
       // Last word goes to the props: pushing Zoey off people must never leave her inside a prop.
-      const dogFinal = clearSpot(dogClear.x, dogClear.z, 0.38, solids, [
+      const dogFinal = clearSpot(dogClear.x, dogClear.z, 0.36, solids, [
         { x, z, r: 0.44 },
         ...kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.4 })),
       ], yard);
