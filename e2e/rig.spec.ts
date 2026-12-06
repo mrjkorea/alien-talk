@@ -81,5 +81,17 @@ test("skinned bodies keep their height, feet and knees", async ({ page }) => {
       const hi = Math.max(...values);
       expect(hi - lo, `${game.step} ${who} height`).toBeLessThanOrEqual(lo * 0.02 + 0.001);
     }
+    const alien = heights.get("alien") || [];
+    expect(alien.length, `${game.step} alien present`).toBeGreaterThan(0);
+    const alienLo = Math.min(...alien);
+    const alienHi = Math.max(...alien);
+    expect(alienLo, `${game.step} alien too short`).toBeGreaterThanOrEqual(1.25);
+    expect(alienHi, `${game.step} alien too tall`).toBeLessThanOrEqual(1.3);
+    const ben = heights.get("ben");
+    const sam = heights.get("sam");
+    if (ben && sam) {
+      const kids = (Math.min(...ben) + Math.min(...sam)) / 2;
+      expect(Math.abs(alienLo - kids), `${game.step} alien age`).toBeLessThanOrEqual(0.08);
+    }
   }
 });

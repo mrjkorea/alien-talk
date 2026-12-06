@@ -4,7 +4,7 @@ import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js
 import { reportBody } from "../game/feel";
 import type { Actor, Pose, Who } from "./cast";
 
-/** Standing height, or Zoey's shoulder. The same number in every game. */
+/** Who is loaded. Kids and Zoey keep the file's own height. */
 const TARGET: Record<Who, number> = {
   amy: 1.2,
   ben: 1.2,
@@ -13,6 +13,12 @@ const TARGET: Record<Who, number> = {
   alien: 1.4,
   zoey: 0.5,
 };
+
+/**
+ * The alien file stands at 1.42 m, which reads as an adult next to Ben (1.25) and Sam (1.22).
+ * Fitted to 1.27 m so he is the same age as the kids, about 7 or 8, in every scene.
+ */
+export const ALIEN_STATURE = 1.27;
 
 /**
  * A requested clip plays when the file has it. Otherwise the closest pose.
@@ -137,17 +143,18 @@ function fitOf(who: Who, scene: THREE.Group, clips: THREE.AnimationClip[]): Fit 
   scene.position.set(0, 0, 0);
   const names = new Set(clips.map((clip) => clip.name));
   const map = new Map(clips.map((clip) => [clip.name, groundedClip(clip)]));
-  // Approved v2 files are already metres, Y-up, feet on y=0. Do not rescale them.
+  // Kids and Zoey stay at the file size. Only the alien is fitted, and to the same stature everywhere.
+  const scale = who === "alien" ? ALIEN_STATURE / height : 1;
   return {
     scene,
     clips: map,
     names,
-    scale: 1,
+    scale,
     drop: 0,
     restFoot: Math.max(0, restFoot),
-    height,
-    walkStride,
-    runStride,
+    height: height * scale,
+    walkStride: walkStride * scale,
+    runStride: runStride * scale,
     chestY: chestPos.y || height * 0.55,
     chestZ: chestPos.z,
   };

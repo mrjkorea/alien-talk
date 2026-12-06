@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { resolveClip } from "../src/render/rig";
+import { ALIEN_STATURE, resolveClip } from "../src/render/rig";
+
+describe("alien stature", () => {
+  it("stands with the kids, between 1.25 and 1.30 metres", () => {
+    expect(ALIEN_STATURE).toBeGreaterThanOrEqual(1.25);
+    expect(ALIEN_STATURE).toBeLessThanOrEqual(1.3);
+  });
+});
 
 describe("3d clip fallback", () => {
   const v1 = new Set(["idle", "walk", "run", "jump", "throw", "hide", "cheer"]);
