@@ -127,7 +127,25 @@ export function clearSpot(
       }
     }
   }
-  return first;
+  // Nothing fully clear: take the spot with the least overlap (props count five times as much).
+  const cost = (px: number, pz: number) =>
+    solids.reduce((sum, s) => sum + Math.max(0, overlap(px, pz, radius, s)) * 5, 0) +
+    others.reduce((sum, o) => sum + Math.max(0, radius + o.r - Math.hypot(px - o.x, pz - o.z)), 0);
+  let best = first;
+  let low = cost(first.x, first.z);
+  for (const ring of [0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05]) {
+    for (let k = 0; k < 24; k++) {
+      const a = (k / 24) * Math.PI * 2;
+      const px = clamp(x + Math.cos(a) * ring, bounds.minX + radius, bounds.maxX - radius);
+      const pz = clamp(z + Math.sin(a) * ring, bounds.minZ + radius, bounds.maxZ - radius);
+      const c = cost(px, pz);
+      if (c < low - 1e-6) {
+        low = c;
+        best = { x: px, z: pz };
+      }
+    }
+  }
+  return best;
 }
 
 const OPEN: Bounds = { minX: -200, maxX: 200, minZ: -200, maxZ: 200 };

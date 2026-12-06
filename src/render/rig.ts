@@ -304,7 +304,7 @@ function floatingLetter(label: string): THREE.Sprite {
     floatCache.set(text, map);
   }
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthTest: false, depthWrite: false }));
-  sprite.scale.set(0.9, 0.45, 1);
+  sprite.scale.set(1.3, 0.65, 1);
   sprite.renderOrder = 90;
   // Never a raycast target (occlusion and picking rays have no camera set for sprites).
   sprite.raycast = () => {};
@@ -466,7 +466,7 @@ export function createRig(who: Who, makePatch: (label: string) => THREE.Mesh): A
       // Jay 2026-12-06: the letter must read from anywhere. A big floating letter (no card) above the head.
       if (who !== "zoey") {
         const tag = floatingLetter(label);
-        tag.position.set(0, fit.height + 0.32, 0);
+        tag.position.set(0, fit.height + 0.42, 0);
         root.add(tag);
         const prev = badge;
         const shirt = badge;

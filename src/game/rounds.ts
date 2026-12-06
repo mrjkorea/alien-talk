@@ -456,7 +456,9 @@ function tag(host: RoundHost): Round {
       [-2.5, -0.35],
       [2.35, -0.55],
     ];
-    choices.forEach((choice, i) => {
+    // Jay 2026-12-06: letters on every child. Four kids always play; with fewer choices the letters repeat.
+    const lineup = Array.from({ length: Math.max(KIDS.length, choices.length) }, (_, i) => choices[i % choices.length]);
+    lineup.forEach((choice, i) => {
       const who = createActor(KIDS[i % KIDS.length]);
       who.setBadge(choice.label);
       who.root.userData.pick = choice.id;
@@ -482,16 +484,6 @@ function tag(host: RoundHost): Round {
         hop: 0,
         around: false,
       });
-    });
-    KIDS.slice(choices.length).forEach((name, i) => {
-      const who = createActor(name);
-      const side = i % 2 === 0 ? -1 : 1;
-      const kx = side * 2.15;
-      const kz = -2.35;
-      who.setPose("idle");
-      who.root.position.set(kx, 0, kz);
-      stage.world.add(who.root);
-      kids.push({ id: "", who, x: kx, z: kz, phase: 0, dodge: 0, bench: true, mode: "roam", tx: kx, tz: kz, wait: 0, vx: 0, vz: 0, hop: 0, around: false });
     });
   }
 
