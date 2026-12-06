@@ -98,6 +98,8 @@ export interface MiniScreen {
   show(round: MiniRound, onPick: (id: string, el: HTMLElement) => void): void;
   mark(el: HTMLElement, good: boolean): void;
   progress(done: number): void;
+  /** Zoey reacts: a happy twirl and hop, or a sad droop. */
+  zoey(mood: "happy" | "sad"): void;
   close(): void;
 }
 
@@ -120,7 +122,18 @@ export function openMiniScreen(base: string, onReplay: () => void): MiniScreen {
   const dots = document.createElement("div");
   dots.className = "minitest-dots";
   for (let i = 0; i < MINI_ROUNDS; i++) dots.appendChild(document.createElement("span"));
-  root.append(replay, row, dots);
+  // Jay 2026-12-06: Zoey (approved 2D art, no collar) stands beside the choices, on the ground line.
+  const dog = document.createElement("div");
+  dog.className = "minitest-zoey";
+  const dogImg = document.createElement("img");
+  dogImg.src = `${base}assets/img/at_img_zoey_mini.png`;
+  dogImg.alt = "";
+  dogImg.draggable = false;
+  dog.appendChild(dogImg);
+  const stagebox = document.createElement("div");
+  stagebox.className = "minitest-stage";
+  stagebox.append(dog, row);
+  root.append(replay, stagebox, dots);
   document.body.appendChild(root);
   return {
     show(round, onPick) {
@@ -134,7 +147,11 @@ export function openMiniScreen(base: string, onReplay: () => void): MiniScreen {
         img.src = `${base}assets/karaoke/img/chant_words/${choice.picture}.jpg`;
         img.alt = "";
         img.draggable = false;
-        button.appendChild(img);
+        const word = document.createElement("span");
+        word.className = "minitest-word";
+        // The picture name is "S_sand": the word is the part after the letter.
+        word.textContent = String(choice.picture).split("_").slice(1).join(" ").toLowerCase();
+        button.append(img, word);
         button.addEventListener("click", (event) => {
           event.stopPropagation();
           onPick(choice.id, button);
@@ -149,6 +166,12 @@ export function openMiniScreen(base: string, onReplay: () => void): MiniScreen {
     },
     progress(done) {
       dots.querySelectorAll("span").forEach((dot, i) => dot.classList.toggle("on", i < done));
+    },
+    zoey(mood) {
+      dog.classList.remove("happy", "sad");
+      void dog.offsetWidth;
+      dog.classList.add(mood);
+      window.setTimeout(() => dog.classList.remove(mood), mood === "happy" ? 1300 : 1600);
     },
     close() {
       root.remove();

@@ -14,6 +14,7 @@ import { caption, debugLine, showTeacher } from "./chrome";
 import { ABC_SONGS, SONG_LABELS, closeKaraoke, karaokeScreen, loadAbcSong, loadLetterChant, songsForGroup } from "./karaoke";
 import { reel } from "./story-reels";
 import { buildMiniRounds, closeMiniScreen, MINI_ROUNDS, openMiniScreen } from "./minitest-screen";
+import { closeLetterSlide, openLetterSlide, setSlideTalking } from "./letter-slide";
 import { readMotion } from "./feel";
 import { createRound, type FeelInput, type Probe, type Round } from "./rounds";
 import {
@@ -147,6 +148,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     releaseClip();
     closeKaraoke();
     closeMiniScreen();
+    closeLetterSlide();
     clearWorld();
     mode = next;
     pads.hidden = next !== "play";
@@ -233,7 +235,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     world.focus = letters[letters.length - 1];
   }
 
-  /** Slideshow, then the chant, then games 1–5, then the mini-test. No game menu. */
+  /** Slideshow, then games 1–5, then the chant, then the mini-test. No game menu. */
   function continueLesson(): void {
     world.pass = "sound";
     const row = letterState(world.progress, world.focus);
@@ -241,15 +243,16 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       go("slides");
       return;
     }
-    if (!row.rap) {
-      go("chant");
-      return;
-    }
+    // Jay 2026-12-06: slideshow, the five games (each with its shout-out), then the chant, then the mini-test.
     const next = GAME_IDS.find((id) => !row.games.includes(id));
     if (next) {
       world.game = next;
       world.kind = "practice";
       go(world.session.teacher ? "play" : "shout");
+      return;
+    }
+    if (!row.rap) {
+      go("chant");
       return;
     }
     if (row.mini !== "pass") {
@@ -330,47 +333,34 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   }
 
   async function enterSlides(mineToken: number): Promise<void> {
-    stage.setSky(0xfff1c9, 0xffd6a5, 0x8ecae6);
-    stage.setFog(0xffe8c8, 12, 26);
-    usePlace(buildPark());
-    spawn("amy", -1.6, 0, 0.4, "talk");
-    spawn("ben", 1.6, 0, 0.5);
-    spawn("zoey", 2.6, 0, 1.4);
-    slides = world.book?.slidesFor(world.focus) || [];
-    if (!slides.length) slides = [{ imageId: "", lineId: "" }];
-    slideIndex = 0;
+    // Jay 2026-12-06: a plain white page; Amy teaches, the alien listens, one big capital letter. One clip at a time.
+    stage.setSky(0xffffff, 0xffffff, 0xffffff);
     caption("slides");
+    slides = [{ imageId: "", lineId: "" }];
+    slideIndex = 0;
+    const entry = entryOf(world.focus);
+    openLetterSlide(entry.letter || world.focus, import.meta.env.BASE_URL || "/");
     await showSlide(mineToken);
   }
 
   async function showSlide(mineToken: number): Promise<void> {
     if (!live(mineToken)) return;
-    const slide = slides[slideIndex];
-    const entry = entryOf(world.focus);
-    const picture = slide?.imageId ? world.book?.note(slide.imageId) : null;
-    if (picture) {
-      const tex = new THREE.TextureLoader().load(picture);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      const mesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.7, 1.8),
-        new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, side: THREE.DoubleSide }),
-      );
-      mesh.position.set(0, 1.65, -1.15);
-      mesh.name = "slide-picture";
-      stage.world.add(mesh);
-    } else {
-      const board = caseBoard(entry.game_call || entry.letter);
-      board.position.set(0, 1.55, -1.15);
-      stage.world.add(board);
-    }
-    if (slide?.lineId) {
-      await say(slide.lineId);
+    const id = world.focus.toLowerCase();
+    world.audio?.stop();
+    // "This is the letter A" -> the letter name; "It says /a/" -> the sound, twice.
+    for (const clipId of [`at_name_${id}`, `at_sound_${id}`, `at_sound_${id}`]) {
+      await wait(fast ? 10 : 450);
+      if (!live(mineToken)) return;
+      setSlideTalking(true);
+      await say(clipId);
+      setSlideTalking(false);
       if (!live(mineToken)) return;
     }
-    await say(entry.game_call_asset);
+    await wait(fast ? 10 : 700);
     if (!live(mineToken)) return;
     if (world.session.teacher) {
       busy = false;
+      advanceSlide();
       return;
     }
     advanceSlide();
@@ -378,23 +368,16 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
 
   function advanceSlide(): void {
     if (mode !== "slides") return;
-    slideIndex += 1;
-    if (slideIndex >= slides.length) {
-      letterState(world.progress, world.focus).slides = true;
-      save();
-      if (world.session.teacher) {
-        showTeacher();
-        return;
-      }
-      go("chant");
+    closeLetterSlide();
+    letterState(world.progress, world.focus).slides = true;
+    save();
+    if (world.session.teacher) {
+      world.game = GAME_IDS[0];
+      world.kind = "practice";
+      go("play");
       return;
     }
-    const mineToken = mine();
-    clearWorld();
-    mode = "slides";
-    stage.setSky(0xfff1c9, 0xffd6a5, 0x8ecae6);
-    usePlace(buildPark());
-    void showSlide(mineToken);
+    continueLesson();
   }
 
   async function enterChant(mineToken: number): Promise<void> {
@@ -416,7 +399,8 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     letterState(world.progress, world.focus).rap = true;
     save();
     if (world.session.teacher) {
-      showTeacher();
+      world.kind = "mini";
+      go("minitest");
       return;
     }
     continueLesson();
@@ -585,8 +569,8 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     stage.setSky(0x3aa0ff, 0xc7ecff, 0xfff6d0);
     stage.setFog(0xd8f3dc, 14, 30);
     usePlace(buildPark());
-    const alien = spawn("alien", -2.6, 0, 0.6, "idle");
-    spawn("zoey", 2.6, 0, 0.9);
+    const alien = spawn("alien", 2.7, 0, 0.6, "idle");
+    // Zoey is the 2D cut-out on the mini-test screen (one Zoey only).
     stage.aim({ pos: new THREE.Vector3(0, 1.3, 6.2), look: new THREE.Vector3(0, 0.9, 0), fov: 40 });
     caption("listen");
     const letter = world.focus;
@@ -615,11 +599,14 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
           if (busy) return;
           if (id === letter) {
             screen.mark(el, true);
+            screen.zoey("happy");
+            world.audio?.aside("happy");
             busy = true;
             resolve();
           } else {
             missed = true;
             screen.mark(el, false);
+            screen.zoey("sad");
             busy = true;
             world.audio?.aside("whine");
             void say("at_line_listen_again").then(() => say(sound)).then(() => {
@@ -787,8 +774,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
         world.game = next;
         go("play");
       } else {
-        world.kind = "mini";
-        go("minitest");
+        go("chant");
       }
       return;
     }

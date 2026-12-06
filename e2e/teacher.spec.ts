@@ -2,7 +2,7 @@ import { inflateSync } from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
 
 const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
-const STEPS = ["slideshow", "chant", "dodgeball", "tag", "simon", "hide", "hopscotch", "test"] as const;
+const STEPS = ["slideshow", "dodgeball", "tag", "simon", "hide", "hopscotch", "chant", "test"] as const;
 
 interface Probe {
   mode?: string;

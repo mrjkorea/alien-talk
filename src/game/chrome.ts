@@ -203,12 +203,12 @@ function buildTeacher(): void {
   grid.className = "grid";
   const steps: { id: string; label: string }[] = [
     { id: "slideshow", label: t("teacher_slideshow") },
-    { id: "chant", label: t("teacher_chant") },
     { id: "dodgeball", label: t("teacher_col_dodge") },
     { id: "tag", label: t("teacher_col_tag") },
     { id: "simon", label: t("teacher_col_simon") },
     { id: "hide", label: t("teacher_col_hide") },
     { id: "hopscotch", label: t("teacher_col_hop") },
+    { id: "chant", label: t("teacher_chant") },
     { id: "test", label: t("teacher_mini") },
   ];
   const corner = document.createElement("span");
