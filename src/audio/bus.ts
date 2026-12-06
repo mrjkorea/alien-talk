@@ -18,6 +18,20 @@ export function standinUrl(base: string, id: string): string | null {
   return `${root}audio/standin/${id}.wav`;
 }
 
+/** Safari's decodeAudioData often mis-reads MP3s that still carry an ID3v2.4 tag. */
+function canUseHtmlAudio(): boolean {
+  if (typeof Audio === "undefined" || typeof window === "undefined") return false;
+  const agent = typeof navigator === "undefined" ? "" : navigator.userAgent;
+  return !/jsdom/i.test(agent);
+}
+
+function stripId3(buf: ArrayBuffer): ArrayBuffer {
+  const bytes = new Uint8Array(buf);
+  if (bytes.length < 10 || bytes[0] !== 0x49 || bytes[1] !== 0x44 || bytes[2] !== 0x33) return buf;
+  const size = ((bytes[6] & 0x7f) << 21) | ((bytes[7] & 0x7f) << 14) | ((bytes[8] & 0x7f) << 7) | (bytes[9] & 0x7f);
+  return buf.slice(10 + size);
+}
+
 export class AudioBus {
   private ctx: AudioContext | null = null;
   private token = 0;
@@ -25,6 +39,7 @@ export class AudioBus {
   private fast = false;
   private noise: AudioBuffer | null = null;
   private live: AudioScheduledSourceNode[] = [];
+  private clip: HTMLAudioElement | null = null;
   private trace: AudioTrace[] = [];
 
   constructor(private book: AssetBook) {
@@ -135,6 +150,16 @@ export class AudioBus {
     } catch {
       /* ignore */
     }
+    if (this.clip) {
+      try {
+        this.clip.pause();
+        this.clip.removeAttribute("src");
+        this.clip.load();
+      } catch {
+        /* already stopped */
+      }
+      this.clip = null;
+    }
     for (const node of this.live) {
       try {
         node.stop();
@@ -207,8 +232,16 @@ export class AudioBus {
         this.mark(id, via);
         return true;
       }
+      // Play through an <audio> element, not decodeAudioData. Safari (and some Mac
+      // browsers) turn ffmpeg MP3s with ID3v2.4 tags into static after the first clip
+      // — which is exactly "letter A is fine, every letter after it is noise."
+      if (canUseHtmlAudio() && (await this.playElement(buf, url, my))) {
+        this.mark(id, via);
+        return true;
+      }
+      // Fallback: strip the ID3 tag and try the Web Audio decoder.
       const ctx = this.ensure();
-      const audio = await ctx.decodeAudioData(buf.slice(0));
+      const audio = await ctx.decodeAudioData(stripId3(buf).slice(0));
       if (my !== this.token) return true;
       const src = ctx.createBufferSource();
       const gain = ctx.createGain();
@@ -224,6 +257,46 @@ export class AudioBus {
     } catch {
       return false;
     }
+  }
+
+  private playElement(buf: ArrayBuffer, url: string, my: number): Promise<boolean> {
+    return new Promise((resolve) => {
+      const type = /\.wav(\?|$)/i.test(url) ? "audio/wav" : /\.m4a(\?|$)/i.test(url) ? "audio/mp4" : "audio/mpeg";
+      const src = URL.createObjectURL(new Blob([buf], { type }));
+      const el = new Audio();
+      el.preload = "auto";
+      el.src = src;
+      this.clip = el;
+      let settled = false;
+      const finish = (ok: boolean) => {
+        if (settled) return;
+        settled = true;
+        window.clearInterval(poll);
+        if (this.clip === el) this.clip = null;
+        try {
+          el.pause();
+          el.removeAttribute("src");
+          el.load();
+        } catch {
+          /* ignore */
+        }
+        URL.revokeObjectURL(src);
+        resolve(ok);
+      };
+      el.onended = () => finish(true);
+      el.onerror = () => finish(false);
+      const poll = window.setInterval(() => {
+        if (my !== this.token) finish(true);
+      }, 40);
+      window.setTimeout(() => {
+        if (!settled && el.duration && Number.isFinite(el.duration)) return;
+        if (!settled) finish(el.currentTime > 0);
+      }, 4000);
+      void el.play().then(() => {
+        const extra = Number.isFinite(el.duration) && el.duration > 0 ? el.duration * 1000 + 80 : 8000;
+        window.setTimeout(() => finish(true), this.pace(extra));
+      }, () => finish(false));
+    });
   }
 
   private speak(text: string, my: number): Promise<void> {
