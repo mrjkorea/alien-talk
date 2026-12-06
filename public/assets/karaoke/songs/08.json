@@ -1,89 +1,817 @@
 {
-  "audio": "audio/songs/abc_08.mp3",
-  "title": "ABC 08",
-  "stub": true,
-  "lines": [
+ "id": "song_08_blues",
+ "kind": "song",
+ "title": "Alphabet song 8: Blues",
+ "audio": "audio/songs/08-blues.mp3",
+ "duration": 158.38,
+ "picBase": "karaoke/img/letter_cards/",
+ "picExt": ".jpg",
+ "lines": [
+  {
+   "section": "Letter A",
+   "n": 1,
+   "text": "A is for ankle.",
+   "start": 9.06,
+   "end": 12.12,
+   "pic": "blues_A",
+   "words": [
     {
-      "t0": 0,
-      "t1": 2.7,
-      "text": "a b c d e",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.5,
-          "w": "a"
-        },
-        {
-          "t0": 0.55,
-          "t1": 1.05,
-          "w": "b"
-        },
-        {
-          "t0": 1.1,
-          "t1": 1.6,
-          "w": "c"
-        },
-        {
-          "t0": 1.65,
-          "t1": 2.15,
-          "w": "d"
-        },
-        {
-          "t0": 2.2,
-          "t1": 2.7,
-          "w": "e"
-        }
-      ]
+     "t": "A",
+     "start": 9.06,
+     "end": 10.46
     },
     {
-      "t0": 3.0,
-      "t1": 5.7,
-      "text": "a b c d e",
-      "words": [
-        {
-          "t0": 3.0,
-          "t1": 3.5,
-          "w": "a"
-        },
-        {
-          "t0": 3.55,
-          "t1": 4.05,
-          "w": "b"
-        },
-        {
-          "t0": 4.1,
-          "t1": 4.6,
-          "w": "c"
-        },
-        {
-          "t0": 4.65,
-          "t1": 5.15,
-          "w": "d"
-        },
-        {
-          "t0": 5.2,
-          "t1": 5.7,
-          "w": "e"
-        }
-      ]
+     "t": "is",
+     "start": 10.46,
+     "end": 11.34
+    },
+    {
+     "t": "for",
+     "start": 11.34,
+     "end": 11.6
+    },
+    {
+     "t": "ankle",
+     "start": 11.6,
+     "end": 12.12
     }
-  ],
-  "backgrounds": [
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter B",
+   "n": 2,
+   "text": "B is for bird.",
+   "start": 18.66,
+   "end": 20.77,
+   "pic": "blues_B",
+   "words": [
     {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
+     "t": "B",
+     "start": 18.66,
+     "end": 19.19
     },
     {
-      "t0": 1.2,
-      "src": "assets/img/at_img_bg_playground.png"
+     "t": "is",
+     "start": 19.19,
+     "end": 19.71
     },
     {
-      "t0": 2.4,
-      "src": "assets/img/at_img_bg_forest.png"
+     "t": "for",
+     "start": 19.71,
+     "end": 20.24
     },
     {
-      "t0": 3.6,
-      "src": "assets/img/at_img_bg_street.png"
+     "t": "bird.",
+     "start": 20.24,
+     "end": 20.77
     }
-  ]
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Letter C",
+   "n": 3,
+   "text": "C is for cub.",
+   "start": 20.77,
+   "end": 22.89,
+   "pic": "blues_C",
+   "words": [
+    {
+     "t": "C",
+     "start": 20.77,
+     "end": 21.3
+    },
+    {
+     "t": "is",
+     "start": 21.3,
+     "end": 21.83
+    },
+    {
+     "t": "for",
+     "start": 21.83,
+     "end": 22.36
+    },
+    {
+     "t": "cub.",
+     "start": 22.36,
+     "end": 22.89
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Letter D",
+   "n": 4,
+   "text": "D is for dinner.",
+   "start": 22.89,
+   "end": 25.0,
+   "pic": "blues_D",
+   "words": [
+    {
+     "t": "D",
+     "start": 22.89,
+     "end": 23.42
+    },
+    {
+     "t": "is",
+     "start": 23.42,
+     "end": 23.95
+    },
+    {
+     "t": "for",
+     "start": 23.95,
+     "end": 24.47
+    },
+    {
+     "t": "dinner.",
+     "start": 24.47,
+     "end": 25.0
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Letter E",
+   "n": 5,
+   "text": "E is for exit.",
+   "start": 25.1,
+   "end": 27.7,
+   "pic": "blues_E",
+   "words": [
+    {
+     "t": "E",
+     "start": 25.1,
+     "end": 26.0
+    },
+    {
+     "t": "is",
+     "start": 26.0,
+     "end": 26.98
+    },
+    {
+     "t": "for",
+     "start": 26.98,
+     "end": 27.24
+    },
+    {
+     "t": "exit",
+     "start": 27.24,
+     "end": 27.7
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter F",
+   "n": 6,
+   "text": "F is for feather.",
+   "start": 28.96,
+   "end": 31.92,
+   "pic": "blues_F",
+   "words": [
+    {
+     "t": "F",
+     "start": 28.96,
+     "end": 29.5
+    },
+    {
+     "t": "is",
+     "start": 29.5,
+     "end": 31.2
+    },
+    {
+     "t": "for",
+     "start": 31.2,
+     "end": 31.48
+    },
+    {
+     "t": "feather",
+     "start": 31.48,
+     "end": 31.92
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter G",
+   "n": 7,
+   "text": "G is for golf.",
+   "start": 34.54,
+   "end": 37.42,
+   "pic": "blues_G",
+   "words": [
+    {
+     "t": "G",
+     "start": 34.54,
+     "end": 35.62
+    },
+    {
+     "t": "is",
+     "start": 35.62,
+     "end": 36.52
+    },
+    {
+     "t": "for",
+     "start": 36.52,
+     "end": 36.82
+    },
+    {
+     "t": "golf",
+     "start": 36.82,
+     "end": 37.42
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter H",
+   "n": 8,
+   "text": "H is for helicopter.",
+   "start": 37.42,
+   "end": 41.3,
+   "pic": "blues_H",
+   "words": [
+    {
+     "t": "H",
+     "start": 37.42,
+     "end": 39.5
+    },
+    {
+     "t": "is",
+     "start": 39.5,
+     "end": 40.2
+    },
+    {
+     "t": "for",
+     "start": 40.2,
+     "end": 40.46
+    },
+    {
+     "t": "helicopter",
+     "start": 40.46,
+     "end": 41.3
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter I",
+   "n": 9,
+   "text": "I is for index.",
+   "start": 41.3,
+   "end": 45.16,
+   "pic": "blues_I",
+   "words": [
+    {
+     "t": "I",
+     "start": 41.3,
+     "end": 43.46
+    },
+    {
+     "t": "is",
+     "start": 43.46,
+     "end": 44.3
+    },
+    {
+     "t": "for",
+     "start": 44.3,
+     "end": 44.6
+    },
+    {
+     "t": "index",
+     "start": 44.6,
+     "end": 45.16
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter J",
+   "n": 10,
+   "text": "J is for jelly.",
+   "start": 45.16,
+   "end": 48.96,
+   "pic": "blues_J",
+   "words": [
+    {
+     "t": "J",
+     "start": 45.16,
+     "end": 47.28
+    },
+    {
+     "t": "is",
+     "start": 47.28,
+     "end": 48.2
+    },
+    {
+     "t": "for",
+     "start": 48.2,
+     "end": 48.5
+    },
+    {
+     "t": "jelly",
+     "start": 48.5,
+     "end": 48.96
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter K",
+   "n": 11,
+   "text": "K is for kangaroo.",
+   "start": 68.74,
+   "end": 72.26,
+   "pic": "blues_K",
+   "words": [
+    {
+     "t": "K",
+     "start": 68.74,
+     "end": 70.14
+    },
+    {
+     "t": "is",
+     "start": 70.14,
+     "end": 71.14
+    },
+    {
+     "t": "for",
+     "start": 71.14,
+     "end": 71.42
+    },
+    {
+     "t": "kangaroo",
+     "start": 71.42,
+     "end": 72.26
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter L",
+   "n": 12,
+   "text": "L is for letter.",
+   "start": 72.26,
+   "end": 76.32,
+   "pic": "blues_L",
+   "words": [
+    {
+     "t": "L",
+     "start": 72.26,
+     "end": 73.92
+    },
+    {
+     "t": "is",
+     "start": 73.92,
+     "end": 75.62
+    },
+    {
+     "t": "for",
+     "start": 75.62,
+     "end": 75.92
+    },
+    {
+     "t": "letter",
+     "start": 75.92,
+     "end": 76.32
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter M",
+   "n": 13,
+   "text": "M is for mountain.",
+   "start": 78.22,
+   "end": 81.78,
+   "pic": "blues_M",
+   "words": [
+    {
+     "t": "M",
+     "start": 78.22,
+     "end": 79.62
+    },
+    {
+     "t": "is",
+     "start": 79.62,
+     "end": 81.02
+    },
+    {
+     "t": "for",
+     "start": 81.02,
+     "end": 81.32
+    },
+    {
+     "t": "mountain",
+     "start": 81.32,
+     "end": 81.78
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter N",
+   "n": 14,
+   "text": "N is for nurse.",
+   "start": 81.78,
+   "end": 87.74,
+   "pic": "blues_N",
+   "words": [
+    {
+     "t": "N",
+     "start": 81.78,
+     "end": 83.64
+    },
+    {
+     "t": "is",
+     "start": 83.64,
+     "end": 86.88
+    },
+    {
+     "t": "for",
+     "start": 86.88,
+     "end": 87.12
+    },
+    {
+     "t": "nurse",
+     "start": 87.12,
+     "end": 87.74
+    }
+   ],
+   "timing": "measured-heard-differently"
+  },
+  {
+   "section": "Letter O",
+   "n": 15,
+   "text": "O is for opera.",
+   "start": 87.74,
+   "end": 92.16,
+   "pic": "blues_O",
+   "words": [
+    {
+     "t": "O",
+     "start": 87.74,
+     "end": 89.4
+    },
+    {
+     "t": "is",
+     "start": 89.4,
+     "end": 91.2
+    },
+    {
+     "t": "for",
+     "start": 91.2,
+     "end": 91.48
+    },
+    {
+     "t": "opera",
+     "start": 91.48,
+     "end": 92.16
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter P",
+   "n": 16,
+   "text": "P is for paper.",
+   "start": 92.16,
+   "end": 94.6,
+   "pic": "blues_P",
+   "words": [
+    {
+     "t": "P",
+     "start": 92.16,
+     "end": 93.52
+    },
+    {
+     "t": "is",
+     "start": 93.52,
+     "end": 93.88
+    },
+    {
+     "t": "for",
+     "start": 93.88,
+     "end": 94.06
+    },
+    {
+     "t": "paper",
+     "start": 94.06,
+     "end": 94.6
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Q",
+   "n": 17,
+   "text": "Q is for quince.",
+   "start": 94.6,
+   "end": 97.52,
+   "pic": "blues_Q",
+   "words": [
+    {
+     "t": "Q",
+     "start": 94.6,
+     "end": 95.66
+    },
+    {
+     "t": "is",
+     "start": 95.66,
+     "end": 96.5
+    },
+    {
+     "t": "for",
+     "start": 96.5,
+     "end": 96.74
+    },
+    {
+     "t": "quince",
+     "start": 96.74,
+     "end": 97.52
+    }
+   ],
+   "timing": "measured-heard-differently"
+  },
+  {
+   "section": "Letter R",
+   "n": 18,
+   "text": "R is for robot.",
+   "start": 97.52,
+   "end": 101.24,
+   "pic": "blues_R",
+   "words": [
+    {
+     "t": "R",
+     "start": 97.52,
+     "end": 99.48
+    },
+    {
+     "t": "is",
+     "start": 99.48,
+     "end": 100.38
+    },
+    {
+     "t": "for",
+     "start": 100.38,
+     "end": 100.58
+    },
+    {
+     "t": "robot",
+     "start": 100.58,
+     "end": 101.24
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter S",
+   "n": 19,
+   "text": "S is for salad.",
+   "start": 101.24,
+   "end": 105.1,
+   "pic": "blues_S",
+   "words": [
+    {
+     "t": "S",
+     "start": 101.24,
+     "end": 103.54
+    },
+    {
+     "t": "is",
+     "start": 103.54,
+     "end": 104.04
+    },
+    {
+     "t": "for",
+     "start": 104.04,
+     "end": 104.3
+    },
+    {
+     "t": "salad",
+     "start": 104.3,
+     "end": 105.1
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter T",
+   "n": 20,
+   "text": "T is for ticket.",
+   "start": 105.1,
+   "end": 108.94,
+   "pic": "blues_T",
+   "words": [
+    {
+     "t": "T",
+     "start": 105.1,
+     "end": 107.34
+    },
+    {
+     "t": "is",
+     "start": 107.34,
+     "end": 108.22
+    },
+    {
+     "t": "for",
+     "start": 108.22,
+     "end": 108.42
+    },
+    {
+     "t": "ticket",
+     "start": 108.42,
+     "end": 108.94
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter U",
+   "n": 21,
+   "text": "U is for update.",
+   "start": 125.34,
+   "end": 128.36,
+   "pic": "blues_U",
+   "words": [
+    {
+     "t": "U",
+     "start": 125.34,
+     "end": 126.74
+    },
+    {
+     "t": "is",
+     "start": 126.74,
+     "end": 127.44
+    },
+    {
+     "t": "for",
+     "start": 127.44,
+     "end": 127.7
+    },
+    {
+     "t": "update",
+     "start": 127.7,
+     "end": 128.36
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter V",
+   "n": 22,
+   "text": "V is for valley.",
+   "start": 129.22,
+   "end": 132.1,
+   "pic": "blues_V",
+   "words": [
+    {
+     "t": "V",
+     "start": 129.22,
+     "end": 130.62
+    },
+    {
+     "t": "is",
+     "start": 130.62,
+     "end": 131.4
+    },
+    {
+     "t": "for",
+     "start": 131.4,
+     "end": 131.66
+    },
+    {
+     "t": "valley",
+     "start": 131.66,
+     "end": 132.1
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter W",
+   "n": 23,
+   "text": "W is for witch.",
+   "start": 133.44,
+   "end": 136.32,
+   "pic": "blues_W",
+   "words": [
+    {
+     "t": "W",
+     "start": 133.44,
+     "end": 134.52
+    },
+    {
+     "t": "is",
+     "start": 134.52,
+     "end": 135.2
+    },
+    {
+     "t": "for",
+     "start": 135.2,
+     "end": 135.46
+    },
+    {
+     "t": "witch",
+     "start": 135.46,
+     "end": 136.32
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter X",
+   "n": 24,
+   "text": "X is for lynx.",
+   "start": 136.32,
+   "end": 140.5,
+   "pic": "blues_X",
+   "words": [
+    {
+     "t": "X",
+     "start": 136.32,
+     "end": 138.6
+    },
+    {
+     "t": "is",
+     "start": 138.6,
+     "end": 139.38
+    },
+    {
+     "t": "for",
+     "start": 139.38,
+     "end": 139.74
+    },
+    {
+     "t": "lynx",
+     "start": 139.74,
+     "end": 140.5
+    }
+   ],
+   "timing": "measured-heard-differently"
+  },
+  {
+   "section": "Letter Y",
+   "n": 25,
+   "text": "Y is for yawn.",
+   "start": 140.5,
+   "end": 144.68,
+   "pic": "blues_Y",
+   "words": [
+    {
+     "t": "Y",
+     "start": 140.5,
+     "end": 142.2
+    },
+    {
+     "t": "is",
+     "start": 142.2,
+     "end": 143.08
+    },
+    {
+     "t": "for",
+     "start": 143.08,
+     "end": 143.4
+    },
+    {
+     "t": "yawn",
+     "start": 143.4,
+     "end": 144.68
+    }
+   ],
+   "timing": "measured-heard-differently"
+  },
+  {
+   "section": "Letter Z",
+   "n": 26,
+   "text": "Z is for zap.",
+   "start": 144.68,
+   "end": 148.58,
+   "pic": "blues_Z",
+   "words": [
+    {
+     "t": "Z",
+     "start": 144.68,
+     "end": 146.32
+    },
+    {
+     "t": "is",
+     "start": 146.32,
+     "end": 147.4
+    },
+    {
+     "t": "for",
+     "start": 147.4,
+     "end": 147.82
+    },
+    {
+     "t": "zap",
+     "start": 147.82,
+     "end": 148.58
+    }
+   ],
+   "timing": "measured"
+  }
+ ]
 }

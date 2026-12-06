@@ -1,69 +1,817 @@
 {
-  "audio": "audio/songs/abc_06.mp3",
-  "title": "ABC 06",
-  "stub": true,
-  "lines": [
+ "id": "song_06_disco",
+ "kind": "song",
+ "title": "Alphabet song 6: Disco",
+ "audio": "audio/songs/06-disco.mp3",
+ "duration": 136.39,
+ "picBase": "karaoke/img/letter_cards/",
+ "picExt": ".jpg",
+ "lines": [
+  {
+   "section": "Letter A",
+   "n": 1,
+   "text": "A is for actor.",
+   "start": 11.38,
+   "end": 15.74,
+   "pic": "disco_A",
+   "words": [
     {
-      "t0": 0,
-      "t1": 1.6,
-      "text": "T U V",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.5,
-          "w": "T"
-        },
-        {
-          "t0": 0.55,
-          "t1": 1.05,
-          "w": "U"
-        },
-        {
-          "t0": 1.1,
-          "t1": 1.6,
-          "w": "V"
-        }
-      ]
+     "t": "A",
+     "start": 11.38,
+     "end": 12.78
     },
     {
-      "t0": 1.9,
-      "t1": 3.5,
-      "text": "T U V",
-      "words": [
-        {
-          "t0": 1.9,
-          "t1": 2.4,
-          "w": "T"
-        },
-        {
-          "t0": 2.45,
-          "t1": 2.95,
-          "w": "U"
-        },
-        {
-          "t0": 3.0,
-          "t1": 3.5,
-          "w": "V"
-        }
-      ]
+     "t": "is",
+     "start": 12.78,
+     "end": 14.18
+    },
+    {
+     "t": "for",
+     "start": 14.18,
+     "end": 15.12
+    },
+    {
+     "t": "actor",
+     "start": 15.12,
+     "end": 15.74
     }
-  ],
-  "backgrounds": [
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter B",
+   "n": 2,
+   "text": "B is for bus.",
+   "start": 16.5,
+   "end": 20.08,
+   "pic": "disco_B",
+   "words": [
     {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
+     "t": "B",
+     "start": 16.5,
+     "end": 17.9
     },
     {
-      "t0": 1.2,
-      "src": "assets/img/at_img_bg_playground.png"
+     "t": "is",
+     "start": 17.9,
+     "end": 19.04
     },
     {
-      "t0": 2.4,
-      "src": "assets/img/at_img_bg_forest.png"
+     "t": "for",
+     "start": 19.04,
+     "end": 19.54
     },
     {
-      "t0": 3.6,
-      "src": "assets/img/at_img_bg_street.png"
+     "t": "bus",
+     "start": 19.54,
+     "end": 20.08
     }
-  ]
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter C",
+   "n": 3,
+   "text": "C is for cake.",
+   "start": 21.12,
+   "end": 25.78,
+   "pic": "disco_C",
+   "words": [
+    {
+     "t": "C",
+     "start": 21.12,
+     "end": 21.82
+    },
+    {
+     "t": "is",
+     "start": 21.82,
+     "end": 24.02
+    },
+    {
+     "t": "for",
+     "start": 24.02,
+     "end": 24.98
+    },
+    {
+     "t": "cake",
+     "start": 24.98,
+     "end": 25.78
+    }
+   ],
+   "timing": "measured-heard-differently"
+  },
+  {
+   "section": "Letter D",
+   "n": 4,
+   "text": "D is for desk.",
+   "start": 27.34,
+   "end": 30.92,
+   "pic": "disco_D",
+   "words": [
+    {
+     "t": "D",
+     "start": 27.34,
+     "end": 28.74
+    },
+    {
+     "t": "is",
+     "start": 28.74,
+     "end": 29.86
+    },
+    {
+     "t": "for",
+     "start": 29.86,
+     "end": 30.3
+    },
+    {
+     "t": "desk",
+     "start": 30.3,
+     "end": 30.92
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter E",
+   "n": 5,
+   "text": "E is for edge.",
+   "start": 30.92,
+   "end": 35.48,
+   "pic": "disco_E",
+   "words": [
+    {
+     "t": "E",
+     "start": 30.92,
+     "end": 32.66
+    },
+    {
+     "t": "is",
+     "start": 32.66,
+     "end": 34.14
+    },
+    {
+     "t": "for",
+     "start": 34.14,
+     "end": 34.5
+    },
+    {
+     "t": "edge",
+     "start": 34.5,
+     "end": 35.48
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter F",
+   "n": 6,
+   "text": "F is for fig.",
+   "start": 35.48,
+   "end": 39.28,
+   "pic": "disco_F",
+   "words": [
+    {
+     "t": "F",
+     "start": 35.48,
+     "end": 36.8
+    },
+    {
+     "t": "is",
+     "start": 36.8,
+     "end": 37.7
+    },
+    {
+     "t": "for",
+     "start": 37.7,
+     "end": 38.32
+    },
+    {
+     "t": "fig",
+     "start": 38.32,
+     "end": 39.28
+    }
+   ],
+   "timing": "measured-heard-differently"
+  },
+  {
+   "section": "Letter G",
+   "n": 7,
+   "text": "G is for garden.",
+   "start": 39.28,
+   "end": 42.78,
+   "pic": "disco_G",
+   "words": [
+    {
+     "t": "G",
+     "start": 39.28,
+     "end": 41.44
+    },
+    {
+     "t": "is",
+     "start": 41.44,
+     "end": 42.0
+    },
+    {
+     "t": "for",
+     "start": 42.0,
+     "end": 42.28
+    },
+    {
+     "t": "garden",
+     "start": 42.28,
+     "end": 42.78
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter H",
+   "n": 8,
+   "text": "H is for hammer.",
+   "start": 42.78,
+   "end": 47.44,
+   "pic": "disco_H",
+   "words": [
+    {
+     "t": "H",
+     "start": 42.78,
+     "end": 44.72
+    },
+    {
+     "t": "is",
+     "start": 44.72,
+     "end": 45.94
+    },
+    {
+     "t": "for",
+     "start": 45.94,
+     "end": 46.2
+    },
+    {
+     "t": "hammer",
+     "start": 46.2,
+     "end": 47.44
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter I",
+   "n": 9,
+   "text": "I is for inn.",
+   "start": 47.44,
+   "end": 51.18,
+   "pic": "disco_I",
+   "words": [
+    {
+     "t": "I",
+     "start": 47.44,
+     "end": 48.38
+    },
+    {
+     "t": "is",
+     "start": 48.38,
+     "end": 49.31
+    },
+    {
+     "t": "for",
+     "start": 49.31,
+     "end": 50.24
+    },
+    {
+     "t": "inn.",
+     "start": 50.24,
+     "end": 51.18
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Letter J",
+   "n": 10,
+   "text": "J is for juice.",
+   "start": 52.6,
+   "end": 56.34,
+   "pic": "disco_J",
+   "words": [
+    {
+     "t": "J",
+     "start": 52.6,
+     "end": 54.28
+    },
+    {
+     "t": "is",
+     "start": 54.28,
+     "end": 55.44
+    },
+    {
+     "t": "for",
+     "start": 55.44,
+     "end": 55.9
+    },
+    {
+     "t": "juice",
+     "start": 55.9,
+     "end": 56.34
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter K",
+   "n": 11,
+   "text": "K is for key.",
+   "start": 62.76,
+   "end": 66.16,
+   "pic": "disco_K",
+   "words": [
+    {
+     "t": "K",
+     "start": 62.76,
+     "end": 64.12
+    },
+    {
+     "t": "is",
+     "start": 64.12,
+     "end": 65.28
+    },
+    {
+     "t": "for",
+     "start": 65.28,
+     "end": 65.7
+    },
+    {
+     "t": "key",
+     "start": 65.7,
+     "end": 66.16
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter L",
+   "n": 12,
+   "text": "L is for ladder.",
+   "start": 67.54,
+   "end": 70.28,
+   "pic": "disco_L",
+   "words": [
+    {
+     "t": "L",
+     "start": 67.54,
+     "end": 68.24
+    },
+    {
+     "t": "is",
+     "start": 68.24,
+     "end": 69.2
+    },
+    {
+     "t": "for",
+     "start": 69.2,
+     "end": 69.66
+    },
+    {
+     "t": "ladder",
+     "start": 69.66,
+     "end": 70.28
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter M",
+   "n": 13,
+   "text": "M is for mouth.",
+   "start": 72.94,
+   "end": 76.04,
+   "pic": "disco_M",
+   "words": [
+    {
+     "t": "M",
+     "start": 72.94,
+     "end": 74.14
+    },
+    {
+     "t": "is",
+     "start": 74.14,
+     "end": 75.1
+    },
+    {
+     "t": "for",
+     "start": 75.1,
+     "end": 75.68
+    },
+    {
+     "t": "mouth",
+     "start": 75.68,
+     "end": 76.04
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter N",
+   "n": 14,
+   "text": "N is for night.",
+   "start": 76.84,
+   "end": 80.06,
+   "pic": "disco_N",
+   "words": [
+    {
+     "t": "N",
+     "start": 76.84,
+     "end": 78.06
+    },
+    {
+     "t": "is",
+     "start": 78.06,
+     "end": 79.06
+    },
+    {
+     "t": "for",
+     "start": 79.06,
+     "end": 79.5
+    },
+    {
+     "t": "night",
+     "start": 79.5,
+     "end": 80.06
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter O",
+   "n": 15,
+   "text": "O is for ostrich.",
+   "start": 86.1,
+   "end": 89.4,
+   "pic": "disco_O",
+   "words": [
+    {
+     "t": "O",
+     "start": 86.1,
+     "end": 86.8
+    },
+    {
+     "t": "is",
+     "start": 86.8,
+     "end": 88.22
+    },
+    {
+     "t": "for",
+     "start": 88.22,
+     "end": 88.54
+    },
+    {
+     "t": "ostrich",
+     "start": 88.54,
+     "end": 89.4
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter P",
+   "n": 16,
+   "text": "P is for pizza.",
+   "start": 90.3,
+   "end": 92.92,
+   "pic": "disco_P",
+   "words": [
+    {
+     "t": "P",
+     "start": 90.3,
+     "end": 90.7
+    },
+    {
+     "t": "is",
+     "start": 90.7,
+     "end": 92.14
+    },
+    {
+     "t": "for",
+     "start": 92.14,
+     "end": 92.34
+    },
+    {
+     "t": "pizza",
+     "start": 92.34,
+     "end": 92.92
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Q",
+   "n": 17,
+   "text": "Q is for quarter.",
+   "start": 93.92,
+   "end": 97.4,
+   "pic": "disco_Q",
+   "words": [
+    {
+     "t": "Q",
+     "start": 93.92,
+     "end": 94.66
+    },
+    {
+     "t": "is",
+     "start": 94.66,
+     "end": 96.08
+    },
+    {
+     "t": "for",
+     "start": 96.08,
+     "end": 96.32
+    },
+    {
+     "t": "quarter",
+     "start": 96.32,
+     "end": 97.4
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter R",
+   "n": 18,
+   "text": "R is for radio.",
+   "start": 98.12,
+   "end": 101.5,
+   "pic": "disco_R",
+   "words": [
+    {
+     "t": "R",
+     "start": 98.12,
+     "end": 98.82
+    },
+    {
+     "t": "is",
+     "start": 98.82,
+     "end": 99.74
+    },
+    {
+     "t": "for",
+     "start": 99.74,
+     "end": 100.22
+    },
+    {
+     "t": "radio",
+     "start": 100.22,
+     "end": 101.5
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter S",
+   "n": 19,
+   "text": "S is for soap.",
+   "start": 103.8,
+   "end": 106.5,
+   "pic": "disco_S",
+   "words": [
+    {
+     "t": "S",
+     "start": 103.8,
+     "end": 104.66
+    },
+    {
+     "t": "is",
+     "start": 104.66,
+     "end": 105.6
+    },
+    {
+     "t": "for",
+     "start": 105.6,
+     "end": 106.04
+    },
+    {
+     "t": "soap",
+     "start": 106.04,
+     "end": 106.5
+    }
+   ],
+   "timing": "measured-heard-differently"
+  },
+  {
+   "section": "Letter T",
+   "n": 20,
+   "text": "T is for table.",
+   "start": 113.52,
+   "end": 116.54,
+   "pic": "disco_T",
+   "words": [
+    {
+     "t": "T",
+     "start": 113.52,
+     "end": 114.6
+    },
+    {
+     "t": "is",
+     "start": 114.6,
+     "end": 115.68
+    },
+    {
+     "t": "for",
+     "start": 115.68,
+     "end": 115.92
+    },
+    {
+     "t": "table",
+     "start": 115.92,
+     "end": 116.54
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter U",
+   "n": 21,
+   "text": "U is for udder.",
+   "start": 116.54,
+   "end": 120.52,
+   "pic": "disco_U",
+   "words": [
+    {
+     "t": "U",
+     "start": 116.54,
+     "end": 118.22
+    },
+    {
+     "t": "is",
+     "start": 118.22,
+     "end": 119.38
+    },
+    {
+     "t": "for",
+     "start": 119.38,
+     "end": 119.9
+    },
+    {
+     "t": "udder",
+     "start": 119.9,
+     "end": 120.52
+    }
+   ],
+   "timing": "measured-heard-differently"
+  },
+  {
+   "section": "Letter V",
+   "n": 22,
+   "text": "V is for village.",
+   "start": 120.52,
+   "end": 124.56,
+   "pic": "disco_V",
+   "words": [
+    {
+     "t": "V",
+     "start": 120.52,
+     "end": 122.14
+    },
+    {
+     "t": "is",
+     "start": 122.14,
+     "end": 123.28
+    },
+    {
+     "t": "for",
+     "start": 123.28,
+     "end": 123.76
+    },
+    {
+     "t": "village",
+     "start": 123.76,
+     "end": 124.56
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter W",
+   "n": 23,
+   "text": "W is for watch.",
+   "start": 124.56,
+   "end": 127.3,
+   "pic": "disco_W",
+   "words": [
+    {
+     "t": "W",
+     "start": 124.56,
+     "end": 126.1
+    },
+    {
+     "t": "is",
+     "start": 126.1,
+     "end": 126.56
+    },
+    {
+     "t": "for",
+     "start": 126.56,
+     "end": 126.82
+    },
+    {
+     "t": "watch",
+     "start": 126.82,
+     "end": 127.3
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter X",
+   "n": 24,
+   "text": "X is for sax.",
+   "start": 127.3,
+   "end": 129.28,
+   "pic": "disco_X",
+   "words": [
+    {
+     "t": "X",
+     "start": 127.3,
+     "end": 128.34
+    },
+    {
+     "t": "is",
+     "start": 128.34,
+     "end": 128.54
+    },
+    {
+     "t": "for",
+     "start": 128.54,
+     "end": 128.82
+    },
+    {
+     "t": "sax",
+     "start": 128.82,
+     "end": 129.28
+    }
+   ],
+   "timing": "measured-heard-differently"
+  },
+  {
+   "section": "Letter Y",
+   "n": 25,
+   "text": "Y is for yard.",
+   "start": 129.28,
+   "end": 131.28,
+   "pic": "disco_Y",
+   "words": [
+    {
+     "t": "Y",
+     "start": 129.28,
+     "end": 130.24
+    },
+    {
+     "t": "is",
+     "start": 130.24,
+     "end": 130.52
+    },
+    {
+     "t": "for",
+     "start": 130.52,
+     "end": 130.72
+    },
+    {
+     "t": "yard",
+     "start": 130.72,
+     "end": 131.28
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Z",
+   "n": 26,
+   "text": "Z is for zinc.",
+   "start": 131.28,
+   "end": 133.08,
+   "pic": "disco_Z",
+   "words": [
+    {
+     "t": "Z",
+     "start": 131.28,
+     "end": 132.22
+    },
+    {
+     "t": "is",
+     "start": 132.22,
+     "end": 132.48
+    },
+    {
+     "t": "for",
+     "start": 132.48,
+     "end": 132.7
+    },
+    {
+     "t": "zinc",
+     "start": 132.7,
+     "end": 133.08
+    }
+   ],
+   "timing": "measured"
+  }
+ ]
 }

@@ -1,236 +1,219 @@
 {
-  "audio": "audio/chants/chant6_d.mp3",
-  "title": "D",
-  "stub": true,
-  "lines": [
-    {
-      "t0": 0.0,
-      "t1": 1.92,
-      "text": "ad ad ad ad",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.44,
-          "w": "ad"
-        },
-        {
-          "t0": 0.48,
-          "t1": 0.92,
-          "w": "ad"
-        },
-        {
-          "t0": 0.96,
-          "t1": 1.4,
-          "w": "ad"
-        },
-        {
-          "t0": 1.44,
-          "t1": 1.88,
-          "w": "ad"
-        }
-      ]
-    },
-    {
-      "t0": 2.1,
-      "t1": 4.02,
-      "text": "ad ad ad ad",
-      "words": [
-        {
-          "t0": 2.1,
-          "t1": 2.54,
-          "w": "ad"
-        },
-        {
-          "t0": 2.58,
-          "t1": 3.02,
-          "w": "ad"
-        },
-        {
-          "t0": 3.06,
-          "t1": 3.5,
-          "w": "ad"
-        },
-        {
-          "t0": 3.54,
-          "t1": 3.98,
-          "w": "ad"
-        }
-      ]
-    },
-    {
-      "t0": 4.2,
-      "t1": 6.12,
-      "text": "dad dad ad ad",
-      "words": [
-        {
-          "t0": 4.2,
-          "t1": 4.64,
-          "w": "dad"
-        },
-        {
-          "t0": 4.68,
-          "t1": 5.12,
-          "w": "dad"
-        },
-        {
-          "t0": 5.16,
-          "t1": 5.6,
-          "w": "ad"
-        },
-        {
-          "t0": 5.64,
-          "t1": 6.08,
-          "w": "ad"
-        }
-      ]
-    },
-    {
-      "t0": 6.3,
-      "t1": 7.74,
-      "text": "did did ad",
-      "words": [
-        {
-          "t0": 6.3,
-          "t1": 6.74,
-          "w": "did"
-        },
-        {
-          "t0": 6.78,
-          "t1": 7.22,
-          "w": "did"
-        },
-        {
-          "t0": 7.26,
-          "t1": 7.7,
-          "w": "ad"
-        }
-      ]
-    },
-    {
-      "t0": 7.92,
-      "t1": 9.84,
-      "text": "ad am ad am",
-      "words": [
-        {
-          "t0": 7.92,
-          "t1": 8.36,
-          "w": "ad"
-        },
-        {
-          "t0": 8.4,
-          "t1": 8.84,
-          "w": "am"
-        },
-        {
-          "t0": 8.88,
-          "t1": 9.32,
-          "w": "ad"
-        },
-        {
-          "t0": 9.36,
-          "t1": 9.8,
-          "w": "am"
-        }
-      ]
-    },
-    {
-      "t0": 10.02,
-      "t1": 11.94,
-      "text": "dad did dip mad",
-      "words": [
-        {
-          "t0": 10.02,
-          "t1": 10.46,
-          "w": "dad"
-        },
-        {
-          "t0": 10.5,
-          "t1": 10.94,
-          "w": "did"
-        },
-        {
-          "t0": 10.98,
-          "t1": 11.42,
-          "w": "dip"
-        },
-        {
-          "t0": 11.46,
-          "t1": 11.9,
-          "w": "mad"
-        }
-      ]
-    },
-    {
-      "t0": 12.12,
-      "t1": 14.04,
-      "text": "dip mad dip mad",
-      "words": [
-        {
-          "t0": 12.12,
-          "t1": 12.56,
-          "w": "dip"
-        },
-        {
-          "t0": 12.6,
-          "t1": 13.04,
-          "w": "mad"
-        },
-        {
-          "t0": 13.08,
-          "t1": 13.52,
-          "w": "dip"
-        },
-        {
-          "t0": 13.56,
-          "t1": 14.0,
-          "w": "mad"
-        }
-      ]
-    },
-    {
-      "t0": 14.22,
-      "t1": 16.14,
-      "text": "ad ad ad ad dad dad",
-      "words": [
-        {
-          "t0": 14.22,
-          "t1": 14.66,
-          "w": "ad ad"
-        },
-        {
-          "t0": 14.7,
-          "t1": 15.14,
-          "w": "ad ad"
-        },
-        {
-          "t0": 15.18,
-          "t1": 15.62,
-          "w": "dad"
-        },
-        {
-          "t0": 15.66,
-          "t1": 16.1,
-          "w": "dad"
-        }
-      ]
-    }
+ "id": "chant_d",
+ "kind": "chant",
+ "letter": "d",
+ "title": "Chant D",
+ "audio": "audio/chants/chant6_D.mp3",
+ "duration": 64.61,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   10.27,
+   13.47
   ],
-  "backgrounds": [
-    {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
-    },
-    {
-      "t0": 2.2,
-      "src": "assets/img/at_img_bg_playground.png"
-    },
-    {
-      "t0": 4.4,
-      "src": "assets/img/at_img_bg_forest.png"
-    },
-    {
-      "t0": 6.6,
-      "src": "assets/img/at_img_bg_street.png"
-    }
+  [
+   14.97,
+   17.98
+  ],
+  [
+   19.72,
+   28.61
+  ],
+  [
+   38.54,
+   41.24
+  ],
+  [
+   43.21,
+   46.01
+  ],
+  [
+   47.91,
+   57.06
   ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "dog dog dog dog dog",
+   "start": 10.27,
+   "end": 16.98,
+   "pic": "D_dog",
+   "words": [
+    {
+     "t": "dog",
+     "start": 10.27,
+     "end": 11.31
+    },
+    {
+     "t": "dog",
+     "start": 11.31,
+     "end": 12.35
+    },
+    {
+     "t": "dog",
+     "start": 12.35,
+     "end": 13.39
+    },
+    {
+     "t": "dog",
+     "start": 13.39,
+     "end": 13.54
+    },
+    {
+     "t": "dog",
+     "start": 15.94,
+     "end": 16.98
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "dad dad dad dad dad",
+   "start": 16.98,
+   "end": 24.16,
+   "pic": "D_dad",
+   "words": [
+    {
+     "t": "dad",
+     "start": 16.98,
+     "end": 17.98
+    },
+    {
+     "t": "dad",
+     "start": 19.81,
+     "end": 20.9
+    },
+    {
+     "t": "dad",
+     "start": 20.9,
+     "end": 21.99
+    },
+    {
+     "t": "dad",
+     "start": 21.99,
+     "end": 23.08
+    },
+    {
+     "t": "dad",
+     "start": 23.08,
+     "end": 24.16
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "door door door door door",
+   "start": 24.17,
+   "end": 28.61,
+   "pic": "D_door",
+   "words": [
+    {
+     "t": "door",
+     "start": 24.17,
+     "end": 25.05
+    },
+    {
+     "t": "door",
+     "start": 25.05,
+     "end": 25.94
+    },
+    {
+     "t": "door",
+     "start": 25.94,
+     "end": 26.83
+    },
+    {
+     "t": "door",
+     "start": 26.83,
+     "end": 27.72
+    },
+    {
+     "t": "door",
+     "start": 27.72,
+     "end": 28.61
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "duck duck duck duck duck",
+   "start": 38.54,
+   "end": 50.2,
+   "pic": "D_duck",
+   "words": [
+    {
+     "t": "duck",
+     "start": 38.54,
+     "end": 40.1
+    },
+    {
+     "t": "duck",
+     "start": 40.1,
+     "end": 41.24
+    },
+    {
+     "t": "duck",
+     "start": 43.63,
+     "end": 45.18
+    },
+    {
+     "t": "duck",
+     "start": 45.18,
+     "end": 46.01
+    },
+    {
+     "t": "duck",
+     "start": 48.64,
+     "end": 50.2
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "doll doll doll doll doll",
+   "start": 50.2,
+   "end": 57.06,
+   "pic": "D_doll",
+   "words": [
+    {
+     "t": "doll",
+     "start": 50.2,
+     "end": 51.57
+    },
+    {
+     "t": "doll",
+     "start": 51.57,
+     "end": 52.94
+    },
+    {
+     "t": "doll",
+     "start": 52.94,
+     "end": 54.32
+    },
+    {
+     "t": "doll",
+     "start": 54.32,
+     "end": 55.69
+    },
+    {
+     "t": "doll",
+     "start": 55.69,
+     "end": 57.06
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
 }

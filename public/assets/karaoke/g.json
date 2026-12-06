@@ -1,236 +1,203 @@
 {
-  "audio": "audio/chants/chant6_g.mp3",
-  "title": "G",
-  "stub": true,
-  "lines": [
-    {
-      "t0": 0.0,
-      "t1": 1.92,
-      "text": "ag ag ag ag",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.44,
-          "w": "ag"
-        },
-        {
-          "t0": 0.48,
-          "t1": 0.92,
-          "w": "ag"
-        },
-        {
-          "t0": 0.96,
-          "t1": 1.4,
-          "w": "ag"
-        },
-        {
-          "t0": 1.44,
-          "t1": 1.88,
-          "w": "ag"
-        }
-      ]
-    },
-    {
-      "t0": 2.1,
-      "t1": 4.02,
-      "text": "ag ag ag ag",
-      "words": [
-        {
-          "t0": 2.1,
-          "t1": 2.54,
-          "w": "ag"
-        },
-        {
-          "t0": 2.58,
-          "t1": 3.02,
-          "w": "ag"
-        },
-        {
-          "t0": 3.06,
-          "t1": 3.5,
-          "w": "ag"
-        },
-        {
-          "t0": 3.54,
-          "t1": 3.98,
-          "w": "ag"
-        }
-      ]
-    },
-    {
-      "t0": 4.2,
-      "t1": 6.12,
-      "text": "gap gap ag ag",
-      "words": [
-        {
-          "t0": 4.2,
-          "t1": 4.64,
-          "w": "gap"
-        },
-        {
-          "t0": 4.68,
-          "t1": 5.12,
-          "w": "gap"
-        },
-        {
-          "t0": 5.16,
-          "t1": 5.6,
-          "w": "ag"
-        },
-        {
-          "t0": 5.64,
-          "t1": 6.08,
-          "w": "ag"
-        }
-      ]
-    },
-    {
-      "t0": 6.3,
-      "t1": 7.74,
-      "text": "gag gag ag",
-      "words": [
-        {
-          "t0": 6.3,
-          "t1": 6.74,
-          "w": "gag"
-        },
-        {
-          "t0": 6.78,
-          "t1": 7.22,
-          "w": "gag"
-        },
-        {
-          "t0": 7.26,
-          "t1": 7.7,
-          "w": "ag"
-        }
-      ]
-    },
-    {
-      "t0": 7.92,
-      "t1": 9.84,
-      "text": "ag ad ag ad",
-      "words": [
-        {
-          "t0": 7.92,
-          "t1": 8.36,
-          "w": "ag"
-        },
-        {
-          "t0": 8.4,
-          "t1": 8.84,
-          "w": "ad"
-        },
-        {
-          "t0": 8.88,
-          "t1": 9.32,
-          "w": "ag"
-        },
-        {
-          "t0": 9.36,
-          "t1": 9.8,
-          "w": "ad"
-        }
-      ]
-    },
-    {
-      "t0": 10.02,
-      "t1": 11.94,
-      "text": "gap gag tag sag",
-      "words": [
-        {
-          "t0": 10.02,
-          "t1": 10.46,
-          "w": "gap"
-        },
-        {
-          "t0": 10.5,
-          "t1": 10.94,
-          "w": "gag"
-        },
-        {
-          "t0": 10.98,
-          "t1": 11.42,
-          "w": "tag"
-        },
-        {
-          "t0": 11.46,
-          "t1": 11.9,
-          "w": "sag"
-        }
-      ]
-    },
-    {
-      "t0": 12.12,
-      "t1": 14.04,
-      "text": "tag sag tag sag",
-      "words": [
-        {
-          "t0": 12.12,
-          "t1": 12.56,
-          "w": "tag"
-        },
-        {
-          "t0": 12.6,
-          "t1": 13.04,
-          "w": "sag"
-        },
-        {
-          "t0": 13.08,
-          "t1": 13.52,
-          "w": "tag"
-        },
-        {
-          "t0": 13.56,
-          "t1": 14.0,
-          "w": "sag"
-        }
-      ]
-    },
-    {
-      "t0": 14.22,
-      "t1": 16.14,
-      "text": "ag ag ag ag gap gap",
-      "words": [
-        {
-          "t0": 14.22,
-          "t1": 14.66,
-          "w": "ag ag"
-        },
-        {
-          "t0": 14.7,
-          "t1": 15.14,
-          "w": "ag ag"
-        },
-        {
-          "t0": 15.18,
-          "t1": 15.62,
-          "w": "gap"
-        },
-        {
-          "t0": 15.66,
-          "t1": 16.1,
-          "w": "gap"
-        }
-      ]
-    }
+ "id": "chant_g",
+ "kind": "chant",
+ "letter": "g",
+ "title": "Chant G",
+ "audio": "audio/chants/chant6_G.mp3",
+ "duration": 62.74,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   8.94,
+   27.48
   ],
-  "backgrounds": [
-    {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
-    },
-    {
-      "t0": 2.2,
-      "src": "assets/img/at_img_bg_playground.png"
-    },
-    {
-      "t0": 4.4,
-      "src": "assets/img/at_img_bg_forest.png"
-    },
-    {
-      "t0": 6.6,
-      "src": "assets/img/at_img_bg_street.png"
-    }
+  [
+   36.65,
+   59.43
   ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "goat goat goat goat goat",
+   "start": 8.94,
+   "end": 18.21,
+   "pic": "G_goat",
+   "words": [
+    {
+     "t": "goat",
+     "start": 8.94,
+     "end": 10.79
+    },
+    {
+     "t": "goat",
+     "start": 10.79,
+     "end": 12.65
+    },
+    {
+     "t": "goat",
+     "start": 12.65,
+     "end": 14.5
+    },
+    {
+     "t": "goat",
+     "start": 14.5,
+     "end": 16.36
+    },
+    {
+     "t": "goat",
+     "start": 16.36,
+     "end": 18.21
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "gate gate gate gate gate",
+   "start": 18.21,
+   "end": 27.48,
+   "pic": "G_gate",
+   "words": [
+    {
+     "t": "gate",
+     "start": 18.21,
+     "end": 20.06
+    },
+    {
+     "t": "gate",
+     "start": 20.06,
+     "end": 21.92
+    },
+    {
+     "t": "gate",
+     "start": 21.92,
+     "end": 23.77
+    },
+    {
+     "t": "gate",
+     "start": 23.77,
+     "end": 25.63
+    },
+    {
+     "t": "gate",
+     "start": 25.63,
+     "end": 27.48
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "gum gum gum gum gum",
+   "start": 36.65,
+   "end": 44.24,
+   "pic": "G_gum",
+   "words": [
+    {
+     "t": "gum",
+     "start": 36.65,
+     "end": 38.17
+    },
+    {
+     "t": "gum",
+     "start": 38.17,
+     "end": 39.69
+    },
+    {
+     "t": "gum",
+     "start": 39.69,
+     "end": 41.21
+    },
+    {
+     "t": "gum",
+     "start": 41.21,
+     "end": 42.72
+    },
+    {
+     "t": "gum",
+     "start": 42.72,
+     "end": 44.24
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "gun gun gun gun gun",
+   "start": 44.24,
+   "end": 51.84,
+   "pic": "G_gun",
+   "words": [
+    {
+     "t": "gun",
+     "start": 44.24,
+     "end": 45.76
+    },
+    {
+     "t": "gun",
+     "start": 45.76,
+     "end": 47.28
+    },
+    {
+     "t": "gun",
+     "start": 47.28,
+     "end": 48.8
+    },
+    {
+     "t": "gun",
+     "start": 48.8,
+     "end": 50.32
+    },
+    {
+     "t": "gun",
+     "start": 50.32,
+     "end": 51.84
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "game game game game game",
+   "start": 51.84,
+   "end": 59.43,
+   "pic": "G_game",
+   "words": [
+    {
+     "t": "game",
+     "start": 51.84,
+     "end": 53.36
+    },
+    {
+     "t": "game",
+     "start": 53.36,
+     "end": 54.87
+    },
+    {
+     "t": "game",
+     "start": 54.87,
+     "end": 56.39
+    },
+    {
+     "t": "game",
+     "start": 56.39,
+     "end": 57.91
+    },
+    {
+     "t": "game",
+     "start": 57.91,
+     "end": 59.43
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
 }

@@ -1,231 +1,215 @@
 {
-  "audio": "audio/chants/chant6_s.mp3",
-  "title": "S",
-  "stub": true,
-  "lines": [
-    {
-      "t0": 0.0,
-      "t1": 1.92,
-      "text": "sas sas sas sas",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.44,
-          "w": "sas"
-        },
-        {
-          "t0": 0.48,
-          "t1": 0.92,
-          "w": "sas"
-        },
-        {
-          "t0": 0.96,
-          "t1": 1.4,
-          "w": "sas"
-        },
-        {
-          "t0": 1.44,
-          "t1": 1.88,
-          "w": "sas"
-        }
-      ]
-    },
-    {
-      "t0": 2.1,
-      "t1": 4.02,
-      "text": "sas sas sas sas",
-      "words": [
-        {
-          "t0": 2.1,
-          "t1": 2.54,
-          "w": "sas"
-        },
-        {
-          "t0": 2.58,
-          "t1": 3.02,
-          "w": "sas"
-        },
-        {
-          "t0": 3.06,
-          "t1": 3.5,
-          "w": "sas"
-        },
-        {
-          "t0": 3.54,
-          "t1": 3.98,
-          "w": "sas"
-        }
-      ]
-    },
-    {
-      "t0": 4.2,
-      "t1": 6.12,
-      "text": "sas a sas a",
-      "words": [
-        {
-          "t0": 4.2,
-          "t1": 4.64,
-          "w": "sas"
-        },
-        {
-          "t0": 4.68,
-          "t1": 5.12,
-          "w": "a"
-        },
-        {
-          "t0": 5.16,
-          "t1": 5.6,
-          "w": "sas"
-        },
-        {
-          "t0": 5.64,
-          "t1": 6.08,
-          "w": "a"
-        }
-      ]
-    },
-    {
-      "t0": 6.3,
-      "t1": 7.74,
-      "text": "sas sas a",
-      "words": [
-        {
-          "t0": 6.3,
-          "t1": 6.74,
-          "w": "sas"
-        },
-        {
-          "t0": 6.78,
-          "t1": 7.22,
-          "w": "sas"
-        },
-        {
-          "t0": 7.26,
-          "t1": 7.7,
-          "w": "a"
-        }
-      ]
-    },
-    {
-      "t0": 7.92,
-      "t1": 9.36,
-      "text": "sas sas a",
-      "words": [
-        {
-          "t0": 7.92,
-          "t1": 8.36,
-          "w": "sas"
-        },
-        {
-          "t0": 8.4,
-          "t1": 8.84,
-          "w": "sas"
-        },
-        {
-          "t0": 8.88,
-          "t1": 9.32,
-          "w": "a"
-        }
-      ]
-    },
-    {
-      "t0": 9.54,
-      "t1": 11.46,
-      "text": "sas sas sas sas a a",
-      "words": [
-        {
-          "t0": 9.54,
-          "t1": 9.98,
-          "w": "sas sas"
-        },
-        {
-          "t0": 10.02,
-          "t1": 10.46,
-          "w": "sas sas"
-        },
-        {
-          "t0": 10.5,
-          "t1": 10.94,
-          "w": "a"
-        },
-        {
-          "t0": 10.98,
-          "t1": 11.42,
-          "w": "a"
-        }
-      ]
-    },
-    {
-      "t0": 11.64,
-      "t1": 13.56,
-      "text": "sas a sas a",
-      "words": [
-        {
-          "t0": 11.64,
-          "t1": 12.08,
-          "w": "sas"
-        },
-        {
-          "t0": 12.12,
-          "t1": 12.56,
-          "w": "a"
-        },
-        {
-          "t0": 12.6,
-          "t1": 13.04,
-          "w": "sas"
-        },
-        {
-          "t0": 13.08,
-          "t1": 13.52,
-          "w": "a"
-        }
-      ]
-    },
-    {
-      "t0": 13.74,
-      "t1": 15.66,
-      "text": "a sas a sas",
-      "words": [
-        {
-          "t0": 13.74,
-          "t1": 14.18,
-          "w": "a"
-        },
-        {
-          "t0": 14.22,
-          "t1": 14.66,
-          "w": "sas"
-        },
-        {
-          "t0": 14.7,
-          "t1": 15.14,
-          "w": "a"
-        },
-        {
-          "t0": 15.18,
-          "t1": 15.62,
-          "w": "sas"
-        }
-      ]
-    }
+ "id": "chant_s",
+ "kind": "chant",
+ "letter": "s",
+ "title": "Chant S",
+ "audio": "audio/chants/chant6_S.mp3",
+ "duration": 120.74,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   9.24,
+   25.74
   ],
-  "backgrounds": [
-    {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
-    },
-    {
-      "t0": 2.2,
-      "src": "assets/img/at_img_bg_playground.png"
-    },
-    {
-      "t0": 4.4,
-      "src": "assets/img/at_img_bg_forest.png"
-    },
-    {
-      "t0": 6.6,
-      "src": "assets/img/at_img_bg_street.png"
-    }
+  [
+   27.09,
+   44.78
+  ],
+  [
+   54.55,
+   70.95
+  ],
+  [
+   72.4,
+   83.29
+  ],
+  [
+   86.0,
+   117.53
   ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "sun sun sun sun sun",
+   "start": 9.24,
+   "end": 25.74,
+   "pic": "S_sun",
+   "words": [
+    {
+     "t": "sun",
+     "start": 9.24,
+     "end": 12.54
+    },
+    {
+     "t": "sun",
+     "start": 12.54,
+     "end": 15.84
+    },
+    {
+     "t": "sun",
+     "start": 15.84,
+     "end": 19.14
+    },
+    {
+     "t": "sun",
+     "start": 19.14,
+     "end": 22.44
+    },
+    {
+     "t": "sun",
+     "start": 22.44,
+     "end": 25.74
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "sock sock sock sock sock",
+   "start": 27.09,
+   "end": 44.78,
+   "pic": "S_sock",
+   "words": [
+    {
+     "t": "sock",
+     "start": 27.09,
+     "end": 30.63
+    },
+    {
+     "t": "sock",
+     "start": 30.63,
+     "end": 34.17
+    },
+    {
+     "t": "sock",
+     "start": 34.17,
+     "end": 37.7
+    },
+    {
+     "t": "sock",
+     "start": 37.7,
+     "end": 41.24
+    },
+    {
+     "t": "sock",
+     "start": 41.24,
+     "end": 44.78
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "sand sand sand sand sand",
+   "start": 54.55,
+   "end": 70.95,
+   "pic": "S_sand",
+   "words": [
+    {
+     "t": "sand",
+     "start": 54.55,
+     "end": 58.37
+    },
+    {
+     "t": "sand",
+     "start": 58.37,
+     "end": 62.2
+    },
+    {
+     "t": "sand",
+     "start": 62.2,
+     "end": 66.02
+    },
+    {
+     "t": "sand",
+     "start": 66.02,
+     "end": 69.85
+    },
+    {
+     "t": "sand",
+     "start": 69.85,
+     "end": 70.95
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "soup soup soup soup soup",
+   "start": 75.12,
+   "end": 96.51,
+   "pic": "S_soup",
+   "words": [
+    {
+     "t": "soup",
+     "start": 75.12,
+     "end": 78.86
+    },
+    {
+     "t": "soup",
+     "start": 78.86,
+     "end": 82.59
+    },
+    {
+     "t": "soup",
+     "start": 82.59,
+     "end": 83.29
+    },
+    {
+     "t": "soup",
+     "start": 89.04,
+     "end": 92.77
+    },
+    {
+     "t": "soup",
+     "start": 92.77,
+     "end": 96.51
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "seal seal seal seal seal",
+   "start": 96.51,
+   "end": 117.53,
+   "pic": "S_seal",
+   "words": [
+    {
+     "t": "seal",
+     "start": 96.51,
+     "end": 100.71
+    },
+    {
+     "t": "seal",
+     "start": 100.71,
+     "end": 104.92
+    },
+    {
+     "t": "seal",
+     "start": 104.92,
+     "end": 109.12
+    },
+    {
+     "t": "seal",
+     "start": 109.12,
+     "end": 113.33
+    },
+    {
+     "t": "seal",
+     "start": 113.33,
+     "end": 117.53
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
 }

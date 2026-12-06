@@ -1,236 +1,215 @@
 {
-  "audio": "audio/chants/chant6_w.mp3",
-  "title": "W",
-  "stub": true,
-  "lines": [
-    {
-      "t0": 0.0,
-      "t1": 1.92,
-      "text": "wag wag wag wag",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.44,
-          "w": "wag"
-        },
-        {
-          "t0": 0.48,
-          "t1": 0.92,
-          "w": "wag"
-        },
-        {
-          "t0": 0.96,
-          "t1": 1.4,
-          "w": "wag"
-        },
-        {
-          "t0": 1.44,
-          "t1": 1.88,
-          "w": "wag"
-        }
-      ]
-    },
-    {
-      "t0": 2.1,
-      "t1": 4.02,
-      "text": "wag wag wag wag",
-      "words": [
-        {
-          "t0": 2.1,
-          "t1": 2.54,
-          "w": "wag"
-        },
-        {
-          "t0": 2.58,
-          "t1": 3.02,
-          "w": "wag"
-        },
-        {
-          "t0": 3.06,
-          "t1": 3.5,
-          "w": "wag"
-        },
-        {
-          "t0": 3.54,
-          "t1": 3.98,
-          "w": "wag"
-        }
-      ]
-    },
-    {
-      "t0": 4.2,
-      "t1": 6.12,
-      "text": "web web wag wag",
-      "words": [
-        {
-          "t0": 4.2,
-          "t1": 4.64,
-          "w": "web"
-        },
-        {
-          "t0": 4.68,
-          "t1": 5.12,
-          "w": "web"
-        },
-        {
-          "t0": 5.16,
-          "t1": 5.6,
-          "w": "wag"
-        },
-        {
-          "t0": 5.64,
-          "t1": 6.08,
-          "w": "wag"
-        }
-      ]
-    },
-    {
-      "t0": 6.3,
-      "t1": 7.74,
-      "text": "wed wed wag",
-      "words": [
-        {
-          "t0": 6.3,
-          "t1": 6.74,
-          "w": "wed"
-        },
-        {
-          "t0": 6.78,
-          "t1": 7.22,
-          "w": "wed"
-        },
-        {
-          "t0": 7.26,
-          "t1": 7.7,
-          "w": "wag"
-        }
-      ]
-    },
-    {
-      "t0": 7.92,
-      "t1": 9.84,
-      "text": "wag av wag av",
-      "words": [
-        {
-          "t0": 7.92,
-          "t1": 8.36,
-          "w": "wag"
-        },
-        {
-          "t0": 8.4,
-          "t1": 8.84,
-          "w": "av"
-        },
-        {
-          "t0": 8.88,
-          "t1": 9.32,
-          "w": "wag"
-        },
-        {
-          "t0": 9.36,
-          "t1": 9.8,
-          "w": "av"
-        }
-      ]
-    },
-    {
-      "t0": 10.02,
-      "t1": 11.94,
-      "text": "web wed wig win",
-      "words": [
-        {
-          "t0": 10.02,
-          "t1": 10.46,
-          "w": "web"
-        },
-        {
-          "t0": 10.5,
-          "t1": 10.94,
-          "w": "wed"
-        },
-        {
-          "t0": 10.98,
-          "t1": 11.42,
-          "w": "wig"
-        },
-        {
-          "t0": 11.46,
-          "t1": 11.9,
-          "w": "win"
-        }
-      ]
-    },
-    {
-      "t0": 12.12,
-      "t1": 14.04,
-      "text": "wig win wig win",
-      "words": [
-        {
-          "t0": 12.12,
-          "t1": 12.56,
-          "w": "wig"
-        },
-        {
-          "t0": 12.6,
-          "t1": 13.04,
-          "w": "win"
-        },
-        {
-          "t0": 13.08,
-          "t1": 13.52,
-          "w": "wig"
-        },
-        {
-          "t0": 13.56,
-          "t1": 14.0,
-          "w": "win"
-        }
-      ]
-    },
-    {
-      "t0": 14.22,
-      "t1": 16.14,
-      "text": "wag wag wag wag web web",
-      "words": [
-        {
-          "t0": 14.22,
-          "t1": 14.66,
-          "w": "wag wag"
-        },
-        {
-          "t0": 14.7,
-          "t1": 15.14,
-          "w": "wag wag"
-        },
-        {
-          "t0": 15.18,
-          "t1": 15.62,
-          "w": "web"
-        },
-        {
-          "t0": 15.66,
-          "t1": 16.1,
-          "w": "web"
-        }
-      ]
-    }
+ "id": "chant_w",
+ "kind": "chant",
+ "letter": "w",
+ "title": "Chant W",
+ "audio": "audio/chants/chant6_W.mp3",
+ "duration": 120.98,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   2.27,
+   3.29
   ],
-  "backgrounds": [
-    {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
-    },
-    {
-      "t0": 2.2,
-      "src": "assets/img/at_img_bg_playground.png"
-    },
-    {
-      "t0": 4.4,
-      "src": "assets/img/at_img_bg_forest.png"
-    },
-    {
-      "t0": 6.6,
-      "src": "assets/img/at_img_bg_street.png"
-    }
+  [
+   4.55,
+   7.87
+  ],
+  [
+   9.16,
+   28.4
+  ],
+  [
+   29.43,
+   97.64
+  ],
+  [
+   98.63,
+   106.96
   ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "wolf wolf wolf wolf wolf",
+   "start": 2.27,
+   "end": 23.59,
+   "pic": "W_wolf",
+   "words": [
+    {
+     "t": "wolf",
+     "start": 2.27,
+     "end": 3.29
+    },
+    {
+     "t": "wolf",
+     "start": 7.28,
+     "end": 7.87
+    },
+    {
+     "t": "wolf",
+     "start": 12.33,
+     "end": 16.08
+    },
+    {
+     "t": "wolf",
+     "start": 16.08,
+     "end": 19.84
+    },
+    {
+     "t": "wolf",
+     "start": 19.84,
+     "end": 23.59
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "web web web web web",
+   "start": 23.59,
+   "end": 46.48,
+   "pic": "W_web",
+   "words": [
+    {
+     "t": "web",
+     "start": 23.59,
+     "end": 27.96
+    },
+    {
+     "t": "web",
+     "start": 27.96,
+     "end": 28.4
+    },
+    {
+     "t": "web",
+     "start": 33.37,
+     "end": 37.74
+    },
+    {
+     "t": "web",
+     "start": 37.74,
+     "end": 42.11
+    },
+    {
+     "t": "web",
+     "start": 42.11,
+     "end": 46.48
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "wall wall wall wall wall",
+   "start": 46.48,
+   "end": 63.54,
+   "pic": "W_wall",
+   "words": [
+    {
+     "t": "wall",
+     "start": 46.48,
+     "end": 49.89
+    },
+    {
+     "t": "wall",
+     "start": 49.89,
+     "end": 53.3
+    },
+    {
+     "t": "wall",
+     "start": 53.3,
+     "end": 56.71
+    },
+    {
+     "t": "wall",
+     "start": 56.71,
+     "end": 60.12
+    },
+    {
+     "t": "wall",
+     "start": 60.12,
+     "end": 63.54
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "water water water water water",
+   "start": 63.54,
+   "end": 97.64,
+   "pic": "W_water",
+   "words": [
+    {
+     "t": "water",
+     "start": 63.54,
+     "end": 70.36
+    },
+    {
+     "t": "water",
+     "start": 70.36,
+     "end": 77.18
+    },
+    {
+     "t": "water",
+     "start": 77.18,
+     "end": 84.0
+    },
+    {
+     "t": "water",
+     "start": 84.0,
+     "end": 90.82
+    },
+    {
+     "t": "water",
+     "start": 90.82,
+     "end": 97.64
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "window window window window window",
+   "start": 98.63,
+   "end": 106.96,
+   "pic": "W_window",
+   "words": [
+    {
+     "t": "window",
+     "start": 98.63,
+     "end": 100.3
+    },
+    {
+     "t": "window",
+     "start": 100.3,
+     "end": 101.96
+    },
+    {
+     "t": "window",
+     "start": 101.96,
+     "end": 103.63
+    },
+    {
+     "t": "window",
+     "start": 103.63,
+     "end": 105.29
+    },
+    {
+     "t": "window",
+     "start": 105.29,
+     "end": 106.96
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
 }

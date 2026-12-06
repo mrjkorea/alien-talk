@@ -1,236 +1,207 @@
 {
-  "audio": "audio/chants/chant6_c.mp3",
-  "title": "C",
-  "stub": true,
-  "lines": [
-    {
-      "t0": 0.0,
-      "t1": 1.92,
-      "text": "ac ac ac ac",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.44,
-          "w": "ac"
-        },
-        {
-          "t0": 0.48,
-          "t1": 0.92,
-          "w": "ac"
-        },
-        {
-          "t0": 0.96,
-          "t1": 1.4,
-          "w": "ac"
-        },
-        {
-          "t0": 1.44,
-          "t1": 1.88,
-          "w": "ac"
-        }
-      ]
-    },
-    {
-      "t0": 2.1,
-      "t1": 4.02,
-      "text": "ac ac ac ac",
-      "words": [
-        {
-          "t0": 2.1,
-          "t1": 2.54,
-          "w": "ac"
-        },
-        {
-          "t0": 2.58,
-          "t1": 3.02,
-          "w": "ac"
-        },
-        {
-          "t0": 3.06,
-          "t1": 3.5,
-          "w": "ac"
-        },
-        {
-          "t0": 3.54,
-          "t1": 3.98,
-          "w": "ac"
-        }
-      ]
-    },
-    {
-      "t0": 4.2,
-      "t1": 6.12,
-      "text": "cat cat ac ac",
-      "words": [
-        {
-          "t0": 4.2,
-          "t1": 4.64,
-          "w": "cat"
-        },
-        {
-          "t0": 4.68,
-          "t1": 5.12,
-          "w": "cat"
-        },
-        {
-          "t0": 5.16,
-          "t1": 5.6,
-          "w": "ac"
-        },
-        {
-          "t0": 5.64,
-          "t1": 6.08,
-          "w": "ac"
-        }
-      ]
-    },
-    {
-      "t0": 6.3,
-      "t1": 7.74,
-      "text": "cap cap ac",
-      "words": [
-        {
-          "t0": 6.3,
-          "t1": 6.74,
-          "w": "cap"
-        },
-        {
-          "t0": 6.78,
-          "t1": 7.22,
-          "w": "cap"
-        },
-        {
-          "t0": 7.26,
-          "t1": 7.7,
-          "w": "ac"
-        }
-      ]
-    },
-    {
-      "t0": 7.92,
-      "t1": 9.84,
-      "text": "ac o ac o",
-      "words": [
-        {
-          "t0": 7.92,
-          "t1": 8.36,
-          "w": "ac"
-        },
-        {
-          "t0": 8.4,
-          "t1": 8.84,
-          "w": "o"
-        },
-        {
-          "t0": 8.88,
-          "t1": 9.32,
-          "w": "ac"
-        },
-        {
-          "t0": 9.36,
-          "t1": 9.8,
-          "w": "o"
-        }
-      ]
-    },
-    {
-      "t0": 10.02,
-      "t1": 11.94,
-      "text": "cat cap can cot",
-      "words": [
-        {
-          "t0": 10.02,
-          "t1": 10.46,
-          "w": "cat"
-        },
-        {
-          "t0": 10.5,
-          "t1": 10.94,
-          "w": "cap"
-        },
-        {
-          "t0": 10.98,
-          "t1": 11.42,
-          "w": "can"
-        },
-        {
-          "t0": 11.46,
-          "t1": 11.9,
-          "w": "cot"
-        }
-      ]
-    },
-    {
-      "t0": 12.12,
-      "t1": 14.04,
-      "text": "can cot can cot",
-      "words": [
-        {
-          "t0": 12.12,
-          "t1": 12.56,
-          "w": "can"
-        },
-        {
-          "t0": 12.6,
-          "t1": 13.04,
-          "w": "cot"
-        },
-        {
-          "t0": 13.08,
-          "t1": 13.52,
-          "w": "can"
-        },
-        {
-          "t0": 13.56,
-          "t1": 14.0,
-          "w": "cot"
-        }
-      ]
-    },
-    {
-      "t0": 14.22,
-      "t1": 16.14,
-      "text": "ac ac ac ac cat cat",
-      "words": [
-        {
-          "t0": 14.22,
-          "t1": 14.66,
-          "w": "ac ac"
-        },
-        {
-          "t0": 14.7,
-          "t1": 15.14,
-          "w": "ac ac"
-        },
-        {
-          "t0": 15.18,
-          "t1": 15.62,
-          "w": "cat"
-        },
-        {
-          "t0": 15.66,
-          "t1": 16.1,
-          "w": "cat"
-        }
-      ]
-    }
+ "id": "chant_c",
+ "kind": "chant",
+ "letter": "c",
+ "title": "Chant C",
+ "audio": "audio/chants/chant6_C.mp3",
+ "duration": 62.71,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   4.38,
+   22.67
   ],
-  "backgrounds": [
-    {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
-    },
-    {
-      "t0": 2.2,
-      "src": "assets/img/at_img_bg_playground.png"
-    },
-    {
-      "t0": 4.4,
-      "src": "assets/img/at_img_bg_forest.png"
-    },
-    {
-      "t0": 6.6,
-      "src": "assets/img/at_img_bg_street.png"
-    }
+  [
+   27.26,
+   46.01
+  ],
+  [
+   50.23,
+   59.7
   ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "cat cat cat cat cat",
+   "start": 4.38,
+   "end": 13.52,
+   "pic": "C_cat",
+   "words": [
+    {
+     "t": "cat",
+     "start": 4.38,
+     "end": 6.21
+    },
+    {
+     "t": "cat",
+     "start": 6.21,
+     "end": 8.04
+    },
+    {
+     "t": "cat",
+     "start": 8.04,
+     "end": 9.87
+    },
+    {
+     "t": "cat",
+     "start": 9.87,
+     "end": 11.7
+    },
+    {
+     "t": "cat",
+     "start": 11.7,
+     "end": 13.52
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "cap cap cap cap cap",
+   "start": 13.53,
+   "end": 22.67,
+   "pic": "C_cap",
+   "words": [
+    {
+     "t": "cap",
+     "start": 13.53,
+     "end": 15.35
+    },
+    {
+     "t": "cap",
+     "start": 15.35,
+     "end": 17.18
+    },
+    {
+     "t": "cap",
+     "start": 17.18,
+     "end": 19.01
+    },
+    {
+     "t": "cap",
+     "start": 19.01,
+     "end": 20.84
+    },
+    {
+     "t": "cap",
+     "start": 20.84,
+     "end": 22.67
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "cup cup cup cup cup",
+   "start": 27.26,
+   "end": 36.63,
+   "pic": "C_cup",
+   "words": [
+    {
+     "t": "cup",
+     "start": 27.26,
+     "end": 29.14
+    },
+    {
+     "t": "cup",
+     "start": 29.14,
+     "end": 31.01
+    },
+    {
+     "t": "cup",
+     "start": 31.01,
+     "end": 32.88
+    },
+    {
+     "t": "cup",
+     "start": 32.89,
+     "end": 34.76
+    },
+    {
+     "t": "cup",
+     "start": 34.76,
+     "end": 36.63
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "corn corn corn corn corn",
+   "start": 36.64,
+   "end": 46.01,
+   "pic": "C_corn",
+   "words": [
+    {
+     "t": "corn",
+     "start": 36.64,
+     "end": 38.51
+    },
+    {
+     "t": "corn",
+     "start": 38.51,
+     "end": 40.38
+    },
+    {
+     "t": "corn",
+     "start": 40.39,
+     "end": 42.26
+    },
+    {
+     "t": "corn",
+     "start": 42.26,
+     "end": 44.13
+    },
+    {
+     "t": "corn",
+     "start": 44.14,
+     "end": 46.01
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "cow cow cow cow cow",
+   "start": 50.23,
+   "end": 59.7,
+   "pic": "C_cow",
+   "words": [
+    {
+     "t": "cow",
+     "start": 50.23,
+     "end": 52.12
+    },
+    {
+     "t": "cow",
+     "start": 52.12,
+     "end": 54.02
+    },
+    {
+     "t": "cow",
+     "start": 54.02,
+     "end": 55.91
+    },
+    {
+     "t": "cow",
+     "start": 55.91,
+     "end": 57.81
+    },
+    {
+     "t": "cow",
+     "start": 57.81,
+     "end": 59.7
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
 }

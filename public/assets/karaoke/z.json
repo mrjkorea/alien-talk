@@ -1,236 +1,203 @@
 {
-  "audio": "audio/chants/chant6_z.mp3",
-  "title": "Z",
-  "stub": true,
-  "lines": [
-    {
-      "t0": 0.0,
-      "t1": 1.92,
-      "text": "az az az az",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.44,
-          "w": "az"
-        },
-        {
-          "t0": 0.48,
-          "t1": 0.92,
-          "w": "az"
-        },
-        {
-          "t0": 0.96,
-          "t1": 1.4,
-          "w": "az"
-        },
-        {
-          "t0": 1.44,
-          "t1": 1.88,
-          "w": "az"
-        }
-      ]
-    },
-    {
-      "t0": 2.1,
-      "t1": 4.02,
-      "text": "az az az az",
-      "words": [
-        {
-          "t0": 2.1,
-          "t1": 2.54,
-          "w": "az"
-        },
-        {
-          "t0": 2.58,
-          "t1": 3.02,
-          "w": "az"
-        },
-        {
-          "t0": 3.06,
-          "t1": 3.5,
-          "w": "az"
-        },
-        {
-          "t0": 3.54,
-          "t1": 3.98,
-          "w": "az"
-        }
-      ]
-    },
-    {
-      "t0": 4.2,
-      "t1": 6.12,
-      "text": "zap zap az az",
-      "words": [
-        {
-          "t0": 4.2,
-          "t1": 4.64,
-          "w": "zap"
-        },
-        {
-          "t0": 4.68,
-          "t1": 5.12,
-          "w": "zap"
-        },
-        {
-          "t0": 5.16,
-          "t1": 5.6,
-          "w": "az"
-        },
-        {
-          "t0": 5.64,
-          "t1": 6.08,
-          "w": "az"
-        }
-      ]
-    },
-    {
-      "t0": 6.3,
-      "t1": 7.74,
-      "text": "zip zip az",
-      "words": [
-        {
-          "t0": 6.3,
-          "t1": 6.74,
-          "w": "zip"
-        },
-        {
-          "t0": 6.78,
-          "t1": 7.22,
-          "w": "zip"
-        },
-        {
-          "t0": 7.26,
-          "t1": 7.7,
-          "w": "az"
-        }
-      ]
-    },
-    {
-      "t0": 7.92,
-      "t1": 9.84,
-      "text": "az yap az yap",
-      "words": [
-        {
-          "t0": 7.92,
-          "t1": 8.36,
-          "w": "az"
-        },
-        {
-          "t0": 8.4,
-          "t1": 8.84,
-          "w": "yap"
-        },
-        {
-          "t0": 8.88,
-          "t1": 9.32,
-          "w": "az"
-        },
-        {
-          "t0": 9.36,
-          "t1": 9.8,
-          "w": "yap"
-        }
-      ]
-    },
-    {
-      "t0": 10.02,
-      "t1": 11.94,
-      "text": "zap zip zag zig",
-      "words": [
-        {
-          "t0": 10.02,
-          "t1": 10.46,
-          "w": "zap"
-        },
-        {
-          "t0": 10.5,
-          "t1": 10.94,
-          "w": "zip"
-        },
-        {
-          "t0": 10.98,
-          "t1": 11.42,
-          "w": "zag"
-        },
-        {
-          "t0": 11.46,
-          "t1": 11.9,
-          "w": "zig"
-        }
-      ]
-    },
-    {
-      "t0": 12.12,
-      "t1": 14.04,
-      "text": "zag zig zag zig",
-      "words": [
-        {
-          "t0": 12.12,
-          "t1": 12.56,
-          "w": "zag"
-        },
-        {
-          "t0": 12.6,
-          "t1": 13.04,
-          "w": "zig"
-        },
-        {
-          "t0": 13.08,
-          "t1": 13.52,
-          "w": "zag"
-        },
-        {
-          "t0": 13.56,
-          "t1": 14.0,
-          "w": "zig"
-        }
-      ]
-    },
-    {
-      "t0": 14.22,
-      "t1": 16.14,
-      "text": "az az az az zap zap",
-      "words": [
-        {
-          "t0": 14.22,
-          "t1": 14.66,
-          "w": "az az"
-        },
-        {
-          "t0": 14.7,
-          "t1": 15.14,
-          "w": "az az"
-        },
-        {
-          "t0": 15.18,
-          "t1": 15.62,
-          "w": "zap"
-        },
-        {
-          "t0": 15.66,
-          "t1": 16.1,
-          "w": "zap"
-        }
-      ]
-    }
+ "id": "chant_z",
+ "kind": "chant",
+ "letter": "z",
+ "title": "Chant Z",
+ "audio": "audio/chants/chant6_Z.mp3",
+ "duration": 117.94,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   8.89,
+   65.25
   ],
-  "backgrounds": [
-    {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
-    },
-    {
-      "t0": 2.2,
-      "src": "assets/img/at_img_bg_playground.png"
-    },
-    {
-      "t0": 4.4,
-      "src": "assets/img/at_img_bg_forest.png"
-    },
-    {
-      "t0": 6.6,
-      "src": "assets/img/at_img_bg_street.png"
-    }
+  [
+   86.04,
+   114.14
   ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "zebra zebra zebra zebra zebra",
+   "start": 8.89,
+   "end": 37.07,
+   "pic": "Z_zebra",
+   "words": [
+    {
+     "t": "zebra",
+     "start": 8.89,
+     "end": 14.53
+    },
+    {
+     "t": "zebra",
+     "start": 14.53,
+     "end": 20.16
+    },
+    {
+     "t": "zebra",
+     "start": 20.16,
+     "end": 25.8
+    },
+    {
+     "t": "zebra",
+     "start": 25.8,
+     "end": 31.43
+    },
+    {
+     "t": "zebra",
+     "start": 31.43,
+     "end": 37.07
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "zoo zoo zoo zoo zoo",
+   "start": 37.07,
+   "end": 51.16,
+   "pic": "Z_zoo",
+   "words": [
+    {
+     "t": "zoo",
+     "start": 37.07,
+     "end": 39.89
+    },
+    {
+     "t": "zoo",
+     "start": 39.89,
+     "end": 42.71
+    },
+    {
+     "t": "zoo",
+     "start": 42.71,
+     "end": 45.52
+    },
+    {
+     "t": "zoo",
+     "start": 45.52,
+     "end": 48.34
+    },
+    {
+     "t": "zoo",
+     "start": 48.34,
+     "end": 51.16
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "zip zip zip zip zip",
+   "start": 51.16,
+   "end": 65.25,
+   "pic": "Z_zip",
+   "words": [
+    {
+     "t": "zip",
+     "start": 51.16,
+     "end": 53.98
+    },
+    {
+     "t": "zip",
+     "start": 53.98,
+     "end": 56.8
+    },
+    {
+     "t": "zip",
+     "start": 56.8,
+     "end": 59.61
+    },
+    {
+     "t": "zip",
+     "start": 59.61,
+     "end": 62.43
+    },
+    {
+     "t": "zip",
+     "start": 62.43,
+     "end": 65.25
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "zipper zipper zipper zipper zipper",
+   "start": 86.04,
+   "end": 100.09,
+   "pic": "Z_zipper",
+   "words": [
+    {
+     "t": "zipper",
+     "start": 86.04,
+     "end": 88.85
+    },
+    {
+     "t": "zipper",
+     "start": 88.85,
+     "end": 91.66
+    },
+    {
+     "t": "zipper",
+     "start": 91.66,
+     "end": 94.47
+    },
+    {
+     "t": "zipper",
+     "start": 94.47,
+     "end": 97.28
+    },
+    {
+     "t": "zipper",
+     "start": 97.28,
+     "end": 100.09
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "zero zero zero zero zero",
+   "start": 100.09,
+   "end": 114.14,
+   "pic": "Z_zero",
+   "words": [
+    {
+     "t": "zero",
+     "start": 100.09,
+     "end": 102.9
+    },
+    {
+     "t": "zero",
+     "start": 102.9,
+     "end": 105.71
+    },
+    {
+     "t": "zero",
+     "start": 105.71,
+     "end": 108.52
+    },
+    {
+     "t": "zero",
+     "start": 108.52,
+     "end": 111.33
+    },
+    {
+     "t": "zero",
+     "start": 111.33,
+     "end": 114.14
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
 }

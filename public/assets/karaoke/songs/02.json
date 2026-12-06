@@ -1,69 +1,817 @@
 {
-  "audio": "audio/songs/abc_02.mp3",
-  "title": "ABC 02",
-  "stub": true,
-  "lines": [
+ "id": "song_02_pop",
+ "kind": "song",
+ "title": "Alphabet song 2: Pop",
+ "audio": "audio/songs/02-pop.mp3",
+ "duration": 159.43,
+ "picBase": "karaoke/img/letter_cards/",
+ "picExt": ".jpg",
+ "lines": [
+  {
+   "section": "Letter A",
+   "n": 1,
+   "text": "A is for ant.",
+   "start": 12.1,
+   "end": 15.86,
+   "pic": "pop_A",
+   "words": [
     {
-      "t0": 0,
-      "t1": 1.6,
-      "text": "E F G",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.5,
-          "w": "E"
-        },
-        {
-          "t0": 0.55,
-          "t1": 1.05,
-          "w": "F"
-        },
-        {
-          "t0": 1.1,
-          "t1": 1.6,
-          "w": "G"
-        }
-      ]
+     "t": "A",
+     "start": 12.1,
+     "end": 13.5
     },
     {
-      "t0": 1.9,
-      "t1": 3.5,
-      "text": "E F G",
-      "words": [
-        {
-          "t0": 1.9,
-          "t1": 2.4,
-          "w": "E"
-        },
-        {
-          "t0": 2.45,
-          "t1": 2.95,
-          "w": "F"
-        },
-        {
-          "t0": 3.0,
-          "t1": 3.5,
-          "w": "G"
-        }
-      ]
+     "t": "is",
+     "start": 13.5,
+     "end": 14.82
+    },
+    {
+     "t": "for",
+     "start": 14.82,
+     "end": 15.38
+    },
+    {
+     "t": "ant",
+     "start": 15.38,
+     "end": 15.86
     }
-  ],
-  "backgrounds": [
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter B",
+   "n": 2,
+   "text": "B is for ball.",
+   "start": 17.12,
+   "end": 21.04,
+   "pic": "pop_B",
+   "words": [
     {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
+     "t": "B",
+     "start": 17.12,
+     "end": 18.52
     },
     {
-      "t0": 1.2,
-      "src": "assets/img/at_img_bg_playground.png"
+     "t": "is",
+     "start": 18.52,
+     "end": 20.04
     },
     {
-      "t0": 2.4,
-      "src": "assets/img/at_img_bg_forest.png"
+     "t": "for",
+     "start": 20.04,
+     "end": 20.52
     },
     {
-      "t0": 3.6,
-      "src": "assets/img/at_img_bg_street.png"
+     "t": "ball",
+     "start": 20.52,
+     "end": 21.04
     }
-  ]
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter C",
+   "n": 3,
+   "text": "C is for cap.",
+   "start": 22.56,
+   "end": 25.92,
+   "pic": "pop_C",
+   "words": [
+    {
+     "t": "C",
+     "start": 22.56,
+     "end": 23.76
+    },
+    {
+     "t": "is",
+     "start": 23.76,
+     "end": 24.7
+    },
+    {
+     "t": "for",
+     "start": 24.7,
+     "end": 25.24
+    },
+    {
+     "t": "cap",
+     "start": 25.24,
+     "end": 25.92
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter D",
+   "n": 4,
+   "text": "D is for duck.",
+   "start": 26.72,
+   "end": 29.18,
+   "pic": "pop_D",
+   "words": [
+    {
+     "t": "D",
+     "start": 26.72,
+     "end": 27.64
+    },
+    {
+     "t": "is",
+     "start": 27.64,
+     "end": 28.36
+    },
+    {
+     "t": "for",
+     "start": 28.36,
+     "end": 28.66
+    },
+    {
+     "t": "duck",
+     "start": 28.66,
+     "end": 29.18
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter E",
+   "n": 5,
+   "text": "E is for elephant.",
+   "start": 31.5,
+   "end": 35.44,
+   "pic": "pop_E",
+   "words": [
+    {
+     "t": "E",
+     "start": 31.5,
+     "end": 32.9
+    },
+    {
+     "t": "is",
+     "start": 32.9,
+     "end": 33.6
+    },
+    {
+     "t": "for",
+     "start": 33.6,
+     "end": 33.88
+    },
+    {
+     "t": "elephant",
+     "start": 33.88,
+     "end": 35.44
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter F",
+   "n": 6,
+   "text": "F is for fan.",
+   "start": 36.28,
+   "end": 39.78,
+   "pic": "pop_F",
+   "words": [
+    {
+     "t": "F",
+     "start": 36.28,
+     "end": 38.02
+    },
+    {
+     "t": "is",
+     "start": 38.02,
+     "end": 38.78
+    },
+    {
+     "t": "for",
+     "start": 38.78,
+     "end": 39.04
+    },
+    {
+     "t": "fan",
+     "start": 39.04,
+     "end": 39.78
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter G",
+   "n": 7,
+   "text": "G is for gate.",
+   "start": 43.32,
+   "end": 47.18,
+   "pic": "pop_G",
+   "words": [
+    {
+     "t": "G",
+     "start": 43.32,
+     "end": 44.72
+    },
+    {
+     "t": "is",
+     "start": 44.72,
+     "end": 46.12
+    },
+    {
+     "t": "for",
+     "start": 46.12,
+     "end": 46.66
+    },
+    {
+     "t": "gate",
+     "start": 46.66,
+     "end": 47.18
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter H",
+   "n": 8,
+   "text": "H is for hen.",
+   "start": 47.18,
+   "end": 52.62,
+   "pic": "pop_H",
+   "words": [
+    {
+     "t": "H",
+     "start": 47.18,
+     "end": 49.84
+    },
+    {
+     "t": "is",
+     "start": 49.84,
+     "end": 51.34
+    },
+    {
+     "t": "for",
+     "start": 51.34,
+     "end": 51.86
+    },
+    {
+     "t": "hen",
+     "start": 51.86,
+     "end": 52.62
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter I",
+   "n": 9,
+   "text": "I is for insect.",
+   "start": 52.62,
+   "end": 57.56,
+   "pic": "pop_I",
+   "words": [
+    {
+     "t": "I",
+     "start": 52.62,
+     "end": 55.16
+    },
+    {
+     "t": "is",
+     "start": 55.16,
+     "end": 56.04
+    },
+    {
+     "t": "for",
+     "start": 56.04,
+     "end": 56.52
+    },
+    {
+     "t": "insect",
+     "start": 56.52,
+     "end": 57.56
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter J",
+   "n": 10,
+   "text": "J is for jar.",
+   "start": 57.56,
+   "end": 60.54,
+   "pic": "pop_J",
+   "words": [
+    {
+     "t": "J",
+     "start": 57.56,
+     "end": 58.98
+    },
+    {
+     "t": "is",
+     "start": 58.98,
+     "end": 59.68
+    },
+    {
+     "t": "for",
+     "start": 59.68,
+     "end": 59.98
+    },
+    {
+     "t": "jar",
+     "start": 59.98,
+     "end": 60.54
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter K",
+   "n": 11,
+   "text": "K is for kid.",
+   "start": 62.98,
+   "end": 65.62,
+   "pic": "pop_K",
+   "words": [
+    {
+     "t": "K",
+     "start": 62.98,
+     "end": 64.14
+    },
+    {
+     "t": "is",
+     "start": 64.14,
+     "end": 64.86
+    },
+    {
+     "t": "for",
+     "start": 64.86,
+     "end": 65.22
+    },
+    {
+     "t": "kid",
+     "start": 65.22,
+     "end": 65.62
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter L",
+   "n": 12,
+   "text": "L is for leaf.",
+   "start": 68.22,
+   "end": 70.92,
+   "pic": "pop_L",
+   "words": [
+    {
+     "t": "L",
+     "start": 68.22,
+     "end": 69.38
+    },
+    {
+     "t": "is",
+     "start": 69.38,
+     "end": 70.12
+    },
+    {
+     "t": "for",
+     "start": 70.12,
+     "end": 70.48
+    },
+    {
+     "t": "leaf",
+     "start": 70.48,
+     "end": 70.92
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter M",
+   "n": 13,
+   "text": "M is for map.",
+   "start": 73.66,
+   "end": 76.1,
+   "pic": "pop_M",
+   "words": [
+    {
+     "t": "M",
+     "start": 73.66,
+     "end": 74.82
+    },
+    {
+     "t": "is",
+     "start": 74.82,
+     "end": 75.32
+    },
+    {
+     "t": "for",
+     "start": 75.32,
+     "end": 75.68
+    },
+    {
+     "t": "map",
+     "start": 75.68,
+     "end": 76.1
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter N",
+   "n": 14,
+   "text": "N is for nose.",
+   "start": 78.78,
+   "end": 82.72,
+   "pic": "pop_N",
+   "words": [
+    {
+     "t": "N",
+     "start": 78.78,
+     "end": 79.94
+    },
+    {
+     "t": "is",
+     "start": 79.94,
+     "end": 80.54
+    },
+    {
+     "t": "for",
+     "start": 80.54,
+     "end": 80.88
+    },
+    {
+     "t": "nose",
+     "start": 80.88,
+     "end": 82.72
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter O",
+   "n": 15,
+   "text": "O is for olive.",
+   "start": 82.72,
+   "end": 87.6,
+   "pic": "pop_O",
+   "words": [
+    {
+     "t": "O",
+     "start": 82.72,
+     "end": 85.2
+    },
+    {
+     "t": "is",
+     "start": 85.2,
+     "end": 85.76
+    },
+    {
+     "t": "for",
+     "start": 85.76,
+     "end": 86.04
+    },
+    {
+     "t": "olive",
+     "start": 86.04,
+     "end": 87.6
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter P",
+   "n": 16,
+   "text": "P is for pen.",
+   "start": 87.6,
+   "end": 91.9,
+   "pic": "pop_P",
+   "words": [
+    {
+     "t": "P",
+     "start": 87.6,
+     "end": 90.2
+    },
+    {
+     "t": "is",
+     "start": 90.2,
+     "end": 90.96
+    },
+    {
+     "t": "for",
+     "start": 90.96,
+     "end": 91.22
+    },
+    {
+     "t": "pen",
+     "start": 91.22,
+     "end": 91.9
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Q",
+   "n": 17,
+   "text": "Q is for quilt.",
+   "start": 94.1,
+   "end": 96.94,
+   "pic": "pop_Q",
+   "words": [
+    {
+     "t": "Q",
+     "start": 94.1,
+     "end": 95.42
+    },
+    {
+     "t": "is",
+     "start": 95.42,
+     "end": 96.18
+    },
+    {
+     "t": "for",
+     "start": 96.18,
+     "end": 96.48
+    },
+    {
+     "t": "quilt",
+     "start": 96.48,
+     "end": 96.94
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter R",
+   "n": 18,
+   "text": "R is for rat.",
+   "start": 99.4,
+   "end": 102.42,
+   "pic": "pop_R",
+   "words": [
+    {
+     "t": "R",
+     "start": 99.4,
+     "end": 100.72
+    },
+    {
+     "t": "is",
+     "start": 100.72,
+     "end": 101.42
+    },
+    {
+     "t": "for",
+     "start": 101.42,
+     "end": 101.78
+    },
+    {
+     "t": "rat",
+     "start": 101.78,
+     "end": 102.42
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter S",
+   "n": 19,
+   "text": "S is for sock.",
+   "start": 104.76,
+   "end": 107.44,
+   "pic": "pop_S",
+   "words": [
+    {
+     "t": "S",
+     "start": 104.76,
+     "end": 106.08
+    },
+    {
+     "t": "is",
+     "start": 106.08,
+     "end": 106.56
+    },
+    {
+     "t": "for",
+     "start": 106.56,
+     "end": 106.86
+    },
+    {
+     "t": "sock",
+     "start": 106.86,
+     "end": 107.44
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter T",
+   "n": 20,
+   "text": "T is for top.",
+   "start": 109.72,
+   "end": 112.78,
+   "pic": "pop_T",
+   "words": [
+    {
+     "t": "T",
+     "start": 109.72,
+     "end": 111.12
+    },
+    {
+     "t": "is",
+     "start": 111.12,
+     "end": 111.84
+    },
+    {
+     "t": "for",
+     "start": 111.84,
+     "end": 112.12
+    },
+    {
+     "t": "top",
+     "start": 112.12,
+     "end": 112.78
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter U",
+   "n": 21,
+   "text": "U is for uncle.",
+   "start": 116.42,
+   "end": 120.5,
+   "pic": "pop_U",
+   "words": [
+    {
+     "t": "U",
+     "start": 116.42,
+     "end": 117.82
+    },
+    {
+     "t": "is",
+     "start": 117.82,
+     "end": 119.22
+    },
+    {
+     "t": "for",
+     "start": 119.22,
+     "end": 119.74
+    },
+    {
+     "t": "uncle",
+     "start": 119.74,
+     "end": 120.5
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter V",
+   "n": 22,
+   "text": "V is for vase.",
+   "start": 120.5,
+   "end": 125.78,
+   "pic": "pop_V",
+   "words": [
+    {
+     "t": "V",
+     "start": 120.5,
+     "end": 122.82
+    },
+    {
+     "t": "is",
+     "start": 122.82,
+     "end": 124.48
+    },
+    {
+     "t": "for",
+     "start": 124.48,
+     "end": 124.88
+    },
+    {
+     "t": "vase",
+     "start": 124.88,
+     "end": 125.78
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter W",
+   "n": 23,
+   "text": "W is for web.",
+   "start": 125.78,
+   "end": 130.64,
+   "pic": "pop_W",
+   "words": [
+    {
+     "t": "W",
+     "start": 125.78,
+     "end": 128.28
+    },
+    {
+     "t": "is",
+     "start": 128.28,
+     "end": 129.74
+    },
+    {
+     "t": "for",
+     "start": 129.74,
+     "end": 130.06
+    },
+    {
+     "t": "web",
+     "start": 130.06,
+     "end": 130.64
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter X",
+   "n": 24,
+   "text": "X is for box.",
+   "start": 130.64,
+   "end": 133.6,
+   "pic": "pop_X",
+   "words": [
+    {
+     "t": "X",
+     "start": 130.64,
+     "end": 132.44
+    },
+    {
+     "t": "is",
+     "start": 132.44,
+     "end": 132.7
+    },
+    {
+     "t": "for",
+     "start": 132.7,
+     "end": 132.98
+    },
+    {
+     "t": "box",
+     "start": 132.98,
+     "end": 133.6
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Y",
+   "n": 25,
+   "text": "Y is for yam.",
+   "start": 136.04,
+   "end": 139.38,
+   "pic": "pop_Y",
+   "words": [
+    {
+     "t": "Y",
+     "start": 136.04,
+     "end": 137.38
+    },
+    {
+     "t": "is",
+     "start": 137.38,
+     "end": 137.96
+    },
+    {
+     "t": "for",
+     "start": 137.96,
+     "end": 138.32
+    },
+    {
+     "t": "yam",
+     "start": 138.32,
+     "end": 139.38
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Z",
+   "n": 26,
+   "text": "Z is for zoo.",
+   "start": 141.16,
+   "end": 144.08,
+   "pic": "pop_Z",
+   "words": [
+    {
+     "t": "Z",
+     "start": 141.16,
+     "end": 142.4
+    },
+    {
+     "t": "is",
+     "start": 142.4,
+     "end": 143.14
+    },
+    {
+     "t": "for",
+     "start": 143.14,
+     "end": 143.48
+    },
+    {
+     "t": "zoo",
+     "start": 143.48,
+     "end": 144.08
+    }
+   ],
+   "timing": "measured"
+  }
+ ]
 }

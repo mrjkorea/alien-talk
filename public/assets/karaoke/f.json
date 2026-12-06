@@ -1,236 +1,199 @@
 {
-  "audio": "audio/chants/chant6_f.mp3",
-  "title": "F",
-  "stub": true,
-  "lines": [
-    {
-      "t0": 0.0,
-      "t1": 1.92,
-      "text": "af af af af",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.44,
-          "w": "af"
-        },
-        {
-          "t0": 0.48,
-          "t1": 0.92,
-          "w": "af"
-        },
-        {
-          "t0": 0.96,
-          "t1": 1.4,
-          "w": "af"
-        },
-        {
-          "t0": 1.44,
-          "t1": 1.88,
-          "w": "af"
-        }
-      ]
-    },
-    {
-      "t0": 2.1,
-      "t1": 4.02,
-      "text": "af af af af",
-      "words": [
-        {
-          "t0": 2.1,
-          "t1": 2.54,
-          "w": "af"
-        },
-        {
-          "t0": 2.58,
-          "t1": 3.02,
-          "w": "af"
-        },
-        {
-          "t0": 3.06,
-          "t1": 3.5,
-          "w": "af"
-        },
-        {
-          "t0": 3.54,
-          "t1": 3.98,
-          "w": "af"
-        }
-      ]
-    },
-    {
-      "t0": 4.2,
-      "t1": 6.12,
-      "text": "fan fan af af",
-      "words": [
-        {
-          "t0": 4.2,
-          "t1": 4.64,
-          "w": "fan"
-        },
-        {
-          "t0": 4.68,
-          "t1": 5.12,
-          "w": "fan"
-        },
-        {
-          "t0": 5.16,
-          "t1": 5.6,
-          "w": "af"
-        },
-        {
-          "t0": 5.64,
-          "t1": 6.08,
-          "w": "af"
-        }
-      ]
-    },
-    {
-      "t0": 6.3,
-      "t1": 7.74,
-      "text": "fin fin af",
-      "words": [
-        {
-          "t0": 6.3,
-          "t1": 6.74,
-          "w": "fin"
-        },
-        {
-          "t0": 6.78,
-          "t1": 7.22,
-          "w": "fin"
-        },
-        {
-          "t0": 7.26,
-          "t1": 7.7,
-          "w": "af"
-        }
-      ]
-    },
-    {
-      "t0": 7.92,
-      "t1": 9.84,
-      "text": "af ab af ab",
-      "words": [
-        {
-          "t0": 7.92,
-          "t1": 8.36,
-          "w": "af"
-        },
-        {
-          "t0": 8.4,
-          "t1": 8.84,
-          "w": "ab"
-        },
-        {
-          "t0": 8.88,
-          "t1": 9.32,
-          "w": "af"
-        },
-        {
-          "t0": 9.36,
-          "t1": 9.8,
-          "w": "ab"
-        }
-      ]
-    },
-    {
-      "t0": 10.02,
-      "t1": 11.94,
-      "text": "fan fin fig fun",
-      "words": [
-        {
-          "t0": 10.02,
-          "t1": 10.46,
-          "w": "fan"
-        },
-        {
-          "t0": 10.5,
-          "t1": 10.94,
-          "w": "fin"
-        },
-        {
-          "t0": 10.98,
-          "t1": 11.42,
-          "w": "fig"
-        },
-        {
-          "t0": 11.46,
-          "t1": 11.9,
-          "w": "fun"
-        }
-      ]
-    },
-    {
-      "t0": 12.12,
-      "t1": 14.04,
-      "text": "fig fun fig fun",
-      "words": [
-        {
-          "t0": 12.12,
-          "t1": 12.56,
-          "w": "fig"
-        },
-        {
-          "t0": 12.6,
-          "t1": 13.04,
-          "w": "fun"
-        },
-        {
-          "t0": 13.08,
-          "t1": 13.52,
-          "w": "fig"
-        },
-        {
-          "t0": 13.56,
-          "t1": 14.0,
-          "w": "fun"
-        }
-      ]
-    },
-    {
-      "t0": 14.22,
-      "t1": 16.14,
-      "text": "af af af af fan fan",
-      "words": [
-        {
-          "t0": 14.22,
-          "t1": 14.66,
-          "w": "af af"
-        },
-        {
-          "t0": 14.7,
-          "t1": 15.14,
-          "w": "af af"
-        },
-        {
-          "t0": 15.18,
-          "t1": 15.62,
-          "w": "fan"
-        },
-        {
-          "t0": 15.66,
-          "t1": 16.1,
-          "w": "fan"
-        }
-      ]
-    }
-  ],
-  "backgrounds": [
-    {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
-    },
-    {
-      "t0": 2.2,
-      "src": "assets/img/at_img_bg_playground.png"
-    },
-    {
-      "t0": 4.4,
-      "src": "assets/img/at_img_bg_forest.png"
-    },
-    {
-      "t0": 6.6,
-      "src": "assets/img/at_img_bg_street.png"
-    }
+ "id": "chant_f",
+ "kind": "chant",
+ "letter": "f",
+ "title": "Chant F",
+ "audio": "audio/chants/chant6_F.mp3",
+ "duration": 62.66,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   0.1,
+   59.81
   ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "fish fish fish fish fish",
+   "start": 0.1,
+   "end": 15.03,
+   "pic": "F_fish",
+   "words": [
+    {
+     "t": "fish",
+     "start": 0.1,
+     "end": 3.09
+    },
+    {
+     "t": "fish",
+     "start": 3.09,
+     "end": 6.07
+    },
+    {
+     "t": "fish",
+     "start": 6.07,
+     "end": 9.06
+    },
+    {
+     "t": "fish",
+     "start": 9.06,
+     "end": 12.04
+    },
+    {
+     "t": "fish",
+     "start": 12.04,
+     "end": 15.03
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "fan fan fan fan fan",
+   "start": 15.03,
+   "end": 20.0,
+   "pic": "F_fan",
+   "words": [
+    {
+     "t": "fan",
+     "start": 15.03,
+     "end": 16.02
+    },
+    {
+     "t": "fan",
+     "start": 16.02,
+     "end": 17.02
+    },
+    {
+     "t": "fan",
+     "start": 17.02,
+     "end": 18.01
+    },
+    {
+     "t": "fan",
+     "start": 18.01,
+     "end": 19.01
+    },
+    {
+     "t": "fan",
+     "start": 19.01,
+     "end": 20.0
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "fork fork fork fork fork",
+   "start": 20.0,
+   "end": 29.96,
+   "pic": "F_fork",
+   "words": [
+    {
+     "t": "fork",
+     "start": 20.0,
+     "end": 21.99
+    },
+    {
+     "t": "fork",
+     "start": 21.99,
+     "end": 23.98
+    },
+    {
+     "t": "fork",
+     "start": 23.98,
+     "end": 25.97
+    },
+    {
+     "t": "fork",
+     "start": 25.97,
+     "end": 27.96
+    },
+    {
+     "t": "fork",
+     "start": 27.96,
+     "end": 29.96
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "fox fox fox fox fox",
+   "start": 29.96,
+   "end": 44.88,
+   "pic": "F_fox",
+   "words": [
+    {
+     "t": "fox",
+     "start": 29.96,
+     "end": 32.94
+    },
+    {
+     "t": "fox",
+     "start": 32.94,
+     "end": 35.93
+    },
+    {
+     "t": "fox",
+     "start": 35.93,
+     "end": 38.91
+    },
+    {
+     "t": "fox",
+     "start": 38.91,
+     "end": 41.9
+    },
+    {
+     "t": "fox",
+     "start": 41.9,
+     "end": 44.88
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "farm farm farm farm farm",
+   "start": 44.88,
+   "end": 59.81,
+   "pic": "F_farm",
+   "words": [
+    {
+     "t": "farm",
+     "start": 44.88,
+     "end": 47.87
+    },
+    {
+     "t": "farm",
+     "start": 47.87,
+     "end": 50.85
+    },
+    {
+     "t": "farm",
+     "start": 50.85,
+     "end": 53.84
+    },
+    {
+     "t": "farm",
+     "start": 53.84,
+     "end": 56.82
+    },
+    {
+     "t": "farm",
+     "start": 56.82,
+     "end": 59.81
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
 }

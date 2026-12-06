@@ -1,236 +1,215 @@
 {
-  "audio": "audio/chants/chant6_p.mp3",
-  "title": "P",
-  "stub": true,
-  "lines": [
-    {
-      "t0": 0.0,
-      "t1": 1.92,
-      "text": "ap ap ap ap",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.44,
-          "w": "ap"
-        },
-        {
-          "t0": 0.48,
-          "t1": 0.92,
-          "w": "ap"
-        },
-        {
-          "t0": 0.96,
-          "t1": 1.4,
-          "w": "ap"
-        },
-        {
-          "t0": 1.44,
-          "t1": 1.88,
-          "w": "ap"
-        }
-      ]
-    },
-    {
-      "t0": 2.1,
-      "t1": 4.02,
-      "text": "ap ap ap ap",
-      "words": [
-        {
-          "t0": 2.1,
-          "t1": 2.54,
-          "w": "ap"
-        },
-        {
-          "t0": 2.58,
-          "t1": 3.02,
-          "w": "ap"
-        },
-        {
-          "t0": 3.06,
-          "t1": 3.5,
-          "w": "ap"
-        },
-        {
-          "t0": 3.54,
-          "t1": 3.98,
-          "w": "ap"
-        }
-      ]
-    },
-    {
-      "t0": 4.2,
-      "t1": 6.12,
-      "text": "tap tap ap ap",
-      "words": [
-        {
-          "t0": 4.2,
-          "t1": 4.64,
-          "w": "tap"
-        },
-        {
-          "t0": 4.68,
-          "t1": 5.12,
-          "w": "tap"
-        },
-        {
-          "t0": 5.16,
-          "t1": 5.6,
-          "w": "ap"
-        },
-        {
-          "t0": 5.64,
-          "t1": 6.08,
-          "w": "ap"
-        }
-      ]
-    },
-    {
-      "t0": 6.3,
-      "t1": 7.74,
-      "text": "pat pat ap",
-      "words": [
-        {
-          "t0": 6.3,
-          "t1": 6.74,
-          "w": "pat"
-        },
-        {
-          "t0": 6.78,
-          "t1": 7.22,
-          "w": "pat"
-        },
-        {
-          "t0": 7.26,
-          "t1": 7.7,
-          "w": "ap"
-        }
-      ]
-    },
-    {
-      "t0": 7.92,
-      "t1": 9.84,
-      "text": "ap at ap at",
-      "words": [
-        {
-          "t0": 7.92,
-          "t1": 8.36,
-          "w": "ap"
-        },
-        {
-          "t0": 8.4,
-          "t1": 8.84,
-          "w": "at"
-        },
-        {
-          "t0": 8.88,
-          "t1": 9.32,
-          "w": "ap"
-        },
-        {
-          "t0": 9.36,
-          "t1": 9.8,
-          "w": "at"
-        }
-      ]
-    },
-    {
-      "t0": 10.02,
-      "t1": 11.94,
-      "text": "sap pap sap pap",
-      "words": [
-        {
-          "t0": 10.02,
-          "t1": 10.46,
-          "w": "sap"
-        },
-        {
-          "t0": 10.5,
-          "t1": 10.94,
-          "w": "pap"
-        },
-        {
-          "t0": 10.98,
-          "t1": 11.42,
-          "w": "sap"
-        },
-        {
-          "t0": 11.46,
-          "t1": 11.9,
-          "w": "pap"
-        }
-      ]
-    },
-    {
-      "t0": 12.12,
-      "t1": 14.04,
-      "text": "tap pat tap pat",
-      "words": [
-        {
-          "t0": 12.12,
-          "t1": 12.56,
-          "w": "tap"
-        },
-        {
-          "t0": 12.6,
-          "t1": 13.04,
-          "w": "pat"
-        },
-        {
-          "t0": 13.08,
-          "t1": 13.52,
-          "w": "tap"
-        },
-        {
-          "t0": 13.56,
-          "t1": 14.0,
-          "w": "pat"
-        }
-      ]
-    },
-    {
-      "t0": 14.22,
-      "t1": 16.14,
-      "text": "ap ap ap ap sap sap",
-      "words": [
-        {
-          "t0": 14.22,
-          "t1": 14.66,
-          "w": "ap ap"
-        },
-        {
-          "t0": 14.7,
-          "t1": 15.14,
-          "w": "ap ap"
-        },
-        {
-          "t0": 15.18,
-          "t1": 15.62,
-          "w": "sap"
-        },
-        {
-          "t0": 15.66,
-          "t1": 16.1,
-          "w": "sap"
-        }
-      ]
-    }
+ "id": "chant_p",
+ "kind": "chant",
+ "letter": "p",
+ "title": "Chant P",
+ "audio": "audio/chants/chant6_P.mp3",
+ "duration": 59.64,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   10.38,
+   13.89
   ],
-  "backgrounds": [
-    {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
-    },
-    {
-      "t0": 2.2,
-      "src": "assets/img/at_img_bg_playground.png"
-    },
-    {
-      "t0": 4.4,
-      "src": "assets/img/at_img_bg_forest.png"
-    },
-    {
-      "t0": 6.6,
-      "src": "assets/img/at_img_bg_street.png"
-    }
+  [
+   15.3,
+   19.56
+  ],
+  [
+   28.66,
+   32.25
+  ],
+  [
+   37.77,
+   41.57
+  ],
+  [
+   42.95,
+   48.88
   ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "pig pig pig pig pig",
+   "start": 10.38,
+   "end": 13.89,
+   "pic": "P_pig",
+   "words": [
+    {
+     "t": "pig",
+     "start": 10.38,
+     "end": 11.08
+    },
+    {
+     "t": "pig",
+     "start": 11.08,
+     "end": 11.78
+    },
+    {
+     "t": "pig",
+     "start": 11.78,
+     "end": 12.49
+    },
+    {
+     "t": "pig",
+     "start": 12.49,
+     "end": 13.19
+    },
+    {
+     "t": "pig",
+     "start": 13.19,
+     "end": 13.89
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "pen pen pen pen pen",
+   "start": 15.3,
+   "end": 19.56,
+   "pic": "P_pen",
+   "words": [
+    {
+     "t": "pen",
+     "start": 15.3,
+     "end": 16.15
+    },
+    {
+     "t": "pen",
+     "start": 16.15,
+     "end": 17.0
+    },
+    {
+     "t": "pen",
+     "start": 17.0,
+     "end": 17.86
+    },
+    {
+     "t": "pen",
+     "start": 17.86,
+     "end": 18.71
+    },
+    {
+     "t": "pen",
+     "start": 18.71,
+     "end": 19.56
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "pan pan pan pan pan",
+   "start": 28.66,
+   "end": 32.25,
+   "pic": "P_pan",
+   "words": [
+    {
+     "t": "pan",
+     "start": 28.66,
+     "end": 29.38
+    },
+    {
+     "t": "pan",
+     "start": 29.38,
+     "end": 30.1
+    },
+    {
+     "t": "pan",
+     "start": 30.1,
+     "end": 30.81
+    },
+    {
+     "t": "pan",
+     "start": 30.81,
+     "end": 31.53
+    },
+    {
+     "t": "pan",
+     "start": 31.53,
+     "end": 32.25
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "pot pot pot pot pot",
+   "start": 37.77,
+   "end": 44.43,
+   "pic": "P_pot",
+   "words": [
+    {
+     "t": "pot",
+     "start": 37.77,
+     "end": 38.83
+    },
+    {
+     "t": "pot",
+     "start": 38.83,
+     "end": 39.88
+    },
+    {
+     "t": "pot",
+     "start": 39.88,
+     "end": 40.94
+    },
+    {
+     "t": "pot",
+     "start": 40.94,
+     "end": 41.57
+    },
+    {
+     "t": "pot",
+     "start": 43.38,
+     "end": 44.43
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "pin pin pin pin pin",
+   "start": 44.43,
+   "end": 48.88,
+   "pic": "P_pin",
+   "words": [
+    {
+     "t": "pin",
+     "start": 44.43,
+     "end": 45.32
+    },
+    {
+     "t": "pin",
+     "start": 45.32,
+     "end": 46.21
+    },
+    {
+     "t": "pin",
+     "start": 46.21,
+     "end": 47.1
+    },
+    {
+     "t": "pin",
+     "start": 47.1,
+     "end": 47.99
+    },
+    {
+     "t": "pin",
+     "start": 47.99,
+     "end": 48.88
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
 }

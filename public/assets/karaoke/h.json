@@ -1,236 +1,203 @@
 {
-  "audio": "audio/chants/chant6_h.mp3",
-  "title": "H",
-  "stub": true,
-  "lines": [
-    {
-      "t0": 0.0,
-      "t1": 1.92,
-      "text": "hat hat hat hat",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.44,
-          "w": "hat"
-        },
-        {
-          "t0": 0.48,
-          "t1": 0.92,
-          "w": "hat"
-        },
-        {
-          "t0": 0.96,
-          "t1": 1.4,
-          "w": "hat"
-        },
-        {
-          "t0": 1.44,
-          "t1": 1.88,
-          "w": "hat"
-        }
-      ]
-    },
-    {
-      "t0": 2.1,
-      "t1": 4.02,
-      "text": "hat hat hat hat",
-      "words": [
-        {
-          "t0": 2.1,
-          "t1": 2.54,
-          "w": "hat"
-        },
-        {
-          "t0": 2.58,
-          "t1": 3.02,
-          "w": "hat"
-        },
-        {
-          "t0": 3.06,
-          "t1": 3.5,
-          "w": "hat"
-        },
-        {
-          "t0": 3.54,
-          "t1": 3.98,
-          "w": "hat"
-        }
-      ]
-    },
-    {
-      "t0": 4.2,
-      "t1": 6.12,
-      "text": "hen hen hat hat",
-      "words": [
-        {
-          "t0": 4.2,
-          "t1": 4.64,
-          "w": "hen"
-        },
-        {
-          "t0": 4.68,
-          "t1": 5.12,
-          "w": "hen"
-        },
-        {
-          "t0": 5.16,
-          "t1": 5.6,
-          "w": "hat"
-        },
-        {
-          "t0": 5.64,
-          "t1": 6.08,
-          "w": "hat"
-        }
-      ]
-    },
-    {
-      "t0": 6.3,
-      "t1": 7.74,
-      "text": "hid hid hat",
-      "words": [
-        {
-          "t0": 6.3,
-          "t1": 6.74,
-          "w": "hid"
-        },
-        {
-          "t0": 6.78,
-          "t1": 7.22,
-          "w": "hid"
-        },
-        {
-          "t0": 7.26,
-          "t1": 7.7,
-          "w": "hat"
-        }
-      ]
-    },
-    {
-      "t0": 7.92,
-      "t1": 9.84,
-      "text": "hat rat hat rat",
-      "words": [
-        {
-          "t0": 7.92,
-          "t1": 8.36,
-          "w": "hat"
-        },
-        {
-          "t0": 8.4,
-          "t1": 8.84,
-          "w": "rat"
-        },
-        {
-          "t0": 8.88,
-          "t1": 9.32,
-          "w": "hat"
-        },
-        {
-          "t0": 9.36,
-          "t1": 9.8,
-          "w": "rat"
-        }
-      ]
-    },
-    {
-      "t0": 10.02,
-      "t1": 11.94,
-      "text": "hen hid hop hug",
-      "words": [
-        {
-          "t0": 10.02,
-          "t1": 10.46,
-          "w": "hen"
-        },
-        {
-          "t0": 10.5,
-          "t1": 10.94,
-          "w": "hid"
-        },
-        {
-          "t0": 10.98,
-          "t1": 11.42,
-          "w": "hop"
-        },
-        {
-          "t0": 11.46,
-          "t1": 11.9,
-          "w": "hug"
-        }
-      ]
-    },
-    {
-      "t0": 12.12,
-      "t1": 14.04,
-      "text": "hop hug hop hug",
-      "words": [
-        {
-          "t0": 12.12,
-          "t1": 12.56,
-          "w": "hop"
-        },
-        {
-          "t0": 12.6,
-          "t1": 13.04,
-          "w": "hug"
-        },
-        {
-          "t0": 13.08,
-          "t1": 13.52,
-          "w": "hop"
-        },
-        {
-          "t0": 13.56,
-          "t1": 14.0,
-          "w": "hug"
-        }
-      ]
-    },
-    {
-      "t0": 14.22,
-      "t1": 16.14,
-      "text": "hat hat hat hat hen hen",
-      "words": [
-        {
-          "t0": 14.22,
-          "t1": 14.66,
-          "w": "hat hat"
-        },
-        {
-          "t0": 14.7,
-          "t1": 15.14,
-          "w": "hat hat"
-        },
-        {
-          "t0": 15.18,
-          "t1": 15.62,
-          "w": "hen"
-        },
-        {
-          "t0": 15.66,
-          "t1": 16.1,
-          "w": "hen"
-        }
-      ]
-    }
+ "id": "chant_h",
+ "kind": "chant",
+ "letter": "h",
+ "title": "Chant H",
+ "audio": "audio/chants/chant6_H.mp3",
+ "duration": 62.21,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   13.66,
+   22.13
   ],
-  "backgrounds": [
-    {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
-    },
-    {
-      "t0": 2.2,
-      "src": "assets/img/at_img_bg_playground.png"
-    },
-    {
-      "t0": 4.4,
-      "src": "assets/img/at_img_bg_forest.png"
-    },
-    {
-      "t0": 6.6,
-      "src": "assets/img/at_img_bg_street.png"
-    }
+  [
+   41.08,
+   49.51
   ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "hat hat hat hat hat",
+   "start": 13.66,
+   "end": 17.89,
+   "pic": "H_hat",
+   "words": [
+    {
+     "t": "hat",
+     "start": 13.66,
+     "end": 14.51
+    },
+    {
+     "t": "hat",
+     "start": 14.51,
+     "end": 15.35
+    },
+    {
+     "t": "hat",
+     "start": 15.35,
+     "end": 16.2
+    },
+    {
+     "t": "hat",
+     "start": 16.2,
+     "end": 17.05
+    },
+    {
+     "t": "hat",
+     "start": 17.05,
+     "end": 17.89
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "hen hen hen hen hen",
+   "start": 17.9,
+   "end": 22.13,
+   "pic": "H_hen",
+   "words": [
+    {
+     "t": "hen",
+     "start": 17.9,
+     "end": 18.74
+    },
+    {
+     "t": "hen",
+     "start": 18.74,
+     "end": 19.59
+    },
+    {
+     "t": "hen",
+     "start": 19.59,
+     "end": 20.44
+    },
+    {
+     "t": "hen",
+     "start": 20.44,
+     "end": 21.28
+    },
+    {
+     "t": "hen",
+     "start": 21.28,
+     "end": 22.13
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "house house house house house",
+   "start": 41.08,
+   "end": 43.89,
+   "pic": "H_house",
+   "words": [
+    {
+     "t": "house",
+     "start": 41.08,
+     "end": 41.64
+    },
+    {
+     "t": "house",
+     "start": 41.64,
+     "end": 42.2
+    },
+    {
+     "t": "house",
+     "start": 42.2,
+     "end": 42.77
+    },
+    {
+     "t": "house",
+     "start": 42.77,
+     "end": 43.33
+    },
+    {
+     "t": "house",
+     "start": 43.33,
+     "end": 43.89
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "horse horse horse horse horse",
+   "start": 43.89,
+   "end": 46.7,
+   "pic": "H_horse",
+   "words": [
+    {
+     "t": "horse",
+     "start": 43.89,
+     "end": 44.45
+    },
+    {
+     "t": "horse",
+     "start": 44.45,
+     "end": 45.01
+    },
+    {
+     "t": "horse",
+     "start": 45.01,
+     "end": 45.58
+    },
+    {
+     "t": "horse",
+     "start": 45.58,
+     "end": 46.14
+    },
+    {
+     "t": "horse",
+     "start": 46.14,
+     "end": 46.7
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "hand hand hand hand hand",
+   "start": 46.7,
+   "end": 49.51,
+   "pic": "H_hand",
+   "words": [
+    {
+     "t": "hand",
+     "start": 46.7,
+     "end": 47.26
+    },
+    {
+     "t": "hand",
+     "start": 47.26,
+     "end": 47.82
+    },
+    {
+     "t": "hand",
+     "start": 47.82,
+     "end": 48.39
+    },
+    {
+     "t": "hand",
+     "start": 48.39,
+     "end": 48.95
+    },
+    {
+     "t": "hand",
+     "start": 48.95,
+     "end": 49.51
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
 }

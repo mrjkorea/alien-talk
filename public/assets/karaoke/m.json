@@ -1,236 +1,203 @@
 {
-  "audio": "audio/chants/chant6_m.mp3",
-  "title": "M",
-  "stub": true,
-  "lines": [
-    {
-      "t0": 0.0,
-      "t1": 1.92,
-      "text": "am am am am",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.44,
-          "w": "am"
-        },
-        {
-          "t0": 0.48,
-          "t1": 0.92,
-          "w": "am"
-        },
-        {
-          "t0": 0.96,
-          "t1": 1.4,
-          "w": "am"
-        },
-        {
-          "t0": 1.44,
-          "t1": 1.88,
-          "w": "am"
-        }
-      ]
-    },
-    {
-      "t0": 2.1,
-      "t1": 4.02,
-      "text": "am am am am",
-      "words": [
-        {
-          "t0": 2.1,
-          "t1": 2.54,
-          "w": "am"
-        },
-        {
-          "t0": 2.58,
-          "t1": 3.02,
-          "w": "am"
-        },
-        {
-          "t0": 3.06,
-          "t1": 3.5,
-          "w": "am"
-        },
-        {
-          "t0": 3.54,
-          "t1": 3.98,
-          "w": "am"
-        }
-      ]
-    },
-    {
-      "t0": 4.2,
-      "t1": 6.12,
-      "text": "mat mat am am",
-      "words": [
-        {
-          "t0": 4.2,
-          "t1": 4.64,
-          "w": "mat"
-        },
-        {
-          "t0": 4.68,
-          "t1": 5.12,
-          "w": "mat"
-        },
-        {
-          "t0": 5.16,
-          "t1": 5.6,
-          "w": "am"
-        },
-        {
-          "t0": 5.64,
-          "t1": 6.08,
-          "w": "am"
-        }
-      ]
-    },
-    {
-      "t0": 6.3,
-      "t1": 7.74,
-      "text": "map map am",
-      "words": [
-        {
-          "t0": 6.3,
-          "t1": 6.74,
-          "w": "map"
-        },
-        {
-          "t0": 6.78,
-          "t1": 7.22,
-          "w": "map"
-        },
-        {
-          "t0": 7.26,
-          "t1": 7.7,
-          "w": "am"
-        }
-      ]
-    },
-    {
-      "t0": 7.92,
-      "t1": 9.84,
-      "text": "am an am an",
-      "words": [
-        {
-          "t0": 7.92,
-          "t1": 8.36,
-          "w": "am"
-        },
-        {
-          "t0": 8.4,
-          "t1": 8.84,
-          "w": "an"
-        },
-        {
-          "t0": 8.88,
-          "t1": 9.32,
-          "w": "am"
-        },
-        {
-          "t0": 9.36,
-          "t1": 9.8,
-          "w": "an"
-        }
-      ]
-    },
-    {
-      "t0": 10.02,
-      "t1": 11.94,
-      "text": "mat map tam mim",
-      "words": [
-        {
-          "t0": 10.02,
-          "t1": 10.46,
-          "w": "mat"
-        },
-        {
-          "t0": 10.5,
-          "t1": 10.94,
-          "w": "map"
-        },
-        {
-          "t0": 10.98,
-          "t1": 11.42,
-          "w": "tam"
-        },
-        {
-          "t0": 11.46,
-          "t1": 11.9,
-          "w": "mim"
-        }
-      ]
-    },
-    {
-      "t0": 12.12,
-      "t1": 14.04,
-      "text": "tam mim tam mim",
-      "words": [
-        {
-          "t0": 12.12,
-          "t1": 12.56,
-          "w": "tam"
-        },
-        {
-          "t0": 12.6,
-          "t1": 13.04,
-          "w": "mim"
-        },
-        {
-          "t0": 13.08,
-          "t1": 13.52,
-          "w": "tam"
-        },
-        {
-          "t0": 13.56,
-          "t1": 14.0,
-          "w": "mim"
-        }
-      ]
-    },
-    {
-      "t0": 14.22,
-      "t1": 16.14,
-      "text": "am am am am mat mat",
-      "words": [
-        {
-          "t0": 14.22,
-          "t1": 14.66,
-          "w": "am am"
-        },
-        {
-          "t0": 14.7,
-          "t1": 15.14,
-          "w": "am am"
-        },
-        {
-          "t0": 15.18,
-          "t1": 15.62,
-          "w": "mat"
-        },
-        {
-          "t0": 15.66,
-          "t1": 16.1,
-          "w": "mat"
-        }
-      ]
-    }
+ "id": "chant_m",
+ "kind": "chant",
+ "letter": "m",
+ "title": "Chant M",
+ "audio": "audio/chants/chant6_M.mp3",
+ "duration": 61.08,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   10.14,
+   29.75
   ],
-  "backgrounds": [
-    {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
-    },
-    {
-      "t0": 2.2,
-      "src": "assets/img/at_img_bg_playground.png"
-    },
-    {
-      "t0": 4.4,
-      "src": "assets/img/at_img_bg_forest.png"
-    },
-    {
-      "t0": 6.6,
-      "src": "assets/img/at_img_bg_street.png"
-    }
+  [
+   38.72,
+   58.2
   ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "moon moon moon moon moon",
+   "start": 10.14,
+   "end": 16.68,
+   "pic": "M_moon",
+   "words": [
+    {
+     "t": "moon",
+     "start": 10.14,
+     "end": 11.45
+    },
+    {
+     "t": "moon",
+     "start": 11.45,
+     "end": 12.75
+    },
+    {
+     "t": "moon",
+     "start": 12.75,
+     "end": 14.06
+    },
+    {
+     "t": "moon",
+     "start": 14.06,
+     "end": 15.37
+    },
+    {
+     "t": "moon",
+     "start": 15.37,
+     "end": 16.68
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "map map map map map",
+   "start": 16.68,
+   "end": 23.21,
+   "pic": "M_map",
+   "words": [
+    {
+     "t": "map",
+     "start": 16.68,
+     "end": 17.98
+    },
+    {
+     "t": "map",
+     "start": 17.98,
+     "end": 19.29
+    },
+    {
+     "t": "map",
+     "start": 19.29,
+     "end": 20.6
+    },
+    {
+     "t": "map",
+     "start": 20.6,
+     "end": 21.91
+    },
+    {
+     "t": "map",
+     "start": 21.91,
+     "end": 23.21
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "milk milk milk milk milk",
+   "start": 23.21,
+   "end": 29.75,
+   "pic": "M_milk",
+   "words": [
+    {
+     "t": "milk",
+     "start": 23.21,
+     "end": 24.52
+    },
+    {
+     "t": "milk",
+     "start": 24.52,
+     "end": 25.83
+    },
+    {
+     "t": "milk",
+     "start": 25.83,
+     "end": 27.14
+    },
+    {
+     "t": "milk",
+     "start": 27.14,
+     "end": 28.44
+    },
+    {
+     "t": "milk",
+     "start": 28.44,
+     "end": 29.75
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "mop mop mop mop mop",
+   "start": 38.72,
+   "end": 48.46,
+   "pic": "M_mop",
+   "words": [
+    {
+     "t": "mop",
+     "start": 38.72,
+     "end": 40.67
+    },
+    {
+     "t": "mop",
+     "start": 40.67,
+     "end": 42.62
+    },
+    {
+     "t": "mop",
+     "start": 42.62,
+     "end": 44.56
+    },
+    {
+     "t": "mop",
+     "start": 44.56,
+     "end": 46.51
+    },
+    {
+     "t": "mop",
+     "start": 46.51,
+     "end": 48.46
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "mouse mouse mouse mouse mouse",
+   "start": 48.46,
+   "end": 58.2,
+   "pic": "M_mouse",
+   "words": [
+    {
+     "t": "mouse",
+     "start": 48.46,
+     "end": 50.41
+    },
+    {
+     "t": "mouse",
+     "start": 50.41,
+     "end": 52.36
+    },
+    {
+     "t": "mouse",
+     "start": 52.36,
+     "end": 54.3
+    },
+    {
+     "t": "mouse",
+     "start": 54.3,
+     "end": 56.25
+    },
+    {
+     "t": "mouse",
+     "start": 56.25,
+     "end": 58.2
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
 }

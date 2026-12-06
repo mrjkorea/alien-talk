@@ -1,236 +1,207 @@
 {
-  "audio": "audio/chants/chant6_q.mp3",
-  "title": "Q",
-  "stub": true,
-  "lines": [
-    {
-      "t0": 0.0,
-      "t1": 1.92,
-      "text": "quit quit quit quit",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.44,
-          "w": "quit"
-        },
-        {
-          "t0": 0.48,
-          "t1": 0.92,
-          "w": "quit"
-        },
-        {
-          "t0": 0.96,
-          "t1": 1.4,
-          "w": "quit"
-        },
-        {
-          "t0": 1.44,
-          "t1": 1.88,
-          "w": "quit"
-        }
-      ]
-    },
-    {
-      "t0": 2.1,
-      "t1": 4.02,
-      "text": "quit quit quit quit",
-      "words": [
-        {
-          "t0": 2.1,
-          "t1": 2.54,
-          "w": "quit"
-        },
-        {
-          "t0": 2.58,
-          "t1": 3.02,
-          "w": "quit"
-        },
-        {
-          "t0": 3.06,
-          "t1": 3.5,
-          "w": "quit"
-        },
-        {
-          "t0": 3.54,
-          "t1": 3.98,
-          "w": "quit"
-        }
-      ]
-    },
-    {
-      "t0": 4.2,
-      "t1": 6.12,
-      "text": "quiz quiz quit quit",
-      "words": [
-        {
-          "t0": 4.2,
-          "t1": 4.64,
-          "w": "quiz"
-        },
-        {
-          "t0": 4.68,
-          "t1": 5.12,
-          "w": "quiz"
-        },
-        {
-          "t0": 5.16,
-          "t1": 5.6,
-          "w": "quit"
-        },
-        {
-          "t0": 5.64,
-          "t1": 6.08,
-          "w": "quit"
-        }
-      ]
-    },
-    {
-      "t0": 6.3,
-      "t1": 7.74,
-      "text": "quid quid quit",
-      "words": [
-        {
-          "t0": 6.3,
-          "t1": 6.74,
-          "w": "quid"
-        },
-        {
-          "t0": 6.78,
-          "t1": 7.22,
-          "w": "quid"
-        },
-        {
-          "t0": 7.26,
-          "t1": 7.7,
-          "w": "quit"
-        }
-      ]
-    },
-    {
-      "t0": 7.92,
-      "t1": 9.84,
-      "text": "quit az quit az",
-      "words": [
-        {
-          "t0": 7.92,
-          "t1": 8.36,
-          "w": "quit"
-        },
-        {
-          "t0": 8.4,
-          "t1": 8.84,
-          "w": "az"
-        },
-        {
-          "t0": 8.88,
-          "t1": 9.32,
-          "w": "quit"
-        },
-        {
-          "t0": 9.36,
-          "t1": 9.8,
-          "w": "az"
-        }
-      ]
-    },
-    {
-      "t0": 10.02,
-      "t1": 11.94,
-      "text": "quiz quid quig quib",
-      "words": [
-        {
-          "t0": 10.02,
-          "t1": 10.46,
-          "w": "quiz"
-        },
-        {
-          "t0": 10.5,
-          "t1": 10.94,
-          "w": "quid"
-        },
-        {
-          "t0": 10.98,
-          "t1": 11.42,
-          "w": "quig"
-        },
-        {
-          "t0": 11.46,
-          "t1": 11.9,
-          "w": "quib"
-        }
-      ]
-    },
-    {
-      "t0": 12.12,
-      "t1": 14.04,
-      "text": "quig quib quig quib",
-      "words": [
-        {
-          "t0": 12.12,
-          "t1": 12.56,
-          "w": "quig"
-        },
-        {
-          "t0": 12.6,
-          "t1": 13.04,
-          "w": "quib"
-        },
-        {
-          "t0": 13.08,
-          "t1": 13.52,
-          "w": "quig"
-        },
-        {
-          "t0": 13.56,
-          "t1": 14.0,
-          "w": "quib"
-        }
-      ]
-    },
-    {
-      "t0": 14.22,
-      "t1": 16.14,
-      "text": "quit quit quit quit quiz quiz",
-      "words": [
-        {
-          "t0": 14.22,
-          "t1": 14.66,
-          "w": "quit quit"
-        },
-        {
-          "t0": 14.7,
-          "t1": 15.14,
-          "w": "quit quit"
-        },
-        {
-          "t0": 15.18,
-          "t1": 15.62,
-          "w": "quiz"
-        },
-        {
-          "t0": 15.66,
-          "t1": 16.1,
-          "w": "quiz"
-        }
-      ]
-    }
+ "id": "chant_q",
+ "kind": "chant",
+ "letter": "q",
+ "title": "Chant Q",
+ "audio": "audio/chants/chant6_Q.mp3",
+ "duration": 62.28,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   4.51,
+   13.72
   ],
-  "backgrounds": [
-    {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
-    },
-    {
-      "t0": 2.2,
-      "src": "assets/img/at_img_bg_playground.png"
-    },
-    {
-      "t0": 4.4,
-      "src": "assets/img/at_img_bg_forest.png"
-    },
-    {
-      "t0": 6.6,
-      "src": "assets/img/at_img_bg_street.png"
-    }
+  [
+   23.27,
+   32.41
+  ],
+  [
+   41.44,
+   50.66
   ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "queen queen queen queen queen",
+   "start": 4.51,
+   "end": 9.12,
+   "pic": "Q_queen",
+   "words": [
+    {
+     "t": "queen",
+     "start": 4.51,
+     "end": 5.43
+    },
+    {
+     "t": "queen",
+     "start": 5.43,
+     "end": 6.35
+    },
+    {
+     "t": "queen",
+     "start": 6.35,
+     "end": 7.27
+    },
+    {
+     "t": "queen",
+     "start": 7.27,
+     "end": 8.19
+    },
+    {
+     "t": "queen",
+     "start": 8.19,
+     "end": 9.12
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "quilt quilt quilt quilt quilt",
+   "start": 9.12,
+   "end": 13.72,
+   "pic": "Q_quilt",
+   "words": [
+    {
+     "t": "quilt",
+     "start": 9.12,
+     "end": 10.04
+    },
+    {
+     "t": "quilt",
+     "start": 10.04,
+     "end": 10.96
+    },
+    {
+     "t": "quilt",
+     "start": 10.96,
+     "end": 11.88
+    },
+    {
+     "t": "quilt",
+     "start": 11.88,
+     "end": 12.8
+    },
+    {
+     "t": "quilt",
+     "start": 12.8,
+     "end": 13.72
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "quiz quiz quiz quiz quiz",
+   "start": 23.27,
+   "end": 29.36,
+   "pic": "Q_quiz",
+   "words": [
+    {
+     "t": "quiz",
+     "start": 23.27,
+     "end": 24.49
+    },
+    {
+     "t": "quiz",
+     "start": 24.49,
+     "end": 25.71
+    },
+    {
+     "t": "quiz",
+     "start": 25.71,
+     "end": 26.93
+    },
+    {
+     "t": "quiz",
+     "start": 26.93,
+     "end": 28.14
+    },
+    {
+     "t": "quiz",
+     "start": 28.14,
+     "end": 29.36
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "quail quail quail quail quail",
+   "start": 29.36,
+   "end": 44.51,
+   "pic": "Q_quail",
+   "words": [
+    {
+     "t": "quail",
+     "start": 29.36,
+     "end": 30.59
+    },
+    {
+     "t": "quail",
+     "start": 30.59,
+     "end": 31.81
+    },
+    {
+     "t": "quail",
+     "start": 31.81,
+     "end": 32.41
+    },
+    {
+     "t": "quail",
+     "start": 42.07,
+     "end": 43.29
+    },
+    {
+     "t": "quail",
+     "start": 43.29,
+     "end": 44.51
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "question question question question question",
+   "start": 44.51,
+   "end": 50.66,
+   "pic": "Q_question",
+   "words": [
+    {
+     "t": "question",
+     "start": 44.51,
+     "end": 45.74
+    },
+    {
+     "t": "question",
+     "start": 45.74,
+     "end": 46.97
+    },
+    {
+     "t": "question",
+     "start": 46.97,
+     "end": 48.2
+    },
+    {
+     "t": "question",
+     "start": 48.2,
+     "end": 49.43
+    },
+    {
+     "t": "question",
+     "start": 49.43,
+     "end": 50.66
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
 }

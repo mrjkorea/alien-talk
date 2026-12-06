@@ -1,79 +1,817 @@
 {
-  "audio": "audio/songs/abc_07.mp3",
-  "title": "ABC 07",
-  "stub": true,
-  "lines": [
+ "id": "song_07_jazz",
+ "kind": "song",
+ "title": "Alphabet song 7: Jazz",
+ "audio": "audio/songs/07-jazz.mp3",
+ "duration": 178.94,
+ "picBase": "karaoke/img/letter_cards/",
+ "picExt": ".jpg",
+ "lines": [
+  {
+   "section": "Letter A",
+   "n": 1,
+   "text": "A is for alley.",
+   "start": 15.44,
+   "end": 19.3,
+   "pic": "jazz_A",
+   "words": [
     {
-      "t0": 0,
-      "t1": 2.15,
-      "text": "W X Y Z",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.5,
-          "w": "W"
-        },
-        {
-          "t0": 0.55,
-          "t1": 1.05,
-          "w": "X"
-        },
-        {
-          "t0": 1.1,
-          "t1": 1.6,
-          "w": "Y"
-        },
-        {
-          "t0": 1.65,
-          "t1": 2.15,
-          "w": "Z"
-        }
-      ]
+     "t": "A",
+     "start": 15.44,
+     "end": 16.84
     },
     {
-      "t0": 2.45,
-      "t1": 4.6,
-      "text": "W X Y Z",
-      "words": [
-        {
-          "t0": 2.45,
-          "t1": 2.95,
-          "w": "W"
-        },
-        {
-          "t0": 3.0,
-          "t1": 3.5,
-          "w": "X"
-        },
-        {
-          "t0": 3.55,
-          "t1": 4.05,
-          "w": "Y"
-        },
-        {
-          "t0": 4.1,
-          "t1": 4.6,
-          "w": "Z"
-        }
-      ]
+     "t": "is",
+     "start": 16.84,
+     "end": 18.24
+    },
+    {
+     "t": "for",
+     "start": 18.24,
+     "end": 18.76
+    },
+    {
+     "t": "alley",
+     "start": 18.76,
+     "end": 19.3
     }
-  ],
-  "backgrounds": [
+   ],
+   "timing": "measured-heard-differently"
+  },
+  {
+   "section": "Letter B",
+   "n": 2,
+   "text": "B is for bell.",
+   "start": 19.3,
+   "end": 25.4,
+   "pic": "jazz_B",
+   "words": [
     {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
+     "t": "B",
+     "start": 19.3,
+     "end": 21.74
     },
     {
-      "t0": 1.2,
-      "src": "assets/img/at_img_bg_playground.png"
+     "t": "is",
+     "start": 21.74,
+     "end": 23.94
     },
     {
-      "t0": 2.4,
-      "src": "assets/img/at_img_bg_forest.png"
+     "t": "for",
+     "start": 23.94,
+     "end": 24.28
     },
     {
-      "t0": 3.6,
-      "src": "assets/img/at_img_bg_street.png"
+     "t": "bell",
+     "start": 24.28,
+     "end": 25.4
     }
-  ]
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter C",
+   "n": 3,
+   "text": "C is for car.",
+   "start": 25.4,
+   "end": 29.98,
+   "pic": "jazz_C",
+   "words": [
+    {
+     "t": "C",
+     "start": 25.4,
+     "end": 26.68
+    },
+    {
+     "t": "is",
+     "start": 26.68,
+     "end": 28.94
+    },
+    {
+     "t": "for",
+     "start": 28.94,
+     "end": 29.24
+    },
+    {
+     "t": "car",
+     "start": 29.24,
+     "end": 29.98
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter D",
+   "n": 4,
+   "text": "D is for drum.",
+   "start": 30.62,
+   "end": 34.92,
+   "pic": "jazz_D",
+   "words": [
+    {
+     "t": "D",
+     "start": 30.62,
+     "end": 32.2
+    },
+    {
+     "t": "is",
+     "start": 32.2,
+     "end": 34.04
+    },
+    {
+     "t": "for",
+     "start": 34.04,
+     "end": 34.36
+    },
+    {
+     "t": "drum",
+     "start": 34.36,
+     "end": 34.92
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter E",
+   "n": 5,
+   "text": "E is for elf.",
+   "start": 35.86,
+   "end": 40.12,
+   "pic": "jazz_E",
+   "words": [
+    {
+     "t": "E",
+     "start": 35.86,
+     "end": 37.48
+    },
+    {
+     "t": "is",
+     "start": 37.48,
+     "end": 39.1
+    },
+    {
+     "t": "for",
+     "start": 39.1,
+     "end": 39.54
+    },
+    {
+     "t": "elf",
+     "start": 39.54,
+     "end": 40.12
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter F",
+   "n": 6,
+   "text": "F is for fence.",
+   "start": 41.62,
+   "end": 45.1,
+   "pic": "jazz_F",
+   "words": [
+    {
+     "t": "F",
+     "start": 41.62,
+     "end": 43.02
+    },
+    {
+     "t": "is",
+     "start": 43.02,
+     "end": 43.94
+    },
+    {
+     "t": "for",
+     "start": 43.94,
+     "end": 44.34
+    },
+    {
+     "t": "fence",
+     "start": 44.34,
+     "end": 45.1
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter G",
+   "n": 7,
+   "text": "G is for gold.",
+   "start": 45.1,
+   "end": 48.24,
+   "pic": "jazz_G",
+   "words": [
+    {
+     "t": "G",
+     "start": 45.1,
+     "end": 46.18
+    },
+    {
+     "t": "is",
+     "start": 46.18,
+     "end": 47.14
+    },
+    {
+     "t": "for",
+     "start": 47.14,
+     "end": 47.42
+    },
+    {
+     "t": "gold",
+     "start": 47.42,
+     "end": 48.24
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter H",
+   "n": 8,
+   "text": "H is for hamburger.",
+   "start": 51.72,
+   "end": 56.4,
+   "pic": "jazz_H",
+   "words": [
+    {
+     "t": "H",
+     "start": 51.72,
+     "end": 53.12
+    },
+    {
+     "t": "is",
+     "start": 53.12,
+     "end": 54.52
+    },
+    {
+     "t": "for",
+     "start": 54.52,
+     "end": 54.8
+    },
+    {
+     "t": "hamburger",
+     "start": 54.8,
+     "end": 56.4
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter I",
+   "n": 9,
+   "text": "I is for instrument.",
+   "start": 56.4,
+   "end": 61.52,
+   "pic": "jazz_I",
+   "words": [
+    {
+     "t": "I",
+     "start": 56.4,
+     "end": 57.92
+    },
+    {
+     "t": "is",
+     "start": 57.92,
+     "end": 60.32
+    },
+    {
+     "t": "for",
+     "start": 60.32,
+     "end": 60.74
+    },
+    {
+     "t": "instrument",
+     "start": 60.74,
+     "end": 61.52
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter J",
+   "n": 10,
+   "text": "J is for jacket.",
+   "start": 61.52,
+   "end": 65.86,
+   "pic": "jazz_J",
+   "words": [
+    {
+     "t": "J",
+     "start": 61.52,
+     "end": 63.08
+    },
+    {
+     "t": "is",
+     "start": 63.08,
+     "end": 64.94
+    },
+    {
+     "t": "for",
+     "start": 64.94,
+     "end": 65.2
+    },
+    {
+     "t": "jacket",
+     "start": 65.2,
+     "end": 65.86
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter K",
+   "n": 11,
+   "text": "K is for kettle.",
+   "start": 65.86,
+   "end": 71.0,
+   "pic": "jazz_K",
+   "words": [
+    {
+     "t": "K",
+     "start": 65.86,
+     "end": 68.66
+    },
+    {
+     "t": "is",
+     "start": 68.66,
+     "end": 70.22
+    },
+    {
+     "t": "for",
+     "start": 70.22,
+     "end": 70.5
+    },
+    {
+     "t": "kettle",
+     "start": 70.5,
+     "end": 71.0
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter L",
+   "n": 12,
+   "text": "L is for lemon.",
+   "start": 71.0,
+   "end": 74.46,
+   "pic": "jazz_L",
+   "words": [
+    {
+     "t": "L",
+     "start": 71.0,
+     "end": 72.8
+    },
+    {
+     "t": "is",
+     "start": 72.8,
+     "end": 73.6
+    },
+    {
+     "t": "for",
+     "start": 73.6,
+     "end": 73.88
+    },
+    {
+     "t": "lemon",
+     "start": 73.88,
+     "end": 74.46
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter M",
+   "n": 13,
+   "text": "M is for monkey.",
+   "start": 74.46,
+   "end": 79.0,
+   "pic": "jazz_M",
+   "words": [
+    {
+     "t": "M",
+     "start": 74.46,
+     "end": 77.22
+    },
+    {
+     "t": "is",
+     "start": 77.22,
+     "end": 77.94
+    },
+    {
+     "t": "for",
+     "start": 77.94,
+     "end": 78.22
+    },
+    {
+     "t": "monkey",
+     "start": 78.22,
+     "end": 79.0
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter N",
+   "n": 14,
+   "text": "N is for neck.",
+   "start": 79.98,
+   "end": 84.12,
+   "pic": "jazz_N",
+   "words": [
+    {
+     "t": "N",
+     "start": 79.98,
+     "end": 81.94
+    },
+    {
+     "t": "is",
+     "start": 81.94,
+     "end": 83.12
+    },
+    {
+     "t": "for",
+     "start": 83.12,
+     "end": 83.6
+    },
+    {
+     "t": "neck",
+     "start": 83.6,
+     "end": 84.12
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter O",
+   "n": 15,
+   "text": "O is for octagon.",
+   "start": 116.94,
+   "end": 121.52,
+   "pic": "jazz_O",
+   "words": [
+    {
+     "t": "O",
+     "start": 116.94,
+     "end": 118.34
+    },
+    {
+     "t": "is",
+     "start": 118.34,
+     "end": 119.74
+    },
+    {
+     "t": "for",
+     "start": 119.74,
+     "end": 120.14
+    },
+    {
+     "t": "octagon",
+     "start": 120.14,
+     "end": 121.52
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter P",
+   "n": 16,
+   "text": "P is for pencil.",
+   "start": 121.52,
+   "end": 126.36,
+   "pic": "jazz_P",
+   "words": [
+    {
+     "t": "P",
+     "start": 121.52,
+     "end": 122.88
+    },
+    {
+     "t": "is",
+     "start": 122.88,
+     "end": 125.2
+    },
+    {
+     "t": "for",
+     "start": 125.2,
+     "end": 125.5
+    },
+    {
+     "t": "pencil",
+     "start": 125.5,
+     "end": 126.36
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Q",
+   "n": 17,
+   "text": "Q is for quill.",
+   "start": 126.36,
+   "end": 131.54,
+   "pic": "jazz_Q",
+   "words": [
+    {
+     "t": "Q",
+     "start": 126.36,
+     "end": 127.68
+    },
+    {
+     "t": "is",
+     "start": 127.68,
+     "end": 130.06
+    },
+    {
+     "t": "for",
+     "start": 130.06,
+     "end": 130.46
+    },
+    {
+     "t": "quill",
+     "start": 130.46,
+     "end": 131.54
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter R",
+   "n": 18,
+   "text": "R is for rain.",
+   "start": 131.54,
+   "end": 136.3,
+   "pic": "jazz_R",
+   "words": [
+    {
+     "t": "R",
+     "start": 131.54,
+     "end": 133.62
+    },
+    {
+     "t": "is",
+     "start": 133.62,
+     "end": 135.12
+    },
+    {
+     "t": "for",
+     "start": 135.12,
+     "end": 135.44
+    },
+    {
+     "t": "rain",
+     "start": 135.44,
+     "end": 136.3
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter S",
+   "n": 19,
+   "text": "S is for sofa.",
+   "start": 137.9,
+   "end": 141.48,
+   "pic": "jazz_S",
+   "words": [
+    {
+     "t": "S",
+     "start": 137.9,
+     "end": 139.64
+    },
+    {
+     "t": "is",
+     "start": 139.64,
+     "end": 140.3
+    },
+    {
+     "t": "for",
+     "start": 140.3,
+     "end": 140.62
+    },
+    {
+     "t": "sofa",
+     "start": 140.62,
+     "end": 141.48
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter T",
+   "n": 20,
+   "text": "T is for tiger.",
+   "start": 142.96,
+   "end": 146.1,
+   "pic": "jazz_T",
+   "words": [
+    {
+     "t": "T",
+     "start": 142.96,
+     "end": 143.14
+    },
+    {
+     "t": "is",
+     "start": 143.14,
+     "end": 145.08
+    },
+    {
+     "t": "for",
+     "start": 145.08,
+     "end": 145.46
+    },
+    {
+     "t": "tiger",
+     "start": 145.46,
+     "end": 146.1
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter U",
+   "n": 21,
+   "text": "U is for usher.",
+   "start": 147.26,
+   "end": 150.22,
+   "pic": "jazz_U",
+   "words": [
+    {
+     "t": "U",
+     "start": 147.26,
+     "end": 147.5
+    },
+    {
+     "t": "is",
+     "start": 147.5,
+     "end": 148.8
+    },
+    {
+     "t": "for",
+     "start": 148.8,
+     "end": 149.42
+    },
+    {
+     "t": "usher",
+     "start": 149.42,
+     "end": 150.22
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter V",
+   "n": 22,
+   "text": "V is for velvet.",
+   "start": 150.76,
+   "end": 154.16,
+   "pic": "jazz_V",
+   "words": [
+    {
+     "t": "V",
+     "start": 150.76,
+     "end": 151.32
+    },
+    {
+     "t": "is",
+     "start": 151.32,
+     "end": 152.96
+    },
+    {
+     "t": "for",
+     "start": 152.96,
+     "end": 153.3
+    },
+    {
+     "t": "velvet",
+     "start": 153.3,
+     "end": 154.16
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter W",
+   "n": 23,
+   "text": "W is for wagon.",
+   "start": 155.0,
+   "end": 157.58,
+   "pic": "jazz_W",
+   "words": [
+    {
+     "t": "W",
+     "start": 155.0,
+     "end": 155.36
+    },
+    {
+     "t": "is",
+     "start": 155.36,
+     "end": 156.4
+    },
+    {
+     "t": "for",
+     "start": 156.4,
+     "end": 156.74
+    },
+    {
+     "t": "wagon",
+     "start": 156.74,
+     "end": 157.58
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter X",
+   "n": 24,
+   "text": "X is for tux.",
+   "start": 159.06,
+   "end": 162.36,
+   "pic": "jazz_X",
+   "words": [
+    {
+     "t": "X",
+     "start": 159.06,
+     "end": 160.22
+    },
+    {
+     "t": "is",
+     "start": 160.22,
+     "end": 160.76
+    },
+    {
+     "t": "for",
+     "start": 160.76,
+     "end": 161.18
+    },
+    {
+     "t": "tux",
+     "start": 161.18,
+     "end": 162.36
+    }
+   ],
+   "timing": "measured-heard-differently"
+  },
+  {
+   "section": "Letter Y",
+   "n": 25,
+   "text": "Y is for yacht.",
+   "start": 162.88,
+   "end": 165.54,
+   "pic": "jazz_Y",
+   "words": [
+    {
+     "t": "Y",
+     "start": 162.88,
+     "end": 163.3
+    },
+    {
+     "t": "is",
+     "start": 163.3,
+     "end": 164.46
+    },
+    {
+     "t": "for",
+     "start": 164.46,
+     "end": 164.92
+    },
+    {
+     "t": "yacht",
+     "start": 164.92,
+     "end": 165.54
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Z",
+   "n": 26,
+   "text": "Z is for zigzag.",
+   "start": 166.1,
+   "end": 171.2,
+   "pic": "jazz_Z",
+   "words": [
+    {
+     "t": "Z",
+     "start": 166.1,
+     "end": 167.02
+    },
+    {
+     "t": "is",
+     "start": 167.02,
+     "end": 168.38
+    },
+    {
+     "t": "for",
+     "start": 168.38,
+     "end": 168.98
+    },
+    {
+     "t": "zigzag",
+     "start": 168.98,
+     "end": 171.2
+    }
+   ],
+   "timing": "measured"
+  }
+ ]
 }

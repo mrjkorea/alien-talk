@@ -1,236 +1,203 @@
 {
-  "audio": "audio/chants/chant6_l.mp3",
-  "title": "L",
-  "stub": true,
-  "lines": [
-    {
-      "t0": 0.0,
-      "t1": 1.92,
-      "text": "al al al al",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.44,
-          "w": "al"
-        },
-        {
-          "t0": 0.48,
-          "t1": 0.92,
-          "w": "al"
-        },
-        {
-          "t0": 0.96,
-          "t1": 1.4,
-          "w": "al"
-        },
-        {
-          "t0": 1.44,
-          "t1": 1.88,
-          "w": "al"
-        }
-      ]
-    },
-    {
-      "t0": 2.1,
-      "t1": 4.02,
-      "text": "al al al al",
-      "words": [
-        {
-          "t0": 2.1,
-          "t1": 2.54,
-          "w": "al"
-        },
-        {
-          "t0": 2.58,
-          "t1": 3.02,
-          "w": "al"
-        },
-        {
-          "t0": 3.06,
-          "t1": 3.5,
-          "w": "al"
-        },
-        {
-          "t0": 3.54,
-          "t1": 3.98,
-          "w": "al"
-        }
-      ]
-    },
-    {
-      "t0": 4.2,
-      "t1": 6.12,
-      "text": "lap lap al al",
-      "words": [
-        {
-          "t0": 4.2,
-          "t1": 4.64,
-          "w": "lap"
-        },
-        {
-          "t0": 4.68,
-          "t1": 5.12,
-          "w": "lap"
-        },
-        {
-          "t0": 5.16,
-          "t1": 5.6,
-          "w": "al"
-        },
-        {
-          "t0": 5.64,
-          "t1": 6.08,
-          "w": "al"
-        }
-      ]
-    },
-    {
-      "t0": 6.3,
-      "t1": 7.74,
-      "text": "lip lip al",
-      "words": [
-        {
-          "t0": 6.3,
-          "t1": 6.74,
-          "w": "lip"
-        },
-        {
-          "t0": 6.78,
-          "t1": 7.22,
-          "w": "lip"
-        },
-        {
-          "t0": 7.26,
-          "t1": 7.7,
-          "w": "al"
-        }
-      ]
-    },
-    {
-      "t0": 7.92,
-      "t1": 9.84,
-      "text": "al af al af",
-      "words": [
-        {
-          "t0": 7.92,
-          "t1": 8.36,
-          "w": "al"
-        },
-        {
-          "t0": 8.4,
-          "t1": 8.84,
-          "w": "af"
-        },
-        {
-          "t0": 8.88,
-          "t1": 9.32,
-          "w": "al"
-        },
-        {
-          "t0": 9.36,
-          "t1": 9.8,
-          "w": "af"
-        }
-      ]
-    },
-    {
-      "t0": 10.02,
-      "t1": 11.94,
-      "text": "lap lip lid log",
-      "words": [
-        {
-          "t0": 10.02,
-          "t1": 10.46,
-          "w": "lap"
-        },
-        {
-          "t0": 10.5,
-          "t1": 10.94,
-          "w": "lip"
-        },
-        {
-          "t0": 10.98,
-          "t1": 11.42,
-          "w": "lid"
-        },
-        {
-          "t0": 11.46,
-          "t1": 11.9,
-          "w": "log"
-        }
-      ]
-    },
-    {
-      "t0": 12.12,
-      "t1": 14.04,
-      "text": "lid log lid log",
-      "words": [
-        {
-          "t0": 12.12,
-          "t1": 12.56,
-          "w": "lid"
-        },
-        {
-          "t0": 12.6,
-          "t1": 13.04,
-          "w": "log"
-        },
-        {
-          "t0": 13.08,
-          "t1": 13.52,
-          "w": "lid"
-        },
-        {
-          "t0": 13.56,
-          "t1": 14.0,
-          "w": "log"
-        }
-      ]
-    },
-    {
-      "t0": 14.22,
-      "t1": 16.14,
-      "text": "al al al al lap lap",
-      "words": [
-        {
-          "t0": 14.22,
-          "t1": 14.66,
-          "w": "al al"
-        },
-        {
-          "t0": 14.7,
-          "t1": 15.14,
-          "w": "al al"
-        },
-        {
-          "t0": 15.18,
-          "t1": 15.62,
-          "w": "lap"
-        },
-        {
-          "t0": 15.66,
-          "t1": 16.1,
-          "w": "lap"
-        }
-      ]
-    }
+ "id": "chant_l",
+ "kind": "chant",
+ "letter": "l",
+ "title": "Chant L",
+ "audio": "audio/chants/chant6_L.mp3",
+ "duration": 122.54,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   6.91,
+   109.9
   ],
-  "backgrounds": [
-    {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
-    },
-    {
-      "t0": 2.2,
-      "src": "assets/img/at_img_bg_playground.png"
-    },
-    {
-      "t0": 4.4,
-      "src": "assets/img/at_img_bg_forest.png"
-    },
-    {
-      "t0": 6.6,
-      "src": "assets/img/at_img_bg_street.png"
-    }
+  [
+   110.9,
+   112.28
   ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "lion lion lion lion lion",
+   "start": 6.91,
+   "end": 32.66,
+   "pic": "L_lion",
+   "words": [
+    {
+     "t": "lion",
+     "start": 6.91,
+     "end": 12.06
+    },
+    {
+     "t": "lion",
+     "start": 12.06,
+     "end": 17.21
+    },
+    {
+     "t": "lion",
+     "start": 17.21,
+     "end": 22.36
+    },
+    {
+     "t": "lion",
+     "start": 22.36,
+     "end": 27.51
+    },
+    {
+     "t": "lion",
+     "start": 27.51,
+     "end": 32.66
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "leaf leaf leaf leaf leaf",
+   "start": 32.66,
+   "end": 58.41,
+   "pic": "L_leaf",
+   "words": [
+    {
+     "t": "leaf",
+     "start": 32.66,
+     "end": 37.81
+    },
+    {
+     "t": "leaf",
+     "start": 37.81,
+     "end": 42.96
+    },
+    {
+     "t": "leaf",
+     "start": 42.96,
+     "end": 48.11
+    },
+    {
+     "t": "leaf",
+     "start": 48.11,
+     "end": 53.26
+    },
+    {
+     "t": "leaf",
+     "start": 53.26,
+     "end": 58.41
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "leg leg leg leg leg",
+   "start": 58.41,
+   "end": 75.57,
+   "pic": "L_leg",
+   "words": [
+    {
+     "t": "leg",
+     "start": 58.41,
+     "end": 61.84
+    },
+    {
+     "t": "leg",
+     "start": 61.84,
+     "end": 65.27
+    },
+    {
+     "t": "leg",
+     "start": 65.27,
+     "end": 68.7
+    },
+    {
+     "t": "leg",
+     "start": 68.7,
+     "end": 72.14
+    },
+    {
+     "t": "leg",
+     "start": 72.14,
+     "end": 75.57
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "log log log log log",
+   "start": 75.57,
+   "end": 84.15,
+   "pic": "L_log",
+   "words": [
+    {
+     "t": "log",
+     "start": 75.57,
+     "end": 77.29
+    },
+    {
+     "t": "log",
+     "start": 77.29,
+     "end": 79.0
+    },
+    {
+     "t": "log",
+     "start": 79.0,
+     "end": 80.72
+    },
+    {
+     "t": "log",
+     "start": 80.72,
+     "end": 82.44
+    },
+    {
+     "t": "log",
+     "start": 82.44,
+     "end": 84.15
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "lamp lamp lamp lamp lamp",
+   "start": 84.15,
+   "end": 109.9,
+   "pic": "L_lamp",
+   "words": [
+    {
+     "t": "lamp",
+     "start": 84.15,
+     "end": 89.58
+    },
+    {
+     "t": "lamp",
+     "start": 89.58,
+     "end": 95.0
+    },
+    {
+     "t": "lamp",
+     "start": 95.0,
+     "end": 100.43
+    },
+    {
+     "t": "lamp",
+     "start": 100.43,
+     "end": 105.85
+    },
+    {
+     "t": "lamp",
+     "start": 105.85,
+     "end": 109.9
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
 }

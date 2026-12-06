@@ -54,13 +54,13 @@ console.log(`pulled ${wrote}, skipped ${skipped}, listed ${files.length}`);
 
 const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
 await pullKaraoke(index.base || "https://mrjkorea.github.io/alien-talk-videos/game-assets");
+await pullVoice(files);
 
 /** Karaoke is published beside the index, not inside public/. A 404 keeps the stub. */
 async function pullKaraoke(base) {
   const rootUrl = String(base).replace(/\/$/, "");
   for (const letter of LETTERS) {
     const json = await pullOne(`${rootUrl}/karaoke/${letter}.json`, `public/assets/karaoke/${letter}.json`, "json");
-    await pullOne(`${rootUrl}/audio/chants/chant6_${letter}.mp3`, `public/assets/audio/chants/chant6_${letter}.mp3`, "audio");
     if (json) await pullLinked(rootUrl, json);
   }
   for (let n = 1; n <= 10; n++) {
@@ -74,8 +74,22 @@ async function pullKaraoke(base) {
 
 async function pullLinked(rootUrl, track) {
   if (track.audio) await pullOne(assetUrl(rootUrl, track.audio), destFor(track.audio), "audio");
-  for (const bg of track.backgrounds || []) {
-    if (bg.src) await pullOne(assetUrl(rootUrl, bg.src), destFor(bg.src), "image");
+  const base = String(track.picBase || "");
+  const ext = String(track.picExt || "");
+  // Jay forbids letter cards as backdrops. Never vendor karaoke/img/letter_cards.
+  if (!/letter_cards/i.test(base)) {
+    for (const line of track.lines || []) {
+      if (line.pic) await pullOne(assetUrl(rootUrl, `${base}${line.pic}${ext}`), destFor(`${base}${line.pic}${ext}`), "image");
+      for (const word of line.words || []) {
+        const spoken = String(word.t || word.w || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9']/g, "");
+        if (spoken) {
+          const rel = `audio/words/${spoken}.mp3`;
+          await pullOne(assetUrl(rootUrl, rel), destFor(rel), "audio");
+        }
+      }
+    }
   }
 }
 
@@ -119,6 +133,19 @@ async function pullOne(url, rel, kind) {
   await writeFile(dest, buf);
   console.log("got", rel, buf.length);
   return true;
+}
+
+/** OpenBot's voice bank. Dog sounds stay the Grok Bot files already in the repo. */
+async function pullVoice(entries) {
+  for (const entry of entries) {
+    const rel = String(entry.path || "");
+    if (!rel.includes("audio/voice/")) continue;
+    const name = rel.split("/").pop() || "";
+    if (/zoey|bark|whine|yip|sniff|pant/i.test(name)) continue;
+    const url = entry.url || "";
+    if (!url) continue;
+    await pullOne(url, `public/assets/audio/${name}`, "audio");
+  }
 }
 
 /** The teacher panel still needs keys the drop-in sometimes omits, such as teacher_videos. */

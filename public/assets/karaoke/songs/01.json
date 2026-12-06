@@ -1,79 +1,817 @@
 {
-  "audio": "audio/songs/abc_01.mp3",
-  "title": "ABC 01",
-  "stub": true,
-  "lines": [
+ "id": "song_01_country",
+ "kind": "song",
+ "title": "Alphabet song 1: Country",
+ "audio": "audio/songs/01-country.mp3",
+ "duration": 118.87,
+ "picBase": "karaoke/img/letter_cards/",
+ "picExt": ".jpg",
+ "lines": [
+  {
+   "section": "Letter A",
+   "n": 1,
+   "text": "A is for apple.",
+   "start": 9.66,
+   "end": 11.9,
+   "pic": "country_A",
+   "words": [
     {
-      "t0": 0,
-      "t1": 2.15,
-      "text": "A B C D",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.5,
-          "w": "A"
-        },
-        {
-          "t0": 0.55,
-          "t1": 1.05,
-          "w": "B"
-        },
-        {
-          "t0": 1.1,
-          "t1": 1.6,
-          "w": "C"
-        },
-        {
-          "t0": 1.65,
-          "t1": 2.15,
-          "w": "D"
-        }
-      ]
+     "t": "A",
+     "start": 9.66,
+     "end": 10.6
     },
     {
-      "t0": 2.45,
-      "t1": 4.6,
-      "text": "A B C D",
-      "words": [
-        {
-          "t0": 2.45,
-          "t1": 2.95,
-          "w": "A"
-        },
-        {
-          "t0": 3.0,
-          "t1": 3.5,
-          "w": "B"
-        },
-        {
-          "t0": 3.55,
-          "t1": 4.05,
-          "w": "C"
-        },
-        {
-          "t0": 4.1,
-          "t1": 4.6,
-          "w": "D"
-        }
-      ]
+     "t": "is",
+     "start": 10.6,
+     "end": 11.18
+    },
+    {
+     "t": "for",
+     "start": 11.18,
+     "end": 11.48
+    },
+    {
+     "t": "apple",
+     "start": 11.48,
+     "end": 11.9
     }
-  ],
-  "backgrounds": [
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter B",
+   "n": 2,
+   "text": "B is for banana.",
+   "start": 12.3,
+   "end": 16.18,
+   "pic": "country_B",
+   "words": [
     {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
+     "t": "B",
+     "start": 12.3,
+     "end": 13.14
     },
     {
-      "t0": 1.2,
-      "src": "assets/img/at_img_bg_playground.png"
+     "t": "is",
+     "start": 13.14,
+     "end": 13.96
     },
     {
-      "t0": 2.4,
-      "src": "assets/img/at_img_bg_forest.png"
+     "t": "for",
+     "start": 13.96,
+     "end": 15.7
     },
     {
-      "t0": 3.6,
-      "src": "assets/img/at_img_bg_street.png"
+     "t": "banana",
+     "start": 15.7,
+     "end": 16.18
     }
-  ]
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter C",
+   "n": 3,
+   "text": "C is for cat.",
+   "start": 17.18,
+   "end": 18.72,
+   "pic": "country_C",
+   "words": [
+    {
+     "t": "C",
+     "start": 17.18,
+     "end": 17.36
+    },
+    {
+     "t": "is",
+     "start": 17.36,
+     "end": 18.02
+    },
+    {
+     "t": "for",
+     "start": 18.02,
+     "end": 18.22
+    },
+    {
+     "t": "cat",
+     "start": 18.22,
+     "end": 18.72
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter D",
+   "n": 4,
+   "text": "D is for dog.",
+   "start": 19.2,
+   "end": 20.98,
+   "pic": "country_D",
+   "words": [
+    {
+     "t": "D",
+     "start": 19.2,
+     "end": 19.76
+    },
+    {
+     "t": "is",
+     "start": 19.76,
+     "end": 20.34
+    },
+    {
+     "t": "for",
+     "start": 20.34,
+     "end": 20.56
+    },
+    {
+     "t": "dog",
+     "start": 20.56,
+     "end": 20.98
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter E",
+   "n": 5,
+   "text": "E is for egg.",
+   "start": 21.58,
+   "end": 23.42,
+   "pic": "country_E",
+   "words": [
+    {
+     "t": "E",
+     "start": 21.58,
+     "end": 22.04
+    },
+    {
+     "t": "is",
+     "start": 22.04,
+     "end": 22.62
+    },
+    {
+     "t": "for",
+     "start": 22.62,
+     "end": 22.84
+    },
+    {
+     "t": "egg",
+     "start": 22.84,
+     "end": 23.42
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter F",
+   "n": 6,
+   "text": "F is for fish.",
+   "start": 23.84,
+   "end": 25.52,
+   "pic": "country_F",
+   "words": [
+    {
+     "t": "F",
+     "start": 23.84,
+     "end": 24.44
+    },
+    {
+     "t": "is",
+     "start": 24.44,
+     "end": 24.86
+    },
+    {
+     "t": "for",
+     "start": 24.86,
+     "end": 25.08
+    },
+    {
+     "t": "fish",
+     "start": 25.08,
+     "end": 25.52
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter G",
+   "n": 7,
+   "text": "G is for goat.",
+   "start": 25.72,
+   "end": 27.78,
+   "pic": "country_G",
+   "words": [
+    {
+     "t": "G",
+     "start": 25.72,
+     "end": 25.98
+    },
+    {
+     "t": "is",
+     "start": 25.98,
+     "end": 26.74
+    },
+    {
+     "t": "for",
+     "start": 26.74,
+     "end": 27.3
+    },
+    {
+     "t": "goat",
+     "start": 27.3,
+     "end": 27.78
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter H",
+   "n": 8,
+   "text": "H is for hat.",
+   "start": 29.68,
+   "end": 32.42,
+   "pic": "country_H",
+   "words": [
+    {
+     "t": "H",
+     "start": 29.68,
+     "end": 31.3
+    },
+    {
+     "t": "is",
+     "start": 31.3,
+     "end": 31.72
+    },
+    {
+     "t": "for",
+     "start": 31.72,
+     "end": 32.02
+    },
+    {
+     "t": "hat",
+     "start": 32.02,
+     "end": 32.42
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter I",
+   "n": 9,
+   "text": "I is for igloo.",
+   "start": 32.9,
+   "end": 34.94,
+   "pic": "country_I",
+   "words": [
+    {
+     "t": "I",
+     "start": 32.9,
+     "end": 33.5
+    },
+    {
+     "t": "is",
+     "start": 33.5,
+     "end": 34.02
+    },
+    {
+     "t": "for",
+     "start": 34.02,
+     "end": 34.36
+    },
+    {
+     "t": "igloo",
+     "start": 34.36,
+     "end": 34.94
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter J",
+   "n": 10,
+   "text": "J is for jam.",
+   "start": 35.52,
+   "end": 36.96,
+   "pic": "country_J",
+   "words": [
+    {
+     "t": "J",
+     "start": 35.52,
+     "end": 35.64
+    },
+    {
+     "t": "is",
+     "start": 35.64,
+     "end": 36.3
+    },
+    {
+     "t": "for",
+     "start": 36.3,
+     "end": 36.6
+    },
+    {
+     "t": "jam",
+     "start": 36.6,
+     "end": 36.96
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter K",
+   "n": 11,
+   "text": "K is for kite.",
+   "start": 37.78,
+   "end": 39.26,
+   "pic": "country_K",
+   "words": [
+    {
+     "t": "K",
+     "start": 37.78,
+     "end": 37.92
+    },
+    {
+     "t": "is",
+     "start": 37.92,
+     "end": 38.62
+    },
+    {
+     "t": "for",
+     "start": 38.62,
+     "end": 38.92
+    },
+    {
+     "t": "kite",
+     "start": 38.92,
+     "end": 39.26
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter L",
+   "n": 12,
+   "text": "L is for lion.",
+   "start": 39.82,
+   "end": 41.64,
+   "pic": "country_L",
+   "words": [
+    {
+     "t": "L",
+     "start": 39.82,
+     "end": 40.24
+    },
+    {
+     "t": "is",
+     "start": 40.24,
+     "end": 40.9
+    },
+    {
+     "t": "for",
+     "start": 40.9,
+     "end": 41.14
+    },
+    {
+     "t": "lion",
+     "start": 41.14,
+     "end": 41.64
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter M",
+   "n": 13,
+   "text": "M is for moon.",
+   "start": 42.44,
+   "end": 43.84,
+   "pic": "country_M",
+   "words": [
+    {
+     "t": "M",
+     "start": 42.44,
+     "end": 42.72
+    },
+    {
+     "t": "is",
+     "start": 42.72,
+     "end": 43.16
+    },
+    {
+     "t": "for",
+     "start": 43.16,
+     "end": 43.44
+    },
+    {
+     "t": "moon",
+     "start": 43.44,
+     "end": 43.84
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter N",
+   "n": 14,
+   "text": "N is for nest.",
+   "start": 44.18,
+   "end": 45.94,
+   "pic": "country_N",
+   "words": [
+    {
+     "t": "N",
+     "start": 44.18,
+     "end": 44.44
+    },
+    {
+     "t": "is",
+     "start": 44.44,
+     "end": 44.88
+    },
+    {
+     "t": "for",
+     "start": 44.88,
+     "end": 45.16
+    },
+    {
+     "t": "nest",
+     "start": 45.16,
+     "end": 45.94
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter O",
+   "n": 15,
+   "text": "O is for octopus.",
+   "start": 57.7,
+   "end": 60.46,
+   "pic": "country_O",
+   "words": [
+    {
+     "t": "O",
+     "start": 57.7,
+     "end": 58.62
+    },
+    {
+     "t": "is",
+     "start": 58.62,
+     "end": 59.18
+    },
+    {
+     "t": "for",
+     "start": 59.18,
+     "end": 59.46
+    },
+    {
+     "t": "octopus",
+     "start": 59.46,
+     "end": 60.46
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter P",
+   "n": 16,
+   "text": "P is for pig.",
+   "start": 62.08,
+   "end": 64.66,
+   "pic": "country_P",
+   "words": [
+    {
+     "t": "P",
+     "start": 62.08,
+     "end": 63.0
+    },
+    {
+     "t": "is",
+     "start": 63.0,
+     "end": 63.74
+    },
+    {
+     "t": "for",
+     "start": 63.74,
+     "end": 64.02
+    },
+    {
+     "t": "pig",
+     "start": 64.02,
+     "end": 64.66
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Q",
+   "n": 17,
+   "text": "Q is for queen.",
+   "start": 64.66,
+   "end": 66.7,
+   "pic": "country_Q",
+   "words": [
+    {
+     "t": "Q",
+     "start": 64.66,
+     "end": 65.36
+    },
+    {
+     "t": "is",
+     "start": 65.36,
+     "end": 66.02
+    },
+    {
+     "t": "for",
+     "start": 66.02,
+     "end": 66.28
+    },
+    {
+     "t": "queen",
+     "start": 66.28,
+     "end": 66.7
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter R",
+   "n": 18,
+   "text": "R is for rabbit.",
+   "start": 66.7,
+   "end": 69.0,
+   "pic": "country_R",
+   "words": [
+    {
+     "t": "R",
+     "start": 66.7,
+     "end": 67.7
+    },
+    {
+     "t": "is",
+     "start": 67.7,
+     "end": 68.32
+    },
+    {
+     "t": "for",
+     "start": 68.32,
+     "end": 68.62
+    },
+    {
+     "t": "rabbit",
+     "start": 68.62,
+     "end": 69.0
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter S",
+   "n": 19,
+   "text": "S is for sun.",
+   "start": 69.0,
+   "end": 71.22,
+   "pic": "country_S",
+   "words": [
+    {
+     "t": "S",
+     "start": 69.0,
+     "end": 70.12
+    },
+    {
+     "t": "is",
+     "start": 70.12,
+     "end": 70.58
+    },
+    {
+     "t": "for",
+     "start": 70.58,
+     "end": 70.84
+    },
+    {
+     "t": "sun",
+     "start": 70.84,
+     "end": 71.22
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter T",
+   "n": 20,
+   "text": "T is for tree.",
+   "start": 71.22,
+   "end": 73.42,
+   "pic": "country_T",
+   "words": [
+    {
+     "t": "T",
+     "start": 71.22,
+     "end": 72.24
+    },
+    {
+     "t": "is",
+     "start": 72.24,
+     "end": 72.88
+    },
+    {
+     "t": "for",
+     "start": 72.88,
+     "end": 73.14
+    },
+    {
+     "t": "tree",
+     "start": 73.14,
+     "end": 73.42
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter U",
+   "n": 21,
+   "text": "U is for umbrella.",
+   "start": 75.64,
+   "end": 78.72,
+   "pic": "country_U",
+   "words": [
+    {
+     "t": "U",
+     "start": 75.64,
+     "end": 76.94
+    },
+    {
+     "t": "is",
+     "start": 76.94,
+     "end": 77.5
+    },
+    {
+     "t": "for",
+     "start": 77.5,
+     "end": 77.76
+    },
+    {
+     "t": "umbrella",
+     "start": 77.76,
+     "end": 78.72
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter V",
+   "n": 22,
+   "text": "V is for van.",
+   "start": 80.18,
+   "end": 83.22,
+   "pic": "country_V",
+   "words": [
+    {
+     "t": "V",
+     "start": 80.18,
+     "end": 81.62
+    },
+    {
+     "t": "is",
+     "start": 81.62,
+     "end": 82.04
+    },
+    {
+     "t": "for",
+     "start": 82.04,
+     "end": 82.34
+    },
+    {
+     "t": "van",
+     "start": 82.34,
+     "end": 83.22
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter W",
+   "n": 23,
+   "text": "W is for wolf.",
+   "start": 83.22,
+   "end": 85.0,
+   "pic": "country_W",
+   "words": [
+    {
+     "t": "W",
+     "start": 83.22,
+     "end": 83.7
+    },
+    {
+     "t": "is",
+     "start": 83.7,
+     "end": 84.34
+    },
+    {
+     "t": "for",
+     "start": 84.34,
+     "end": 84.58
+    },
+    {
+     "t": "wolf",
+     "start": 84.58,
+     "end": 85.0
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter X",
+   "n": 24,
+   "text": "X is for axe.",
+   "start": 85.0,
+   "end": 87.64,
+   "pic": "country_X",
+   "words": [
+    {
+     "t": "X",
+     "start": 85.0,
+     "end": 86.14
+    },
+    {
+     "t": "is",
+     "start": 86.14,
+     "end": 86.58
+    },
+    {
+     "t": "for",
+     "start": 86.58,
+     "end": 86.88
+    },
+    {
+     "t": "axe",
+     "start": 86.88,
+     "end": 87.64
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Y",
+   "n": 25,
+   "text": "Y is for yak.",
+   "start": 87.64,
+   "end": 89.4,
+   "pic": "country_Y",
+   "words": [
+    {
+     "t": "Y",
+     "start": 87.64,
+     "end": 88.26
+    },
+    {
+     "t": "is",
+     "start": 88.26,
+     "end": 88.86
+    },
+    {
+     "t": "for",
+     "start": 88.86,
+     "end": 89.1
+    },
+    {
+     "t": "yak",
+     "start": 89.1,
+     "end": 89.4
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Z",
+   "n": 26,
+   "text": "Z is for zebra.",
+   "start": 89.4,
+   "end": 92.88,
+   "pic": "country_Z",
+   "words": [
+    {
+     "t": "Z",
+     "start": 89.4,
+     "end": 90.5
+    },
+    {
+     "t": "is",
+     "start": 90.5,
+     "end": 91.18
+    },
+    {
+     "t": "for",
+     "start": 91.18,
+     "end": 91.4
+    },
+    {
+     "t": "zebra",
+     "start": 91.4,
+     "end": 92.88
+    }
+   ],
+   "timing": "measured"
+  }
+ ]
 }

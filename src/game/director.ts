@@ -11,7 +11,7 @@ import { buildGoCard, buildGameCard, PICK_CAST } from "../render/pick-cards";
 import { buildPark, stone, tickPlace } from "../render/places";
 import { createStage, type Stage } from "../render/stage";
 import { caption, debugLine, showTeacher } from "./chrome";
-import { closeKaraoke, karaokeScreen, loadAbcSong, loadLetterChant, songsForGroup } from "./karaoke";
+import { ABC_SONGS, SONG_LABELS, closeKaraoke, karaokeScreen, loadAbcSong, loadLetterChant, songsForGroup } from "./karaoke";
 import { reel } from "./story-reels";
 import { readMotion } from "./feel";
 import { createRound, type FeelInput, type Probe, type Round } from "./rounds";
@@ -44,7 +44,7 @@ const CAPTION: Record<GameId, string> = {
 
 const PRAISE = ["at_line_good_01", "at_line_good_02", "at_line_good_03", "at_line_good_04", "at_line_good_05", "at_line_good_06"];
 
-type Mode = "tap" | "map" | "slides" | "chant" | "song" | "pick" | "shout" | "play" | "celebrate" | "story" | "bonus";
+type Mode = "tap" | "map" | "slides" | "chant" | "song" | "pick" | "shout" | "play" | "celebrate" | "story" | "bonus" | "lineup";
 
 interface Held {
   question: Question | null;
@@ -162,6 +162,27 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     else if (next === "celebrate") void enterCelebrate(mineToken);
     else if (next === "story") void enterStory(mineToken);
     else if (next === "bonus") void enterBonus(mineToken);
+    else if (next === "lineup") enterLineup();
+  }
+
+  function enterLineup(): void {
+    const pose = new URLSearchParams(location.search).get("pose") || "idle";
+    stage.setSky(0xb9dcff, 0xe7f3ff, 0xf6efe2);
+    stage.setFog(0xd7ecff, 16, 30);
+    const ground = new THREE.Mesh(
+      new THREE.CircleGeometry(8, 48),
+      new THREE.MeshStandardMaterial({ color: 0xc5d4bc, roughness: 1 }),
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    usePlace(ground);
+    const row = ["amy", "ben", "mia", "sam", "alien", "zoey"] as const;
+    row.forEach((who, index) => {
+      const actor = spawn(who, (index - 2.5) * 0.95, 0, 0, pose as Parameters<Actor["setPose"]>[0]);
+      actor.root.add(namePlate(who));
+    });
+    stage.aim({ pos: new THREE.Vector3(0, 1.02, 4.6), look: new THREE.Vector3(0, 0.7, 0), fov: 34 });
+    busy = false;
   }
 
   function enterTap(mineToken: number): void {
@@ -418,6 +439,10 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (/^g[1-5]$/.test(route.which)) {
       mode = "story";
       finishStory(route.which, true);
+      return;
+    }
+    if (route.next === "bonus") {
+      go("bonus");
       return;
     }
     if (world.session.teacher) showTeacher();
@@ -842,10 +867,10 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       return;
     }
     caption("names");
-    world.songs.forEach((style, i) => {
-      const orb = stone(style.slice(0, 1), true, false);
-      orb.position.set(-4 + (i % 5) * 2, 0.2, i < 5 ? -1.2 : 0.6);
-      orb.userData.pick = `song:${style}`;
+    ABC_SONGS.forEach((id, i) => {
+      const orb = stone(SONG_LABELS[i], true, false);
+      orb.position.set(-4.2 + (i % 5) * 2.1, 0.2, i < 5 ? -1.2 : 0.6);
+      orb.userData.pick = `song:${id}`;
       stage.world.add(orb);
     });
     "abcdefghijklmnopqrstuvwxyz".split("").forEach((letter, i) => {
@@ -881,7 +906,8 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     }
     if (mode === "bonus" && id.startsWith("song:")) {
       juice.tap();
-      void say(`at_song_${id.slice(5)}`);
+      world.route = { scene: "song", which: id.slice(5), next: "bonus" };
+      go("song");
       return;
     }
     if (mode === "bonus" && id.startsWith("name:")) {
@@ -958,6 +984,11 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     const t = clock.elapsedTime;
     if (place) tickPlace(place, t);
     for (const actor of cast) actor.update(dt, stage.camera);
+    if (mode === "lineup") {
+      const cam = stage.camera.position;
+      for (const actor of cast) actor.face(cam.x, cam.z);
+      stage.aim({ pos: new THREE.Vector3(0, 1.02, 4.6), look: new THREE.Vector3(0, 0.7, 0), fov: 34 });
+    }
     const input = readInput();
     if (mode === "play" && round) round.update(dt, input, t);
     else if (mode === "map") {
@@ -1089,11 +1120,30 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
   void Promise.all([loadRigs(), loadKidFont()]).then(() => {
     document.documentElement.dataset.atReady = "1";
     window.dispatchEvent(new Event("at-ready"));
-    go("tap");
+    go(new URLSearchParams(location.search).get("lineup") === "1" ? "lineup" : "tap");
     clock.getDelta();
     requestAnimationFrame(frame);
   });
   return { go };
+}
+
+function namePlate(text: string): THREE.Sprite {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 64;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return new THREE.Sprite();
+  ctx.fillStyle = "rgba(18, 28, 24, 0.55)";
+  ctx.fillRect(16, 8, 224, 48);
+  ctx.fillStyle = "#f4f7f2";
+  ctx.font = "bold 36px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, 128, 32);
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true }));
+  sprite.position.set(0, 0.16, 0.62);
+  sprite.scale.set(0.72, 0.18, 1);
+  return sprite;
 }
 
 function wait(ms: number): Promise<void> {

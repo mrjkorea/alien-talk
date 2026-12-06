@@ -1,99 +1,817 @@
 {
-  "audio": "audio/songs/abc_10.mp3",
-  "title": "ABC 10",
-  "stub": true,
-  "lines": [
+ "id": "song_10_lullaby",
+ "kind": "song",
+ "title": "Alphabet song 10: Lullaby",
+ "audio": "audio/songs/10-lullaby.mp3",
+ "duration": 156.26,
+ "picBase": "karaoke/img/letter_cards/",
+ "picExt": ".jpg",
+ "lines": [
+  {
+   "section": "Letter A",
+   "n": 1,
+   "text": "A is for atom.",
+   "start": 0.0,
+   "end": 3.06,
+   "pic": "lullaby_A",
+   "words": [
     {
-      "t0": 0,
-      "t1": 3.25,
-      "text": "k l m n o p",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.5,
-          "w": "k"
-        },
-        {
-          "t0": 0.55,
-          "t1": 1.05,
-          "w": "l"
-        },
-        {
-          "t0": 1.1,
-          "t1": 1.6,
-          "w": "m"
-        },
-        {
-          "t0": 1.65,
-          "t1": 2.15,
-          "w": "n"
-        },
-        {
-          "t0": 2.2,
-          "t1": 2.7,
-          "w": "o"
-        },
-        {
-          "t0": 2.75,
-          "t1": 3.25,
-          "w": "p"
-        }
-      ]
+     "t": "A",
+     "start": 0.0,
+     "end": 0.5
     },
     {
-      "t0": 3.55,
-      "t1": 6.8,
-      "text": "k l m n o p",
-      "words": [
-        {
-          "t0": 3.55,
-          "t1": 4.05,
-          "w": "k"
-        },
-        {
-          "t0": 4.1,
-          "t1": 4.6,
-          "w": "l"
-        },
-        {
-          "t0": 4.65,
-          "t1": 5.15,
-          "w": "m"
-        },
-        {
-          "t0": 5.2,
-          "t1": 5.7,
-          "w": "n"
-        },
-        {
-          "t0": 5.75,
-          "t1": 6.25,
-          "w": "o"
-        },
-        {
-          "t0": 6.3,
-          "t1": 6.8,
-          "w": "p"
-        }
-      ]
+     "t": "is",
+     "start": 0.5,
+     "end": 1.8
+    },
+    {
+     "t": "for",
+     "start": 1.8,
+     "end": 2.46
+    },
+    {
+     "t": "atom",
+     "start": 2.46,
+     "end": 3.06
     }
-  ],
-  "backgrounds": [
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter B",
+   "n": 2,
+   "text": "B is for butterfly.",
+   "start": 4.06,
+   "end": 8.88,
+   "pic": "lullaby_B",
+   "words": [
     {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
+     "t": "B",
+     "start": 4.06,
+     "end": 5.46
     },
     {
-      "t0": 1.2,
-      "src": "assets/img/at_img_bg_playground.png"
+     "t": "is",
+     "start": 5.46,
+     "end": 7.02
     },
     {
-      "t0": 2.4,
-      "src": "assets/img/at_img_bg_forest.png"
+     "t": "for",
+     "start": 7.02,
+     "end": 7.7
     },
     {
-      "t0": 3.6,
-      "src": "assets/img/at_img_bg_street.png"
+     "t": "butterfly",
+     "start": 7.7,
+     "end": 8.88
     }
-  ]
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter C",
+   "n": 3,
+   "text": "C is for cactus.",
+   "start": 9.88,
+   "end": 13.62,
+   "pic": "lullaby_C",
+   "words": [
+    {
+     "t": "C",
+     "start": 9.88,
+     "end": 10.62
+    },
+    {
+     "t": "is",
+     "start": 10.62,
+     "end": 11.92
+    },
+    {
+     "t": "for",
+     "start": 11.92,
+     "end": 12.72
+    },
+    {
+     "t": "cactus",
+     "start": 12.72,
+     "end": 13.62
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter D",
+   "n": 4,
+   "text": "D is for dolphin.",
+   "start": 14.88,
+   "end": 18.76,
+   "pic": "lullaby_D",
+   "words": [
+    {
+     "t": "D",
+     "start": 14.88,
+     "end": 15.88
+    },
+    {
+     "t": "is",
+     "start": 15.88,
+     "end": 17.52
+    },
+    {
+     "t": "for",
+     "start": 17.52,
+     "end": 18.12
+    },
+    {
+     "t": "dolphin",
+     "start": 18.12,
+     "end": 18.76
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter E",
+   "n": 5,
+   "text": "E is for escalator.",
+   "start": 20.2,
+   "end": 24.7,
+   "pic": "lullaby_E",
+   "words": [
+    {
+     "t": "E",
+     "start": 20.2,
+     "end": 21.2
+    },
+    {
+     "t": "is",
+     "start": 21.2,
+     "end": 22.44
+    },
+    {
+     "t": "for",
+     "start": 22.44,
+     "end": 22.76
+    },
+    {
+     "t": "escalator",
+     "start": 22.76,
+     "end": 24.7
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter F",
+   "n": 6,
+   "text": "F is for forest.",
+   "start": 25.6,
+   "end": 29.82,
+   "pic": "lullaby_F",
+   "words": [
+    {
+     "t": "F",
+     "start": 25.6,
+     "end": 26.66
+    },
+    {
+     "t": "is",
+     "start": 26.66,
+     "end": 27.72
+    },
+    {
+     "t": "for",
+     "start": 27.72,
+     "end": 28.44
+    },
+    {
+     "t": "forest",
+     "start": 28.44,
+     "end": 29.82
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter G",
+   "n": 7,
+   "text": "G is for garbage.",
+   "start": 29.82,
+   "end": 35.0,
+   "pic": "lullaby_G",
+   "words": [
+    {
+     "t": "G",
+     "start": 29.82,
+     "end": 31.54
+    },
+    {
+     "t": "is",
+     "start": 31.54,
+     "end": 33.14
+    },
+    {
+     "t": "for",
+     "start": 33.14,
+     "end": 33.66
+    },
+    {
+     "t": "garbage",
+     "start": 33.66,
+     "end": 35.0
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter H",
+   "n": 8,
+   "text": "H is for hotel.",
+   "start": 35.0,
+   "end": 40.22,
+   "pic": "lullaby_H",
+   "words": [
+    {
+     "t": "H",
+     "start": 35.0,
+     "end": 36.76
+    },
+    {
+     "t": "is",
+     "start": 36.76,
+     "end": 38.18
+    },
+    {
+     "t": "for",
+     "start": 38.18,
+     "end": 39.02
+    },
+    {
+     "t": "hotel",
+     "start": 39.02,
+     "end": 40.22
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter I",
+   "n": 9,
+   "text": "I is for injury.",
+   "start": 40.22,
+   "end": 44.94,
+   "pic": "lullaby_I",
+   "words": [
+    {
+     "t": "I",
+     "start": 40.22,
+     "end": 41.98
+    },
+    {
+     "t": "is",
+     "start": 41.98,
+     "end": 43.68
+    },
+    {
+     "t": "for",
+     "start": 43.68,
+     "end": 44.26
+    },
+    {
+     "t": "injury",
+     "start": 44.26,
+     "end": 44.94
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter J",
+   "n": 10,
+   "text": "J is for jaguar.",
+   "start": 44.94,
+   "end": 51.0,
+   "pic": "lullaby_J",
+   "words": [
+    {
+     "t": "J",
+     "start": 44.94,
+     "end": 47.12
+    },
+    {
+     "t": "is",
+     "start": 47.12,
+     "end": 48.64
+    },
+    {
+     "t": "for",
+     "start": 48.64,
+     "end": 49.44
+    },
+    {
+     "t": "jaguar",
+     "start": 49.44,
+     "end": 51.0
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter K",
+   "n": 11,
+   "text": "K is for ketchup.",
+   "start": 53.78,
+   "end": 57.88,
+   "pic": "lullaby_K",
+   "words": [
+    {
+     "t": "K",
+     "start": 53.78,
+     "end": 55.18
+    },
+    {
+     "t": "is",
+     "start": 55.18,
+     "end": 56.58
+    },
+    {
+     "t": "for",
+     "start": 56.58,
+     "end": 57.14
+    },
+    {
+     "t": "ketchup",
+     "start": 57.14,
+     "end": 57.88
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter L",
+   "n": 12,
+   "text": "L is for lake.",
+   "start": 57.88,
+   "end": 62.92,
+   "pic": "lullaby_L",
+   "words": [
+    {
+     "t": "L",
+     "start": 57.88,
+     "end": 60.46
+    },
+    {
+     "t": "is",
+     "start": 60.46,
+     "end": 61.78
+    },
+    {
+     "t": "for",
+     "start": 61.78,
+     "end": 62.32
+    },
+    {
+     "t": "lake",
+     "start": 62.32,
+     "end": 62.92
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter M",
+   "n": 13,
+   "text": "M is for mitten.",
+   "start": 64.34,
+   "end": 68.3,
+   "pic": "lullaby_M",
+   "words": [
+    {
+     "t": "M",
+     "start": 64.34,
+     "end": 65.74
+    },
+    {
+     "t": "is",
+     "start": 65.74,
+     "end": 67.02
+    },
+    {
+     "t": "for",
+     "start": 67.02,
+     "end": 67.62
+    },
+    {
+     "t": "mitten",
+     "start": 67.62,
+     "end": 68.3
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter N",
+   "n": 14,
+   "text": "N is for noodle.",
+   "start": 68.3,
+   "end": 73.68,
+   "pic": "lullaby_N",
+   "words": [
+    {
+     "t": "N",
+     "start": 68.3,
+     "end": 70.96
+    },
+    {
+     "t": "is",
+     "start": 70.96,
+     "end": 72.24
+    },
+    {
+     "t": "for",
+     "start": 72.24,
+     "end": 72.8
+    },
+    {
+     "t": "noodle",
+     "start": 72.8,
+     "end": 73.68
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter O",
+   "n": 15,
+   "text": "O is for obstacle.",
+   "start": 73.68,
+   "end": 78.86,
+   "pic": "lullaby_O",
+   "words": [
+    {
+     "t": "O",
+     "start": 73.68,
+     "end": 75.92
+    },
+    {
+     "t": "is",
+     "start": 75.92,
+     "end": 77.44
+    },
+    {
+     "t": "for",
+     "start": 77.44,
+     "end": 78.04
+    },
+    {
+     "t": "obstacle",
+     "start": 78.04,
+     "end": 78.86
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter P",
+   "n": 16,
+   "text": "P is for penguin.",
+   "start": 78.86,
+   "end": 83.98,
+   "pic": "lullaby_P",
+   "words": [
+    {
+     "t": "P",
+     "start": 78.86,
+     "end": 81.06
+    },
+    {
+     "t": "is",
+     "start": 81.06,
+     "end": 82.6
+    },
+    {
+     "t": "for",
+     "start": 82.6,
+     "end": 83.32
+    },
+    {
+     "t": "penguin",
+     "start": 83.32,
+     "end": 83.98
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Q",
+   "n": 17,
+   "text": "Q is for quack.",
+   "start": 83.98,
+   "end": 88.92,
+   "pic": "lullaby_Q",
+   "words": [
+    {
+     "t": "Q",
+     "start": 83.98,
+     "end": 86.3
+    },
+    {
+     "t": "is",
+     "start": 86.3,
+     "end": 87.76
+    },
+    {
+     "t": "for",
+     "start": 87.76,
+     "end": 88.2
+    },
+    {
+     "t": "quack",
+     "start": 88.2,
+     "end": 88.92
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter R",
+   "n": 18,
+   "text": "R is for rock.",
+   "start": 88.92,
+   "end": 94.16,
+   "pic": "lullaby_R",
+   "words": [
+    {
+     "t": "R",
+     "start": 88.92,
+     "end": 91.5
+    },
+    {
+     "t": "is",
+     "start": 91.5,
+     "end": 93.08
+    },
+    {
+     "t": "for",
+     "start": 93.08,
+     "end": 93.46
+    },
+    {
+     "t": "rock",
+     "start": 93.46,
+     "end": 94.16
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter S",
+   "n": 19,
+   "text": "S is for sink.",
+   "start": 95.6,
+   "end": 99.36,
+   "pic": "lullaby_S",
+   "words": [
+    {
+     "t": "S",
+     "start": 95.6,
+     "end": 97.0
+    },
+    {
+     "t": "is",
+     "start": 97.0,
+     "end": 98.26
+    },
+    {
+     "t": "for",
+     "start": 98.26,
+     "end": 98.7
+    },
+    {
+     "t": "sink",
+     "start": 98.7,
+     "end": 99.36
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter T",
+   "n": 20,
+   "text": "T is for train.",
+   "start": 99.36,
+   "end": 104.58,
+   "pic": "lullaby_T",
+   "words": [
+    {
+     "t": "T",
+     "start": 99.36,
+     "end": 101.92
+    },
+    {
+     "t": "is",
+     "start": 101.92,
+     "end": 103.6
+    },
+    {
+     "t": "for",
+     "start": 103.6,
+     "end": 103.86
+    },
+    {
+     "t": "train",
+     "start": 103.86,
+     "end": 104.58
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter U",
+   "n": 21,
+   "text": "U is for upgrade.",
+   "start": 104.58,
+   "end": 108.16,
+   "pic": "lullaby_U",
+   "words": [
+    {
+     "t": "U",
+     "start": 104.58,
+     "end": 106.18
+    },
+    {
+     "t": "is",
+     "start": 106.18,
+     "end": 106.56
+    },
+    {
+     "t": "for",
+     "start": 106.56,
+     "end": 106.9
+    },
+    {
+     "t": "upgrade",
+     "start": 106.9,
+     "end": 108.16
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter V",
+   "n": 22,
+   "text": "V is for volcano.",
+   "start": 108.16,
+   "end": 112.52,
+   "pic": "lullaby_V",
+   "words": [
+    {
+     "t": "V",
+     "start": 108.16,
+     "end": 109.76
+    },
+    {
+     "t": "is",
+     "start": 109.76,
+     "end": 111.4
+    },
+    {
+     "t": "for",
+     "start": 111.4,
+     "end": 111.76
+    },
+    {
+     "t": "volcano",
+     "start": 111.76,
+     "end": 112.52
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter W",
+   "n": 23,
+   "text": "W is for wood.",
+   "start": 116.44,
+   "end": 120.22,
+   "pic": "lullaby_W",
+   "words": [
+    {
+     "t": "W",
+     "start": 116.44,
+     "end": 117.84
+    },
+    {
+     "t": "is",
+     "start": 117.84,
+     "end": 119.24
+    },
+    {
+     "t": "for",
+     "start": 119.24,
+     "end": 119.56
+    },
+    {
+     "t": "wood",
+     "start": 119.56,
+     "end": 120.22
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter X",
+   "n": 24,
+   "text": "X is for hoax.",
+   "start": 121.68,
+   "end": 125.5,
+   "pic": "lullaby_X",
+   "words": [
+    {
+     "t": "X",
+     "start": 121.68,
+     "end": 123.08
+    },
+    {
+     "t": "is",
+     "start": 123.08,
+     "end": 124.42
+    },
+    {
+     "t": "for",
+     "start": 124.42,
+     "end": 124.76
+    },
+    {
+     "t": "hoax",
+     "start": 124.76,
+     "end": 125.5
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Y",
+   "n": 25,
+   "text": "Y is for yodel.",
+   "start": 125.5,
+   "end": 130.42,
+   "pic": "lullaby_Y",
+   "words": [
+    {
+     "t": "Y",
+     "start": 125.5,
+     "end": 128.04
+    },
+    {
+     "t": "is",
+     "start": 128.04,
+     "end": 129.04
+    },
+    {
+     "t": "for",
+     "start": 129.04,
+     "end": 129.66
+    },
+    {
+     "t": "yodel",
+     "start": 129.66,
+     "end": 130.42
+    }
+   ],
+   "timing": "measured"
+  },
+  {
+   "section": "Letter Z",
+   "n": 26,
+   "text": "Z is for zucchini.",
+   "start": 130.42,
+   "end": 135.96,
+   "pic": "lullaby_Z",
+   "words": [
+    {
+     "t": "Z",
+     "start": 130.42,
+     "end": 133.2
+    },
+    {
+     "t": "is",
+     "start": 133.2,
+     "end": 134.24
+    },
+    {
+     "t": "for",
+     "start": 134.24,
+     "end": 134.74
+    },
+    {
+     "t": "zucchini",
+     "start": 134.74,
+     "end": 135.96
+    }
+   ],
+   "timing": "measured"
+  }
+ ]
 }

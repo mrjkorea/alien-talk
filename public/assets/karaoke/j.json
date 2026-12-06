@@ -1,236 +1,207 @@
 {
-  "audio": "audio/chants/chant6_j.mp3",
-  "title": "J",
-  "stub": true,
-  "lines": [
-    {
-      "t0": 0.0,
-      "t1": 1.92,
-      "text": "jam jam jam jam",
-      "words": [
-        {
-          "t0": 0.0,
-          "t1": 0.44,
-          "w": "jam"
-        },
-        {
-          "t0": 0.48,
-          "t1": 0.92,
-          "w": "jam"
-        },
-        {
-          "t0": 0.96,
-          "t1": 1.4,
-          "w": "jam"
-        },
-        {
-          "t0": 1.44,
-          "t1": 1.88,
-          "w": "jam"
-        }
-      ]
-    },
-    {
-      "t0": 2.1,
-      "t1": 4.02,
-      "text": "jam jam jam jam",
-      "words": [
-        {
-          "t0": 2.1,
-          "t1": 2.54,
-          "w": "jam"
-        },
-        {
-          "t0": 2.58,
-          "t1": 3.02,
-          "w": "jam"
-        },
-        {
-          "t0": 3.06,
-          "t1": 3.5,
-          "w": "jam"
-        },
-        {
-          "t0": 3.54,
-          "t1": 3.98,
-          "w": "jam"
-        }
-      ]
-    },
-    {
-      "t0": 4.2,
-      "t1": 6.12,
-      "text": "jet jet jam jam",
-      "words": [
-        {
-          "t0": 4.2,
-          "t1": 4.64,
-          "w": "jet"
-        },
-        {
-          "t0": 4.68,
-          "t1": 5.12,
-          "w": "jet"
-        },
-        {
-          "t0": 5.16,
-          "t1": 5.6,
-          "w": "jam"
-        },
-        {
-          "t0": 5.64,
-          "t1": 6.08,
-          "w": "jam"
-        }
-      ]
-    },
-    {
-      "t0": 6.3,
-      "t1": 7.74,
-      "text": "jig jig jam",
-      "words": [
-        {
-          "t0": 6.3,
-          "t1": 6.74,
-          "w": "jig"
-        },
-        {
-          "t0": 6.78,
-          "t1": 7.22,
-          "w": "jig"
-        },
-        {
-          "t0": 7.26,
-          "t1": 7.7,
-          "w": "jam"
-        }
-      ]
-    },
-    {
-      "t0": 7.92,
-      "t1": 9.84,
-      "text": "jam al jam al",
-      "words": [
-        {
-          "t0": 7.92,
-          "t1": 8.36,
-          "w": "jam"
-        },
-        {
-          "t0": 8.4,
-          "t1": 8.84,
-          "w": "al"
-        },
-        {
-          "t0": 8.88,
-          "t1": 9.32,
-          "w": "jam"
-        },
-        {
-          "t0": 9.36,
-          "t1": 9.8,
-          "w": "al"
-        }
-      ]
-    },
-    {
-      "t0": 10.02,
-      "t1": 11.94,
-      "text": "jet jig job jog",
-      "words": [
-        {
-          "t0": 10.02,
-          "t1": 10.46,
-          "w": "jet"
-        },
-        {
-          "t0": 10.5,
-          "t1": 10.94,
-          "w": "jig"
-        },
-        {
-          "t0": 10.98,
-          "t1": 11.42,
-          "w": "job"
-        },
-        {
-          "t0": 11.46,
-          "t1": 11.9,
-          "w": "jog"
-        }
-      ]
-    },
-    {
-      "t0": 12.12,
-      "t1": 14.04,
-      "text": "job jog job jog",
-      "words": [
-        {
-          "t0": 12.12,
-          "t1": 12.56,
-          "w": "job"
-        },
-        {
-          "t0": 12.6,
-          "t1": 13.04,
-          "w": "jog"
-        },
-        {
-          "t0": 13.08,
-          "t1": 13.52,
-          "w": "job"
-        },
-        {
-          "t0": 13.56,
-          "t1": 14.0,
-          "w": "jog"
-        }
-      ]
-    },
-    {
-      "t0": 14.22,
-      "t1": 16.14,
-      "text": "jam jam jam jam jet jet",
-      "words": [
-        {
-          "t0": 14.22,
-          "t1": 14.66,
-          "w": "jam jam"
-        },
-        {
-          "t0": 14.7,
-          "t1": 15.14,
-          "w": "jam jam"
-        },
-        {
-          "t0": 15.18,
-          "t1": 15.62,
-          "w": "jet"
-        },
-        {
-          "t0": 15.66,
-          "t1": 16.1,
-          "w": "jet"
-        }
-      ]
-    }
+ "id": "chant_j",
+ "kind": "chant",
+ "letter": "j",
+ "title": "Chant J",
+ "audio": "audio/chants/chant6_J.mp3",
+ "duration": 62.14,
+ "picBase": "karaoke/img/chant_words/",
+ "picExt": ".jpg",
+ "wordAudioBase": "audio/words/",
+ "voiced": [
+  [
+   17.83,
+   21.0
   ],
-  "backgrounds": [
-    {
-      "t0": 0.0,
-      "src": "assets/img/at_img_bg_clearing.png"
-    },
-    {
-      "t0": 2.2,
-      "src": "assets/img/at_img_bg_playground.png"
-    },
-    {
-      "t0": 4.4,
-      "src": "assets/img/at_img_bg_forest.png"
-    },
-    {
-      "t0": 6.6,
-      "src": "assets/img/at_img_bg_street.png"
-    }
+  [
+   22.77,
+   25.63
+  ],
+  [
+   27.34,
+   35.78
   ]
+ ],
+ "lines": [
+  {
+   "section": "Chant",
+   "n": 1,
+   "text": "jam jam jam jam jam",
+   "start": 17.83,
+   "end": 21.0,
+   "pic": "J_jam",
+   "words": [
+    {
+     "t": "jam",
+     "start": 17.83,
+     "end": 18.46
+    },
+    {
+     "t": "jam",
+     "start": 18.46,
+     "end": 19.1
+    },
+    {
+     "t": "jam",
+     "start": 19.1,
+     "end": 19.73
+    },
+    {
+     "t": "jam",
+     "start": 19.73,
+     "end": 20.37
+    },
+    {
+     "t": "jam",
+     "start": 20.37,
+     "end": 21.0
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 2,
+   "text": "jar jar jar jar jar",
+   "start": 22.77,
+   "end": 25.63,
+   "pic": "J_jar",
+   "words": [
+    {
+     "t": "jar",
+     "start": 22.77,
+     "end": 23.34
+    },
+    {
+     "t": "jar",
+     "start": 23.34,
+     "end": 23.91
+    },
+    {
+     "t": "jar",
+     "start": 23.91,
+     "end": 24.49
+    },
+    {
+     "t": "jar",
+     "start": 24.49,
+     "end": 25.06
+    },
+    {
+     "t": "jar",
+     "start": 25.06,
+     "end": 25.63
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 3,
+   "text": "jug jug jug jug jug",
+   "start": 27.34,
+   "end": 30.15,
+   "pic": "J_jug",
+   "words": [
+    {
+     "t": "jug",
+     "start": 27.34,
+     "end": 27.9
+    },
+    {
+     "t": "jug",
+     "start": 27.9,
+     "end": 28.47
+    },
+    {
+     "t": "jug",
+     "start": 28.47,
+     "end": 29.03
+    },
+    {
+     "t": "jug",
+     "start": 29.03,
+     "end": 29.59
+    },
+    {
+     "t": "jug",
+     "start": 29.59,
+     "end": 30.15
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 4,
+   "text": "jet jet jet jet jet",
+   "start": 30.15,
+   "end": 32.97,
+   "pic": "J_jet",
+   "words": [
+    {
+     "t": "jet",
+     "start": 30.15,
+     "end": 30.72
+    },
+    {
+     "t": "jet",
+     "start": 30.72,
+     "end": 31.28
+    },
+    {
+     "t": "jet",
+     "start": 31.28,
+     "end": 31.84
+    },
+    {
+     "t": "jet",
+     "start": 31.84,
+     "end": 32.4
+    },
+    {
+     "t": "jet",
+     "start": 32.4,
+     "end": 32.97
+    }
+   ],
+   "timing": "estimated"
+  },
+  {
+   "section": "Chant",
+   "n": 5,
+   "text": "jeep jeep jeep jeep jeep",
+   "start": 32.97,
+   "end": 35.78,
+   "pic": "J_jeep",
+   "words": [
+    {
+     "t": "jeep",
+     "start": 32.97,
+     "end": 33.53
+    },
+    {
+     "t": "jeep",
+     "start": 33.53,
+     "end": 34.09
+    },
+    {
+     "t": "jeep",
+     "start": 34.09,
+     "end": 34.65
+    },
+    {
+     "t": "jeep",
+     "start": 34.65,
+     "end": 35.22
+    },
+    {
+     "t": "jeep",
+     "start": 35.22,
+     "end": 35.78
+    }
+   ],
+   "timing": "estimated"
+  }
+ ]
 }
