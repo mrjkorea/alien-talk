@@ -196,18 +196,19 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
       const prev = a.tween;
       a.tween = { fx: a.x, fy: a.y, tx, ty, t0: performance.now(), dur: Math.max(1, dur), hop, done: res };
       prev?.done?.();
-      state.moves = (state.moves as number) + 1;
+      if (a.who === "alien") state.moves = (state.moves as number) + 1;
     });
   }
 
   const zoey = { a: null as Actor | null };
-  function bark(): void {
-    o.bark();
+  // One clip at a time: the bark (or whine) plays to its end before the next line starts.
+  async function bark(): Promise<void> {
     if (zoey.a) zoey.a.wag = performance.now();
+    await say("at_line_zoey_bark_happy");
   }
-  function whine(): void {
+  async function whine(): Promise<void> {
     state.wrongs = ((state.wrongs as number) || 0) + 1;
-    o.whine();
+    await say("at_line_zoey_whine_soft");
   }
 
   async function say(id: string): Promise<void> {
@@ -460,7 +461,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
     buttons.length = 0;
     for (const a of actors) a.jump = performance.now() + Math.random() * 200;
     burst();
-    bark();
+    await bark();
     await say("at_line_cheer_group");
     burst(80);
     for (const a of actors) a.jump = performance.now();
@@ -471,7 +472,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
   }
 
   async function praise(): Promise<void> {
-    bark();
+    await bark();
     roundsDone += 1;
     state.rounds = roundsDone;
     const lines = ["at_line_good_01", "at_line_good_02", "at_line_good_03", "at_line_good_04", "at_line_good_05", "at_line_good_06"];
@@ -572,7 +573,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
         ok = await ballP;
         if (ok) await praise();
         else {
-          whine();
+          await whine();
           await wait(900);
         }
         await wait(400);
@@ -651,6 +652,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
         vy = 0;
       }
       if (vx || vy) {
+        state.moves = (state.moves as number) + 1;
         alien.x = Math.max(80, Math.min(1200, alien.x + vx * dt));
         alien.y = Math.max(450, Math.min(712, alien.y + vy * dt));
         if (Math.abs(vx) > 5) alien.flip = vx < 0;
@@ -687,7 +689,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
           await praise();
         } else {
           lastWrong = who;
-          whine();
+          await whine();
           await wait(700);
           await sound();
         }
@@ -754,7 +756,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
           }
           await praise();
         } else {
-          whine();
+          await whine();
           await wait(900);
         }
       }
@@ -827,7 +829,7 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
           await moveTo(kid, spots[i], groundY - 2, 400, 20);
         } else {
           kid.jump = performance.now();
-          whine();
+          await whine();
           await wait(700);
           await sound();
         }
@@ -883,12 +885,12 @@ export function runGame2D(o: Game2DOptions): Game2DHandle {
         state.col = col;
         sq.lit = 1;
         await moveTo(alien, sq.x, sq.y + 34, 520, 60);
-        bark();
+        await bark();
         roundsDone += 1;
         state.rounds = roundsDone;
         await wait(250);
       } else {
-        whine();
+        await whine();
         await wait(800);
       }
     }
