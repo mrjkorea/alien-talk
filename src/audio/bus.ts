@@ -158,6 +158,11 @@ export class AudioBus {
     if (stand) {
       if (await this.playUrl(stand, my, id, "standin")) return;
     }
+    // Clips shipped in the game build but not in the asset pack (e.g. at_line_thisis_<x>, Amy's voice).
+    if (id.startsWith("at_line_thisis_")) {
+      const base = import.meta.env.BASE_URL || "/";
+      if (await this.playUrl(`${base.endsWith("/") ? base : `${base}/`}assets/audio/${id}.mp3`, my, id, "file")) return;
+    }
     const entry = this.book.entry(id);
     const script = entry && typeof entry.script === "string" ? entry.script : "";
     if (this.tts && script && spoken(entry?.type, id) && speakable(script)) {

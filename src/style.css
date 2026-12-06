@@ -582,6 +582,22 @@ html[dir="rtl"] #lang-wrap {
   from { transform: translateY(0) scaleY(1); }
   to { transform: translateY(-1.2vh) scaleY(1.015); }
 }
+#letterslide .letterslide-next {
+  position: absolute;
+  right: 5vw;
+  bottom: 6vh;
+  pointer-events: auto;
+  cursor: pointer;
+  font-family: Fredoka, "Trebuchet MS", Verdana, sans-serif;
+  font-weight: 700;
+  font-size: 34px;
+  padding: 14px 34px;
+  border: 0;
+  border-radius: 40px;
+  background: #ffb703;
+  color: #1d3557;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+}
 #letterslide .letterslide-letter {
   font-family: Fredoka, "Trebuchet MS", Verdana, sans-serif;
   font-weight: 700;

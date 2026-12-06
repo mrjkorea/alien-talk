@@ -35,6 +35,20 @@ export function setSlideTalking(on: boolean): void {
   root?.classList.toggle("talking", on);
 }
 
+/** A big Next button appears once Amy has finished. */
+export function showSlideNext(onNext: () => void): void {
+  if (!root || root.querySelector(".letterslide-next")) return;
+  const next = document.createElement("button");
+  next.type = "button";
+  next.className = "letterslide-next";
+  next.textContent = "Next ▶";
+  next.addEventListener("click", (event) => {
+    event.stopPropagation();
+    onNext();
+  });
+  root.appendChild(next);
+}
+
 export function closeLetterSlide(): void {
   root?.remove();
   root = null;

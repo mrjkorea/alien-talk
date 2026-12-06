@@ -14,7 +14,7 @@ import { caption, debugLine, showTeacher } from "./chrome";
 import { ABC_SONGS, SONG_LABELS, closeKaraoke, karaokeScreen, loadAbcSong, loadLetterChant, songsForGroup } from "./karaoke";
 import { reel } from "./story-reels";
 import { buildMiniRounds, closeMiniScreen, MINI_ROUNDS, openMiniScreen } from "./minitest-screen";
-import { closeLetterSlide, openLetterSlide, setSlideTalking } from "./letter-slide";
+import { closeLetterSlide, openLetterSlide, setSlideTalking, showSlideNext } from "./letter-slide";
 import { readMotion } from "./feel";
 import { runGame2D, type Game2DHandle } from "./games2d";
 import { createRound, type FeelInput, type Probe, type Round } from "./rounds";
@@ -351,23 +351,27 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (!live(mineToken)) return;
     const id = world.focus.toLowerCase();
     world.audio?.stop();
-    // "This is the letter A" -> the letter name; "It says /a/" -> the sound, twice.
-    for (const clipId of [`at_name_${id}`, `at_sound_${id}`, `at_sound_${id}`]) {
-      await wait(fast ? 10 : 450);
+    busy = true;
+    // Amy: "This is the letter X. It says" then the letter's sound. One clip at a time.
+    for (const clipId of [`at_line_thisis_${id}`, `at_sound_${id}`]) {
+      await wait(fast ? 10 : 400);
       if (!live(mineToken)) return;
       setSlideTalking(true);
       await say(clipId);
       setSlideTalking(false);
       if (!live(mineToken)) return;
     }
-    await wait(fast ? 10 : 700);
+    // The slide stays up 2 s after the audio, then a Next button waits for the child (no auto-jump).
+    await wait(fast ? 10 : 2000);
     if (!live(mineToken)) return;
-    if (world.session.teacher) {
-      busy = false;
+    busy = false;
+    if (fast) {
       advanceSlide();
       return;
     }
-    advanceSlide();
+    showSlideNext(() => {
+      if (mode === "slides" && live(mineToken)) advanceSlide();
+    });
   }
 
   function advanceSlide(): void {
@@ -1088,7 +1092,9 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       void beginFromTap();
       return;
     }
-    if (mode === "slides") advanceSlide();
+    if (mode === "slides") {
+      if (!busy) advanceSlide();
+    }
     else if (mode === "chant" || mode === "song") karaokeScreen().skip();
     else if (mode === "shout") go("play");
     else if (mode === "story") {

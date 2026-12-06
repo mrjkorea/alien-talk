@@ -112,6 +112,11 @@ export const NEUTRAL_BACKGROUND = "assets/img/at_img_bg_clearing.png";
 const PICTURE_LEAD = 0.15;
 
 /** The picture of the most recent word (by start time) that carries one, up to `time`. */
+function firstPicture(track: KaraokeTrack): string {
+  for (const line of track.lines) for (const word of line.words) if (word.pic) return picturePath(track, word.pic);
+  return "";
+}
+
 function lastPicture(track: KaraokeTrack, time: number): string {
   let best = "";
   let bestT = -1;
@@ -246,7 +251,8 @@ export function frameAt(track: KaraokeTrack, time: number): KaraokeFrame {
   const nextT0 = track.lines[line + 1]?.t0 ?? Infinity;
   const inside = !!row && time >= row.t0 && time < Math.min(nextT0, row.t1 + 1.2);
   // The picture switches on the object word's onset (a 0.15 s lead hides the image swap) and holds until the next one.
-  const shown = lastPicture(track, time + PICTURE_LEAD);
+  // Chants open on their first object picture (never a blank scene while the intro plays).
+  const shown = lastPicture(track, time + PICTURE_LEAD) || (track.letter ? firstPicture(track) : "");
   const usesWordPics = track.lines.some((item) => item.words.some((word) => !!word.pic));
   const bg = shown && !isLetterCard(shown) ? shown : usesWordPics ? NEUTRAL_BACKGROUND : backdropFor(track, row);
   if (!row || !inside) return { line, word: -2, background: bg };
@@ -491,6 +497,8 @@ function createKaraokeScreen(): KaraokeScreen {
       root.hidden = false;
       root.dataset.karaoke = next.title || next.kind || "chant";
       delete root.dataset.bg;
+      // Paint the opening picture at once, before the audio and pictures finish loading.
+      setBackground(frameAt(next, 0).background || NEUTRAL_BACKGROUND);
       const src = resolveMedia(next.audio, nextBase);
       song.src = src;
       begin("listen");
