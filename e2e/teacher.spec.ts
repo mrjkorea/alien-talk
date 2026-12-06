@@ -190,3 +190,29 @@ test("teacher deep links open the letter and step", async ({ page }) => {
   }
   expect(errors).toEqual([]);
 });
+
+test("teacher panel links every story video", async ({ page }) => {
+  const errors: string[] = [];
+  watch(page, errors);
+  await page.goto("/alien-talk/?teacher=1&debug=1&tts=0");
+  await page.waitForFunction(() => document.documentElement.dataset.atReady === "1");
+  await expect(page.locator("#teacher [data-letter][data-step]")).toHaveCount(26 * 8);
+  await expect(page.locator("#teacher [data-video]")).toHaveCount(35);
+  await page.locator('#teacher [data-video="at_vid_opening_s09b"]').click();
+  await page.waitForFunction(() => {
+    const clip = document.getElementById("clip") as HTMLVideoElement | null;
+    return !!clip && !clip.hidden && clip.currentSrc.includes("at_vid_opening_s09b");
+  });
+  expect(errors).toEqual([]);
+});
+
+test("a video deep link plays that shot", async ({ page }) => {
+  const errors: string[] = [];
+  watch(page, errors);
+  await page.goto("/alien-talk/?teacher=1&debug=1&tts=0&video=at_vid_shout_hide");
+  await page.waitForFunction(() => {
+    const clip = document.getElementById("clip") as HTMLVideoElement | null;
+    return !!clip && !clip.hidden && clip.currentSrc.includes("at_vid_shout_hide");
+  });
+  expect(errors).toEqual([]);
+});

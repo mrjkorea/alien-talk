@@ -1,6 +1,7 @@
 import { t, fillLanguageSelect, onLocale, setLocale, getLocale } from "../i18n";
 import { freshProgress, letterState } from "../curriculum/progress";
 import { GAME_IDS, ensureFinale, ensureLetter, entryOf, order, replaceProgress, save, setLocaleOnProgress, world, type GameId } from "./world";
+import { everyVideo } from "./story-reels";
 
 let goImpl: (name: string) => void = () => undefined;
 
@@ -59,7 +60,12 @@ export function bindChrome(): void {
     const params = new URLSearchParams(window.location.search);
     const letter = (params.get("letter") || "").toLowerCase();
     const step = params.get("step") || "";
-    if (letter && canonStep(step)) {
+    const video = params.get("video") || "";
+    if (video.startsWith("at_vid_")) {
+      const start = () => playTeacherVideo(video);
+      if (document.documentElement.dataset.atReady === "1") start();
+      else window.addEventListener("at-ready", start, { once: true });
+    } else if (letter && canonStep(step)) {
       const start = () => {
         void jumpTo(letter, step);
       };
@@ -227,6 +233,20 @@ function buildTeacher(): void {
     }
   }
   panel.appendChild(grid);
+  const videos = document.createElement("p");
+  videos.textContent = t("teacher_videos");
+  panel.appendChild(videos);
+  const videoRow = document.createElement("div");
+  videoRow.className = "grid";
+  for (const item of everyVideo()) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.video = item.id;
+    button.textContent = item.id.replace(/^at_vid_/, "").replaceAll("_", " ");
+    button.addEventListener("click", () => playTeacherVideo(item.id));
+    videoRow.appendChild(button);
+  }
+  panel.appendChild(videoRow);
   const cards = document.createElement("button");
   cards.type = "button";
   cards.textContent = t("teacher_cards");
@@ -292,6 +312,17 @@ function canonStep(step: string): "slides" | "rap" | "pick" | "mini" | GameId | 
   if (name === "hop") return "hopscotch";
   if ((GAME_IDS as readonly string[]).includes(name)) return name as GameId;
   return "";
+}
+
+function playTeacherVideo(id: string): void {
+  window.setTimeout(() => {
+    world.session.teacher = true;
+    world.route = { scene: "story", which: id, next: "map" };
+    const panel = document.getElementById("teacher");
+    if (panel) panel.hidden = true;
+    syncBack();
+    go("story");
+  }, 0);
 }
 
 async function jumpTo(letter: string, step: string): Promise<void> {
