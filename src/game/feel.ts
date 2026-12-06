@@ -73,7 +73,7 @@ function clamp(n: number, lo: number, hi: number): number {
 export function slide(x: number, z: number, radius: number, solids: Solid[], bounds: Bounds): { x: number; z: number } {
   let px = clamp(x, bounds.minX + radius, bounds.maxX - radius);
   let pz = clamp(z, bounds.minZ + radius, bounds.maxZ - radius);
-  for (let pass = 0; pass < 3; pass++) {
+  for (let pass = 0; pass < 6; pass++) {
     for (const s of solids) {
       const cx = clamp(px, s.x - s.hx, s.x + s.hx);
       const cz = clamp(pz, s.z - s.hz, s.z + s.hz);
@@ -97,6 +97,37 @@ export function slide(x: number, z: number, radius: number, solids: Solid[], bou
     pz = clamp(pz, bounds.minZ + radius, bounds.maxZ - radius);
   }
   return { x: px, z: pz };
+}
+
+/**
+ * Final placement for a body that must touch neither a prop nor another body.
+ * Slides first; if it is pinned (prop on one side, a body on the other), it takes the nearest
+ * clear point on small rings around it (never more than 1.1 m, so it never reads as a teleport).
+ */
+export function clearSpot(
+  x: number,
+  z: number,
+  radius: number,
+  solids: Solid[],
+  others: { x: number; z: number; r: number }[],
+  bounds: Bounds,
+): { x: number; z: number } {
+  const first = slide(x, z, radius, solids, bounds);
+  // Everyone first; if that is impossible, the first body listed (the player) still wins.
+  for (const near of [others, others.slice(0, 1)]) {
+    const clean = (px: number, pz: number) =>
+      !solids.some((s) => overlap(px, pz, radius, s) > 0.01) && !near.some((o) => Math.hypot(px - o.x, pz - o.z) < radius + o.r - 0.02);
+    if (clean(first.x, first.z)) return first;
+    for (const ring of [0.2, 0.35, 0.5, 0.7, 0.9, 1.1]) {
+      for (let k = 0; k < 24; k++) {
+        const a = (k / 24) * Math.PI * 2;
+        const px = clamp(x + Math.cos(a) * ring, bounds.minX + radius, bounds.maxX - radius);
+        const pz = clamp(z + Math.sin(a) * ring, bounds.minZ + radius, bounds.maxZ - radius);
+        if (clean(px, pz)) return { x: px, z: pz };
+      }
+    }
+  }
+  return first;
 }
 
 const OPEN: Bounds = { minX: -200, maxX: 200, minZ: -200, maxZ: 200 };

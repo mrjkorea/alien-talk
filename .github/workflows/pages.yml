@@ -28,7 +28,7 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test e2e/rig.spec.ts e2e/overlap.spec.ts
-      # TODO(ship 2026-12-06): teacher.spec (all 208 deep links) takes ~10 min; run it locally/nightly and restore here.
+      # teacher.spec (all 208 deep links, ~10 min) runs in nightly.yml.
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

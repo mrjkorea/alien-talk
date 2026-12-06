@@ -7,7 +7,7 @@ import type { Juice } from "../render/juice";
 import { buildGym, buildPlayground, buildStreet } from "../render/places";
 import type { Stage } from "../render/stage";
 import type { GameId } from "./world";
-import { collectBlocks, createChase, createMover, easeFromCamera, holdDepth, publishMotion, separate, slide, steer, type Bounds, type Solid } from "./feel";
+import { clearSpot, collectBlocks, createChase, createMover, easeFromCamera, holdDepth, publishMotion, separate, slide, steer, type Bounds, type Solid } from "./feel";
 import { hideRound } from "./hide";
 import { hopRound } from "./hop";
 
@@ -667,7 +667,12 @@ function tag(host: RoundHost): Round {
         { x, z, r: 0.72 },
         ...kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.48 })),
       ]);
-      zoey.root.position.set(dogClear.x, 0, dogClear.z);
+      // Last word goes to the props: pushing Zoey off people must never leave her inside a prop.
+      const dogFinal = clearSpot(dogClear.x, dogClear.z, 0.38, solids, [
+        { x, z, r: 0.44 },
+        ...kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.4 })),
+      ], yard);
+      zoey.root.position.set(dogFinal.x, 0, dogFinal.z);
       zoey.update(dt, stage.camera);
       if (!host.busy()) {
         for (const kid of kids) {

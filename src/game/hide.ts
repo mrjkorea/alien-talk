@@ -4,7 +4,7 @@ import { createActor, KIDS, type Actor, type Who } from "../render/cast";
 import { trotZoey } from "../render/companion";
 import { confetti, dust } from "../render/fx";
 import { bigTrunk, buildDeepForest, crateStack, flapBird, hideBush, landedShip, makeBird, type Bird, type HideSpot } from "../render/scenery";
-import { capStep, collectBlocks, createChase, createMover, easeFromCamera, overlap, publishMotion, separate, slide, steer, type Bounds, type Solid } from "./feel";
+import { capStep, clearSpot, collectBlocks, createChase, createMover, easeFromCamera, overlap, publishMotion, separate, slide, steer, type Bounds, type Solid } from "./feel";
 import type { Probe, Round, RoundHost } from "./rounds";
 
 type SpotState = "hidden" | "peek" | "out" | "empty" | "flushed";
@@ -512,7 +512,12 @@ export function hideRound(host: RoundHost): Round {
         radius: 0.4,
         others: [{ x, z, r: 0.55 }, ...watchers.map((w) => ({ x: w.x, z: w.z, r: 0.46 }))],
       });
-      zoey.root.position.set(dogOff.x, 0, dogOff.z);
+      // Nobody ends a frame inside a prop or another body (circle clamp, nearest clear point).
+      const dogSpot = clearSpot(dogOff.x, dogOff.z, 0.36, [...solids, ...spotSolids], [
+        { x, z, r: 0.44 },
+        ...watchers.map((o) => ({ x: o.x, z: o.z, r: 0.38 })),
+      ], woods);
+      zoey.root.position.set(dogSpot.x, 0, dogSpot.z);
       if (celebrateT > 0) zoey.setPose("cheer");
       zoey.update(dt, stage.camera);
       for (const w of watchers) {
@@ -534,6 +539,14 @@ export function hideRound(host: RoundHost): Round {
             w.x = off.x;
             w.z = off.z;
           }
+        }
+        {
+          const out = clearSpot(w.x, w.z, 0.38, [...solids, ...spotSolids], [
+            { x, z, r: 0.44 },
+            ...watchers.filter((o) => o !== w).map((o) => ({ x: o.x, z: o.z, r: 0.38 })),
+          ], woods);
+          w.x = out.x;
+          w.z = out.z;
         }
         w.who.root.position.set(w.x, 0, w.z);
         w.who.setPose(celebrateT > 0 ? "cheer" : dist > 0.2 ? "run" : "idle");
@@ -648,6 +661,9 @@ export function hideRound(host: RoundHost): Round {
                 break;
               }
             }
+            // Every spot on the ray is taken by another prop: slide out of all of them instead of
+            // parking the kid inside a prop.
+            if (blocked(placed.x, placed.z)) placed = slide(placed.x, placed.z, body, [...others, own], woods);
           }
           if (!spot.parked) {
             spot.kx = placed.x;
@@ -666,6 +682,11 @@ export function hideRound(host: RoundHost): Round {
         who.hiding = arrived && (spot.state === "hidden" || spot.state === "peek") && !spot.arc && stage.camera.position.y > 1.2;
         const showShirt = spot.state === "peek" || spot.state === "out";
         for (const badge of badgesOf(who)) badge.visible = showShirt;
+        {
+          const out = clearSpot(spot.kx, spot.kz, 0.38, [...solids, ...spotSolids], [{ x, z, r: 0.44 }], woods);
+          spot.kx = out.x;
+          spot.kz = out.z;
+        }
         who.root.position.set(spot.kx, spot.ky, spot.kz);
         who.update(dt, stage.camera);
       }

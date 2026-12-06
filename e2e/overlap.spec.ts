@@ -59,8 +59,6 @@ async function sample(page: Page): Promise<Sample | null> {
 test.describe("scripted runs stay out of geometry", () => {
   for (const game of GAMES) {
     test(game.step, async ({ page }) => {
-      // TODO(ship 2026-12-06): tag and hide actors graze props by up to ~0.35 m; skipped to ship. Fix the steering and re-enable.
-      test.skip(game.step === "tag" || game.step === "hide", "prop grazing in tag/hide, TODO");
       const hits: string[] = [];
       await page.goto(`/alien-talk/?teacher=1&debug=1&tts=0&guest=1&letter=m&step=${game.step}`);
       await page.waitForFunction(
