@@ -81,19 +81,8 @@ export function badgeTexture(label: string): THREE.CanvasTexture {
   g.fillStyle = INK;
   g.textAlign = "center";
   g.textBaseline = "middle";
-  if (key === "beep") {
-    g.lineWidth = 12;
-    g.lineCap = "round";
-    g.beginPath();
-    g.arc(128, 128, 36, -0.8, 0.8);
-    g.stroke();
-    g.beginPath();
-    g.arc(128, 128, 62, -0.7, 0.7);
-    g.stroke();
-  } else {
-    g.font = `700 ${facePx(key, 156, 112, 84)}px Fredoka, 'Trebuchet MS', Verdana, sans-serif`;
-    g.fillText(key, 128, 132);
-  }
+  g.font = `700 ${facePx(key, 156, 112, 84)}px Fredoka, 'Trebuchet MS', Verdana, sans-serif`;
+  g.fillText(key, 128, 132);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   badgeCache.set(key, tex);
@@ -124,18 +113,7 @@ export function makeShirtPatch(label: string): THREE.Mesh {
     g.clearRect(0, 0, 512, 256);
     g.textAlign = "center";
     g.textBaseline = "middle";
-    if (text === "beep") {
-      g.strokeStyle = INK;
-      g.lineWidth = 30;
-      g.lineCap = "round";
-      g.beginPath();
-      g.arc(256, 128, 48, -0.9, 0.9);
-      g.stroke();
-      g.lineWidth = 24;
-      g.beginPath();
-      g.arc(256, 128, 96, -0.75, 0.75);
-      g.stroke();
-    } else {
+    {
       let size = facePx(text, 176, 168, 128);
       const family = "700 " + size + "px Fredoka, 'Trebuchet MS', Verdana, sans-serif";
       g.font = family;

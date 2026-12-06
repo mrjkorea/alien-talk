@@ -7,7 +7,7 @@ import type { Juice } from "../render/juice";
 import { buildGym, buildPlayground, buildStreet } from "../render/places";
 import type { Stage } from "../render/stage";
 import type { GameId } from "./world";
-import { collectBlocks, createChase, createMover, publishMotion, separate, slide, steer, type Bounds, type Solid } from "./feel";
+import { collectBlocks, createChase, createMover, easeFromCamera, publishMotion, separate, slide, steer, type Bounds, type Solid } from "./feel";
 import { hideRound } from "./hide";
 import { hopRound } from "./hop";
 
@@ -106,7 +106,7 @@ function dodgeball(host: RoundHost): Round {
   const chase = createChase(0, 1.7, 5.1, 2.55);
   const half: Bounds = { minX: -5.7, maxX: 5.7, minZ: -0.9, maxZ: 3.5 };
   const camLane: Bounds = { minX: -2.4, maxX: 2.4, minZ: 2.4, maxZ: 6.4 };
-  const throwers: { id: string; who: Actor; x: number; z: number; wind: number; pose: number }[] = [];
+  const throwers: { id: string; who: Actor; x: number; z: number; wind: number; pose: number; follow: number }[] = [];
   const balls: {
     id: string;
     mesh: THREE.Group;
@@ -141,7 +141,7 @@ function dodgeball(host: RoundHost): Round {
       who.root.position.set(kx, 0, kz);
       who.root.userData.pick = choice.id;
       stage.world.add(who.root);
-      throwers.push({ id: choice.id, who, x: kx, z: kz, wind: 0, pose: 0 });
+      throwers.push({ id: choice.id, who, x: kx, z: kz, wind: 0, pose: 0, follow: 0 });
     });
   }
 
@@ -281,7 +281,7 @@ function dodgeball(host: RoundHost): Round {
       else if (!host.busy()) alien.setPose(stepped.moving ? "run" : "idle");
       alien.root.position.set(x, y, z);
       alien.update(dt, stage.camera);
-      trotZoey(zoey, x, z, dt, performance.now() / 1000, -1, -0.15);
+      trotZoey(zoey, x, z, dt, performance.now() / 1000, -1, -0.55);
       const dog = separate(zoey.root.position.x, zoey.root.position.z, 0.4, [
         { x, z, r: 0.55 },
         ...throwers.map((kid) => ({ x: kid.x, z: kid.z, r: 0.46 })),
@@ -289,16 +289,33 @@ function dodgeball(host: RoundHost): Round {
       zoey.root.position.x = dog.x;
       zoey.root.position.z = dog.z;
       settle(zoey.root, 0.4, solids, { minX: -5.9, maxX: 5.9, minZ: -0.7, maxZ: 3.6 });
-      zoey.root.position.y = 0;
+      const dogHeld = easeFromCamera(zoey.root.position.x, zoey.root.position.z, stage.camera, 3.2, 0.7, {
+        solids,
+        radius: 0.4,
+        others: [{ x, z, r: 0.55 }, ...throwers.map((kid) => ({ x: kid.x, z: kid.z, r: 0.46 }))],
+      });
+      zoey.root.position.set(dogHeld.x, 0, dogHeld.z);
       zoey.update(dt, stage.camera);
 
       for (const kid of throwers) {
+        const off = easeFromCamera(kid.x, kid.z, stage.camera, 3.6, 0.55, {
+          solids,
+          radius: 0.4,
+          others: [{ x, z, r: 0.5 }, ...throwers.filter((other) => other !== kid).map((other) => ({ x: other.x, z: other.z, r: 0.46 }))],
+        });
+        kid.x = off.x;
+        kid.z = off.z;
+        kid.who.root.position.set(kid.x, 0, kid.z);
         kid.who.face(x, z);
         const mine = balls.some((ball) => ball.kid === kid && ball.held);
-        if (kid.wind > 0 || mine) {
-          if (kid.wind > 0) kid.wind -= dt;
-          const phase = 1 - Math.max(0, kid.wind) / THROW_SECS;
-          holdBall(kid);
+        if (kid.wind > 0 || mine || kid.follow > 0) {
+          if (kid.wind > 0) {
+            kid.wind -= dt;
+            if (kid.wind <= 0) kid.follow = 0.62;
+          } else if (kid.follow > 0) kid.follow -= dt;
+          // Wind-up fills the first half. After the ball leaves, hold the follow-through.
+          const phase = kid.wind > 0 ? 1 - Math.max(0, kid.wind) / THROW_SECS : 0.92;
+          if (kid.wind > 0 || mine) holdBall(kid);
           kid.who.setThrow(Math.max(0, Math.min(1, phase)));
         } else kid.who.setPose("idle");
       }
@@ -306,7 +323,7 @@ function dodgeball(host: RoundHost): Round {
       if (gap <= 0 && balls.length < 2 && throwers.length) {
         const kid = throwers[cursor % throwers.length];
         cursor += 1;
-        if (kid.wind <= 0 && kid.pose <= 0) kid.wind = THROW_SECS;
+        if (kid.wind <= 0 && kid.follow <= 0 && kid.pose <= 0) kid.wind = THROW_SECS;
         gap = 2.6;
       }
       for (const kid of throwers) kid.who.update(dt, stage.camera);
@@ -601,8 +618,17 @@ function tag(host: RoundHost): Round {
           ...kids.filter((other) => other !== kid).map((other) => ({ x: other.x, z: other.z, r: 0.52 })),
         ]);
         const slid = slide(pushed.x, pushed.z, 0.38, solids, yard);
-        kid.x = slid.x;
-        kid.z = slid.z;
+        const heldOff = easeFromCamera(slid.x, slid.z, stage.camera, 3.4, 0.7, {
+          solids,
+          radius: 0.4,
+          others: [
+            { x, z, r: 0.62 },
+            { x: zoey.root.position.x, z: zoey.root.position.z, r: 0.5 },
+            ...kids.filter((other) => other !== kid).map((other) => ({ x: other.x, z: other.z, r: 0.52 })),
+          ],
+        });
+        kid.x = heldOff.x;
+        kid.z = heldOff.z;
         kid.dodge = Math.max(0, kid.dodge - dt);
         kid.hop = Math.max(0, kid.hop - dt);
         kid.who.root.position.set(kid.x, 0, kid.z);
@@ -638,9 +664,12 @@ function tag(host: RoundHost): Round {
       settle(zoey.root, 0.4, solids, yard);
       const room = separate(zoey.root.position.x, zoey.root.position.z, 0.42, [{ x, z, r: 0.72 }]);
       const parked = slide(room.x, room.z, 0.4, solids, yard);
-      zoey.root.position.x = parked.x;
-      zoey.root.position.z = parked.z;
-      zoey.root.position.y = 0;
+      const dogOff = easeFromCamera(parked.x, parked.z, stage.camera, 3.2, 0.7, {
+        solids,
+        radius: 0.4,
+        others: [{ x, z, r: 0.72 }, ...kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.5 }))],
+      });
+      zoey.root.position.set(dogOff.x, 0, dogOff.z);
       zoey.update(dt, stage.camera);
       if (!host.busy()) {
         for (const kid of kids) {
@@ -693,12 +722,19 @@ function simon(host: RoundHost): Round {
   zoey.root.position.set(-1.75, 0, 0.35);
   stage.world.add(zoey.root);
   const caller = createActor("sam");
-  caller.root.position.set(2.4, 0, -1.6);
+  caller.root.position.set(2.15, 0, -1.0);
   stage.world.add(caller.root);
   const crowd = [createActor("amy"), createActor("ben"), createActor("mia")];
-  crowd[0].root.position.set(-2.4, 0, -0.2);
-  crowd[1].root.position.set(-2.7, 0, -2.3);
-  crowd[2].root.position.set(2.8, 0, -3.4);
+  // Kept ahead of the alien. The chase camera used to drive past kids who stood still.
+  const posts = [
+    { kid: caller, ox: 2.15, oz: -2.2 },
+    { kid: crowd[0], ox: -2.15, oz: -1.3 },
+    { kid: crowd[1], ox: -2.25, oz: -3.0 },
+    { kid: crowd[2], ox: 2.25, oz: -4.1 },
+  ];
+  crowd[0].root.position.set(-2.15, 0, -0.1);
+  crowd[1].root.position.set(-2.25, 0, -1.8);
+  crowd[2].root.position.set(2.25, 0, -2.9);
   for (const kid of crowd) stage.world.add(kid.root);
   const shirts = [caller, ...crowd];
   let wait = 0.7;
@@ -755,7 +791,7 @@ function simon(host: RoundHost): Round {
       alien.root.position.set(x, 0, z);
       alien.setPose(stepping ? "run" : called ? "talk" : "idle");
       alien.update(dt, stage.camera);
-      trotZoey(zoey, x, z, dt, performance.now() / 1000, x < -1.4 ? 1 : -1);
+      trotZoey(zoey, x, z, dt, performance.now() / 1000, x < -1.4 ? 1 : -1, -0.75);
       const dog = separate(zoey.root.position.x, zoey.root.position.z, 0.42, [
         { x, z, r: 0.62 },
         ...[caller, ...crowd].map((kid) => ({ x: kid.root.position.x, z: kid.root.position.z, r: 0.58 })),
@@ -764,15 +800,37 @@ function simon(host: RoundHost): Round {
       zoey.root.position.z = dog.z;
       settle(zoey.root, 0.42, [...solids, ...people], street);
       const clear = separate(zoey.root.position.x, zoey.root.position.z, 0.42, [{ x, z, r: 0.62 }]);
-      zoey.root.position.x = clear.x;
-      zoey.root.position.z = clear.z;
-      zoey.root.position.y = 0;
+      const dogOff = easeFromCamera(clear.x, clear.z, stage.camera, 3.2, 0.7, {
+        solids,
+        radius: 0.4,
+        others: [{ x, z, r: 0.62 }, ...posts.map((post) => ({ x: post.kid.root.position.x, z: post.kid.root.position.z, r: 0.5 }))],
+      });
+      zoey.root.position.set(dogOff.x, 0, dogOff.z);
       zoey.update(dt, stage.camera);
-      caller.setPose(called ? "talk" : "idle");
-      caller.update(dt, stage.camera);
-      for (const kid of crowd) {
-        kid.setPose("idle");
-        kid.update(dt, stage.camera);
+      for (const post of posts) {
+        const tx = Math.max(-2.7, Math.min(2.7, x + post.ox));
+        const tz = Math.max(-18, Math.min(2.2, z + post.oz));
+        const dx = tx - post.kid.root.position.x;
+        const dz = tz - post.kid.root.position.z;
+        const dist = Math.hypot(dx, dz);
+        if (dist > 0.08) {
+          const pace = dist > 1.4 ? 6.2 : 2.6;
+          const step = Math.min(dist, pace * dt, 1.05);
+          post.kid.root.position.x += (dx / dist) * step;
+          post.kid.root.position.z += (dz / dist) * step;
+          post.kid.setPose("run");
+        } else post.kid.setPose(post.kid === caller && called ? "talk" : "idle");
+        const heldOff = easeFromCamera(post.kid.root.position.x, post.kid.root.position.z, stage.camera, 3.4, 0.7, {
+          solids,
+          radius: 0.4,
+          others: [
+            { x, z, r: 0.55 },
+            { x: zoey.root.position.x, z: zoey.root.position.z, r: 0.42 },
+            ...posts.filter((other) => other !== post).map((other) => ({ x: other.kid.root.position.x, z: other.kid.root.position.z, r: 0.5 })),
+          ],
+        });
+        post.kid.root.position.set(heldOff.x, 0, heldOff.z);
+        post.kid.update(dt, stage.camera);
       }
       chase.follow(stage, body, dt, 42, solids, camLane);
       stage.setBlockers(solids);

@@ -495,8 +495,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     stage.setSky(0xffe566, 0xfff3b0, 0xfff6e4);
     stage.setFog(0xfff3c4, 8, 18);
     usePlace(buildPark());
-    const kid = spawn(who, 0, 0, 0, "cheer");
-    kid.root.scale.setScalar(1.15);
+    spawn(who, 0, 0, 0, "cheer");
     spawn("zoey", 1.8, 0, 0.8);
     caption(CAPTION[world.game]);
     const shoutId = `at_vid_shout_${world.game}`;

@@ -344,6 +344,31 @@ export function separate(x: number, z: number, radius: number, others: { x: numb
 const aim = new THREE.Vector3();
 const look = new THREE.Vector3();
 
+/**
+ * Keep a person from reaching the lens. The step is capped so they walk back,
+ * they do not pop, and their drawn size stays the standing size.
+ */
+export function easeFromCamera(
+  x: number,
+  z: number,
+  camera: THREE.Camera,
+  minDist: number,
+  cap: number,
+  blocked?: { solids?: Solid[]; radius?: number; others?: { x: number; z: number; r: number }[] },
+): { x: number; z: number } {
+  const dx = x - camera.position.x;
+  const dz = z - camera.position.z;
+  const d = Math.hypot(dx, dz);
+  if (d >= minDist || d < 1e-3) return { x, z };
+  const need = Math.min(cap, minDist - d);
+  const nx = x + (dx / d) * need;
+  const nz = z + (dz / d) * need;
+  const radius = blocked?.radius ?? 0.42;
+  if (blocked?.solids?.some((solid) => overlap(nx, nz, radius, solid) > 0.02)) return { x, z };
+  if (blocked?.others?.some((other) => Math.hypot(nx - other.x, nz - other.z) < radius + other.r - 0.02)) return { x, z };
+  return { x: nx, z: nz };
+}
+
 /** A camera that eases in behind and above the mover, looking further into the scene. */
 export function createChase(x: number, z: number, dist = 7.6, height = 3.55) {
   let cx = x;
@@ -377,15 +402,17 @@ export function createChase(x: number, z: number, dist = 7.6, height = 3.55) {
       cx = held.x;
       cz = held.z;
       const gap = Math.hypot(cx - body.x, cz - body.z);
-      const lift = gap < dist * 0.62 ? (dist * 0.62 - gap) * 0.45 : 0;
+      const lift = Math.min(1.1, gap < dist * 0.62 ? (dist * 0.62 - gap) * 0.28 : 0);
       cy += (height + lift - cy) * k;
       yaw = dampAngle(yaw, body.yaw, dt, 3.1);
       aim.set(cx, cy, cz);
       const narrow = !!lane && lane.maxX - lane.minX < 3;
+      // When a wall shoves the lens in, look at the player. A point far ahead becomes the floor.
+      const lead = Math.max(0.7, Math.min(2.2, gap * 0.38));
       look.set(
-        narrow ? body.x * 0.35 : body.x + Math.sin(yaw) * 1.4,
-        1.05,
-        narrow ? body.z - 2.5 : body.z - Math.cos(yaw) * 2.4,
+        narrow ? body.x * 0.35 : body.x + Math.sin(yaw) * Math.min(1.1, lead),
+        1.2,
+        narrow ? body.z - 1.5 : body.z - Math.cos(yaw) * lead,
       );
       stage.aim({ pos: aim, look, fov });
     },

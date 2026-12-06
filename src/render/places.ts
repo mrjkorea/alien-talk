@@ -390,12 +390,6 @@ export function buildStreet(): THREE.Group {
     const lampZ = -1 - i * 4.6;
     const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 6), lit(0x2b2f36, { metalness: 0.4 }));
     lamp.position.set(lampX, 1.2, lampZ);
-    const glow = new THREE.Mesh(
-      new THREE.SphereGeometry(0.1, 8, 6),
-      new THREE.MeshStandardMaterial({ color: 0xfff1c1, emissive: 0xffe08a, emissiveIntensity: 0.35 }),
-    );
-    glow.position.y = 1.3;
-    lamp.add(glow);
     group.add(lamp);
     solid(group, lampX, lampZ, 0.28, 0.28);
   }

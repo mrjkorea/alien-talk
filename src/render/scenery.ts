@@ -336,12 +336,13 @@ export function hideBush(seed: number): HideSpot {
   const r = rand(seed * 97 + 3);
   const group = new THREE.Group();
   const balls: [number, number, number, number][] = [
-    [0, 0.72, 0, 0.82],
-    [-0.62, 0.55, 0.18, 0.62],
-    [0.64, 0.52, 0.14, 0.6],
-    [-0.3, 1.12, -0.05, 0.55],
-    [0.34, 1.08, 0.02, 0.52],
-    [0, 0.42, 0.48, 0.5],
+    [0, 0.78, 0.22, 0.9],
+    [-0.7, 0.62, 0.28, 0.68],
+    [0.72, 0.58, 0.32, 0.7],
+    [-0.28, 1.2, 0.08, 0.58],
+    [0.36, 1.15, 0.12, 0.56],
+    [0.15, 0.7, 0.62, 0.72],
+    [0.48, 0.95, 0.4, 0.62],
   ];
   const tints = [0x2d8a4e, 0x3aa35a, 0x2a7a44, 0x4cb563];
   for (const [x, y, z, s] of balls) {
@@ -356,8 +357,8 @@ export function hideBush(seed: number): HideSpot {
     dot.position.set(Math.cos(a) * 0.75, 0.5 + r() * 0.8, 0.35 + Math.abs(Math.sin(a)) * 0.35);
     group.add(dot);
   }
-  group.userData.block = { hx: 1.4, hz: 1.25 };
-  return { kind: "bush", group, half: 1.2, radius: 1.35 };
+  group.userData.block = { hx: 0.58, hz: 0.46 };
+  return { kind: "bush", group, half: 1.15, radius: 1.15 };
 }
 
 export function crateStack(): HideSpot {
@@ -1010,23 +1011,14 @@ export function chalkSquareTex(id: string, color: string, state: "fresh" | "trie
     g.strokeStyle = g.fillStyle;
     g.textAlign = "center";
     g.textBaseline = "middle";
-    if (id === "beep") {
-      g.lineWidth = 14;
-      for (let k = 0; k < 2; k++) {
-        g.beginPath();
-        g.arc(110, 128, 40 + k * 36, -0.8, 0.8);
-        g.stroke();
-      }
-    } else {
-      const word = chalkLabel(id);
-      const chalkPx = word.length <= 1 ? 156 : word.length === 2 ? 112 : 84;
-      g.font = `700 ${chalkPx}px Fredoka, 'Trebuchet MS', Verdana, sans-serif`;
-      for (let k = 0; k < 3; k++) {
-        g.globalAlpha = 0.6;
-        g.fillText(chalkLabel(id), 128 + (r() - 0.5) * 5, 140 + (r() - 0.5) * 5);
-      }
-      g.globalAlpha = 1;
+    const word = chalkLabel(id);
+    const chalkPx = word.length <= 1 ? 156 : word.length === 2 ? 112 : 84;
+    g.font = `700 ${chalkPx}px Fredoka, 'Trebuchet MS', Verdana, sans-serif`;
+    for (let k = 0; k < 3; k++) {
+      g.globalAlpha = 0.6;
+      g.fillText(word, 128 + (r() - 0.5) * 5, 140 + (r() - 0.5) * 5);
     }
+    g.globalAlpha = 1;
     g.globalCompositeOperation = "destination-out";
     for (let i = 0; i < 1800; i++) g.fillRect(r() * 256, r() * 256, 2, 2);
     g.globalCompositeOperation = "source-over";

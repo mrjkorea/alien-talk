@@ -3,7 +3,7 @@ import { isCorrectChoice } from "../curriculum/questions";
 import { createActor, KIDS, type Actor, type Who } from "../render/cast";
 import { trotZoey } from "../render/companion";
 import { buildCourtSide, CHALK, chalkSquareTex, decal, homeTex, ringTex } from "../render/scenery";
-import { collectBlocks, publishMotion, separate, slide } from "./feel";
+import { collectBlocks, easeFromCamera, publishMotion, separate, slide } from "./feel";
 import type { Probe, Round, RoundHost } from "./rounds";
 
 type SqState = "fresh" | "tried" | "done" | "faded";
@@ -39,6 +39,8 @@ interface Hop {
   dur: number;
   h: number;
   crouch: number;
+  /** Seconds to hold the top of the arc so the jump frame stays readable. */
+  hang: number;
   then: () => void;
 }
 
@@ -160,7 +162,7 @@ export function hopRound(host: RoundHost): Round {
   }
 
   function startHop(tx: number, tz: number, h: number, dur: number, then: () => void): void {
-    hop = { fx: ax, fz: az, tx, tz, t: 0, dur, h, crouch: 0.16, then };
+    hop = { fx: ax, fz: az, tx, tz, t: 0, dur, h, crouch: 0.16, hang: 0.38, then };
     alien.kick(-0.28);
   }
 
@@ -180,7 +182,7 @@ export function hopRound(host: RoundHost): Round {
     lane = index;
     host.effect("hop");
     host.effect("swoosh");
-    startHop(sq.x, sq.z, 0.92, 0.72, () => land(sq));
+    startHop(sq.x, sq.z, 1.25, 1.05, () => land(sq));
   }
 
   function land(sq: Sq): void {
@@ -285,7 +287,9 @@ export function hopRound(host: RoundHost): Round {
             puff(ax, az, 5);
           }
         } else {
-          hop.t += dt;
+          const kNow = Math.min(1, hop.t / hop.dur);
+          if (kNow > 0.42 && kNow < 0.62 && hop.hang > 0) hop.hang -= dt;
+          else hop.t += dt;
           const k = Math.min(1, hop.t / hop.dur);
           const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
           ax = hop.fx + (hop.tx - hop.fx) * e;
@@ -363,7 +367,12 @@ export function hopRound(host: RoundHost): Round {
         minZ: -16,
         maxZ: 6,
       });
-      zoey.root.position.set(parked.x, 0, parked.z);
+      const dogOff = easeFromCamera(parked.x, parked.z, stage.camera, 3.2, 0.7, {
+        solids,
+        radius: 0.4,
+        others: [{ x: ax, z: az, r: 0.55 }, ...kids.map((kid) => ({ x: kid.x, z: kid.z, r: 0.48 }))],
+      });
+      zoey.root.position.set(dogOff.x, 0, dogOff.z);
       if (celebrateT > 0) zoey.setPose("cheer");
       zoey.update(dt, stage.camera);
 
@@ -374,10 +383,17 @@ export function hopRound(host: RoundHost): Round {
         const d = Math.hypot(tx - kid.x, tz - kid.z);
         const walking = d > 0.3;
         if (walking) {
-          const k = Math.min(1, (4 * dt) / d);
-          kid.x += (tx - kid.x) * k;
-          kid.z += (tz - kid.z) * k;
+          const step = Math.min(d, 3.2 * dt, 0.85);
+          kid.x += ((tx - kid.x) / d) * step;
+          kid.z += ((tz - kid.z) / d) * step;
         }
+        const off = easeFromCamera(kid.x, kid.z, stage.camera, 3.4, 0.6, {
+          solids,
+          radius: 0.4,
+          others: [{ x: ax, z: az, r: 0.5 }, ...kids.filter((other) => other !== kid).map((other) => ({ x: other.x, z: other.z, r: 0.48 }))],
+        });
+        kid.x = off.x;
+        kid.z = off.z;
         kid.cheer -= dt;
         kid.actor.setPose(kid.cheer > 0 ? "cheer" : walking ? "run" : "idle");
         kid.actor.root.position.set(kid.x, 0, kid.z);
@@ -413,7 +429,7 @@ export function hopRound(host: RoundHost): Round {
       if (finale && celebrateT > 0) {
         stage.aim({ pos: new THREE.Vector3(ax + 0.9, 2.5, az + 4.6), look: new THREE.Vector3(ax, 1.1, az - 0.8), fov: 46 });
       } else {
-        stage.aim({ pos: new THREE.Vector3(ax * 0.5, 2.85, az + 5.8), look: new THREE.Vector3(ax * 0.6, 0.9, az - 2.5), fov: 42 });
+        stage.aim({ pos: new THREE.Vector3(ax * 0.35, 3.2, az + 6.6), look: new THREE.Vector3(ax * 0.35, 1.1, az - 1.1), fov: 42 });
       }
       stage.setBlockers(solids);
       publishMotion({

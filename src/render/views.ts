@@ -66,10 +66,14 @@ interface LoadedFrame extends FrameDef {
   texture: THREE.Texture;
   worldW: number;
   worldH: number;
+  /** Lowest opaque row, 0 at the top and 1 at the bottom, so that paw sits on y=0. */
+  sole: number;
 }
 
 interface LoadedCharacter {
   px: number;
+  /** Standing height in world units. Every full-body frame uses it, so nothing pops scale. */
+  stature: number;
   frames: Map<string, LoadedFrame>;
   anims: Record<string, AnimDef>;
 }
@@ -81,6 +85,26 @@ const forward = new THREE.Vector3();
 const right = new THREE.Vector3();
 const chest = new THREE.Vector3();
 const raycaster = new THREE.Raycaster();
+
+/** Fraction down the image of the lowest painted pixel. Feet and paws use this, not the cell edge. */
+function measureSole(img: HTMLImageElement): number {
+  const w = img.width;
+  const h = img.height;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const g = canvas.getContext("2d", { willReadFrequently: true });
+  if (!g || w < 2 || h < 2) return 1;
+  g.drawImage(img, 0, 0);
+  const data = g.getImageData(0, 0, w, h).data;
+  const step = w > 240 ? 2 : 1;
+  for (let y = h - 1; y >= 0; y--) {
+    for (let x = 0; x < w; x += step) {
+      if (data[(y * w + x) * 4 + 3] > 16) return (y + 1) / h;
+    }
+  }
+  return 1;
+}
 
 function loadImage(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -170,11 +194,26 @@ async function loadAll(): Promise<void> {
             texture,
             worldW: (w / px) * SCALE,
             worldH: (h / px) * SCALE,
+            sole: measureSole(img),
             hand: frame.pose === "throw_release" ? measureReleaseBall(img) : undefined,
           });
         }),
       );
-      cast.set(who, { px, frames, anims: spec.anims });
+      // One standing height for every full-body frame. A run cell is a different crop,
+      // not a different kid, so the world size stays the one from the stand.
+      const refPose = (who === "zoey" ? ["side", "front", "stand34"] : ["idle", "front", "side"]).find((name) => frames.has(name));
+      const ref = (refPose && frames.get(refPose)) || frames.values().next().value;
+      const stature = ref?.worldH || 1;
+      for (const frame of frames.values()) {
+        if (frame.pose === "crouch_hide" || frame.pose === "sit") continue;
+        // A gallop is wider than it is tall. Stretching it up to standing height
+        // turns the dog into a different size. Only portrait frames share the stand.
+        if (frame.worldW > frame.worldH) continue;
+        const aspect = frame.worldW / Math.max(frame.worldH, 1e-4);
+        frame.worldH = stature;
+        frame.worldW = stature * aspect;
+      }
+      cast.set(who, { px, stature, frames, anims: spec.anims });
     }),
   );
 }
@@ -209,6 +248,19 @@ function animFps(ch: LoadedCharacter, key: string, fallback: number): number {
   return ch.anims[key]?.fps || fallback;
 }
 
+/**
+ * Throw sheets are ready, windup, stride, release, follow.
+ * Hold the bent-elbow wind-up and the follow-through. The straight release is brief.
+ */
+function throwFrameIndex(phase: number, count: number): number {
+  if (count <= 1) return 0;
+  const p = Math.max(0, Math.min(0.999, phase));
+  const cuts = [0.08, 0.46, 0.62, 0.74];
+  let index = 0;
+  for (const cut of cuts) if (p >= cut) index += 1;
+  return Math.min(count - 1, index);
+}
+
 export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh): Actor {
   const ch = framesOf(who);
   const root = new THREE.Group();
@@ -230,8 +282,16 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
   body.add(handAnchor);
   const handWorld = new THREE.Vector3();
   const shadow = new THREE.Mesh(
-    new THREE.CircleGeometry(1, 18),
-    new THREE.MeshBasicMaterial({ color: 0x1b2830, transparent: true, opacity: 0.32, depthWrite: false }),
+    new THREE.CircleGeometry(1, 20),
+    new THREE.MeshBasicMaterial({
+      color: 0x142028,
+      transparent: true,
+      opacity: 0.5,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -4,
+      polygonOffsetUnits: -4,
+    }),
   );
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = 0.03;
@@ -294,6 +354,7 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
       return out.copy(handWorld);
     },
     update(dt, camera) {
+      if (who === "zoey") root.position.y = 0;
       age += dt;
       const dx = root.position.x - prevX;
       const dz = root.position.z - prevZ;
@@ -332,7 +393,7 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
       else if (who === "zoey" && action === "worry") single = "whine";
       else if (who === "zoey" && action === "talk") single = "sniff";
       else if (who === "zoey" && action === "hide") single = "sit";
-      else if (action === "jump") single = root.position.y > 0.08 ? "hop_two" : "hop_one";
+      else if (action === "jump") single = ch.frames.has("hop_two") ? "hop_two" : "hop_one";
       else if (action === "throw") {
         throwSeq = (ch.anims.throw?.frames || []).filter((name) => ch.frames.has(name));
         names = throwSeq;
@@ -343,7 +404,7 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
       else if (action === "hide") single = "crouch_hide";
       else if (action === "catch" || action === "dodge" || action === "cheer") single = action;
       else if (legs === "idle" || action === "idle") {
-        if ((lastView === "back" || lastView === "back34") && ch.frames.has("back34")) {
+        if (!actor.hiding && (lastView === "back" || lastView === "back34") && ch.frames.has("back34")) {
           names = ["back34"];
           fps = 1;
           loop = false;
@@ -355,7 +416,7 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
           loop = idle?.loop !== false;
         }
       } else {
-        const kind = legs === "walk" ? "walk" : "run";
+        const kind = who === "zoey" || legs === "walk" ? "walk" : "run";
         names = cycle(ch, kind, view);
         const spec = ch.anims[`${kind}_${view}`] || ch.anims[kind];
         fps = spec?.fps || (kind === "run" ? 12 : 8);
@@ -373,7 +434,7 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
       clock += dt;
       let index = 0;
       if (throwSeq && throwSeq.length) {
-        index = Math.min(throwSeq.length - 1, Math.floor(Math.max(0, Math.min(0.999, throwPhase)) * throwSeq.length));
+        index = throwFrameIndex(throwPhase, throwSeq.length);
       } else if (names.length > 1 && loop) {
         const span = yoyo ? names.length * 2 - 2 : names.length;
         const tick = Math.floor(clock * fps) % Math.max(1, span);
@@ -405,9 +466,9 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
       if (!turned && (frame.facing === "front" || action === "idle" || action === "jump" || action === "cheer")) flip = false;
       lastFlip = flip;
 
-      const originY = root.position.y > 0.05 ? Math.min(frame.origin[1], 1) : frame.origin[1];
       const cx = (0.5 - frame.origin[0]) * frame.worldW;
-      body.position.set(flip ? -cx : cx, (originY - 0.5) * frame.worldH, 0);
+      // The lowest painted paw sits on the root. A gallop frame no longer floats above it.
+      body.position.set(flip ? -cx : cx, (frame.sole - 0.5) * frame.worldH, 0);
       body.scale.set(flip ? -frame.worldW : frame.worldW, frame.worldH, 1);
       const dxCam = camera.position.x - root.position.x;
       const dzCam = camera.position.z - root.position.z;
@@ -426,13 +487,17 @@ export function createSprite(who: Who, shirtPatch: (label: string) => THREE.Mesh
       handAnchor.getWorldPosition(handWorld);
 
       const fade = Math.min(1, age / 0.35);
+      const distCam = Math.hypot(dxCam, dzCam) || 1;
       const mat = body.material as THREE.MeshBasicMaterial;
       mat.opacity = fade;
       mat.depthWrite = fade > 0.92;
-      shadow.position.y = 0.03 - root.position.y;
-      const shade = Math.max(0.22, 0.34 - root.position.y * 0.12);
-      shadow.scale.set(shade, shade, shade);
-      (shadow.material as THREE.MeshBasicMaterial).opacity = 0.26 * fade;
+      // Shadow size follows the standing height, so it does not pulse with the frame.
+      const nudge = who === "zoey" ? ch.stature * 0.12 : ch.stature * 0.08;
+      shadow.position.set((dxCam / distCam) * nudge, 0.08 - root.position.y, (dzCam / distCam) * nudge);
+      const wide = who === "zoey" ? ch.stature * 0.85 : ch.stature * 0.3;
+      const deep = who === "zoey" ? ch.stature * 0.42 : ch.stature * 0.24;
+      shadow.scale.set(wide, deep, 1);
+      (shadow.material as THREE.MeshBasicMaterial).opacity = 0.5 * fade;
 
       // lift_px is the run and jump art. The ground anchor is the root.
       const footY = root.position.y;
