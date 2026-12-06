@@ -33,7 +33,7 @@
      "t": "actor",
      "start": 15.12,
      "end": 15.74,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_actor.webp"
     }
    ],
    "timing": "measured"
@@ -96,7 +96,7 @@
      "t": "cake",
      "start": 24.98,
      "end": 25.78,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_cake.webp"
     }
    ],
    "timing": "measured-heard-differently"
@@ -127,7 +127,7 @@
      "t": "desk",
      "start": 30.3,
      "end": 30.92,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_desk.webp"
     }
    ],
    "timing": "measured"
@@ -158,7 +158,7 @@
      "t": "edge",
      "start": 34.5,
      "end": 35.48,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_edge.webp"
     }
    ],
    "timing": "measured"
@@ -189,7 +189,7 @@
      "t": "fig",
      "start": 38.32,
      "end": 39.28,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_fig.webp"
     }
    ],
    "timing": "measured-heard-differently"
@@ -220,7 +220,7 @@
      "t": "garden",
      "start": 42.28,
      "end": 42.78,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_garden.webp"
     }
    ],
    "timing": "measured"
@@ -251,7 +251,7 @@
      "t": "hammer",
      "start": 46.2,
      "end": 47.44,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_hammer.webp"
     }
    ],
    "timing": "measured"
@@ -282,7 +282,7 @@
      "t": "inn.",
      "start": 50.24,
      "end": 51.18,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_inn.webp"
     }
    ],
    "timing": "estimated"
@@ -313,7 +313,7 @@
      "t": "juice",
      "start": 55.9,
      "end": 56.34,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_juice.webp"
     }
    ],
    "timing": "measured"
@@ -375,7 +375,7 @@
      "t": "ladder",
      "start": 69.66,
      "end": 70.28,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_ladder.webp"
     }
    ],
    "timing": "measured"
@@ -406,7 +406,7 @@
      "t": "mouth",
      "start": 75.68,
      "end": 76.04,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_mouth.webp"
     }
    ],
    "timing": "measured"
@@ -437,7 +437,7 @@
      "t": "night",
      "start": 79.5,
      "end": 80.06,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_night.webp"
     }
    ],
    "timing": "measured"
@@ -468,7 +468,7 @@
      "t": "ostrich",
      "start": 88.54,
      "end": 89.4,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_ostrich.webp"
     }
    ],
    "timing": "measured"
@@ -499,7 +499,7 @@
      "t": "pizza",
      "start": 92.34,
      "end": 92.92,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_pizza.webp"
     }
    ],
    "timing": "measured"
@@ -530,7 +530,7 @@
      "t": "quarter",
      "start": 96.32,
      "end": 97.4,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_quarter.webp"
     }
    ],
    "timing": "measured"
@@ -561,7 +561,7 @@
      "t": "radio",
      "start": 100.22,
      "end": 101.5,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_radio.webp"
     }
    ],
    "timing": "measured"
@@ -592,7 +592,7 @@
      "t": "soap",
      "start": 106.04,
      "end": 106.5,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_soap.webp"
     }
    ],
    "timing": "measured-heard-differently"
@@ -623,7 +623,7 @@
      "t": "table",
      "start": 115.92,
      "end": 116.54,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_table.webp"
     }
    ],
    "timing": "measured"
@@ -654,7 +654,7 @@
      "t": "udder",
      "start": 119.9,
      "end": 120.52,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_udder.webp"
     }
    ],
    "timing": "measured-heard-differently"
@@ -685,7 +685,7 @@
      "t": "village",
      "start": 123.76,
      "end": 124.56,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_village.webp"
     }
    ],
    "timing": "measured"
@@ -716,7 +716,7 @@
      "t": "watch",
      "start": 126.82,
      "end": 127.3,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_watch.webp"
     }
    ],
    "timing": "measured"
@@ -747,7 +747,7 @@
      "t": "sax",
      "start": 128.82,
      "end": 129.28,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_sax.webp"
     }
    ],
    "timing": "measured-heard-differently"
@@ -778,7 +778,7 @@
      "t": "yard",
      "start": 130.72,
      "end": 131.28,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_yard.webp"
     }
    ],
    "timing": "measured"
@@ -809,7 +809,7 @@
      "t": "zinc",
      "start": 132.7,
      "end": 133.08,
-     "pic": "assets/img/at_img_bg_clearing.png"
+     "pic": "assets/karaoke/songpics/06_zinc.webp"
     }
    ],
    "timing": "measured"
