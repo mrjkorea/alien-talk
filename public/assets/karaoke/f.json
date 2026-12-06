@@ -16,214 +16,891 @@
  ],
  "lines": [
   {
-   "section": "Chant",
-   "n": 1,
-   "text": "fish fish fish fish fish",
-   "start": 0.13,
-   "end": 15.03,
+   "start": 0.07,
+   "end": 1.9,
    "pic": "F_fish",
    "words": [
     {
      "t": "fish",
-     "start": 0.13,
-     "end": 1.73,
+     "start": 0.07,
+     "end": 0.75,
      "pic": "F_fish"
     },
     {
      "t": "fish",
-     "start": 3.01,
-     "end": 4.61,
+     "start": 0.75,
+     "end": 1.33,
      "pic": "F_fish"
     },
     {
      "t": "fish",
-     "start": 6.15,
-     "end": 7.75,
-     "pic": "F_fish"
-    },
-    {
-     "t": "fish",
-     "start": 9.31,
-     "end": 10.91,
-     "pic": "F_fish"
-    },
-    {
-     "t": "fish",
-     "start": 11.98,
-     "end": 13.58,
+     "start": 1.33,
+     "end": 1.9,
      "pic": "F_fish"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 1
   },
   {
-   "section": "Chant",
-   "n": 2,
-   "text": "fan fan fan fan fan",
-   "start": 15.03,
-   "end": 20.0,
+   "start": 1.9,
+   "end": 4.75,
    "pic": "F_fan",
    "words": [
     {
      "t": "fan",
-     "start": 15.03,
-     "end": 16.17,
+     "start": 1.9,
+     "end": 2.47,
      "pic": "F_fan"
     },
     {
      "t": "fan",
-     "start": 16.17,
-     "end": 16.99,
+     "start": 2.47,
+     "end": 3.05,
      "pic": "F_fan"
     },
     {
      "t": "fan",
-     "start": 16.99,
-     "end": 17.88,
+     "start": 3.05,
+     "end": 3.63,
      "pic": "F_fan"
     },
     {
      "t": "fan",
-     "start": 17.88,
-     "end": 19.08,
+     "start": 3.63,
+     "end": 4.21,
      "pic": "F_fan"
     },
     {
      "t": "fan",
-     "start": 19.08,
-     "end": 20.0,
+     "start": 4.21,
+     "end": 4.75,
      "pic": "F_fan"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 2
   },
   {
-   "section": "Chant",
-   "n": 3,
-   "text": "fork fork fork fork fork",
-   "start": 19.88,
-   "end": 29.96,
+   "start": 4.75,
+   "end": 5.33,
+   "pic": "F_fan",
+   "words": [
+    {
+     "t": "fan",
+     "start": 4.75,
+     "end": 5.33,
+     "pic": "F_fan"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 5.33,
+   "end": 7.65,
    "pic": "F_fork",
    "words": [
     {
      "t": "fork",
-     "start": 19.88,
-     "end": 21.48,
+     "start": 5.33,
+     "end": 5.91,
      "pic": "F_fork"
     },
     {
      "t": "fork",
-     "start": 21.95,
-     "end": 23.55,
+     "start": 5.91,
+     "end": 6.47,
      "pic": "F_fork"
     },
     {
      "t": "fork",
-     "start": 23.87,
-     "end": 25.47,
+     "start": 6.47,
+     "end": 7.05,
      "pic": "F_fork"
     },
     {
      "t": "fork",
-     "start": 26.01,
-     "end": 27.61,
-     "pic": "F_fork"
-    },
-    {
-     "t": "fork",
-     "start": 27.81,
-     "end": 29.41,
+     "start": 7.05,
+     "end": 7.65,
      "pic": "F_fork"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 3
   },
   {
-   "section": "Chant",
-   "n": 4,
-   "text": "fox fox fox fox fox",
-   "start": 30.06,
-   "end": 44.88,
+   "start": 7.65,
+   "end": 9.35,
    "pic": "F_fox",
    "words": [
     {
      "t": "fox",
-     "start": 30.06,
-     "end": 31.66,
+     "start": 7.65,
+     "end": 8.21,
      "pic": "F_fox"
     },
     {
      "t": "fox",
-     "start": 32.97,
-     "end": 34.57,
+     "start": 8.21,
+     "end": 8.77,
      "pic": "F_fox"
     },
     {
      "t": "fox",
-     "start": 35.87,
-     "end": 37.47,
-     "pic": "F_fox"
-    },
-    {
-     "t": "fox",
-     "start": 38.95,
-     "end": 40.55,
-     "pic": "F_fox"
-    },
-    {
-     "t": "fox",
-     "start": 42.0,
-     "end": 43.6,
+     "start": 8.77,
+     "end": 9.35,
      "pic": "F_fox"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 4
   },
   {
-   "section": "Chant",
-   "n": 5,
-   "text": "farm farm farm farm farm",
-   "start": 44.74,
-   "end": 59.81,
+   "start": 9.35,
+   "end": 12.22,
    "pic": "F_farm",
    "words": [
     {
      "t": "farm",
-     "start": 44.74,
-     "end": 46.34,
+     "start": 9.35,
+     "end": 9.92,
      "pic": "F_farm"
     },
     {
      "t": "farm",
-     "start": 47.84,
-     "end": 49.44,
+     "start": 9.92,
+     "end": 10.49,
      "pic": "F_farm"
     },
     {
      "t": "farm",
-     "start": 50.76,
-     "end": 52.36,
+     "start": 10.49,
+     "end": 11.07,
      "pic": "F_farm"
     },
     {
      "t": "farm",
-     "start": 53.92,
-     "end": 55.52,
+     "start": 11.07,
+     "end": 11.63,
      "pic": "F_farm"
     },
     {
      "t": "farm",
-     "start": 56.7,
-     "end": 58.3,
+     "start": 11.63,
+     "end": 12.22,
      "pic": "F_farm"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 5
+  },
+  {
+   "start": 12.22,
+   "end": 13.93,
+   "pic": "F_fish",
+   "words": [
+    {
+     "t": "fish",
+     "start": 12.22,
+     "end": 12.79,
+     "pic": "F_fish"
+    },
+    {
+     "t": "fish",
+     "start": 12.79,
+     "end": 13.37,
+     "pic": "F_fish"
+    },
+    {
+     "t": "fish",
+     "start": 13.37,
+     "end": 13.93,
+     "pic": "F_fish"
+    }
+   ],
+   "timing": "measured",
+   "section": 6
+  },
+  {
+   "start": 13.93,
+   "end": 16.24,
+   "pic": "F_fan",
+   "words": [
+    {
+     "t": "fan",
+     "start": 13.93,
+     "end": 14.51,
+     "pic": "F_fan"
+    },
+    {
+     "t": "fan",
+     "start": 14.51,
+     "end": 15.08,
+     "pic": "F_fan"
+    },
+    {
+     "t": "fan",
+     "start": 15.08,
+     "end": 15.65,
+     "pic": "F_fan"
+    },
+    {
+     "t": "fan",
+     "start": 15.65,
+     "end": 16.24,
+     "pic": "F_fan"
+    }
+   ],
+   "timing": "measured",
+   "section": 7
+  },
+  {
+   "start": 16.24,
+   "end": 18.53,
+   "pic": "F_fork",
+   "words": [
+    {
+     "t": "fork",
+     "start": 16.24,
+     "end": 16.66,
+     "pic": "F_fork"
+    },
+    {
+     "t": "fork",
+     "start": 16.66,
+     "end": 17.37,
+     "pic": "F_fork"
+    },
+    {
+     "t": "fork",
+     "start": 17.37,
+     "end": 17.92,
+     "pic": "F_fork"
+    },
+    {
+     "t": "fork",
+     "start": 17.92,
+     "end": 18.53,
+     "pic": "F_fork"
+    }
+   ],
+   "timing": "measured",
+   "section": 8
+  },
+  {
+   "start": 18.53,
+   "end": 21.48,
+   "pic": "F_fox",
+   "words": [
+    {
+     "t": "fox",
+     "start": 18.53,
+     "end": 19.12,
+     "pic": "F_fox"
+    },
+    {
+     "t": "fox",
+     "start": 19.12,
+     "end": 19.68,
+     "pic": "F_fox"
+    },
+    {
+     "t": "fox",
+     "start": 19.68,
+     "end": 20.24,
+     "pic": "F_fox"
+    },
+    {
+     "t": "fox",
+     "start": 20.24,
+     "end": 20.79,
+     "pic": "F_fox"
+    },
+    {
+     "t": "fox",
+     "start": 20.79,
+     "end": 21.48,
+     "pic": "F_fox"
+    }
+   ],
+   "timing": "measured",
+   "section": 9
+  },
+  {
+   "start": 21.48,
+   "end": 23.18,
+   "pic": "F_fox",
+   "words": [
+    {
+     "t": "fox",
+     "start": 21.48,
+     "end": 22.0,
+     "pic": "F_fox"
+    },
+    {
+     "t": "fox",
+     "start": 22.0,
+     "end": 22.71,
+     "pic": "F_fox"
+    },
+    {
+     "t": "fox",
+     "start": 22.71,
+     "end": 23.18,
+     "pic": "F_fox"
+    }
+   ],
+   "timing": "measured",
+   "section": 9
+  },
+  {
+   "start": 23.18,
+   "end": 24.97,
+   "pic": "F_farm",
+   "words": [
+    {
+     "t": "farm",
+     "start": 23.18,
+     "end": 23.77,
+     "pic": "F_farm"
+    },
+    {
+     "t": "farm",
+     "start": 23.77,
+     "end": 24.39,
+     "pic": "F_farm"
+    },
+    {
+     "t": "farm",
+     "start": 24.39,
+     "end": 24.97,
+     "pic": "F_farm"
+    }
+   ],
+   "timing": "measured",
+   "section": 10
+  },
+  {
+   "start": 24.97,
+   "end": 27.85,
+   "pic": "F_fish",
+   "words": [
+    {
+     "t": "fish",
+     "start": 24.97,
+     "end": 25.57,
+     "pic": "F_fish"
+    },
+    {
+     "t": "fish",
+     "start": 25.57,
+     "end": 26.06,
+     "pic": "F_fish"
+    },
+    {
+     "t": "fish",
+     "start": 26.06,
+     "end": 26.69,
+     "pic": "F_fish"
+    },
+    {
+     "t": "fish",
+     "start": 26.69,
+     "end": 27.27,
+     "pic": "F_fish"
+    },
+    {
+     "t": "fish",
+     "start": 27.27,
+     "end": 27.85,
+     "pic": "F_fish"
+    }
+   ],
+   "timing": "measured",
+   "section": 11
+  },
+  {
+   "start": 27.85,
+   "end": 28.39,
+   "pic": "F_fish",
+   "words": [
+    {
+     "t": "fish",
+     "start": 27.85,
+     "end": 28.39,
+     "pic": "F_fish"
+    }
+   ],
+   "timing": "measured",
+   "section": 11
+  },
+  {
+   "start": 28.39,
+   "end": 31.27,
+   "pic": "F_fan",
+   "words": [
+    {
+     "t": "fan",
+     "start": 28.39,
+     "end": 28.99,
+     "pic": "F_fan"
+    },
+    {
+     "t": "fan",
+     "start": 28.99,
+     "end": 29.57,
+     "pic": "F_fan"
+    },
+    {
+     "t": "fan",
+     "start": 29.57,
+     "end": 30.14,
+     "pic": "F_fan"
+    },
+    {
+     "t": "fan",
+     "start": 30.14,
+     "end": 30.71,
+     "pic": "F_fan"
+    },
+    {
+     "t": "fan",
+     "start": 30.71,
+     "end": 31.27,
+     "pic": "F_fan"
+    }
+   ],
+   "timing": "measured",
+   "section": 12
+  },
+  {
+   "start": 31.27,
+   "end": 32.4,
+   "pic": "F_fan",
+   "words": [
+    {
+     "t": "fan",
+     "start": 31.27,
+     "end": 31.85,
+     "pic": "F_fan"
+    },
+    {
+     "t": "fan",
+     "start": 31.85,
+     "end": 32.4,
+     "pic": "F_fan"
+    }
+   ],
+   "timing": "measured",
+   "section": 12
+  },
+  {
+   "start": 32.4,
+   "end": 34.75,
+   "pic": "F_fork",
+   "words": [
+    {
+     "t": "fork",
+     "start": 32.4,
+     "end": 33.04,
+     "pic": "F_fork"
+    },
+    {
+     "t": "fork",
+     "start": 33.04,
+     "end": 33.63,
+     "pic": "F_fork"
+    },
+    {
+     "t": "fork",
+     "start": 33.63,
+     "end": 34.21,
+     "pic": "F_fork"
+    },
+    {
+     "t": "fork",
+     "start": 34.21,
+     "end": 34.75,
+     "pic": "F_fork"
+    }
+   ],
+   "timing": "measured",
+   "section": 13
+  },
+  {
+   "start": 34.75,
+   "end": 36.48,
+   "pic": "F_fox",
+   "words": [
+    {
+     "t": "fox",
+     "start": 34.75,
+     "end": 35.33,
+     "pic": "F_fox"
+    },
+    {
+     "t": "fox",
+     "start": 35.33,
+     "end": 35.92,
+     "pic": "F_fox"
+    },
+    {
+     "t": "fox",
+     "start": 35.92,
+     "end": 36.48,
+     "pic": "F_fox"
+    }
+   ],
+   "timing": "measured",
+   "section": 14
+  },
+  {
+   "start": 36.48,
+   "end": 38.75,
+   "pic": "F_farm",
+   "words": [
+    {
+     "t": "farm",
+     "start": 36.48,
+     "end": 37.06,
+     "pic": "F_farm"
+    },
+    {
+     "t": "farm",
+     "start": 37.06,
+     "end": 37.61,
+     "pic": "F_farm"
+    },
+    {
+     "t": "farm",
+     "start": 37.61,
+     "end": 38.18,
+     "pic": "F_farm"
+    },
+    {
+     "t": "farm",
+     "start": 38.18,
+     "end": 38.75,
+     "pic": "F_farm"
+    }
+   ],
+   "timing": "measured",
+   "section": 15
+  },
+  {
+   "start": 38.75,
+   "end": 40.49,
+   "pic": "F_fish",
+   "words": [
+    {
+     "t": "fish",
+     "start": 38.75,
+     "end": 39.37,
+     "pic": "F_fish"
+    },
+    {
+     "t": "fish",
+     "start": 39.37,
+     "end": 39.91,
+     "pic": "F_fish"
+    },
+    {
+     "t": "fish",
+     "start": 39.91,
+     "end": 40.49,
+     "pic": "F_fish"
+    }
+   ],
+   "timing": "measured",
+   "section": 16
+  },
+  {
+   "start": 40.49,
+   "end": 42.19,
+   "pic": "F_fan",
+   "words": [
+    {
+     "t": "fan",
+     "start": 40.49,
+     "end": 41.06,
+     "pic": "F_fan"
+    },
+    {
+     "t": "fan",
+     "start": 41.06,
+     "end": 41.64,
+     "pic": "F_fan"
+    },
+    {
+     "t": "fan",
+     "start": 41.64,
+     "end": 42.19,
+     "pic": "F_fan"
+    }
+   ],
+   "timing": "measured",
+   "section": 17
+  },
+  {
+   "start": 42.19,
+   "end": 43.93,
+   "pic": "F_fork",
+   "words": [
+    {
+     "t": "fork",
+     "start": 42.19,
+     "end": 42.76,
+     "pic": "F_fork"
+    },
+    {
+     "t": "fork",
+     "start": 42.76,
+     "end": 43.34,
+     "pic": "F_fork"
+    },
+    {
+     "t": "fork",
+     "start": 43.34,
+     "end": 43.93,
+     "pic": "F_fork"
+    }
+   ],
+   "timing": "measured",
+   "section": 18
+  },
+  {
+   "start": 43.93,
+   "end": 46.23,
+   "pic": "F_fox",
+   "words": [
+    {
+     "t": "fox",
+     "start": 43.93,
+     "end": 44.5,
+     "pic": "F_fox"
+    },
+    {
+     "t": "fox",
+     "start": 44.5,
+     "end": 45.08,
+     "pic": "F_fox"
+    },
+    {
+     "t": "fox",
+     "start": 45.08,
+     "end": 45.65,
+     "pic": "F_fox"
+    },
+    {
+     "t": "fox",
+     "start": 45.65,
+     "end": 46.23,
+     "pic": "F_fox"
+    }
+   ],
+   "timing": "measured",
+   "section": 19
+  },
+  {
+   "start": 46.23,
+   "end": 48.96,
+   "pic": "F_farm",
+   "words": [
+    {
+     "t": "farm",
+     "start": 46.23,
+     "end": 46.72,
+     "pic": "F_farm"
+    },
+    {
+     "t": "farm",
+     "start": 46.72,
+     "end": 47.35,
+     "pic": "F_farm"
+    },
+    {
+     "t": "farm",
+     "start": 47.35,
+     "end": 47.93,
+     "pic": "F_farm"
+    },
+    {
+     "t": "farm",
+     "start": 47.93,
+     "end": 48.5,
+     "pic": "F_farm"
+    },
+    {
+     "t": "farm",
+     "start": 48.5,
+     "end": 48.96,
+     "pic": "F_farm"
+    }
+   ],
+   "timing": "measured",
+   "section": 20
+  },
+  {
+   "start": 48.96,
+   "end": 50.81,
+   "pic": "F_fish",
+   "words": [
+    {
+     "t": "fish",
+     "start": 48.96,
+     "end": 49.65,
+     "pic": "F_fish"
+    },
+    {
+     "t": "fish",
+     "start": 49.65,
+     "end": 50.22,
+     "pic": "F_fish"
+    },
+    {
+     "t": "fish",
+     "start": 50.22,
+     "end": 50.81,
+     "pic": "F_fish"
+    }
+   ],
+   "timing": "measured",
+   "section": 21
+  },
+  {
+   "start": 50.81,
+   "end": 53.13,
+   "pic": "F_fan",
+   "words": [
+    {
+     "t": "fan",
+     "start": 50.81,
+     "end": 51.34,
+     "pic": "F_fan"
+    },
+    {
+     "t": "fan",
+     "start": 51.34,
+     "end": 51.96,
+     "pic": "F_fan"
+    },
+    {
+     "t": "fan",
+     "start": 51.96,
+     "end": 52.51,
+     "pic": "F_fan"
+    },
+    {
+     "t": "fan",
+     "start": 52.51,
+     "end": 53.13,
+     "pic": "F_fan"
+    }
+   ],
+   "timing": "measured",
+   "section": 22
+  },
+  {
+   "start": 53.13,
+   "end": 55.43,
+   "pic": "F_fork",
+   "words": [
+    {
+     "t": "fork",
+     "start": 53.13,
+     "end": 53.54,
+     "pic": "F_fork"
+    },
+    {
+     "t": "fork",
+     "start": 53.54,
+     "end": 54.24,
+     "pic": "F_fork"
+    },
+    {
+     "t": "fork",
+     "start": 54.24,
+     "end": 54.85,
+     "pic": "F_fork"
+    },
+    {
+     "t": "fork",
+     "start": 54.85,
+     "end": 55.43,
+     "pic": "F_fork"
+    }
+   ],
+   "timing": "measured",
+   "section": 23
+  },
+  {
+   "start": 55.43,
+   "end": 57.64,
+   "pic": "F_fox",
+   "words": [
+    {
+     "t": "fox",
+     "start": 55.43,
+     "end": 56.07,
+     "pic": "F_fox"
+    },
+    {
+     "t": "fox",
+     "start": 56.07,
+     "end": 56.55,
+     "pic": "F_fox"
+    },
+    {
+     "t": "fox",
+     "start": 56.55,
+     "end": 57.11,
+     "pic": "F_fox"
+    },
+    {
+     "t": "fox",
+     "start": 57.11,
+     "end": 57.64,
+     "pic": "F_fox"
+    }
+   ],
+   "timing": "measured",
+   "section": 24
+  },
+  {
+   "start": 57.64,
+   "end": 60.0,
+   "pic": "F_farm",
+   "words": [
+    {
+     "t": "farm",
+     "start": 57.64,
+     "end": 58.37,
+     "pic": "F_farm"
+    },
+    {
+     "t": "farm",
+     "start": 58.37,
+     "end": 58.84,
+     "pic": "F_farm"
+    },
+    {
+     "t": "farm",
+     "start": 58.84,
+     "end": 59.43,
+     "pic": "F_farm"
+    },
+    {
+     "t": "farm",
+     "start": 59.43,
+     "end": 60.0,
+     "pic": "F_farm"
+    }
+   ],
+   "timing": "measured",
+   "section": 25
   }
- ]
+ ],
+ "timing": "measured",
+ "timingSource": "vocal-stem beat grid + novelty sections (5 block(s) of 5 words), 2026-12-06"
 }

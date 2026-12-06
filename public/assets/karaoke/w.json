@@ -32,214 +32,1350 @@
  ],
  "lines": [
   {
-   "section": "Chant",
-   "n": 1,
-   "text": "wolf wolf wolf wolf wolf",
-   "start": 2.21,
-   "end": 23.59,
+   "start": 2.33,
+   "end": 6.73,
    "pic": "W_wolf",
    "words": [
     {
      "t": "wolf",
-     "start": 2.21,
-     "end": 3.81,
+     "start": 2.33,
+     "end": 2.91,
      "pic": "W_wolf"
     },
     {
      "t": "wolf",
-     "start": 7.43,
-     "end": 9.03,
+     "start": 2.91,
+     "end": 3.84,
      "pic": "W_wolf"
     },
     {
      "t": "wolf",
-     "start": 12.37,
-     "end": 13.97,
+     "start": 4.62,
+     "end": 5.21,
      "pic": "W_wolf"
     },
     {
      "t": "wolf",
-     "start": 16.02,
-     "end": 17.62,
+     "start": 5.21,
+     "end": 5.8,
      "pic": "W_wolf"
     },
     {
      "t": "wolf",
-     "start": 19.57,
-     "end": 21.17,
+     "start": 5.8,
+     "end": 6.73,
      "pic": "W_wolf"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 1
   },
   {
-   "section": "Chant",
-   "n": 2,
-   "text": "web web web web web",
-   "start": 23.61,
-   "end": 46.48,
+   "start": 6.93,
+   "end": 8.46,
+   "pic": "W_wolf",
+   "words": [
+    {
+     "t": "wolf",
+     "start": 6.93,
+     "end": 7.53,
+     "pic": "W_wolf"
+    },
+    {
+     "t": "wolf",
+     "start": 7.53,
+     "end": 8.46,
+     "pic": "W_wolf"
+    }
+   ],
+   "timing": "measured",
+   "section": 1
+  },
+  {
+   "start": 9.24,
+   "end": 12.16,
    "pic": "W_web",
    "words": [
     {
      "t": "web",
-     "start": 23.61,
-     "end": 25.21,
+     "start": 9.24,
+     "end": 9.83,
      "pic": "W_web"
     },
     {
      "t": "web",
-     "start": 27.92,
-     "end": 29.52,
+     "start": 9.83,
+     "end": 10.38,
      "pic": "W_web"
     },
     {
      "t": "web",
-     "start": 33.29,
-     "end": 34.89,
+     "start": 10.38,
+     "end": 11.01,
      "pic": "W_web"
     },
     {
      "t": "web",
-     "start": 37.66,
-     "end": 39.26,
+     "start": 11.01,
+     "end": 11.49,
      "pic": "W_web"
     },
     {
      "t": "web",
-     "start": 42.07,
-     "end": 43.67,
+     "start": 11.49,
+     "end": 12.16,
      "pic": "W_web"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 2
   },
   {
-   "section": "Chant",
-   "n": 3,
-   "text": "wall wall wall wall wall",
-   "start": 46.4,
-   "end": 63.54,
+   "start": 12.16,
+   "end": 14.93,
+   "pic": "W_web",
+   "words": [
+    {
+     "t": "web",
+     "start": 12.16,
+     "end": 12.75,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 12.75,
+     "end": 13.21,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 13.21,
+     "end": 13.88,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 13.88,
+     "end": 14.48,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 14.48,
+     "end": 14.93,
+     "pic": "W_web"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 14.93,
+   "end": 18.08,
+   "pic": "W_web",
+   "words": [
+    {
+     "t": "web",
+     "start": 14.93,
+     "end": 15.6,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 15.6,
+     "end": 16.1,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 16.1,
+     "end": 16.77,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 16.77,
+     "end": 17.34,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 17.34,
+     "end": 18.08,
+     "pic": "W_web"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 18.08,
+   "end": 21.41,
+   "pic": "W_web",
+   "words": [
+    {
+     "t": "web",
+     "start": 18.08,
+     "end": 18.67,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 18.67,
+     "end": 18.99,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 18.99,
+     "end": 19.65,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 19.65,
+     "end": 20.58,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 20.71,
+     "end": 21.41,
+     "pic": "W_web"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 21.41,
+   "end": 24.16,
+   "pic": "W_web",
+   "words": [
+    {
+     "t": "web",
+     "start": 21.41,
+     "end": 21.85,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 21.85,
+     "end": 22.69,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 22.69,
+     "end": 23.15,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 23.15,
+     "end": 23.7,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 23.7,
+     "end": 24.16,
+     "pic": "W_web"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 24.16,
+   "end": 27.05,
+   "pic": "W_web",
+   "words": [
+    {
+     "t": "web",
+     "start": 24.16,
+     "end": 24.93,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 24.93,
+     "end": 25.57,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 25.57,
+     "end": 26.01,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 26.01,
+     "end": 26.59,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 26.59,
+     "end": 27.05,
+     "pic": "W_web"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 27.05,
+   "end": 29.1,
+   "pic": "W_web",
+   "words": [
+    {
+     "t": "web",
+     "start": 27.05,
+     "end": 27.71,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 27.71,
+     "end": 28.17,
+     "pic": "W_web"
+    },
+    {
+     "t": "web",
+     "start": 28.17,
+     "end": 29.1,
+     "pic": "W_web"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 29.46,
+   "end": 32.33,
    "pic": "W_wall",
    "words": [
     {
      "t": "wall",
-     "start": 46.4,
-     "end": 48.0,
+     "start": 29.46,
+     "end": 29.94,
      "pic": "W_wall"
     },
     {
      "t": "wall",
-     "start": 49.9,
-     "end": 51.5,
+     "start": 29.94,
+     "end": 30.61,
      "pic": "W_wall"
     },
     {
      "t": "wall",
-     "start": 53.37,
-     "end": 54.97,
+     "start": 30.61,
+     "end": 31.22,
      "pic": "W_wall"
     },
     {
      "t": "wall",
-     "start": 56.82,
-     "end": 58.42,
+     "start": 31.22,
+     "end": 31.92,
      "pic": "W_wall"
     },
     {
      "t": "wall",
-     "start": 60.28,
-     "end": 61.88,
+     "start": 31.92,
+     "end": 32.33,
      "pic": "W_wall"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 3
   },
   {
-   "section": "Chant",
-   "n": 4,
-   "text": "water water water water water",
-   "start": 63.47,
-   "end": 97.64,
+   "start": 32.33,
+   "end": 35.22,
+   "pic": "W_wall",
+   "words": [
+    {
+     "t": "wall",
+     "start": 32.33,
+     "end": 32.93,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 32.93,
+     "end": 33.37,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 33.37,
+     "end": 34.07,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 34.07,
+     "end": 34.66,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 34.66,
+     "end": 35.22,
+     "pic": "W_wall"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 35.22,
+   "end": 38.12,
+   "pic": "W_wall",
+   "words": [
+    {
+     "t": "wall",
+     "start": 35.22,
+     "end": 35.83,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 35.83,
+     "end": 36.54,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 36.54,
+     "end": 37.06,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 37.06,
+     "end": 37.44,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 37.44,
+     "end": 38.12,
+     "pic": "W_wall"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 38.12,
+   "end": 41.1,
+   "pic": "W_wall",
+   "words": [
+    {
+     "t": "wall",
+     "start": 38.12,
+     "end": 38.68,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 38.68,
+     "end": 39.28,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 39.28,
+     "end": 39.84,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 39.84,
+     "end": 40.3,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 40.3,
+     "end": 41.1,
+     "pic": "W_wall"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 41.1,
+   "end": 44.05,
+   "pic": "W_wall",
+   "words": [
+    {
+     "t": "wall",
+     "start": 41.1,
+     "end": 41.57,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 41.57,
+     "end": 42.14,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 42.14,
+     "end": 42.61,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 42.61,
+     "end": 43.54,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 43.59,
+     "end": 44.05,
+     "pic": "W_wall"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 44.05,
+   "end": 47.05,
+   "pic": "W_wall",
+   "words": [
+    {
+     "t": "wall",
+     "start": 44.05,
+     "end": 44.65,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 44.65,
+     "end": 45.32,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 45.32,
+     "end": 45.89,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 45.89,
+     "end": 46.47,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 46.47,
+     "end": 47.05,
+     "pic": "W_wall"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 47.05,
+   "end": 50.31,
+   "pic": "W_wall",
+   "words": [
+    {
+     "t": "wall",
+     "start": 47.05,
+     "end": 47.92,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 47.92,
+     "end": 48.51,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 48.51,
+     "end": 49.1,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 49.1,
+     "end": 49.71,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 49.71,
+     "end": 50.31,
+     "pic": "W_wall"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 50.31,
+   "end": 53.14,
+   "pic": "W_wall",
+   "words": [
+    {
+     "t": "wall",
+     "start": 50.31,
+     "end": 50.83,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 50.83,
+     "end": 51.26,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 51.26,
+     "end": 51.82,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 51.82,
+     "end": 52.53,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 52.53,
+     "end": 53.14,
+     "pic": "W_wall"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 53.14,
+   "end": 56.1,
+   "pic": "W_wall",
+   "words": [
+    {
+     "t": "wall",
+     "start": 53.14,
+     "end": 53.72,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 53.72,
+     "end": 54.29,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 54.29,
+     "end": 54.83,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 54.83,
+     "end": 55.44,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 55.44,
+     "end": 56.1,
+     "pic": "W_wall"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 56.1,
+   "end": 58.96,
+   "pic": "W_wall",
+   "words": [
+    {
+     "t": "wall",
+     "start": 56.1,
+     "end": 56.72,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 56.72,
+     "end": 57.22,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 57.22,
+     "end": 57.74,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 57.74,
+     "end": 58.24,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 58.24,
+     "end": 58.96,
+     "pic": "W_wall"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 58.96,
+   "end": 62.21,
+   "pic": "W_wall",
+   "words": [
+    {
+     "t": "wall",
+     "start": 58.96,
+     "end": 59.51,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 59.51,
+     "end": 60.06,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 60.06,
+     "end": 60.81,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 60.81,
+     "end": 61.48,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 61.48,
+     "end": 62.21,
+     "pic": "W_wall"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 62.21,
+   "end": 64.97,
+   "pic": "W_wall",
+   "words": [
+    {
+     "t": "wall",
+     "start": 62.21,
+     "end": 62.58,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 62.58,
+     "end": 63.16,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 63.16,
+     "end": 63.8,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 63.8,
+     "end": 64.22,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 64.22,
+     "end": 64.97,
+     "pic": "W_wall"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 64.97,
+   "end": 67.9,
+   "pic": "W_wall",
+   "words": [
+    {
+     "t": "wall",
+     "start": 64.97,
+     "end": 65.55,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 65.55,
+     "end": 66.13,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 66.13,
+     "end": 66.71,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 66.71,
+     "end": 67.28,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 67.28,
+     "end": 67.9,
+     "pic": "W_wall"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 67.9,
+   "end": 70.22,
+   "pic": "W_wall",
+   "words": [
+    {
+     "t": "wall",
+     "start": 67.9,
+     "end": 68.39,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 68.39,
+     "end": 68.71,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 68.71,
+     "end": 69.29,
+     "pic": "W_wall"
+    },
+    {
+     "t": "wall",
+     "start": 69.29,
+     "end": 70.22,
+     "pic": "W_wall"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 70.97,
+   "end": 73.91,
    "pic": "W_water",
    "words": [
     {
      "t": "water",
-     "start": 63.47,
-     "end": 65.07,
+     "start": 70.97,
+     "end": 71.58,
      "pic": "W_water"
     },
     {
      "t": "water",
-     "start": 70.89,
-     "end": 72.49,
+     "start": 71.58,
+     "end": 72.17,
      "pic": "W_water"
     },
     {
      "t": "water",
-     "start": 77.26,
-     "end": 78.86,
+     "start": 72.17,
+     "end": 72.78,
      "pic": "W_water"
     },
     {
      "t": "water",
-     "start": 83.85,
-     "end": 85.45,
+     "start": 72.78,
+     "end": 73.41,
      "pic": "W_water"
     },
     {
      "t": "water",
-     "start": 90.84,
-     "end": 92.44,
+     "start": 73.41,
+     "end": 73.91,
      "pic": "W_water"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 4
   },
   {
-   "section": "Chant",
-   "n": 5,
-   "text": "window window window window window",
-   "start": 98.58,
-   "end": 106.96,
+   "start": 73.91,
+   "end": 76.78,
+   "pic": "W_water",
+   "words": [
+    {
+     "t": "water",
+     "start": 73.91,
+     "end": 74.62,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 74.62,
+     "end": 75.14,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 75.14,
+     "end": 75.6,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 75.6,
+     "end": 76.2,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 76.2,
+     "end": 76.78,
+     "pic": "W_water"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 76.78,
+   "end": 79.75,
+   "pic": "W_water",
+   "words": [
+    {
+     "t": "water",
+     "start": 76.78,
+     "end": 77.32,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 77.32,
+     "end": 77.9,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 77.9,
+     "end": 78.5,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 78.5,
+     "end": 79.06,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 79.06,
+     "end": 79.75,
+     "pic": "W_water"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 79.75,
+   "end": 82.63,
+   "pic": "W_water",
+   "words": [
+    {
+     "t": "water",
+     "start": 79.75,
+     "end": 80.23,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 80.23,
+     "end": 80.82,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 80.82,
+     "end": 81.4,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 81.4,
+     "end": 82.09,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 82.09,
+     "end": 82.63,
+     "pic": "W_water"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 82.63,
+   "end": 85.71,
+   "pic": "W_water",
+   "words": [
+    {
+     "t": "water",
+     "start": 82.63,
+     "end": 83.15,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 83.15,
+     "end": 83.89,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 83.89,
+     "end": 84.56,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 84.56,
+     "end": 85.16,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 85.16,
+     "end": 85.71,
+     "pic": "W_water"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 85.71,
+   "end": 89.04,
+   "pic": "W_water",
+   "words": [
+    {
+     "t": "water",
+     "start": 85.71,
+     "end": 86.29,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 86.29,
+     "end": 86.89,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 86.89,
+     "end": 87.33,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 87.33,
+     "end": 88.11,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 88.11,
+     "end": 89.04,
+     "pic": "W_water"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 89.12,
+   "end": 92.04,
+   "pic": "W_water",
+   "words": [
+    {
+     "t": "water",
+     "start": 89.12,
+     "end": 89.77,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 89.77,
+     "end": 90.34,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 90.34,
+     "end": 90.91,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 90.91,
+     "end": 91.49,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 91.49,
+     "end": 92.04,
+     "pic": "W_water"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 92.04,
+   "end": 94.96,
+   "pic": "W_water",
+   "words": [
+    {
+     "t": "water",
+     "start": 92.04,
+     "end": 92.65,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 92.65,
+     "end": 93.12,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 93.12,
+     "end": 93.88,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 93.88,
+     "end": 94.38,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 94.38,
+     "end": 94.96,
+     "pic": "W_water"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 94.96,
+   "end": 98.19,
+   "pic": "W_water",
+   "words": [
+    {
+     "t": "water",
+     "start": 94.96,
+     "end": 95.54,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 95.54,
+     "end": 96.12,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 96.12,
+     "end": 96.57,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 96.57,
+     "end": 97.26,
+     "pic": "W_water"
+    },
+    {
+     "t": "water",
+     "start": 97.26,
+     "end": 98.19,
+     "pic": "W_water"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 98.49,
+   "end": 101.36,
    "pic": "W_window",
    "words": [
     {
      "t": "window",
-     "start": 98.58,
-     "end": 100.18,
+     "start": 98.49,
+     "end": 98.97,
      "pic": "W_window"
     },
     {
      "t": "window",
-     "start": 100.32,
-     "end": 101.92,
+     "start": 98.97,
+     "end": 99.57,
      "pic": "W_window"
     },
     {
      "t": "window",
-     "start": 101.98,
-     "end": 103.58,
+     "start": 99.57,
+     "end": 100.13,
      "pic": "W_window"
     },
     {
      "t": "window",
-     "start": 103.58,
-     "end": 105.18,
+     "start": 100.13,
+     "end": 100.75,
      "pic": "W_window"
     },
     {
      "t": "window",
-     "start": 105.29,
-     "end": 106.89,
+     "start": 100.75,
+     "end": 101.36,
      "pic": "W_window"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 5
+  },
+  {
+   "start": 101.36,
+   "end": 104.21,
+   "pic": "W_window",
+   "words": [
+    {
+     "t": "window",
+     "start": 101.36,
+     "end": 101.74,
+     "pic": "W_window"
+    },
+    {
+     "t": "window",
+     "start": 101.74,
+     "end": 102.3,
+     "pic": "W_window"
+    },
+    {
+     "t": "window",
+     "start": 102.3,
+     "end": 103.02,
+     "pic": "W_window"
+    },
+    {
+     "t": "window",
+     "start": 103.02,
+     "end": 103.63,
+     "pic": "W_window"
+    },
+    {
+     "t": "window",
+     "start": 103.63,
+     "end": 104.21,
+     "pic": "W_window"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 104.21,
+   "end": 107.1,
+   "pic": "W_window",
+   "words": [
+    {
+     "t": "window",
+     "start": 104.21,
+     "end": 104.81,
+     "pic": "W_window"
+    },
+    {
+     "t": "window",
+     "start": 104.81,
+     "end": 105.34,
+     "pic": "W_window"
+    },
+    {
+     "t": "window",
+     "start": 105.34,
+     "end": 105.76,
+     "pic": "W_window"
+    },
+    {
+     "t": "window",
+     "start": 105.76,
+     "end": 106.48,
+     "pic": "W_window"
+    },
+    {
+     "t": "window",
+     "start": 106.48,
+     "end": 107.1,
+     "pic": "W_window"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 107.1,
+   "end": 107.68,
+   "pic": "W_window",
+   "words": [
+    {
+     "t": "window",
+     "start": 107.1,
+     "end": 107.68,
+     "pic": "W_window"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
   }
- ]
+ ],
+ "timing": "measured",
+ "timingSource": "vocal-stem beat grid + novelty sections (1 block(s) of 5 words), 2026-12-06"
 }

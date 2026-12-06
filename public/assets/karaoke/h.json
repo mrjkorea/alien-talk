@@ -20,214 +20,225 @@
  ],
  "lines": [
   {
-   "section": "Chant",
-   "n": 1,
-   "text": "hat hat hat hat hat",
-   "start": 13.58,
-   "end": 17.89,
+   "start": 13.71,
+   "end": 18.05,
    "pic": "H_hat",
    "words": [
     {
      "t": "hat",
-     "start": 13.58,
-     "end": 14.76,
+     "start": 13.71,
+     "end": 14.62,
      "pic": "H_hat"
     },
     {
      "t": "hat",
-     "start": 14.76,
-     "end": 15.88,
+     "start": 14.83,
+     "end": 15.74,
      "pic": "H_hat"
     },
     {
      "t": "hat",
-     "start": 15.88,
-     "end": 16.47,
+     "start": 15.97,
+     "end": 16.59,
      "pic": "H_hat"
     },
     {
      "t": "hat",
-     "start": 16.47,
-     "end": 17.08,
+     "start": 16.59,
+     "end": 17.14,
      "pic": "H_hat"
     },
     {
      "t": "hat",
-     "start": 17.08,
-     "end": 17.89,
+     "start": 17.14,
+     "end": 18.05,
      "pic": "H_hat"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 1
   },
   {
-   "section": "Chant",
-   "n": 2,
-   "text": "hen hen hen hen hen",
-   "start": 18.14,
-   "end": 22.13,
+   "start": 18.26,
+   "end": 19.17,
+   "pic": "H_hat",
+   "words": [
+    {
+     "t": "hat",
+     "start": 18.26,
+     "end": 19.17,
+     "pic": "H_hat"
+    }
+   ],
+   "timing": "measured",
+   "section": 1
+  },
+  {
+   "start": 19.4,
+   "end": 22.66,
    "pic": "H_hen",
    "words": [
     {
      "t": "hen",
-     "start": 18.14,
-     "end": 19.35,
+     "start": 19.4,
+     "end": 20.31,
      "pic": "H_hen"
     },
     {
      "t": "hen",
-     "start": 19.35,
-     "end": 19.59,
+     "start": 20.54,
+     "end": 21.18,
      "pic": "H_hen"
     },
     {
      "t": "hen",
-     "start": 19.59,
-     "end": 20.83,
+     "start": 21.18,
+     "end": 21.75,
      "pic": "H_hen"
     },
     {
      "t": "hen",
-     "start": 20.83,
-     "end": 21.36,
-     "pic": "H_hen"
-    },
-    {
-     "t": "hen",
-     "start": 21.36,
-     "end": 22.13,
+     "start": 21.75,
+     "end": 22.66,
      "pic": "H_hen"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 2
   },
   {
-   "section": "Chant",
-   "n": 3,
-   "text": "house house house house house",
-   "start": 41.03,
-   "end": 43.89,
+   "start": 41.11,
+   "end": 44.02,
    "pic": "H_house",
    "words": [
     {
      "t": "house",
-     "start": 41.03,
-     "end": 41.66,
+     "start": 41.11,
+     "end": 41.7,
      "pic": "H_house"
     },
     {
      "t": "house",
-     "start": 41.66,
-     "end": 42.21,
+     "start": 41.7,
+     "end": 42.28,
      "pic": "H_house"
     },
     {
      "t": "house",
-     "start": 42.21,
-     "end": 42.83,
+     "start": 42.28,
+     "end": 42.88,
      "pic": "H_house"
     },
     {
      "t": "house",
-     "start": 42.83,
-     "end": 43.37,
+     "start": 42.88,
+     "end": 43.44,
      "pic": "H_house"
     },
     {
      "t": "house",
-     "start": 43.37,
-     "end": 43.89,
+     "start": 43.44,
+     "end": 44.02,
      "pic": "H_house"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 3
   },
   {
-   "section": "Chant",
-   "n": 4,
-   "text": "horse horse horse horse horse",
-   "start": 43.98,
-   "end": 46.7,
+   "start": 44.02,
+   "end": 47.75,
    "pic": "H_horse",
    "words": [
     {
      "t": "horse",
-     "start": 43.98,
-     "end": 44.52,
+     "start": 44.02,
+     "end": 44.59,
      "pic": "H_horse"
     },
     {
      "t": "horse",
-     "start": 44.52,
-     "end": 45.12,
+     "start": 44.59,
+     "end": 45.17,
      "pic": "H_horse"
     },
     {
      "t": "horse",
-     "start": 45.12,
-     "end": 45.67,
+     "start": 45.17,
+     "end": 45.73,
      "pic": "H_horse"
     },
     {
      "t": "horse",
-     "start": 45.67,
-     "end": 46.14,
+     "start": 45.73,
+     "end": 46.64,
      "pic": "H_horse"
     },
     {
      "t": "horse",
-     "start": 46.14,
-     "end": 46.7,
+     "start": 46.84,
+     "end": 47.75,
      "pic": "H_horse"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 4
   },
   {
-   "section": "Chant",
-   "n": 5,
-   "text": "hand hand hand hand hand",
-   "start": 46.78,
-   "end": 49.51,
+   "start": 47.98,
+   "end": 54.99,
    "pic": "H_hand",
    "words": [
     {
      "t": "hand",
-     "start": 46.78,
-     "end": 47.92,
+     "start": 47.98,
+     "end": 48.57,
      "pic": "H_hand"
     },
     {
      "t": "hand",
-     "start": 47.92,
-     "end": 48.51,
+     "start": 48.57,
+     "end": 49.13,
      "pic": "H_hand"
     },
     {
      "t": "hand",
-     "start": 48.51,
-     "end": 49.06,
+     "start": 49.13,
+     "end": 50.04,
      "pic": "H_hand"
     },
     {
      "t": "hand",
-     "start": 49.06,
-     "end": 49.26,
+     "start": 53.48,
+     "end": 54.08,
      "pic": "H_hand"
     },
     {
      "t": "hand",
-     "start": 49.26,
-     "end": 49.51,
+     "start": 54.08,
+     "end": 54.99,
      "pic": "H_hand"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 5
+  },
+  {
+   "start": 55.64,
+   "end": 56.21,
+   "pic": "H_hand",
+   "words": [
+    {
+     "t": "hand",
+     "start": 55.64,
+     "end": 56.21,
+     "pic": "H_hand"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
   }
- ]
+ ],
+ "timing": "measured",
+ "timingSource": "vocal-stem beat grid + novelty sections (1 block(s) of 5 words), 2026-12-06"
 }

@@ -24,214 +24,369 @@
  ],
  "lines": [
   {
-   "section": "Chant",
-   "n": 1,
-   "text": "queen queen queen queen queen",
-   "start": 4.47,
-   "end": 9.12,
+   "start": 4.56,
+   "end": 8.07,
    "pic": "Q_queen",
    "words": [
     {
      "t": "queen",
-     "start": 4.47,
-     "end": 5.71,
+     "start": 4.56,
+     "end": 5.22,
      "pic": "Q_queen"
     },
     {
      "t": "queen",
-     "start": 5.71,
-     "end": 6.78,
+     "start": 5.22,
+     "end": 5.77,
      "pic": "Q_queen"
     },
     {
      "t": "queen",
-     "start": 6.78,
-     "end": 7.12,
+     "start": 5.77,
+     "end": 6.7,
      "pic": "Q_queen"
     },
     {
      "t": "queen",
-     "start": 7.12,
-     "end": 7.99,
+     "start": 6.87,
+     "end": 7.52,
      "pic": "Q_queen"
     },
     {
      "t": "queen",
-     "start": 7.99,
-     "end": 9.12,
+     "start": 7.52,
+     "end": 8.07,
      "pic": "Q_queen"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 1
   },
   {
-   "section": "Chant",
-   "n": 2,
-   "text": "quilt quilt quilt quilt quilt",
-   "start": 9.14,
-   "end": 13.72,
+   "start": 8.07,
+   "end": 9.0,
+   "pic": "Q_queen",
+   "words": [
+    {
+     "t": "queen",
+     "start": 8.07,
+     "end": 9.0,
+     "pic": "Q_queen"
+    }
+   ],
+   "timing": "measured",
+   "section": 1
+  },
+  {
+   "start": 9.2,
+   "end": 12.14,
    "pic": "Q_quilt",
    "words": [
     {
      "t": "quilt",
-     "start": 9.14,
-     "end": 10.18,
+     "start": 9.2,
+     "end": 9.87,
      "pic": "Q_quilt"
     },
     {
      "t": "quilt",
-     "start": 10.18,
-     "end": 10.93,
+     "start": 9.87,
+     "end": 10.4,
      "pic": "Q_quilt"
     },
     {
      "t": "quilt",
-     "start": 10.93,
-     "end": 12.12,
+     "start": 10.4,
+     "end": 10.99,
      "pic": "Q_quilt"
     },
     {
      "t": "quilt",
-     "start": 12.12,
-     "end": 12.65,
+     "start": 10.99,
+     "end": 11.55,
      "pic": "Q_quilt"
     },
     {
      "t": "quilt",
-     "start": 12.65,
-     "end": 13.72,
+     "start": 11.55,
+     "end": 12.14,
      "pic": "Q_quilt"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 2
   },
   {
-   "section": "Chant",
-   "n": 3,
-   "text": "quiz quiz quiz quiz quiz",
-   "start": 23.27,
-   "end": 29.36,
+   "start": 12.14,
+   "end": 14.35,
+   "pic": "Q_quilt",
+   "words": [
+    {
+     "t": "quilt",
+     "start": 12.14,
+     "end": 12.73,
+     "pic": "Q_quilt"
+    },
+    {
+     "t": "quilt",
+     "start": 12.73,
+     "end": 13.42,
+     "pic": "Q_quilt"
+    },
+    {
+     "t": "quilt",
+     "start": 13.42,
+     "end": 14.35,
+     "pic": "Q_quilt"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 23.11,
+   "end": 25.99,
    "pic": "Q_quiz",
    "words": [
     {
      "t": "quiz",
-     "start": 23.27,
-     "end": 24.35,
+     "start": 23.11,
+     "end": 23.7,
      "pic": "Q_quiz"
     },
     {
      "t": "quiz",
-     "start": 24.35,
-     "end": 25.61,
+     "start": 23.7,
+     "end": 24.23,
      "pic": "Q_quiz"
     },
     {
      "t": "quiz",
-     "start": 25.61,
-     "end": 27.1,
+     "start": 24.23,
+     "end": 24.84,
      "pic": "Q_quiz"
     },
     {
      "t": "quiz",
-     "start": 27.1,
-     "end": 28.21,
+     "start": 24.84,
+     "end": 25.39,
      "pic": "Q_quiz"
     },
     {
      "t": "quiz",
-     "start": 28.21,
-     "end": 29.36,
+     "start": 25.39,
+     "end": 25.99,
      "pic": "Q_quiz"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 3
   },
   {
-   "section": "Chant",
-   "n": 4,
-   "text": "quail quail quail quail quail",
-   "start": 29.38,
-   "end": 44.51,
+   "start": 25.99,
+   "end": 28.13,
+   "pic": "Q_quiz",
+   "words": [
+    {
+     "t": "quiz",
+     "start": 25.99,
+     "end": 26.57,
+     "pic": "Q_quiz"
+    },
+    {
+     "t": "quiz",
+     "start": 26.57,
+     "end": 27.2,
+     "pic": "Q_quiz"
+    },
+    {
+     "t": "quiz",
+     "start": 27.2,
+     "end": 28.13,
+     "pic": "Q_quiz"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 28.28,
+   "end": 31.2,
    "pic": "Q_quail",
    "words": [
     {
      "t": "quail",
-     "start": 29.38,
-     "end": 30.52,
+     "start": 28.28,
+     "end": 28.9,
      "pic": "Q_quail"
     },
     {
      "t": "quail",
-     "start": 30.52,
-     "end": 31.64,
+     "start": 28.9,
+     "end": 29.46,
      "pic": "Q_quail"
     },
     {
      "t": "quail",
-     "start": 31.64,
-     "end": 33.24,
+     "start": 29.46,
+     "end": 30.06,
      "pic": "Q_quail"
     },
     {
      "t": "quail",
-     "start": 42.08,
-     "end": 43.68,
+     "start": 30.06,
+     "end": 30.61,
      "pic": "Q_quail"
     },
     {
      "t": "quail",
-     "start": 43.68,
-     "end": 44.51,
+     "start": 30.61,
+     "end": 31.2,
      "pic": "Q_quail"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 4
   },
   {
-   "section": "Chant",
-   "n": 5,
-   "text": "question question question question question",
-   "start": 44.89,
-   "end": 50.66,
+   "start": 31.2,
+   "end": 33.28,
+   "pic": "Q_quail",
+   "words": [
+    {
+     "t": "quail",
+     "start": 31.2,
+     "end": 31.78,
+     "pic": "Q_quail"
+    },
+    {
+     "t": "quail",
+     "start": 31.78,
+     "end": 32.35,
+     "pic": "Q_quail"
+    },
+    {
+     "t": "quail",
+     "start": 32.35,
+     "end": 33.28,
+     "pic": "Q_quail"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 41.5,
+   "end": 45.01,
    "pic": "Q_question",
    "words": [
     {
      "t": "question",
-     "start": 44.89,
-     "end": 46.06,
+     "start": 41.5,
+     "end": 42.17,
      "pic": "Q_question"
     },
     {
      "t": "question",
-     "start": 46.06,
-     "end": 46.99,
+     "start": 42.17,
+     "end": 42.7,
      "pic": "Q_question"
     },
     {
      "t": "question",
-     "start": 46.99,
-     "end": 48.4,
+     "start": 42.7,
+     "end": 43.63,
      "pic": "Q_question"
     },
     {
      "t": "question",
-     "start": 48.4,
-     "end": 49.28,
+     "start": 43.84,
+     "end": 44.45,
      "pic": "Q_question"
     },
     {
      "t": "question",
-     "start": 49.28,
-     "end": 50.66,
+     "start": 44.45,
+     "end": 45.01,
      "pic": "Q_question"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 5
+  },
+  {
+   "start": 45.01,
+   "end": 48.47,
+   "pic": "Q_question",
+   "words": [
+    {
+     "t": "question",
+     "start": 45.01,
+     "end": 45.94,
+     "pic": "Q_question"
+    },
+    {
+     "t": "question",
+     "start": 46.14,
+     "end": 46.72,
+     "pic": "Q_question"
+    },
+    {
+     "t": "question",
+     "start": 46.72,
+     "end": 47.32,
+     "pic": "Q_question"
+    },
+    {
+     "t": "question",
+     "start": 47.32,
+     "end": 47.91,
+     "pic": "Q_question"
+    },
+    {
+     "t": "question",
+     "start": 47.91,
+     "end": 48.47,
+     "pic": "Q_question"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 48.47,
+   "end": 50.69,
+   "pic": "Q_question",
+   "words": [
+    {
+     "t": "question",
+     "start": 48.47,
+     "end": 49.05,
+     "pic": "Q_question"
+    },
+    {
+     "t": "question",
+     "start": 49.05,
+     "end": 49.65,
+     "pic": "Q_question"
+    },
+    {
+     "t": "question",
+     "start": 49.65,
+     "end": 50.11,
+     "pic": "Q_question"
+    },
+    {
+     "t": "question",
+     "start": 50.11,
+     "end": 50.69,
+     "pic": "Q_question"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
   }
- ]
+ ],
+ "timing": "measured",
+ "timingSource": "vocal-stem beat grid + novelty sections (1 block(s) of 5 words), 2026-12-06"
 }

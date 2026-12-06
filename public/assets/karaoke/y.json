@@ -36,214 +36,531 @@
  ],
  "lines": [
   {
-   "section": "Chant",
-   "n": 1,
-   "text": "yak yak yak yak yak",
-   "start": 4.93,
-   "end": 16.25,
+   "start": 5.1,
+   "end": 8.18,
    "pic": "Y_yak",
    "words": [
     {
      "t": "yak",
-     "start": 4.93,
-     "end": 6.53,
+     "start": 5.1,
+     "end": 5.64,
      "pic": "Y_yak"
     },
     {
      "t": "yak",
-     "start": 6.55,
-     "end": 8.15,
+     "start": 5.64,
+     "end": 6.16,
      "pic": "Y_yak"
     },
     {
      "t": "yak",
-     "start": 9.85,
-     "end": 11.38,
+     "start": 6.16,
+     "end": 6.71,
      "pic": "Y_yak"
     },
     {
      "t": "yak",
-     "start": 11.38,
-     "end": 12.98,
+     "start": 6.71,
+     "end": 7.28,
      "pic": "Y_yak"
     },
     {
      "t": "yak",
-     "start": 14.7,
-     "end": 16.25,
+     "start": 7.28,
+     "end": 8.18,
      "pic": "Y_yak"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 1
   },
   {
-   "section": "Chant",
-   "n": 2,
-   "text": "yam yam yam yam yam",
-   "start": 16.39,
-   "end": 26.72,
+   "start": 8.99,
+   "end": 11.73,
    "pic": "Y_yam",
    "words": [
     {
      "t": "yam",
-     "start": 16.39,
-     "end": 17.99,
+     "start": 8.99,
+     "end": 9.52,
      "pic": "Y_yam"
     },
     {
      "t": "yam",
-     "start": 18.31,
-     "end": 19.46,
+     "start": 9.52,
+     "end": 10.08,
      "pic": "Y_yam"
     },
     {
      "t": "yam",
-     "start": 19.46,
-     "end": 21.06,
+     "start": 10.08,
+     "end": 10.62,
      "pic": "Y_yam"
     },
     {
      "t": "yam",
-     "start": 23.27,
-     "end": 24.87,
+     "start": 10.62,
+     "end": 11.15,
      "pic": "Y_yam"
     },
     {
      "t": "yam",
-     "start": 25.14,
-     "end": 26.72,
+     "start": 11.15,
+     "end": 11.73,
      "pic": "Y_yam"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 2
   },
   {
-   "section": "Chant",
-   "n": 3,
-   "text": "yarn yarn yarn yarn yarn",
-   "start": 26.81,
-   "end": 34.49,
+   "start": 11.73,
+   "end": 12.63,
+   "pic": "Y_yam",
+   "words": [
+    {
+     "t": "yam",
+     "start": 11.73,
+     "end": 12.63,
+     "pic": "Y_yam"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 13.92,
+   "end": 16.77,
    "pic": "Y_yarn",
    "words": [
     {
      "t": "yarn",
-     "start": 26.81,
-     "end": 28.28,
+     "start": 13.92,
+     "end": 14.53,
      "pic": "Y_yarn"
     },
     {
      "t": "yarn",
-     "start": 28.28,
-     "end": 29.77,
+     "start": 14.53,
+     "end": 15.09,
      "pic": "Y_yarn"
     },
     {
      "t": "yarn",
-     "start": 29.77,
-     "end": 31.23,
+     "start": 15.09,
+     "end": 15.63,
      "pic": "Y_yarn"
     },
     {
      "t": "yarn",
-     "start": 31.23,
-     "end": 32.8,
+     "start": 15.63,
+     "end": 16.16,
      "pic": "Y_yarn"
     },
     {
      "t": "yarn",
-     "start": 32.8,
-     "end": 34.4,
+     "start": 16.16,
+     "end": 16.77,
      "pic": "Y_yarn"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 3
   },
   {
-   "section": "Chant",
-   "n": 4,
-   "text": "yogurt yogurt yogurt yogurt yogurt",
-   "start": 36.12,
-   "end": 45.8,
+   "start": 16.77,
+   "end": 20.08,
+   "pic": "Y_yarn",
+   "words": [
+    {
+     "t": "yarn",
+     "start": 16.77,
+     "end": 17.31,
+     "pic": "Y_yarn"
+    },
+    {
+     "t": "yarn",
+     "start": 17.31,
+     "end": 18.21,
+     "pic": "Y_yarn"
+    },
+    {
+     "t": "yarn",
+     "start": 18.39,
+     "end": 18.98,
+     "pic": "Y_yarn"
+    },
+    {
+     "t": "yarn",
+     "start": 18.98,
+     "end": 19.53,
+     "pic": "Y_yarn"
+    },
+    {
+     "t": "yarn",
+     "start": 19.53,
+     "end": 20.08,
+     "pic": "Y_yarn"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 20.08,
+   "end": 21.54,
+   "pic": "Y_yarn",
+   "words": [
+    {
+     "t": "yarn",
+     "start": 20.08,
+     "end": 20.64,
+     "pic": "Y_yarn"
+    },
+    {
+     "t": "yarn",
+     "start": 20.64,
+     "end": 21.54,
+     "pic": "Y_yarn"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 22.91,
+   "end": 25.66,
    "pic": "Y_yogurt",
    "words": [
     {
      "t": "yogurt",
-     "start": 36.12,
-     "end": 37.72,
+     "start": 22.91,
+     "end": 23.42,
      "pic": "Y_yogurt"
     },
     {
      "t": "yogurt",
-     "start": 37.79,
-     "end": 39.39,
+     "start": 23.42,
+     "end": 23.92,
      "pic": "Y_yogurt"
     },
     {
      "t": "yogurt",
-     "start": 40.87,
-     "end": 42.47,
+     "start": 23.92,
+     "end": 24.49,
      "pic": "Y_yogurt"
     },
     {
      "t": "yogurt",
-     "start": 42.55,
-     "end": 44.15,
+     "start": 24.49,
+     "end": 25.19,
      "pic": "Y_yogurt"
     },
     {
      "t": "yogurt",
-     "start": 44.21,
-     "end": 45.8,
+     "start": 25.19,
+     "end": 25.66,
      "pic": "Y_yogurt"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 4
   },
   {
-   "section": "Chant",
-   "n": 5,
-   "text": "yolk yolk yolk yolk yolk",
-   "start": 45.86,
-   "end": 47.63,
+   "start": 25.66,
+   "end": 28.44,
+   "pic": "Y_yogurt",
+   "words": [
+    {
+     "t": "yogurt",
+     "start": 25.66,
+     "end": 26.27,
+     "pic": "Y_yogurt"
+    },
+    {
+     "t": "yogurt",
+     "start": 26.27,
+     "end": 26.88,
+     "pic": "Y_yogurt"
+    },
+    {
+     "t": "yogurt",
+     "start": 26.88,
+     "end": 27.43,
+     "pic": "Y_yogurt"
+    },
+    {
+     "t": "yogurt",
+     "start": 27.43,
+     "end": 27.96,
+     "pic": "Y_yogurt"
+    },
+    {
+     "t": "yogurt",
+     "start": 27.96,
+     "end": 28.44,
+     "pic": "Y_yogurt"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 28.44,
+   "end": 31.35,
+   "pic": "Y_yogurt",
+   "words": [
+    {
+     "t": "yogurt",
+     "start": 28.44,
+     "end": 29.1,
+     "pic": "Y_yogurt"
+    },
+    {
+     "t": "yogurt",
+     "start": 29.1,
+     "end": 29.47,
+     "pic": "Y_yogurt"
+    },
+    {
+     "t": "yogurt",
+     "start": 29.47,
+     "end": 29.95,
+     "pic": "Y_yogurt"
+    },
+    {
+     "t": "yogurt",
+     "start": 29.95,
+     "end": 30.51,
+     "pic": "Y_yogurt"
+    },
+    {
+     "t": "yogurt",
+     "start": 30.51,
+     "end": 31.35,
+     "pic": "Y_yogurt"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 31.35,
+   "end": 33.99,
+   "pic": "Y_yogurt",
+   "words": [
+    {
+     "t": "yogurt",
+     "start": 31.35,
+     "end": 31.75,
+     "pic": "Y_yogurt"
+    },
+    {
+     "t": "yogurt",
+     "start": 31.75,
+     "end": 32.31,
+     "pic": "Y_yogurt"
+    },
+    {
+     "t": "yogurt",
+     "start": 32.31,
+     "end": 32.86,
+     "pic": "Y_yogurt"
+    },
+    {
+     "t": "yogurt",
+     "start": 32.86,
+     "end": 33.42,
+     "pic": "Y_yogurt"
+    },
+    {
+     "t": "yogurt",
+     "start": 33.42,
+     "end": 33.99,
+     "pic": "Y_yogurt"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 33.99,
+   "end": 35.29,
+   "pic": "Y_yogurt",
+   "words": [
+    {
+     "t": "yogurt",
+     "start": 33.99,
+     "end": 34.39,
+     "pic": "Y_yogurt"
+    },
+    {
+     "t": "yogurt",
+     "start": 34.39,
+     "end": 35.29,
+     "pic": "Y_yogurt"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 36.16,
+   "end": 38.86,
    "pic": "Y_yolk",
    "words": [
     {
      "t": "yolk",
-     "start": 45.86,
-     "end": 46.12,
+     "start": 36.16,
+     "end": 36.76,
      "pic": "Y_yolk"
     },
     {
      "t": "yolk",
-     "start": 46.12,
-     "end": 46.52,
+     "start": 36.76,
+     "end": 37.31,
      "pic": "Y_yolk"
     },
     {
      "t": "yolk",
-     "start": 46.52,
-     "end": 46.93,
+     "start": 37.31,
+     "end": 37.86,
      "pic": "Y_yolk"
     },
     {
      "t": "yolk",
-     "start": 46.93,
-     "end": 47.22,
+     "start": 37.86,
+     "end": 38.43,
      "pic": "Y_yolk"
     },
     {
      "t": "yolk",
-     "start": 47.22,
-     "end": 47.63,
+     "start": 38.43,
+     "end": 38.86,
      "pic": "Y_yolk"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 5
+  },
+  {
+   "start": 38.86,
+   "end": 42.31,
+   "pic": "Y_yolk",
+   "words": [
+    {
+     "t": "yolk",
+     "start": 38.86,
+     "end": 39.76,
+     "pic": "Y_yolk"
+    },
+    {
+     "t": "yolk",
+     "start": 40.11,
+     "end": 40.62,
+     "pic": "Y_yolk"
+    },
+    {
+     "t": "yolk",
+     "start": 40.62,
+     "end": 41.23,
+     "pic": "Y_yolk"
+    },
+    {
+     "t": "yolk",
+     "start": 41.23,
+     "end": 41.75,
+     "pic": "Y_yolk"
+    },
+    {
+     "t": "yolk",
+     "start": 41.75,
+     "end": 42.31,
+     "pic": "Y_yolk"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 42.31,
+   "end": 45.08,
+   "pic": "Y_yolk",
+   "words": [
+    {
+     "t": "yolk",
+     "start": 42.31,
+     "end": 42.86,
+     "pic": "Y_yolk"
+    },
+    {
+     "t": "yolk",
+     "start": 42.86,
+     "end": 43.44,
+     "pic": "Y_yolk"
+    },
+    {
+     "t": "yolk",
+     "start": 43.44,
+     "end": 44.0,
+     "pic": "Y_yolk"
+    },
+    {
+     "t": "yolk",
+     "start": 44.0,
+     "end": 44.63,
+     "pic": "Y_yolk"
+    },
+    {
+     "t": "yolk",
+     "start": 44.63,
+     "end": 45.08,
+     "pic": "Y_yolk"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 45.08,
+   "end": 47.84,
+   "pic": "Y_yolk",
+   "words": [
+    {
+     "t": "yolk",
+     "start": 45.08,
+     "end": 45.64,
+     "pic": "Y_yolk"
+    },
+    {
+     "t": "yolk",
+     "start": 45.64,
+     "end": 46.21,
+     "pic": "Y_yolk"
+    },
+    {
+     "t": "yolk",
+     "start": 46.21,
+     "end": 46.74,
+     "pic": "Y_yolk"
+    },
+    {
+     "t": "yolk",
+     "start": 46.74,
+     "end": 47.28,
+     "pic": "Y_yolk"
+    },
+    {
+     "t": "yolk",
+     "start": 47.28,
+     "end": 47.84,
+     "pic": "Y_yolk"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
   }
- ]
+ ],
+ "timing": "measured",
+ "timingSource": "vocal-stem beat grid + novelty sections (1 block(s) of 5 words), 2026-12-06"
 }

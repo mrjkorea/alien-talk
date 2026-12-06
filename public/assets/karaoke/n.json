@@ -32,214 +32,438 @@
  ],
  "lines": [
   {
-   "section": "Chant",
-   "n": 1,
-   "text": "nest nest nest nest nest",
-   "start": 9.11,
-   "end": 16.47,
+   "start": 8.39,
+   "end": 11.57,
    "pic": "N_nest",
    "words": [
     {
      "t": "nest",
-     "start": 9.11,
-     "end": 9.63,
+     "start": 8.39,
+     "end": 9.28,
      "pic": "N_nest"
     },
     {
      "t": "nest",
-     "start": 9.63,
-     "end": 10.94,
+     "start": 9.28,
+     "end": 9.86,
      "pic": "N_nest"
     },
     {
      "t": "nest",
-     "start": 10.94,
-     "end": 12.54,
+     "start": 9.86,
+     "end": 10.43,
      "pic": "N_nest"
     },
     {
      "t": "nest",
-     "start": 13.83,
-     "end": 15.24,
+     "start": 10.43,
+     "end": 11.0,
      "pic": "N_nest"
     },
     {
      "t": "nest",
-     "start": 15.24,
-     "end": 16.47,
+     "start": 11.0,
+     "end": 11.57,
      "pic": "N_nest"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 1
   },
   {
-   "section": "Chant",
-   "n": 2,
-   "text": "nose nose nose nose nose",
-   "start": 18.38,
-   "end": 25.74,
+   "start": 11.57,
+   "end": 12.5,
+   "pic": "N_nest",
+   "words": [
+    {
+     "t": "nest",
+     "start": 11.57,
+     "end": 12.5,
+     "pic": "N_nest"
+    }
+   ],
+   "timing": "measured",
+   "section": 1
+  },
+  {
+   "start": 13.76,
+   "end": 17.11,
    "pic": "N_nose",
    "words": [
     {
      "t": "nose",
-     "start": 18.38,
-     "end": 19.87,
+     "start": 13.76,
+     "end": 14.48,
      "pic": "N_nose"
     },
     {
      "t": "nose",
-     "start": 19.87,
-     "end": 21.35,
+     "start": 14.48,
+     "end": 15.05,
      "pic": "N_nose"
     },
     {
      "t": "nose",
-     "start": 21.35,
-     "end": 22.88,
+     "start": 15.05,
+     "end": 15.62,
      "pic": "N_nose"
     },
     {
      "t": "nose",
-     "start": 22.88,
-     "end": 24.18,
+     "start": 15.62,
+     "end": 16.18,
      "pic": "N_nose"
     },
     {
      "t": "nose",
-     "start": 24.18,
-     "end": 25.74,
+     "start": 16.18,
+     "end": 17.11,
      "pic": "N_nose"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 2
   },
   {
-   "section": "Chant",
-   "n": 3,
-   "text": "net net net net net",
-   "start": 39.07,
-   "end": 44.28,
+   "start": 18.22,
+   "end": 21.05,
    "pic": "N_net",
    "words": [
     {
      "t": "net",
-     "start": 39.07,
-     "end": 40.1,
+     "start": 18.22,
+     "end": 18.96,
      "pic": "N_net"
     },
     {
      "t": "net",
-     "start": 40.1,
-     "end": 40.92,
+     "start": 18.96,
+     "end": 19.48,
      "pic": "N_net"
     },
     {
      "t": "net",
-     "start": 40.92,
-     "end": 42.12,
+     "start": 19.48,
+     "end": 20.07,
      "pic": "N_net"
     },
     {
      "t": "net",
-     "start": 42.12,
-     "end": 43.29,
+     "start": 20.07,
+     "end": 20.64,
      "pic": "N_net"
     },
     {
      "t": "net",
-     "start": 43.29,
-     "end": 44.28,
+     "start": 20.64,
+     "end": 21.05,
      "pic": "N_net"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 3
   },
   {
-   "section": "Chant",
-   "n": 4,
-   "text": "nail nail nail nail nail",
-   "start": 44.39,
-   "end": 51.09,
+   "start": 21.05,
+   "end": 24.0,
+   "pic": "N_net",
+   "words": [
+    {
+     "t": "net",
+     "start": 21.05,
+     "end": 21.67,
+     "pic": "N_net"
+    },
+    {
+     "t": "net",
+     "start": 21.67,
+     "end": 22.34,
+     "pic": "N_net"
+    },
+    {
+     "t": "net",
+     "start": 22.34,
+     "end": 22.93,
+     "pic": "N_net"
+    },
+    {
+     "t": "net",
+     "start": 22.93,
+     "end": 23.42,
+     "pic": "N_net"
+    },
+    {
+     "t": "net",
+     "start": 23.42,
+     "end": 24.0,
+     "pic": "N_net"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 24.0,
+   "end": 26.63,
+   "pic": "N_net",
+   "words": [
+    {
+     "t": "net",
+     "start": 24.0,
+     "end": 24.61,
+     "pic": "N_net"
+    },
+    {
+     "t": "net",
+     "start": 24.61,
+     "end": 25.18,
+     "pic": "N_net"
+    },
+    {
+     "t": "net",
+     "start": 25.18,
+     "end": 25.7,
+     "pic": "N_net"
+    },
+    {
+     "t": "net",
+     "start": 25.7,
+     "end": 26.63,
+     "pic": "N_net"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 39.13,
+   "end": 41.87,
    "pic": "N_nail",
    "words": [
     {
      "t": "nail",
-     "start": 44.39,
-     "end": 45.52,
+     "start": 39.13,
+     "end": 39.66,
      "pic": "N_nail"
     },
     {
      "t": "nail",
-     "start": 45.52,
-     "end": 46.43,
+     "start": 39.66,
+     "end": 40.13,
      "pic": "N_nail"
     },
     {
      "t": "nail",
-     "start": 46.43,
-     "end": 48.03,
+     "start": 40.13,
+     "end": 40.83,
      "pic": "N_nail"
     },
     {
      "t": "nail",
-     "start": 49.02,
-     "end": 49.99,
+     "start": 40.83,
+     "end": 41.4,
      "pic": "N_nail"
     },
     {
      "t": "nail",
-     "start": 49.99,
-     "end": 51.09,
+     "start": 41.4,
+     "end": 41.87,
      "pic": "N_nail"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 4
   },
   {
-   "section": "Chant",
-   "n": 5,
-   "text": "nut nut nut nut nut",
-   "start": 51.04,
-   "end": 56.56,
+   "start": 41.87,
+   "end": 44.89,
+   "pic": "N_nail",
+   "words": [
+    {
+     "t": "nail",
+     "start": 41.87,
+     "end": 42.44,
+     "pic": "N_nail"
+    },
+    {
+     "t": "nail",
+     "start": 42.44,
+     "end": 43.13,
+     "pic": "N_nail"
+    },
+    {
+     "t": "nail",
+     "start": 43.13,
+     "end": 43.72,
+     "pic": "N_nail"
+    },
+    {
+     "t": "nail",
+     "start": 43.72,
+     "end": 44.34,
+     "pic": "N_nail"
+    },
+    {
+     "t": "nail",
+     "start": 44.34,
+     "end": 44.89,
+     "pic": "N_nail"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 44.89,
+   "end": 47.43,
+   "pic": "N_nail",
+   "words": [
+    {
+     "t": "nail",
+     "start": 44.89,
+     "end": 45.42,
+     "pic": "N_nail"
+    },
+    {
+     "t": "nail",
+     "start": 45.42,
+     "end": 46.05,
+     "pic": "N_nail"
+    },
+    {
+     "t": "nail",
+     "start": 46.05,
+     "end": 46.5,
+     "pic": "N_nail"
+    },
+    {
+     "t": "nail",
+     "start": 46.5,
+     "end": 47.43,
+     "pic": "N_nail"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 48.1,
+   "end": 51.12,
    "pic": "N_nut",
    "words": [
     {
      "t": "nut",
-     "start": 51.04,
-     "end": 52.29,
+     "start": 48.1,
+     "end": 48.94,
      "pic": "N_nut"
     },
     {
      "t": "nut",
-     "start": 52.29,
-     "end": 53.36,
+     "start": 48.94,
+     "end": 49.48,
      "pic": "N_nut"
     },
     {
      "t": "nut",
-     "start": 53.36,
-     "end": 54.49,
+     "start": 49.48,
+     "end": 50.05,
      "pic": "N_nut"
     },
     {
      "t": "nut",
-     "start": 54.49,
-     "end": 55.52,
+     "start": 50.05,
+     "end": 50.63,
      "pic": "N_nut"
     },
     {
      "t": "nut",
-     "start": 55.52,
-     "end": 56.56,
+     "start": 50.63,
+     "end": 51.12,
      "pic": "N_nut"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 5
+  },
+  {
+   "start": 51.12,
+   "end": 54.08,
+   "pic": "N_nut",
+   "words": [
+    {
+     "t": "nut",
+     "start": 51.12,
+     "end": 51.68,
+     "pic": "N_nut"
+    },
+    {
+     "t": "nut",
+     "start": 51.68,
+     "end": 52.34,
+     "pic": "N_nut"
+    },
+    {
+     "t": "nut",
+     "start": 52.34,
+     "end": 52.95,
+     "pic": "N_nut"
+    },
+    {
+     "t": "nut",
+     "start": 52.95,
+     "end": 53.57,
+     "pic": "N_nut"
+    },
+    {
+     "t": "nut",
+     "start": 53.57,
+     "end": 54.08,
+     "pic": "N_nut"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 54.08,
+   "end": 56.77,
+   "pic": "N_nut",
+   "words": [
+    {
+     "t": "nut",
+     "start": 54.08,
+     "end": 54.58,
+     "pic": "N_nut"
+    },
+    {
+     "t": "nut",
+     "start": 54.58,
+     "end": 55.24,
+     "pic": "N_nut"
+    },
+    {
+     "t": "nut",
+     "start": 55.24,
+     "end": 55.86,
+     "pic": "N_nut"
+    },
+    {
+     "t": "nut",
+     "start": 55.86,
+     "end": 56.19,
+     "pic": "N_nut"
+    },
+    {
+     "t": "nut",
+     "start": 56.19,
+     "end": 56.77,
+     "pic": "N_nut"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
   }
- ]
+ ],
+ "timing": "measured",
+ "timingSource": "vocal-stem beat grid + novelty sections (1 block(s) of 5 words), 2026-12-06"
 }

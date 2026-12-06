@@ -204,9 +204,12 @@ export function parseTrack(data: unknown, fallbackAudio: string): KaraokeTrack |
       }
     }
     const text = String(line.text ?? words.map((word) => word.w).join(" "));
+    // A line spans its words exactly, so a word can never fall outside its own line.
+    const w0 = words.length ? Math.min(...words.map((word) => word.t0)) : NaN;
+    const w1 = words.length ? Math.max(...words.map((word) => word.t1)) : NaN;
     lines.push({
-      t0: Number(line.t0 ?? line.start) || 0,
-      t1: Number(line.t1 ?? line.end) || 0,
+      t0: Number.isFinite(w0) ? w0 : Number(line.t0 ?? line.start) || 0,
+      t1: Number.isFinite(w1) ? w1 : Number(line.t1 ?? line.end) || 0,
       text,
       words,
       pic: line.pic ? String(line.pic) : undefined,
@@ -442,6 +445,29 @@ function createKaraokeScreen(): KaraokeScreen {
     });
   }
 
+  /** Every picture the track can show is fetched before the music starts (max 2.5 s wait). */
+  function preloadPictures(item: KaraokeTrack): Promise<void> {
+    const urls = new Set<string>();
+    for (const line of item.lines) {
+      for (const word of line.words) if (word.pic) urls.add(resolveMedia(picturePath(item, word.pic), base));
+      if (line.pic) urls.add(resolveMedia(picturePath(item, line.pic), base));
+    }
+    urls.add(resolveMedia(NEUTRAL_BACKGROUND, base));
+    const loads = [...urls].filter(Boolean).map(
+      (url) =>
+        new Promise<void>((done) => {
+          const img = new Image();
+          img.onload = () => done();
+          img.onerror = () => {
+            console.warn("karaoke picture missing", url);
+            done();
+          };
+          img.src = url;
+        }),
+    );
+    return Promise.race([Promise.all(loads).then(() => undefined), new Promise<void>((done) => window.setTimeout(done, 2500))]);
+  }
+
   function play(next: KaraokeTrack, nextBase = import.meta.env.BASE_URL || "/"): Promise<"ended" | "skipped"> {
     stop?.("skipped");
     const job = new Promise<"ended" | "skipped">((resolve) => {
@@ -490,8 +516,13 @@ function createKaraokeScreen(): KaraokeScreen {
     const end = trackEnd(track);
     song.currentTime = 0;
     let heard = false;
-    const started = performance.now();
-    const clock = () => (heard && Number.isFinite(song.currentTime) ? song.currentTime : (performance.now() - started) / 1000);
+    let blocked = false;
+    let started = performance.now();
+    // The audio element's own clock drives every frame. A wall clock is used only if the browser
+    // refuses to play (autoplay blocked), so the words still move. LEAD covers output latency.
+    const LEAD = 0.04;
+    const clock = () =>
+      blocked ? (performance.now() - started) / 1000 : Number.isFinite(song.currentTime) ? song.currentTime + (heard ? LEAD : 0) : 0;
     const paint = () => {
       if (!alive(mine) || !track) return;
       const time = clock();
@@ -512,8 +543,13 @@ function createKaraokeScreen(): KaraokeScreen {
     song.onplaying = () => {
       heard = true;
     };
-    void song.play().catch(() => {
-      heard = false;
+    void preloadPictures(track).then(() => {
+      if (!alive(mine)) return;
+      started = performance.now();
+      void song.play().catch(() => {
+        blocked = true;
+        started = performance.now();
+      });
     });
     paint();
   }

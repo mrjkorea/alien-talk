@@ -20,214 +20,1116 @@
  ],
  "lines": [
   {
-   "section": "Chant",
-   "n": 1,
-   "text": "zebra zebra zebra zebra zebra",
-   "start": 8.8,
-   "end": 37.07,
+   "start": 8.88,
+   "end": 11.82,
    "pic": "Z_zebra",
    "words": [
     {
      "t": "zebra",
-     "start": 8.8,
-     "end": 10.4,
+     "start": 8.88,
+     "end": 9.54,
      "pic": "Z_zebra"
     },
     {
      "t": "zebra",
-     "start": 14.66,
-     "end": 16.26,
+     "start": 9.54,
+     "end": 10.07,
      "pic": "Z_zebra"
     },
     {
      "t": "zebra",
-     "start": 20.32,
-     "end": 21.92,
+     "start": 10.07,
+     "end": 10.67,
      "pic": "Z_zebra"
     },
     {
      "t": "zebra",
-     "start": 25.68,
-     "end": 27.28,
+     "start": 10.67,
+     "end": 11.11,
      "pic": "Z_zebra"
     },
     {
      "t": "zebra",
-     "start": 31.49,
-     "end": 33.09,
+     "start": 11.11,
+     "end": 11.82,
      "pic": "Z_zebra"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 1
   },
   {
-   "section": "Chant",
-   "n": 2,
-   "text": "zoo zoo zoo zoo zoo",
-   "start": 36.97,
-   "end": 51.16,
+   "start": 11.82,
+   "end": 13.9,
+   "pic": "Z_zebra",
+   "words": [
+    {
+     "t": "zebra",
+     "start": 11.82,
+     "end": 12.42,
+     "pic": "Z_zebra"
+    },
+    {
+     "t": "zebra",
+     "start": 12.42,
+     "end": 12.97,
+     "pic": "Z_zebra"
+    },
+    {
+     "t": "zebra",
+     "start": 12.97,
+     "end": 13.9,
+     "pic": "Z_zebra"
+    }
+   ],
+   "timing": "measured",
+   "section": 1
+  },
+  {
+   "start": 14.15,
+   "end": 17.08,
    "pic": "Z_zoo",
    "words": [
     {
      "t": "zoo",
-     "start": 36.97,
-     "end": 38.57,
+     "start": 14.15,
+     "end": 14.73,
      "pic": "Z_zoo"
     },
     {
      "t": "zoo",
-     "start": 40.11,
-     "end": 41.71,
+     "start": 14.73,
+     "end": 15.32,
      "pic": "Z_zoo"
     },
     {
      "t": "zoo",
-     "start": 42.68,
-     "end": 44.28,
+     "start": 15.32,
+     "end": 15.77,
      "pic": "Z_zoo"
     },
     {
      "t": "zoo",
-     "start": 46.02,
-     "end": 47.62,
+     "start": 15.77,
+     "end": 16.48,
      "pic": "Z_zoo"
     },
     {
      "t": "zoo",
-     "start": 48.38,
-     "end": 49.98,
+     "start": 16.48,
+     "end": 17.08,
      "pic": "Z_zoo"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 2
   },
   {
-   "section": "Chant",
-   "n": 3,
-   "text": "zip zip zip zip zip",
-   "start": 51.13,
-   "end": 65.25,
+   "start": 17.08,
+   "end": 19.81,
+   "pic": "Z_zoo",
+   "words": [
+    {
+     "t": "zoo",
+     "start": 17.08,
+     "end": 17.64,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 17.64,
+     "end": 18.24,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 18.24,
+     "end": 18.67,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 18.67,
+     "end": 19.26,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 19.26,
+     "end": 19.81,
+     "pic": "Z_zoo"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 19.81,
+   "end": 22.74,
+   "pic": "Z_zoo",
+   "words": [
+    {
+     "t": "zoo",
+     "start": 19.81,
+     "end": 20.41,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 20.41,
+     "end": 21.0,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 21.0,
+     "end": 21.59,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 21.59,
+     "end": 22.02,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 22.02,
+     "end": 22.74,
+     "pic": "Z_zoo"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 22.74,
+   "end": 25.66,
+   "pic": "Z_zoo",
+   "words": [
+    {
+     "t": "zoo",
+     "start": 22.74,
+     "end": 23.06,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 23.06,
+     "end": 23.9,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 23.9,
+     "end": 24.35,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 24.35,
+     "end": 25.05,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 25.05,
+     "end": 25.66,
+     "pic": "Z_zoo"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 25.66,
+   "end": 28.45,
+   "pic": "Z_zoo",
+   "words": [
+    {
+     "t": "zoo",
+     "start": 25.66,
+     "end": 26.1,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 26.1,
+     "end": 26.66,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 26.66,
+     "end": 27.28,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 27.28,
+     "end": 27.82,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 27.82,
+     "end": 28.45,
+     "pic": "Z_zoo"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 28.45,
+   "end": 31.34,
+   "pic": "Z_zoo",
+   "words": [
+    {
+     "t": "zoo",
+     "start": 28.45,
+     "end": 28.95,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 28.95,
+     "end": 29.59,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 29.59,
+     "end": 30.05,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 30.05,
+     "end": 30.77,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 30.77,
+     "end": 31.34,
+     "pic": "Z_zoo"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 31.34,
+   "end": 34.22,
+   "pic": "Z_zoo",
+   "words": [
+    {
+     "t": "zoo",
+     "start": 31.34,
+     "end": 31.94,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 31.94,
+     "end": 32.4,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 32.4,
+     "end": 33.19,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 33.19,
+     "end": 33.66,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 33.66,
+     "end": 34.22,
+     "pic": "Z_zoo"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 34.22,
+   "end": 36.83,
+   "pic": "Z_zoo",
+   "words": [
+    {
+     "t": "zoo",
+     "start": 34.22,
+     "end": 34.78,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 34.78,
+     "end": 35.14,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 35.14,
+     "end": 35.72,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 35.72,
+     "end": 36.28,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 36.28,
+     "end": 36.83,
+     "pic": "Z_zoo"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 36.83,
+   "end": 40.02,
+   "pic": "Z_zoo",
+   "words": [
+    {
+     "t": "zoo",
+     "start": 36.83,
+     "end": 37.31,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 37.31,
+     "end": 38.09,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 38.09,
+     "end": 38.62,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 38.62,
+     "end": 39.09,
+     "pic": "Z_zoo"
+    },
+    {
+     "t": "zoo",
+     "start": 39.09,
+     "end": 40.02,
+     "pic": "Z_zoo"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 40.3,
+   "end": 43.77,
    "pic": "Z_zip",
    "words": [
     {
      "t": "zip",
-     "start": 51.13,
-     "end": 52.73,
+     "start": 40.3,
+     "end": 40.95,
      "pic": "Z_zip"
     },
     {
      "t": "zip",
-     "start": 53.96,
-     "end": 55.56,
+     "start": 40.95,
+     "end": 41.54,
      "pic": "Z_zip"
     },
     {
      "t": "zip",
-     "start": 56.56,
-     "end": 58.16,
+     "start": 41.54,
+     "end": 42.47,
      "pic": "Z_zip"
     },
     {
      "t": "zip",
-     "start": 59.58,
-     "end": 61.18,
+     "start": 42.65,
+     "end": 43.28,
      "pic": "Z_zip"
     },
     {
      "t": "zip",
-     "start": 62.48,
-     "end": 64.08,
+     "start": 43.28,
+     "end": 43.77,
      "pic": "Z_zip"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 3
   },
   {
-   "section": "Chant",
-   "n": 4,
-   "text": "zipper zipper zipper zipper zipper",
-   "start": 86.04,
-   "end": 100.09,
+   "start": 43.77,
+   "end": 48.22,
+   "pic": "Z_zip",
+   "words": [
+    {
+     "t": "zip",
+     "start": 43.77,
+     "end": 44.7,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 44.93,
+     "end": 45.86,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 46.08,
+     "end": 46.81,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 46.81,
+     "end": 47.64,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 47.64,
+     "end": 48.22,
+     "pic": "Z_zip"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 48.22,
+   "end": 51.17,
+   "pic": "Z_zip",
+   "words": [
+    {
+     "t": "zip",
+     "start": 48.22,
+     "end": 48.8,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 48.8,
+     "end": 49.39,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 49.39,
+     "end": 49.97,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 49.97,
+     "end": 50.56,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 50.56,
+     "end": 51.17,
+     "pic": "Z_zip"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 51.17,
+   "end": 54.07,
+   "pic": "Z_zip",
+   "words": [
+    {
+     "t": "zip",
+     "start": 51.17,
+     "end": 51.62,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 51.62,
+     "end": 52.31,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 52.31,
+     "end": 52.88,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 52.88,
+     "end": 53.45,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 53.45,
+     "end": 54.07,
+     "pic": "Z_zip"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 54.07,
+   "end": 56.72,
+   "pic": "Z_zip",
+   "words": [
+    {
+     "t": "zip",
+     "start": 54.07,
+     "end": 54.63,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 54.63,
+     "end": 55.2,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 55.2,
+     "end": 55.79,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 55.79,
+     "end": 56.16,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 56.16,
+     "end": 56.72,
+     "pic": "Z_zip"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 56.72,
+   "end": 59.65,
+   "pic": "Z_zip",
+   "words": [
+    {
+     "t": "zip",
+     "start": 56.72,
+     "end": 57.29,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 57.29,
+     "end": 57.87,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 57.87,
+     "end": 58.59,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 58.59,
+     "end": 59.09,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 59.09,
+     "end": 59.65,
+     "pic": "Z_zip"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 59.65,
+   "end": 62.53,
+   "pic": "Z_zip",
+   "words": [
+    {
+     "t": "zip",
+     "start": 59.65,
+     "end": 60.07,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 60.07,
+     "end": 60.89,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 60.89,
+     "end": 61.38,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 61.38,
+     "end": 61.96,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 61.96,
+     "end": 62.53,
+     "pic": "Z_zip"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 62.53,
+   "end": 65.77,
+   "pic": "Z_zip",
+   "words": [
+    {
+     "t": "zip",
+     "start": 62.53,
+     "end": 62.97,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 62.97,
+     "end": 63.7,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 63.7,
+     "end": 64.26,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 64.26,
+     "end": 64.84,
+     "pic": "Z_zip"
+    },
+    {
+     "t": "zip",
+     "start": 64.84,
+     "end": 65.77,
+     "pic": "Z_zip"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 73.25,
+   "end": 74.18,
+   "pic": "Z_zip",
+   "words": [
+    {
+     "t": "zip",
+     "start": 73.25,
+     "end": 74.18,
+     "pic": "Z_zip"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 85.82,
+   "end": 88.71,
    "pic": "Z_zipper",
    "words": [
     {
      "t": "zipper",
-     "start": 86.04,
-     "end": 87.64,
+     "start": 85.82,
+     "end": 86.45,
      "pic": "Z_zipper"
     },
     {
      "t": "zipper",
-     "start": 89.05,
-     "end": 90.65,
+     "start": 86.45,
+     "end": 86.97,
      "pic": "Z_zipper"
     },
     {
      "t": "zipper",
-     "start": 91.53,
-     "end": 93.13,
+     "start": 86.97,
+     "end": 87.56,
      "pic": "Z_zipper"
     },
     {
      "t": "zipper",
-     "start": 94.47,
-     "end": 96.07,
+     "start": 87.56,
+     "end": 88.01,
      "pic": "Z_zipper"
     },
     {
      "t": "zipper",
-     "start": 97.26,
-     "end": 98.86,
+     "start": 88.01,
+     "end": 88.71,
      "pic": "Z_zipper"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 4
   },
   {
-   "section": "Chant",
-   "n": 5,
-   "text": "zero zero zero zero zero",
-   "start": 100.17,
-   "end": 114.14,
+   "start": 88.71,
+   "end": 92.21,
+   "pic": "Z_zipper",
+   "words": [
+    {
+     "t": "zipper",
+     "start": 88.71,
+     "end": 89.32,
+     "pic": "Z_zipper"
+    },
+    {
+     "t": "zipper",
+     "start": 89.32,
+     "end": 89.87,
+     "pic": "Z_zipper"
+    },
+    {
+     "t": "zipper",
+     "start": 89.87,
+     "end": 90.8,
+     "pic": "Z_zipper"
+    },
+    {
+     "t": "zipper",
+     "start": 91.04,
+     "end": 91.62,
+     "pic": "Z_zipper"
+    },
+    {
+     "t": "zipper",
+     "start": 91.62,
+     "end": 92.21,
+     "pic": "Z_zipper"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 92.21,
+   "end": 95.46,
+   "pic": "Z_zipper",
+   "words": [
+    {
+     "t": "zipper",
+     "start": 92.21,
+     "end": 92.66,
+     "pic": "Z_zipper"
+    },
+    {
+     "t": "zipper",
+     "start": 92.66,
+     "end": 93.37,
+     "pic": "Z_zipper"
+    },
+    {
+     "t": "zipper",
+     "start": 93.37,
+     "end": 93.97,
+     "pic": "Z_zipper"
+    },
+    {
+     "t": "zipper",
+     "start": 93.97,
+     "end": 94.53,
+     "pic": "Z_zipper"
+    },
+    {
+     "t": "zipper",
+     "start": 94.53,
+     "end": 95.46,
+     "pic": "Z_zipper"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 95.71,
+   "end": 98.53,
    "pic": "Z_zero",
    "words": [
     {
      "t": "zero",
-     "start": 100.17,
-     "end": 101.77,
+     "start": 95.71,
+     "end": 96.4,
      "pic": "Z_zero"
     },
     {
      "t": "zero",
-     "start": 102.92,
-     "end": 104.52,
+     "start": 96.4,
+     "end": 96.88,
      "pic": "Z_zero"
     },
     {
      "t": "zero",
-     "start": 105.85,
-     "end": 107.45,
+     "start": 96.88,
+     "end": 97.31,
      "pic": "Z_zero"
     },
     {
      "t": "zero",
-     "start": 108.38,
-     "end": 109.98,
+     "start": 97.31,
+     "end": 98.01,
      "pic": "Z_zero"
     },
     {
      "t": "zero",
-     "start": 111.26,
-     "end": 112.86,
+     "start": 98.01,
+     "end": 98.53,
      "pic": "Z_zero"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 5
+  },
+  {
+   "start": 98.53,
+   "end": 101.94,
+   "pic": "Z_zero",
+   "words": [
+    {
+     "t": "zero",
+     "start": 98.53,
+     "end": 99.21,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 99.21,
+     "end": 100.14,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 100.33,
+     "end": 100.81,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 100.81,
+     "end": 101.48,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 101.48,
+     "end": 101.94,
+     "pic": "Z_zero"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 101.94,
+   "end": 105.02,
+   "pic": "Z_zero",
+   "words": [
+    {
+     "t": "zero",
+     "start": 101.94,
+     "end": 102.67,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 102.67,
+     "end": 103.28,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 103.28,
+     "end": 103.86,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 103.86,
+     "end": 104.39,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 104.39,
+     "end": 105.02,
+     "pic": "Z_zero"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 105.02,
+   "end": 107.95,
+   "pic": "Z_zero",
+   "words": [
+    {
+     "t": "zero",
+     "start": 105.02,
+     "end": 105.61,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 105.61,
+     "end": 106.21,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 106.21,
+     "end": 106.66,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 106.66,
+     "end": 107.39,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 107.39,
+     "end": 107.95,
+     "pic": "Z_zero"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 107.95,
+   "end": 110.88,
+   "pic": "Z_zero",
+   "words": [
+    {
+     "t": "zero",
+     "start": 107.95,
+     "end": 108.53,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 108.53,
+     "end": 108.99,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 108.99,
+     "end": 109.75,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 109.75,
+     "end": 110.28,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 110.28,
+     "end": 110.88,
+     "pic": "Z_zero"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 110.88,
+   "end": 113.72,
+   "pic": "Z_zero",
+   "words": [
+    {
+     "t": "zero",
+     "start": 110.88,
+     "end": 111.31,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 111.31,
+     "end": 112.03,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 112.03,
+     "end": 112.61,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 112.61,
+     "end": 113.18,
+     "pic": "Z_zero"
+    },
+    {
+     "t": "zero",
+     "start": 113.18,
+     "end": 113.72,
+     "pic": "Z_zero"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 113.72,
+   "end": 114.3,
+   "pic": "Z_zero",
+   "words": [
+    {
+     "t": "zero",
+     "start": 113.72,
+     "end": 114.3,
+     "pic": "Z_zero"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
   }
- ]
+ ],
+ "timing": "measured",
+ "timingSource": "vocal-stem beat grid + novelty sections (1 block(s) of 5 words), 2026-12-06"
 }

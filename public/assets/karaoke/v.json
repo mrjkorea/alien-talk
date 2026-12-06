@@ -28,214 +28,591 @@
  ],
  "lines": [
   {
-   "section": "Chant",
-   "n": 1,
-   "text": "van van van van van",
-   "start": 4.59,
-   "end": 11.44,
+   "start": 4.74,
+   "end": 7.51,
    "pic": "V_van",
    "words": [
     {
      "t": "van",
-     "start": 4.59,
-     "end": 6.15,
+     "start": 4.74,
+     "end": 5.33,
      "pic": "V_van"
     },
     {
      "t": "van",
-     "start": 6.15,
-     "end": 7.45,
+     "start": 5.33,
+     "end": 5.91,
      "pic": "V_van"
     },
     {
      "t": "van",
-     "start": 7.45,
-     "end": 9.05,
+     "start": 5.91,
+     "end": 6.5,
      "pic": "V_van"
     },
     {
      "t": "van",
-     "start": 9.09,
-     "end": 10.24,
+     "start": 6.5,
+     "end": 7.03,
      "pic": "V_van"
     },
     {
      "t": "van",
-     "start": 10.24,
-     "end": 11.44,
+     "start": 7.03,
+     "end": 7.51,
      "pic": "V_van"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 1
   },
   {
-   "section": "Chant",
-   "n": 2,
-   "text": "vase vase vase vase vase",
-   "start": 11.35,
-   "end": 19.96,
+   "start": 7.51,
+   "end": 9.11,
+   "pic": "V_van",
+   "words": [
+    {
+     "t": "van",
+     "start": 7.51,
+     "end": 8.2,
+     "pic": "V_van"
+    },
+    {
+     "t": "van",
+     "start": 8.2,
+     "end": 9.11,
+     "pic": "V_van"
+    }
+   ],
+   "timing": "measured",
+   "section": 1
+  },
+  {
+   "start": 9.34,
+   "end": 12.08,
    "pic": "V_vase",
    "words": [
     {
      "t": "vase",
-     "start": 11.35,
-     "end": 12.68,
+     "start": 9.34,
+     "end": 9.91,
      "pic": "V_vase"
     },
     {
      "t": "vase",
-     "start": 12.68,
-     "end": 14.28,
+     "start": 9.91,
+     "end": 10.48,
      "pic": "V_vase"
     },
     {
      "t": "vase",
-     "start": 14.81,
-     "end": 16.41,
+     "start": 10.48,
+     "end": 11.1,
      "pic": "V_vase"
     },
     {
      "t": "vase",
-     "start": 16.51,
-     "end": 18.11,
+     "start": 11.1,
+     "end": 11.6,
      "pic": "V_vase"
     },
     {
      "t": "vase",
-     "start": 18.38,
-     "end": 19.96,
+     "start": 11.6,
+     "end": 12.08,
      "pic": "V_vase"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 2
   },
   {
-   "section": "Chant",
-   "n": 3,
-   "text": "vest vest vest vest vest",
-   "start": 19.95,
-   "end": 29.57,
+   "start": 12.08,
+   "end": 15.62,
+   "pic": "V_vase",
+   "words": [
+    {
+     "t": "vase",
+     "start": 12.08,
+     "end": 12.77,
+     "pic": "V_vase"
+    },
+    {
+     "t": "vase",
+     "start": 12.77,
+     "end": 13.68,
+     "pic": "V_vase"
+    },
+    {
+     "t": "vase",
+     "start": 13.8,
+     "end": 14.48,
+     "pic": "V_vase"
+    },
+    {
+     "t": "vase",
+     "start": 14.48,
+     "end": 15.04,
+     "pic": "V_vase"
+    },
+    {
+     "t": "vase",
+     "start": 15.04,
+     "end": 15.62,
+     "pic": "V_vase"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 15.62,
+   "end": 18.45,
+   "pic": "V_vase",
+   "words": [
+    {
+     "t": "vase",
+     "start": 15.62,
+     "end": 16.2,
+     "pic": "V_vase"
+    },
+    {
+     "t": "vase",
+     "start": 16.2,
+     "end": 16.78,
+     "pic": "V_vase"
+    },
+    {
+     "t": "vase",
+     "start": 16.78,
+     "end": 17.35,
+     "pic": "V_vase"
+    },
+    {
+     "t": "vase",
+     "start": 17.35,
+     "end": 17.96,
+     "pic": "V_vase"
+    },
+    {
+     "t": "vase",
+     "start": 17.96,
+     "end": 18.45,
+     "pic": "V_vase"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 18.45,
+   "end": 21.35,
    "pic": "V_vest",
    "words": [
     {
      "t": "vest",
-     "start": 19.95,
-     "end": 21.26,
+     "start": 18.45,
+     "end": 19.06,
      "pic": "V_vest"
     },
     {
      "t": "vest",
-     "start": 21.26,
-     "end": 22.86,
+     "start": 19.06,
+     "end": 19.63,
      "pic": "V_vest"
     },
     {
      "t": "vest",
-     "start": 23.01,
-     "end": 24.37,
+     "start": 19.63,
+     "end": 20.19,
      "pic": "V_vest"
     },
     {
      "t": "vest",
-     "start": 24.37,
-     "end": 25.97,
+     "start": 20.19,
+     "end": 20.77,
      "pic": "V_vest"
     },
     {
      "t": "vest",
-     "start": 28.09,
-     "end": 29.57,
+     "start": 20.77,
+     "end": 21.35,
      "pic": "V_vest"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 3
   },
   {
-   "section": "Chant",
-   "n": 4,
-   "text": "violin violin violin violin violin",
-   "start": 36.08,
-   "end": 50.2,
+   "start": 21.35,
+   "end": 24.16,
+   "pic": "V_vest",
+   "words": [
+    {
+     "t": "vest",
+     "start": 21.35,
+     "end": 21.94,
+     "pic": "V_vest"
+    },
+    {
+     "t": "vest",
+     "start": 21.94,
+     "end": 22.44,
+     "pic": "V_vest"
+    },
+    {
+     "t": "vest",
+     "start": 22.44,
+     "end": 23.04,
+     "pic": "V_vest"
+    },
+    {
+     "t": "vest",
+     "start": 23.04,
+     "end": 23.6,
+     "pic": "V_vest"
+    },
+    {
+     "t": "vest",
+     "start": 23.6,
+     "end": 24.16,
+     "pic": "V_vest"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 24.16,
+   "end": 25.67,
+   "pic": "V_vest",
+   "words": [
+    {
+     "t": "vest",
+     "start": 24.16,
+     "end": 24.76,
+     "pic": "V_vest"
+    },
+    {
+     "t": "vest",
+     "start": 24.76,
+     "end": 25.67,
+     "pic": "V_vest"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 27.61,
+   "end": 36.63,
    "pic": "V_violin",
    "words": [
     {
      "t": "violin",
-     "start": 36.08,
-     "end": 37.68,
+     "start": 27.61,
+     "end": 28.15,
      "pic": "V_violin"
     },
     {
      "t": "violin",
-     "start": 42.39,
-     "end": 43.99,
+     "start": 28.15,
+     "end": 28.74,
      "pic": "V_violin"
     },
     {
      "t": "violin",
-     "start": 44.16,
-     "end": 45.76,
+     "start": 28.74,
+     "end": 29.31,
      "pic": "V_violin"
     },
     {
      "t": "violin",
-     "start": 46.21,
-     "end": 47.81,
+     "start": 29.31,
+     "end": 30.22,
      "pic": "V_violin"
     },
     {
      "t": "violin",
-     "start": 48.13,
-     "end": 49.73,
+     "start": 36.16,
+     "end": 36.63,
      "pic": "V_violin"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 4
   },
   {
-   "section": "Chant",
-   "n": 5,
-   "text": "video video video video video",
-   "start": 50.36,
-   "end": 59.41,
+   "start": 36.63,
+   "end": 37.54,
+   "pic": "V_violin",
+   "words": [
+    {
+     "t": "violin",
+     "start": 36.63,
+     "end": 37.54,
+     "pic": "V_violin"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 41.35,
+   "end": 44.19,
    "pic": "V_video",
    "words": [
     {
      "t": "video",
-     "start": 50.36,
-     "end": 51.96,
+     "start": 41.35,
+     "end": 41.79,
      "pic": "V_video"
     },
     {
      "t": "video",
-     "start": 52.09,
-     "end": 53.69,
+     "start": 41.79,
+     "end": 42.49,
      "pic": "V_video"
     },
     {
      "t": "video",
-     "start": 53.86,
-     "end": 55.46,
+     "start": 42.49,
+     "end": 43.07,
      "pic": "V_video"
     },
     {
      "t": "video",
-     "start": 55.82,
-     "end": 57.42,
+     "start": 43.07,
+     "end": 43.61,
      "pic": "V_video"
     },
     {
      "t": "video",
-     "start": 57.61,
-     "end": 59.21,
+     "start": 43.61,
+     "end": 44.19,
      "pic": "V_video"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 5
+  },
+  {
+   "start": 44.19,
+   "end": 47.05,
+   "pic": "V_video",
+   "words": [
+    {
+     "t": "video",
+     "start": 44.19,
+     "end": 44.76,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 44.76,
+     "end": 45.28,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 45.28,
+     "end": 45.9,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 45.9,
+     "end": 46.49,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 46.49,
+     "end": 47.05,
+     "pic": "V_video"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 47.05,
+   "end": 49.89,
+   "pic": "V_video",
+   "words": [
+    {
+     "t": "video",
+     "start": 47.05,
+     "end": 47.61,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 47.61,
+     "end": 48.17,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 48.17,
+     "end": 48.75,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 48.75,
+     "end": 49.3,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 49.3,
+     "end": 49.89,
+     "pic": "V_video"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 49.89,
+   "end": 52.76,
+   "pic": "V_video",
+   "words": [
+    {
+     "t": "video",
+     "start": 49.89,
+     "end": 50.4,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 50.4,
+     "end": 50.94,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 50.94,
+     "end": 51.65,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 51.65,
+     "end": 52.18,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 52.18,
+     "end": 52.76,
+     "pic": "V_video"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 52.76,
+   "end": 55.49,
+   "pic": "V_video",
+   "words": [
+    {
+     "t": "video",
+     "start": 52.76,
+     "end": 53.21,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 53.21,
+     "end": 53.92,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 53.92,
+     "end": 54.44,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 54.44,
+     "end": 55.08,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 55.08,
+     "end": 55.49,
+     "pic": "V_video"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 55.49,
+   "end": 58.49,
+   "pic": "V_video",
+   "words": [
+    {
+     "t": "video",
+     "start": 55.49,
+     "end": 56.22,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 56.22,
+     "end": 56.72,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 56.72,
+     "end": 57.34,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 57.34,
+     "end": 57.77,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 57.77,
+     "end": 58.49,
+     "pic": "V_video"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 58.49,
+   "end": 59.6,
+   "pic": "V_video",
+   "words": [
+    {
+     "t": "video",
+     "start": 58.49,
+     "end": 59.03,
+     "pic": "V_video"
+    },
+    {
+     "t": "video",
+     "start": 59.03,
+     "end": 59.6,
+     "pic": "V_video"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
   }
- ]
+ ],
+ "timing": "measured",
+ "timingSource": "vocal-stem beat grid + novelty sections (1 block(s) of 5 words), 2026-12-06"
 }

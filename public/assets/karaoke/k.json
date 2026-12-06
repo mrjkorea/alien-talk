@@ -44,214 +44,1122 @@
  ],
  "lines": [
   {
-   "section": "Chant",
-   "n": 1,
-   "text": "kid kid kid kid kid",
-   "start": 4.61,
-   "end": 31.09,
+   "start": 4.67,
+   "end": 7.62,
    "pic": "K_kid",
    "words": [
     {
      "t": "kid",
-     "start": 4.61,
-     "end": 6.21,
+     "start": 4.67,
+     "end": 5.29,
      "pic": "K_kid"
     },
     {
      "t": "kid",
-     "start": 8.12,
-     "end": 9.72,
+     "start": 5.29,
+     "end": 5.86,
      "pic": "K_kid"
     },
     {
      "t": "kid",
-     "start": 14.6,
-     "end": 16.2,
+     "start": 5.86,
+     "end": 6.42,
      "pic": "K_kid"
     },
     {
      "t": "kid",
-     "start": 18.76,
-     "end": 20.36,
+     "start": 6.42,
+     "end": 7.05,
      "pic": "K_kid"
     },
     {
      "t": "kid",
-     "start": 27.27,
-     "end": 28.87,
+     "start": 7.05,
+     "end": 7.62,
      "pic": "K_kid"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 1
   },
   {
-   "section": "Chant",
-   "n": 2,
-   "text": "king king king king king",
-   "start": 31.16,
-   "end": 46.75,
+   "start": 7.62,
+   "end": 10.57,
+   "pic": "K_kid",
+   "words": [
+    {
+     "t": "kid",
+     "start": 7.62,
+     "end": 8.21,
+     "pic": "K_kid"
+    },
+    {
+     "t": "kid",
+     "start": 8.21,
+     "end": 8.77,
+     "pic": "K_kid"
+    },
+    {
+     "t": "kid",
+     "start": 8.77,
+     "end": 9.38,
+     "pic": "K_kid"
+    },
+    {
+     "t": "kid",
+     "start": 9.38,
+     "end": 9.96,
+     "pic": "K_kid"
+    },
+    {
+     "t": "kid",
+     "start": 9.96,
+     "end": 10.57,
+     "pic": "K_kid"
+    }
+   ],
+   "timing": "measured",
+   "section": 1
+  },
+  {
+   "start": 10.57,
+   "end": 15.86,
+   "pic": "K_kid",
+   "words": [
+    {
+     "t": "kid",
+     "start": 10.57,
+     "end": 11.11,
+     "pic": "K_kid"
+    },
+    {
+     "t": "kid",
+     "start": 11.11,
+     "end": 12.04,
+     "pic": "K_kid"
+    },
+    {
+     "t": "kid",
+     "start": 14.11,
+     "end": 14.7,
+     "pic": "K_kid"
+    },
+    {
+     "t": "kid",
+     "start": 14.7,
+     "end": 15.31,
+     "pic": "K_kid"
+    },
+    {
+     "t": "kid",
+     "start": 15.31,
+     "end": 15.86,
+     "pic": "K_kid"
+    }
+   ],
+   "timing": "measured",
+   "section": 1
+  },
+  {
+   "start": 15.86,
+   "end": 18.84,
+   "pic": "K_kid",
+   "words": [
+    {
+     "t": "kid",
+     "start": 15.86,
+     "end": 16.49,
+     "pic": "K_kid"
+    },
+    {
+     "t": "kid",
+     "start": 16.49,
+     "end": 17.08,
+     "pic": "K_kid"
+    },
+    {
+     "t": "kid",
+     "start": 17.08,
+     "end": 17.66,
+     "pic": "K_kid"
+    },
+    {
+     "t": "kid",
+     "start": 17.66,
+     "end": 18.2,
+     "pic": "K_kid"
+    },
+    {
+     "t": "kid",
+     "start": 18.2,
+     "end": 18.84,
+     "pic": "K_kid"
+    }
+   ],
+   "timing": "measured",
+   "section": 1
+  },
+  {
+   "start": 18.84,
+   "end": 21.46,
+   "pic": "K_kid",
+   "words": [
+    {
+     "t": "kid",
+     "start": 18.84,
+     "end": 19.41,
+     "pic": "K_kid"
+    },
+    {
+     "t": "kid",
+     "start": 19.41,
+     "end": 19.99,
+     "pic": "K_kid"
+    },
+    {
+     "t": "kid",
+     "start": 19.99,
+     "end": 20.53,
+     "pic": "K_kid"
+    },
+    {
+     "t": "kid",
+     "start": 20.53,
+     "end": 21.46,
+     "pic": "K_kid"
+    }
+   ],
+   "timing": "measured",
+   "section": 1
+  },
+  {
+   "start": 25.92,
+   "end": 28.93,
    "pic": "K_king",
    "words": [
     {
      "t": "king",
-     "start": 31.16,
-     "end": 32.76,
+     "start": 25.92,
+     "end": 26.54,
      "pic": "K_king"
     },
     {
      "t": "king",
-     "start": 34.37,
-     "end": 35.97,
+     "start": 26.54,
+     "end": 27.11,
      "pic": "K_king"
     },
     {
      "t": "king",
-     "start": 37.47,
-     "end": 39.07,
+     "start": 27.11,
+     "end": 27.68,
      "pic": "K_king"
     },
     {
      "t": "king",
-     "start": 40.51,
-     "end": 42.11,
+     "start": 27.68,
+     "end": 28.25,
      "pic": "K_king"
     },
     {
      "t": "king",
-     "start": 43.63,
-     "end": 45.23,
+     "start": 28.25,
+     "end": 28.93,
      "pic": "K_king"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 2
   },
   {
-   "section": "Chant",
-   "n": 3,
-   "text": "kite kite kite kite kite",
-   "start": 56.36,
-   "end": 72.61,
+   "start": 28.93,
+   "end": 31.78,
+   "pic": "K_king",
+   "words": [
+    {
+     "t": "king",
+     "start": 28.93,
+     "end": 29.45,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 29.45,
+     "end": 30.05,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 30.05,
+     "end": 30.69,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 30.69,
+     "end": 31.26,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 31.26,
+     "end": 31.78,
+     "pic": "K_king"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 31.78,
+   "end": 34.72,
+   "pic": "K_king",
+   "words": [
+    {
+     "t": "king",
+     "start": 31.78,
+     "end": 32.39,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 32.39,
+     "end": 32.97,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 32.97,
+     "end": 33.51,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 33.51,
+     "end": 34.13,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 34.13,
+     "end": 34.72,
+     "pic": "K_king"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 34.72,
+   "end": 37.57,
+   "pic": "K_king",
+   "words": [
+    {
+     "t": "king",
+     "start": 34.72,
+     "end": 35.29,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 35.29,
+     "end": 35.87,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 35.87,
+     "end": 36.45,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 36.45,
+     "end": 37.14,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 37.14,
+     "end": 37.57,
+     "pic": "K_king"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 37.57,
+   "end": 40.56,
+   "pic": "K_king",
+   "words": [
+    {
+     "t": "king",
+     "start": 37.57,
+     "end": 38.17,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 38.17,
+     "end": 38.81,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 38.81,
+     "end": 39.39,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 39.39,
+     "end": 40.05,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 40.05,
+     "end": 40.56,
+     "pic": "K_king"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 40.56,
+   "end": 43.61,
+   "pic": "K_king",
+   "words": [
+    {
+     "t": "king",
+     "start": 40.56,
+     "end": 41.23,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 41.23,
+     "end": 41.81,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 41.81,
+     "end": 42.4,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 42.4,
+     "end": 43.02,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 43.02,
+     "end": 43.61,
+     "pic": "K_king"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 43.61,
+   "end": 46.62,
+   "pic": "K_king",
+   "words": [
+    {
+     "t": "king",
+     "start": 43.61,
+     "end": 44.18,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 44.18,
+     "end": 44.76,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 44.76,
+     "end": 45.38,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 45.38,
+     "end": 45.91,
+     "pic": "K_king"
+    },
+    {
+     "t": "king",
+     "start": 45.91,
+     "end": 46.62,
+     "pic": "K_king"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 46.62,
+   "end": 47.55,
+   "pic": "K_king",
+   "words": [
+    {
+     "t": "king",
+     "start": 46.62,
+     "end": 47.55,
+     "pic": "K_king"
+    }
+   ],
+   "timing": "measured",
+   "section": 2
+  },
+  {
+   "start": 56.42,
+   "end": 59.36,
    "pic": "K_kite",
    "words": [
     {
      "t": "kite",
-     "start": 56.36,
-     "end": 57.96,
+     "start": 56.42,
+     "end": 57.04,
      "pic": "K_kite"
     },
     {
      "t": "kite",
-     "start": 59.3,
-     "end": 60.9,
+     "start": 57.04,
+     "end": 57.61,
      "pic": "K_kite"
     },
     {
      "t": "kite",
-     "start": 61.93,
-     "end": 63.53,
+     "start": 57.61,
+     "end": 58.18,
      "pic": "K_kite"
     },
     {
      "t": "kite",
-     "start": 67.02,
-     "end": 68.62,
+     "start": 58.18,
+     "end": 58.8,
      "pic": "K_kite"
     },
     {
      "t": "kite",
-     "start": 69.9,
-     "end": 71.5,
+     "start": 58.8,
+     "end": 59.36,
      "pic": "K_kite"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 3
   },
   {
-   "section": "Chant",
-   "n": 4,
-   "text": "kitten kitten kitten kitten kitten",
-   "start": 79.82,
-   "end": 96.31,
+   "start": 59.36,
+   "end": 62.32,
+   "pic": "K_kite",
+   "words": [
+    {
+     "t": "kite",
+     "start": 59.36,
+     "end": 59.96,
+     "pic": "K_kite"
+    },
+    {
+     "t": "kite",
+     "start": 59.96,
+     "end": 60.51,
+     "pic": "K_kite"
+    },
+    {
+     "t": "kite",
+     "start": 60.51,
+     "end": 61.19,
+     "pic": "K_kite"
+    },
+    {
+     "t": "kite",
+     "start": 61.19,
+     "end": 61.76,
+     "pic": "K_kite"
+    },
+    {
+     "t": "kite",
+     "start": 61.76,
+     "end": 62.32,
+     "pic": "K_kite"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 62.32,
+   "end": 67.56,
+   "pic": "K_kite",
+   "words": [
+    {
+     "t": "kite",
+     "start": 62.32,
+     "end": 62.88,
+     "pic": "K_kite"
+    },
+    {
+     "t": "kite",
+     "start": 62.88,
+     "end": 63.81,
+     "pic": "K_kite"
+    },
+    {
+     "t": "kite",
+     "start": 65.7,
+     "end": 66.31,
+     "pic": "K_kite"
+    },
+    {
+     "t": "kite",
+     "start": 66.31,
+     "end": 66.95,
+     "pic": "K_kite"
+    },
+    {
+     "t": "kite",
+     "start": 66.95,
+     "end": 67.56,
+     "pic": "K_kite"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 67.56,
+   "end": 70.58,
+   "pic": "K_kite",
+   "words": [
+    {
+     "t": "kite",
+     "start": 67.56,
+     "end": 68.23,
+     "pic": "K_kite"
+    },
+    {
+     "t": "kite",
+     "start": 68.23,
+     "end": 68.83,
+     "pic": "K_kite"
+    },
+    {
+     "t": "kite",
+     "start": 68.83,
+     "end": 69.41,
+     "pic": "K_kite"
+    },
+    {
+     "t": "kite",
+     "start": 69.41,
+     "end": 69.95,
+     "pic": "K_kite"
+    },
+    {
+     "t": "kite",
+     "start": 69.95,
+     "end": 70.58,
+     "pic": "K_kite"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 70.58,
+   "end": 73.21,
+   "pic": "K_kite",
+   "words": [
+    {
+     "t": "kite",
+     "start": 70.58,
+     "end": 71.2,
+     "pic": "K_kite"
+    },
+    {
+     "t": "kite",
+     "start": 71.2,
+     "end": 71.74,
+     "pic": "K_kite"
+    },
+    {
+     "t": "kite",
+     "start": 71.74,
+     "end": 72.28,
+     "pic": "K_kite"
+    },
+    {
+     "t": "kite",
+     "start": 72.28,
+     "end": 73.21,
+     "pic": "K_kite"
+    }
+   ],
+   "timing": "measured",
+   "section": 3
+  },
+  {
+   "start": 79.87,
+   "end": 82.94,
    "pic": "K_kitten",
    "words": [
     {
      "t": "kitten",
-     "start": 79.82,
-     "end": 81.42,
+     "start": 79.87,
+     "end": 80.51,
      "pic": "K_kitten"
     },
     {
      "t": "kitten",
-     "start": 82.89,
-     "end": 84.49,
+     "start": 80.51,
+     "end": 81.14,
      "pic": "K_kitten"
     },
     {
      "t": "kitten",
-     "start": 85.22,
-     "end": 86.82,
+     "start": 81.14,
+     "end": 81.76,
      "pic": "K_kitten"
     },
     {
      "t": "kitten",
-     "start": 90.87,
-     "end": 92.47,
+     "start": 81.76,
+     "end": 82.38,
      "pic": "K_kitten"
     },
     {
      "t": "kitten",
-     "start": 93.47,
-     "end": 95.07,
+     "start": 82.38,
+     "end": 82.94,
      "pic": "K_kitten"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 4
   },
   {
-   "section": "Chant",
-   "n": 5,
-   "text": "kitchen kitchen kitchen kitchen kitchen",
-   "start": 98.74,
-   "end": 117.33,
+   "start": 82.94,
+   "end": 85.93,
+   "pic": "K_kitten",
+   "words": [
+    {
+     "t": "kitten",
+     "start": 82.94,
+     "end": 83.55,
+     "pic": "K_kitten"
+    },
+    {
+     "t": "kitten",
+     "start": 83.55,
+     "end": 84.18,
+     "pic": "K_kitten"
+    },
+    {
+     "t": "kitten",
+     "start": 84.18,
+     "end": 84.75,
+     "pic": "K_kitten"
+    },
+    {
+     "t": "kitten",
+     "start": 84.75,
+     "end": 85.33,
+     "pic": "K_kitten"
+    },
+    {
+     "t": "kitten",
+     "start": 85.33,
+     "end": 85.93,
+     "pic": "K_kitten"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 85.93,
+   "end": 87.43,
+   "pic": "K_kitten",
+   "words": [
+    {
+     "t": "kitten",
+     "start": 85.93,
+     "end": 86.5,
+     "pic": "K_kitten"
+    },
+    {
+     "t": "kitten",
+     "start": 86.5,
+     "end": 87.43,
+     "pic": "K_kitten"
+    }
+   ],
+   "timing": "measured",
+   "section": 4
+  },
+  {
+   "start": 89.43,
+   "end": 92.38,
    "pic": "K_kitchen",
    "words": [
     {
      "t": "kitchen",
-     "start": 98.74,
-     "end": 100.34,
+     "start": 89.43,
+     "end": 90.05,
      "pic": "K_kitchen"
     },
     {
      "t": "kitchen",
-     "start": 101.84,
-     "end": 103.44,
+     "start": 90.05,
+     "end": 90.62,
      "pic": "K_kitchen"
     },
     {
      "t": "kitchen",
-     "start": 105.8,
-     "end": 107.4,
+     "start": 90.62,
+     "end": 91.21,
      "pic": "K_kitchen"
     },
     {
      "t": "kitchen",
-     "start": 109.64,
-     "end": 111.24,
+     "start": 91.21,
+     "end": 91.77,
      "pic": "K_kitchen"
     },
     {
      "t": "kitchen",
-     "start": 113.46,
-     "end": 115.06,
+     "start": 91.77,
+     "end": 92.38,
      "pic": "K_kitchen"
     }
    ],
    "timing": "measured",
-   "timingSource": "onset-snapped (librosa, vocal stem) 2026-12-06"
+   "section": 5
+  },
+  {
+   "start": 92.38,
+   "end": 95.23,
+   "pic": "K_kitchen",
+   "words": [
+    {
+     "t": "kitchen",
+     "start": 92.38,
+     "end": 92.93,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 92.93,
+     "end": 93.53,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 93.53,
+     "end": 94.08,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 94.08,
+     "end": 94.67,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 94.67,
+     "end": 95.23,
+     "pic": "K_kitchen"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 95.23,
+   "end": 100.03,
+   "pic": "K_kitchen",
+   "words": [
+    {
+     "t": "kitchen",
+     "start": 95.23,
+     "end": 95.95,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 95.95,
+     "end": 96.88,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 98.12,
+     "end": 98.79,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 98.79,
+     "end": 99.42,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 99.42,
+     "end": 100.03,
+     "pic": "K_kitchen"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 100.03,
+   "end": 103.01,
+   "pic": "K_kitchen",
+   "words": [
+    {
+     "t": "kitchen",
+     "start": 100.03,
+     "end": 100.65,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 100.65,
+     "end": 101.3,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 101.3,
+     "end": 101.87,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 101.87,
+     "end": 102.41,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 102.41,
+     "end": 103.01,
+     "pic": "K_kitchen"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 103.01,
+   "end": 105.9,
+   "pic": "K_kitchen",
+   "words": [
+    {
+     "t": "kitchen",
+     "start": 103.01,
+     "end": 103.64,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 103.64,
+     "end": 104.2,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 104.2,
+     "end": 104.73,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 104.73,
+     "end": 105.34,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 105.34,
+     "end": 105.9,
+     "pic": "K_kitchen"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 105.9,
+   "end": 108.77,
+   "pic": "K_kitchen",
+   "words": [
+    {
+     "t": "kitchen",
+     "start": 105.9,
+     "end": 106.51,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 106.51,
+     "end": 107.06,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 107.06,
+     "end": 107.74,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 107.74,
+     "end": 108.19,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 108.19,
+     "end": 108.77,
+     "pic": "K_kitchen"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 108.77,
+   "end": 111.77,
+   "pic": "K_kitchen",
+   "words": [
+    {
+     "t": "kitchen",
+     "start": 108.77,
+     "end": 109.43,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 109.43,
+     "end": 110.01,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 110.01,
+     "end": 110.62,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 110.62,
+     "end": 111.2,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 111.2,
+     "end": 111.77,
+     "pic": "K_kitchen"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 111.77,
+   "end": 114.73,
+   "pic": "K_kitchen",
+   "words": [
+    {
+     "t": "kitchen",
+     "start": 111.77,
+     "end": 112.37,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 112.37,
+     "end": 112.99,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 112.99,
+     "end": 113.62,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 113.62,
+     "end": 114.15,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 114.15,
+     "end": 114.73,
+     "pic": "K_kitchen"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
+  },
+  {
+   "start": 114.73,
+   "end": 117.54,
+   "pic": "K_kitchen",
+   "words": [
+    {
+     "t": "kitchen",
+     "start": 114.73,
+     "end": 115.32,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 115.32,
+     "end": 115.88,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 115.88,
+     "end": 116.44,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 116.44,
+     "end": 116.96,
+     "pic": "K_kitchen"
+    },
+    {
+     "t": "kitchen",
+     "start": 116.96,
+     "end": 117.54,
+     "pic": "K_kitchen"
+    }
+   ],
+   "timing": "measured",
+   "section": 5
   }
- ]
+ ],
+ "timing": "measured",
+ "timingSource": "vocal-stem beat grid + novelty sections (1 block(s) of 5 words), 2026-12-06"
 }
