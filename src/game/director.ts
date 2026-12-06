@@ -13,6 +13,7 @@ import { createStage, type Stage } from "../render/stage";
 import { caption, debugLine, showTeacher } from "./chrome";
 import { ABC_SONGS, SONG_LABELS, closeKaraoke, karaokeScreen, loadAbcSong, loadLetterChant, songsForGroup } from "./karaoke";
 import { reel } from "./story-reels";
+import { buildMiniRounds, closeMiniScreen, MINI_ROUNDS, openMiniScreen } from "./minitest-screen";
 import { readMotion } from "./feel";
 import { createRound, type FeelInput, type Probe, type Round } from "./rounds";
 import {
@@ -44,7 +45,7 @@ const CAPTION: Record<GameId, string> = {
 
 const PRAISE = ["at_line_good_01", "at_line_good_02", "at_line_good_03", "at_line_good_04", "at_line_good_05", "at_line_good_06"];
 
-type Mode = "tap" | "map" | "slides" | "chant" | "song" | "pick" | "shout" | "play" | "celebrate" | "story" | "bonus" | "lineup";
+type Mode = "tap" | "map" | "slides" | "chant" | "song" | "pick" | "shout" | "play" | "minitest" | "celebrate" | "story" | "bonus" | "lineup";
 
 interface Held {
   question: Question | null;
@@ -145,6 +146,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     autoLock = false;
     releaseClip();
     closeKaraoke();
+    closeMiniScreen();
     clearWorld();
     mode = next;
     pads.hidden = next !== "play";
@@ -159,6 +161,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     else if (next === "pick") enterPick();
     else if (next === "shout") void enterShout(mineToken);
     else if (next === "play") void enterPlay(mineToken);
+    else if (next === "minitest") void enterMinitest(mineToken);
     else if (next === "celebrate") void enterCelebrate(mineToken);
     else if (next === "story") void enterStory(mineToken);
     else if (next === "bonus") void enterBonus(mineToken);
@@ -251,8 +254,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     }
     if (row.mini !== "pass") {
       world.kind = "mini";
-      world.game = GAME_IDS[world.progress.miniSkin % GAME_IDS.length];
-      go("play");
+      go("minitest");
       return;
     }
     const letters = order();
@@ -575,6 +577,99 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     return entryOf(world.focus).index > 1;
   }
 
+  /** Mini-test: five picture picks on the letter's sound. No score, timer, buzzer or lives. */
+  async function enterMinitest(mineToken: number): Promise<void> {
+    world.kind = "mini";
+    corrects = 0;
+    answers = 0;
+    stage.setSky(0x3aa0ff, 0xc7ecff, 0xfff6d0);
+    stage.setFog(0xd8f3dc, 14, 30);
+    usePlace(buildPark());
+    const alien = spawn("alien", -2.6, 0, 0.6, "idle");
+    spawn("zoey", 2.6, 0, 0.9);
+    stage.aim({ pos: new THREE.Vector3(0, 1.3, 6.2), look: new THREE.Vector3(0, 0.9, 0), fov: 40 });
+    caption("listen");
+    const letter = world.focus;
+    const letters = order();
+    const earlier = letters.slice(0, Math.max(0, letters.indexOf(letter)));
+    const rounds = buildMiniRounds(letter, earlier);
+    const sound = `at_sound_${letter}`;
+    const screen = openMiniScreen(import.meta.env.BASE_URL || "/", () => {
+      if (!busy) void say(sound);
+    });
+    let firstTry = 0;
+    for (let r = 0; r < rounds.length; r++) {
+      if (!live(mineToken)) return;
+      const round = rounds[r];
+      question = {
+        mode: "sound",
+        target: letter,
+        choices: round.choices.map((c) => ({ id: c.id, label: c.picture, assetId: sound })),
+        assetId: sound,
+        correct: [letter],
+        callText: letter,
+      } as unknown as Question;
+      let missed = false;
+      const picked = new Promise<void>((resolve) => {
+        screen.show(round, (id, el) => {
+          if (busy) return;
+          if (id === letter) {
+            screen.mark(el, true);
+            busy = true;
+            resolve();
+          } else {
+            missed = true;
+            screen.mark(el, false);
+            busy = true;
+            world.audio?.aside("whine");
+            void say("at_line_listen_again").then(() => say(sound)).then(() => {
+              busy = false;
+            });
+          }
+        });
+      });
+      busy = true;
+      await say(r === 0 ? "at_line_mini_intro" : r === rounds.length - 1 ? "at_line_mini_last" : "at_line_mini_next");
+      if (!live(mineToken)) return;
+      await say(sound);
+      if (!live(mineToken)) return;
+      busy = false;
+      if (fast) {
+        const good = document.querySelector<HTMLElement>(`#minitest [data-pick="${letter}"]`);
+        good?.click();
+      }
+      await picked;
+      if (!live(mineToken)) return;
+      if (!missed) firstTry += 1;
+      corrects += 1;
+      answers += 1;
+      screen.progress(r + 1);
+      world.audio?.effect("cheer");
+      alien.setPose("hop");
+      void say(PRAISE[r % PRAISE.length]);
+      await wait(fast ? 20 : 900);
+      alien.setPose("idle");
+    }
+    if (!live(mineToken)) return;
+    screen.close();
+    const passed = finishMini(letter, firstTry, MINI_ROUNDS);
+    alien.setPose("cheer");
+    juice.cheer();
+    confetti(stage.fx, 0, 1.6, 0, 40);
+    stage.punch();
+    cueZoey("happy");
+    await say("at_line_alien_cheer");
+    if (!live(mineToken)) return;
+    if (world.session.teacher) {
+      await say("at_line_mini_pass");
+      if (!live(mineToken)) return;
+      showTeacher();
+      return;
+    }
+    world.route = { scene: "celebrate", passed, correct: firstTry };
+    go("celebrate");
+  }
+
   async function enterPlay(mineToken: number): Promise<void> {
     corrects = 0;
     answers = 0;
@@ -723,8 +818,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (!passed) {
       world.kind = "mini";
       world.pass = "sound";
-      world.game = GAME_IDS[world.progress.miniSkin % GAME_IDS.length];
-      go("play");
+      go("minitest");
       return;
     }
     const entry = entryOf(world.focus);
@@ -900,8 +994,7 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
     if (mode === "pick" && id === "mini") {
       world.kind = "mini";
       world.pass = "sound";
-      world.game = GAME_IDS[world.progress.miniSkin % GAME_IDS.length];
-      go("play");
+      go("minitest");
       return;
     }
     if (mode === "bonus" && id.startsWith("song:")) {
@@ -988,6 +1081,11 @@ export function startDirector(host: HTMLElement): { go(name: string): void } {
       const cam = stage.camera.position;
       for (const actor of cast) actor.face(cam.x, cam.z);
       stage.aim({ pos: new THREE.Vector3(0, 1.02, 4.6), look: new THREE.Vector3(0, 0.7, 0), fov: 34 });
+    }
+    if (mode === "minitest") {
+      stage.aim({ pos: new THREE.Vector3(0, 1.3, 6.2), look: new THREE.Vector3(0, 0.9, 0), fov: 40 });
+      const cam = stage.camera.position;
+      for (const actor of cast) actor.face(cam.x, cam.z);
     }
     const input = readInput();
     if (mode === "play" && round) round.update(dt, input, t);

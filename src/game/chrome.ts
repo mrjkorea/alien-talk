@@ -395,8 +395,7 @@ async function jumpTo(letter: string, step: string): Promise<void> {
   else if (target === "pick") go("pick");
   else if (target === "mini") {
     world.kind = "mini";
-    world.game = GAME_IDS[world.progress.miniSkin % GAME_IDS.length];
-    go("play");
+    go("minitest");
   } else {
     world.kind = "practice";
     world.game = target;

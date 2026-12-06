@@ -32,7 +32,7 @@ async function ready(page: Page, letter: string, step: string): Promise<void> {
       if (!at || at.focus !== letter) return false;
       if (step === "slideshow") return at.mode === "slides";
       if (step === "chant" || step === "rap") return at.mode === "chant";
-      if (step === "test") return at.mode === "play" && at.kind === "mini" && at.question?.target === letter;
+      if (step === "test") return at.mode === "minitest" && at.kind === "mini" && at.question?.target === letter;
       return at.mode === "play" && at.game === step && at.kind === "practice" && at.question?.target === letter;
     },
     { letter, step },

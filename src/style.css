@@ -365,3 +365,87 @@ body {
 html[dir="rtl"] #lang-wrap {
   direction: rtl;
 }
+
+#debug[hidden] {
+  display: none !important;
+}
+
+#minitest {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  pointer-events: none;
+}
+#minitest button {
+  pointer-events: auto;
+  cursor: pointer;
+}
+#minitest .minitest-row {
+  display: flex;
+  gap: 28px;
+  margin-top: 8vh;
+}
+#minitest .minitest-pick {
+  width: 22vw;
+  max-width: 260px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 6px solid #ffd166;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fff8e6;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s;
+}
+#minitest .minitest-pick:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+#minitest .minitest-pick img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#minitest .minitest-pick.good {
+  border-color: #52c41a;
+  animation: mini-pop 0.5s;
+}
+#minitest .minitest-pick.again {
+  animation: mini-wiggle 0.5s;
+}
+#minitest .minitest-replay {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background: #ffb703;
+  font-size: 32px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
+}
+#minitest .minitest-dots {
+  display: flex;
+  gap: 10px;
+}
+#minitest .minitest-dots span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+}
+#minitest .minitest-dots span.on {
+  background: #ffd166;
+}
+@keyframes mini-pop {
+  50% { transform: scale(1.12); }
+}
+@keyframes mini-wiggle {
+  20% { transform: rotate(-4deg); }
+  40% { transform: rotate(4deg); }
+  60% { transform: rotate(-3deg); }
+  80% { transform: rotate(2deg); }
+}
